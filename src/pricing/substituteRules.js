@@ -86,7 +86,23 @@ export function compileRules(raw) {
   // for them the generic flavour words are not read at all. Every other concept reads its kind AND its
   // flavours (11.10: before this, a kind group silently switched flavour comparison off for its concept).
   const groupsOnly = new Set((raw.variant?.groupsOnly ?? []).filter((id) => !String(id).startsWith('_')));
+  // `nearest` (20.11): a measure a concept's names state that is not the pack size - the volume of a disposable
+  // cup, whose size is "50 יח'". It refuses nothing and prices nothing: it only orders two candidates that are
+  // level on everything else (statedMeasure / measureGap below). Each entry is { pattern, factor }: the first
+  // capture group is the number, `factor` brings it to the concept's common unit. Compiles to nothing in an
+  // engine that predates it, so the file can ship ahead of the code.
+  const nearestByConcept = new Map();
+  for (const [conceptId, list] of Object.entries(raw.nearest ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    if (!Array.isArray(list)) throw new Error(`substitute rules: nearest.${conceptId} needs a list of { pattern, factor }`);
+    nearestByConcept.set(conceptId, list.map(({ pattern, factor }, i) => {
+      if (typeof pattern !== 'string' || !(Number(factor) > 0)) throw new Error(`substitute rules: nearest.${conceptId}[${i}] needs { pattern, factor > 0 }`);
+      if (FINAL_LETTERS.test(pattern)) throw new Error(`nearest.${conceptId}: pattern "${pattern}" has a final-form letter; names are normalized to regular forms`);
+      return { re: new RegExp(pattern, 'iu'), factor: Number(factor) };
+    }));
+  }
   return {
+    nearestByConcept,
     groupsOnly,
     families,
     familyOfConcept,
@@ -203,6 +219,43 @@ export function variantSignature(name, r = rules(), conceptId = null) {
     if (re.test(scan)) { found.add(w); scan = scan.replace(re, ' '); }
   }
   return [...found].sort();
+}
+
+/**
+ * The measure a name states for its concept's `nearest` rule (rules.json): a cup's volume in millilitres from
+ * "9oz", "10 אונז" or '236 סמ"ק'. Null when the concept has no such rule or the name states nothing.
+ */
+export function statedMeasure(name, conceptId, r = rules()) {
+  const patterns = conceptId && r.nearestByConcept?.get(conceptId);
+  if (!patterns) return null;
+  const text = normalizeText(name);
+  for (const { re, factor } of patterns) {
+    const value = Number(re.exec(text)?.[1]);
+    if (value > 0) return value * factor;
+  }
+  return null;
+}
+
+/**
+ * How far a candidate's stated measure is from the shopper's, as |ln ratio| (half and double alike; 0 = the
+ * same), or null when either side states none. `candidateNames` are read in order - the catalogue name, then
+ * the chain's own. Only ever a last tie-break between candidates level on price (audit ruling 539: at one
+ * price a 9 oz cup answers a 10 oz line before an 8 oz one). It never admits or refuses a candidate.
+ */
+export function measureGap(productName, candidateNames, conceptId, r = rules()) {
+  const mine = statedMeasure(productName, conceptId, r);
+  if (mine === null) return null;
+  for (const name of candidateNames) {
+    const theirs = name ? statedMeasure(name, conceptId, r) : null;
+    if (theirs !== null) return Math.abs(Math.log(theirs / mine));
+  }
+  return null;
+}
+
+/** Orders two measureGap results: the nearer first, a candidate that states no measure after one that does. */
+export function compareMeasureGap(ga, gb) {
+  if ((ga === null) !== (gb === null)) return ga === null ? 1 : -1;
+  return ga === null || Math.abs(ga - gb) < 1e-9 ? 0 : ga - gb;
 }
 
 /** A multipack (count > 1) is a different purchase from a single pack of the same total weight: 10×25g lunchbox

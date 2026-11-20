@@ -554,6 +554,13 @@ export function stripManufacturer(name, manufacturer, list = concepts()) {
       if (letterCount(stripped) < 2) continue; // never leave fewer than 2 letters
       // Narrow round 3.11 (b): nothing left to match - fewer than 2 tokens after the strip keeps the full name.
       if (stripped.split(' ').filter(Boolean).length < 2) continue;
+      // Receipt audit 20.11: the strip must not hand a name to a concept whose own exclusion the brand carried.
+      // "מעדן הגולן שוקולד מריר" is chocolate pudding as written; without its reviewed brand "מעדן הגולן" it read
+      // "שוקולד מריר" and voted chocolate-bar-dark, whose `none` says מעדנ. So when the whole name already has a
+      // concept, and the stripped name reaches a DIFFERENT one that excludes the whole name, the name is kept
+      // whole. A whole name with no concept is still stripped ("בשר בקר טחון עוף טוב" stays beef-ground).
+      const strippedMatch = fullTextMatch ? assignConcept(stripped, list) : null;
+      if (strippedMatch && strippedMatch !== fullTextMatch && conceptById(strippedMatch, list)._none?.some((re) => re.test(text))) continue;
       return stripped;
     }
   }

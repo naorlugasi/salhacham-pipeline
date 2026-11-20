@@ -920,7 +920,11 @@ export function conceptForCategory(conceptId, category, list = defaultConcepts()
   if (!concept) return conceptId;
   // Extended to raw meat on 23.9 (evening): שניצל עוף / נתחי בקר are fresh cuts, and a product the label puts in
   // מעדנייה (nuggets, pastrami) or ירקות ופירות (portobello "steak" mushrooms) is not that cut.
-  if (FRESH_CONCEPT_CATEGORIES.has(concept.category) && category !== concept.category) return null;
+  // Receipt audit 20.11: a concept that is itself a processed form (explicit kind "processed": chicken-nuggets,
+  // mackerel-smoked, beef-jerky) is not a fresh cut, so the exact-department rule has nothing to protect - it
+  // only took the concept away from the schnitzelonim the label (Naor, 27.9) put in מעדנייה. The food/non-food
+  // boundary below still applies to it.
+  if (FRESH_CONCEPT_CATEGORIES.has(concept.category) && category !== concept.category && concept.kind !== 'processed') return null;
   if (FOOD_CATEGORIES.has(concept.category) !== FOOD_CATEGORIES.has(category)) return null;
   return conceptId;
 }

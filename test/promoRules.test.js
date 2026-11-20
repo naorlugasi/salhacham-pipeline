@@ -5,6 +5,7 @@ import path from 'node:path';
 import { ROOT } from './helpers.js';
 import { parsePromoFile, deriveRule, attachRule, israelDate } from '../src/catalog/promoRules.js';
 import { buildCatalogFromFiles } from '../src/catalog/priceXml.js';
+import { priceLine } from '../src/pricing/promotions.js';
 
 // Fixtures are real promotions copied from the chains' PromoFull files of 17-18.9.2026 (test/fixtures/promo/).
 const NOW = new Date('2026-09-18T12:00:00+03:00');
@@ -181,4 +182,58 @@ test('buildCatalogFromFiles joins grouped promotions per barcode, dedupes, resol
   assert.equal(item.promotions[0].promotionId, '0011433780');
   assert.equal(item.promotions[0].validTo, helmans.endDate);
   assert.equal(cat.items.find((i) => i.code === '11111111').promotions.length, 0);
+});
+
+// Receipt audit 20.11.2026 (weighed-promo-read-as-per-kg): the numbers are the chains' own PromotionItem rows for
+// Zoglowek smoked tea salami 7290000530024. The receipt paid 15.20 for 0.304 kg; the engine charged 4.56.
+test('weighed "300 g for 15": MinQty is a weight and the rule carries the per-kg price', () => {
+  const salami = { type: 'unit', minQty: 0.3, unitPrice: 50, perKg: true };
+  assert.deepEqual(deriveRule({ description: '300ב15 נקניק תה מעושן רחב במשקל-ישיר', rewardType: 1, minQty: 0.3, discountRate: 18, discountedPrice: 15, discountedPricePerMida: 50, isWeighted: true }), salami, 'Shufersal');
+  assert.deepEqual(deriveRule({ description: 'סלמי פיין/ פפרוני/ תה מעושן/ הרמון זוגלו', rewardType: 3, minQty: 0.3, discountRate: 15.25, discountedPrice: 15, discountedPricePerMida: 50, isWeighted: true }), salami, 'Carrefour');
+  assert.deepEqual(deriveRule({ description: 'נקניק סלמי תה יחיעם', rewardType: 3, minQty: 0.3, discountedPrice: 16.9, discountedPricePerMida: 56.33, isWeighted: true }), { type: 'unit', minQty: 0.3, unitPrice: 56.33, perKg: true }, 'rounded PerMida still agrees');
+  // Victory repeats DiscountedPrice in PerMida, so nothing in the row says which reading is right.
+  const victory = deriveRule({ description: 'נקניק תה מעושן רחב במשקל זוגלובק', rewardType: 1, minQty: 0.25, discountedPrice: 12, discountedPricePerMida: 12, isWeighted: true });
+  assert.deepEqual(victory, { type: 'kgPrice', minQty: 0.25, price: 12, perKg: true });
+  // The 0.01 "any weight" marker keeps its meaning: the price is per kg, from any weight.
+  assert.deepEqual(deriveRule({ description: 'פילה סלמון קפוא', rewardType: 3, minQty: 0.01, discountedPrice: 59.9, discountedPricePerMida: 59.9, isWeighted: true }), { type: 'unit', minQty: 0, unitPrice: 59.9, perKg: true });
+  assert.deepEqual(deriveRule({ description: 'כבד עוף קפוא נטו/חתם סופר 9.90', rewardType: 3, minQty: 0.01, discountedPrice: 0.1, discountedPricePerMida: 9.9, isWeighted: true }), { type: 'unit', minQty: 0, unitPrice: 9.9, perKg: true }, 'Shuk City: 0.10 for 10 g is 9.90 per kg');
+  // From a whole number of kg nothing changes.
+  assert.deepEqual(deriveRule({ description: 'x', minQty: 1.9, discountedPrice: 61.75, discountedPricePerMida: 32.5, isWeighted: true }), { type: 'unit', minQty: 1.9, unitPrice: 32.5, perKg: true });
+  assert.deepEqual(deriveRule({ description: 'גזר ארוז 2.90 ש"ח לק"ג', rewardType: 11, minQty: 1, discountedPrice: 2.9, discountedPricePerMida: 0, isWeighted: true }), { type: 'unit', minQty: 0, unitPrice: 2.9, perKg: true });
+});
+
+test('attachRule resolves kgPrice against the shelf price per kg', () => {
+  const promo = { id: 'p1', club: false, clubLabel: null, endDate: '2026-11-28', description: 'd' };
+  const at = (rule, shelf) => { const r = attachRule(rule, promo, shelf, { isWeighted: true }); return r && { type: r.type, minQty: r.minQty, unitPrice: r.unitPrice, ...(r.maxQty ? { maxQty: r.maxQty } : {}) }; };
+  assert.deepEqual(at({ type: 'kgPrice', minQty: 0.25, price: 12, perKg: true }, 55), { type: 'unit', minQty: 0.25, unitPrice: 48 }, 'Victory salami: 12 for 250 g = 48/kg, not 12/kg');
+  assert.deepEqual(at({ type: 'kgPrice', minQty: 0.3, price: 16, perKg: true }, 62), { type: 'unit', minQty: 0.3, unitPrice: 53.33 }, 'Victory Yehiam salami');
+  assert.deepEqual(at({ type: 'kgPrice', minQty: 0.1, price: 59.9, perKg: true }, 89.9), { type: 'unit', minQty: 0, unitPrice: 59.9 }, 'Shuk City salmon: 599/kg is no discount, so 59.9 is the per-kg price');
+  assert.deepEqual(at({ type: 'kgPrice', minQty: 0.5, price: 19.46, perKg: true, maxQty: 4 }, 19.9), { type: 'unit', minQty: 0, unitPrice: 19.46, maxQty: 4 }, 'Tiv Taam packaging credit');
+  assert.deepEqual(at({ type: 'kgPrice', minQty: 2, price: 49.9, perKg: true }, 59.9), { type: 'unit', minQty: 0, unitPrice: 49.9 }, 'from whole kilograms a per-kg price below the shelf stays as it was');
+  assert.deepEqual(at({ type: 'kgPrice', minQty: 2, price: 125, perKg: true }, 69.9), { type: 'unit', minQty: 2, unitPrice: 62.5 }, '125 for 2 kg when a kg costs 69.9');
+  assert.equal(at({ type: 'kgPrice', minQty: 0.1, price: 99.9, perKg: true }, 39.9), null, 'neither reading is a discount');
+  assert.equal(at({ type: 'kgPrice', minQty: 0.25, price: 12, perKg: true }, null), null, 'unknown shelf price');
+  assert.equal(attachRule({ type: 'kgPrice', minQty: 0.25, price: 12, perKg: true }, promo, 55, { isWeighted: false }), null, 'per-kg rule on a unit item');
+});
+
+test('weighed salami: 0.304 kg costs 15.20 at 50/kg, and under 300 g the shelf price', () => {
+  const xml = `<Root><ChainId>7290027600007</ChainId><StoreId>413</StoreId><Promotions><Promotion>
+    <PromotionID>4614372</PromotionID><PromotionDescription>300ב15 נקניק תה מעושן רחב במשקל-ישיר</PromotionDescription>
+    <PromotionStartDateTime>2026-09-14T00:00:00.000</PromotionStartDateTime><PromotionEndDateTime>2026-10-03T02:59:00.000</PromotionEndDateTime>
+    <ClubID>0 - כלל הלקוחות</ClubID><AdditionalIsCoupon>0</AdditionalIsCoupon>
+    <Groups><Group><GroupID>1</GroupID><PromotionItems><PromotionItem>
+      <ItemCode>7290000530024</ItemCode><ItemType>1</ItemType><RewardType>1</RewardType><MinQty>0.30</MinQty><MaxQty></MaxQty>
+      <DiscountRate>18</DiscountRate><DiscountedPrice>15.00</DiscountedPrice><DiscountedPricePerMida>50.000</DiscountedPricePerMida><bIsWeighted>1</bIsWeighted>
+    </PromotionItem></PromotionItems></Group></Groups></Promotion></Promotions></Root>`;
+  const promo = parsePromoFile(xml, { chainId: 'shufersal', now: NOW });
+  const code = '7290000530024';
+  const price = { storeId: '413', items: [{ code, gtin: code, name: 'נקניק תה מעושן רחב במשקל', manufacturer: null, price: 61, isWeighted: true, status: null }] };
+  const item = buildCatalogFromFiles({ chainId: 'shufersal', price, promo }).items[0];
+  assert.equal(item.promotions.length, 1);
+  assert.deepEqual({ type: item.promotions[0].type, minQty: item.promotions[0].minQty, unitPrice: item.promotions[0].unitPrice }, { type: 'unit', minQty: 0.3, unitPrice: 50 });
+  assert.equal('perKg' in item.promotions[0], false, 'perKg stays internal');
+  const line = (qty) => priceLine({ unitPrice: item.price, qty, promotions: item.promotions, isWeighted: true });
+  assert.equal(line(0.304).total, 15.2, 'the receipt: 0.304 kg, paid 15.20');
+  assert.equal(line(0.2).total, 12.2, 'under the promo weight: 0.2 x 61');
+  assert.equal(line(1).total, 50);
 });

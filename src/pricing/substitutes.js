@@ -15,7 +15,7 @@
  */
 import { conceptById, concepts as allConcepts, families as treeFamilies } from '../catalog/concepts.js';
 import { priceLine } from './promotions.js';
-import { rules as loadRules, compatible, familyOf as familyOfRules, buildFamilyTree, conceptPolicy, sizeWithin as sizeWithinRule, sizeRatio } from './substituteRules.js';
+import { rules as loadRules, compatible, familyOf as familyOfRules, buildFamilyTree, conceptPolicy, sizeWithin as sizeWithinRule, sizeRatio, measureGap, compareMeasureGap } from './substituteRules.js';
 
 export const SIZE_TOLERANCE = 0.25;
 export const sizeWithin = sizeWithinRule;
@@ -202,21 +202,28 @@ function packEquivalentPrice(entry, product) {
  * the chain's own brand (docs/CONCEPTS.md §4, private label), then to the confirmed size over 'other-size'.
  * `key` caches packEquivalentPrice per entry.
  */
-function compareByUnitPrice(a, b, key) {
+function compareByUnitPrice(a, b, key, gap = () => null) {
   const pa = key(a), pb = key(b);
   if ((pa === null) !== (pb === null)) return pa === null ? 1 : -1;
   const [va, vb] = pa === null ? [a.lineTotal, b.lineTotal] : [pa, pb];
   if (Math.abs(va - vb) > TIE_EPSILON) return va - vb;
   if (a.privateLabel !== b.privateLabel) return a.privateLabel ? -1 : 1;
   // Still level (a dozen eggs at exactly the 18-pack's price per egg): the shopper's own size first.
-  return (a.caveats?.length ?? 0) - (b.caveats?.length ?? 0);
+  const caveats = (a.caveats?.length ?? 0) - (b.caveats?.length ?? 0);
+  if (caveats) return caveats;
+  // Level on everything (20.11, audit ruling 539): the measure the names state, nearest the shopper's first -
+  // a 9 oz cup before an 8 oz one for a 10 oz line, both 50 cups at 9.90 (rules.json `nearest`).
+  return compareMeasureGap(gap(a), gap(b));
 }
 
 /** Sorts same-product entries by unit price for `product` (see compareByUnitPrice). */
 function sortByUnitPrice(entries, product) {
   const cache = new Map();
   const key = (e) => { if (!cache.has(e)) cache.set(e, packEquivalentPrice(e, product)); return cache.get(e); };
-  return entries.sort((a, b) => compareByUnitPrice(a, b, key));
+  const r = loadRules();
+  const gaps = new Map();
+  const gap = (e) => { if (!gaps.has(e)) gaps.set(e, measureGap(product.name, [e.candidate.name, e.resolved?.storeItem?.name], product.conceptId, r)); return gaps.get(e); };
+  return entries.sort((a, b) => compareByUnitPrice(a, b, key, gap));
 }
 
 function toSubstituteResult(entry, tier, family) {

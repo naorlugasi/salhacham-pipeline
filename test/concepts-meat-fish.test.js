@@ -62,7 +62,7 @@ test('chicken-thigh refuses its near-miss', () => {
 });
 
 test('chicken-thigh-fillet captures a real chicken thigh fillet listing', () => {
-  assert.equal(assignConcept('פרגית לתנור עם עצם', concepts), 'chicken-thigh-fillet');
+  assert.equal(assignConcept('פרגיות עוף טרי ארוז', concepts), 'chicken-thigh-fillet');
 });
 
 test('chicken-thigh-fillet refuses its near-miss', () => {
@@ -419,7 +419,10 @@ test('mockfish-fillet refuses its near-miss', () => {
 });
 
 test('salmon-frozen captures a real salmon frozen listing', () => {
-  assert.equal(assignConcept('פילה סלמון טרי שלם', concepts), 'salmon-frozen');
+  // Until 20.11 the sample here was 'פילה סלמון טרי שלם': the concept was born "קפוא/שלם" and filed a FRESH whole
+  // fillet as frozen (receipt audit 20.11; fresh and frozen are two products, Naor 28.9). See
+  // test/concepts-receipt-audit-named-2011.test.js.
+  assert.equal(assignConcept('פילה סלמון קפוא ללא עור', concepts), 'salmon-frozen');
 });
 
 test('salmon-frozen refuses its near-miss', () => {

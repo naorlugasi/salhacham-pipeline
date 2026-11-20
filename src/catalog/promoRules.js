@@ -16,6 +16,9 @@
  *   { type:'second',     minQty:2, percent:P }             second unit at P% off
  *   { type:'qtyPrice',   minQty:N, price:X }               N units cost X - total or per unit? resolved against the
  *                                                          shelf price in buildCatalogFromFiles (grouped layout only)
+ *   { type:'kgPrice',    minQty:W, price:X }               weighed item, "from W kg" with one price X - the price of W kg
+ *                                                          ("300 גרם ב-15") or the price per kg? resolved against the
+ *                                                          shelf price in attachRule, like qtyPrice
  * Every rule may carry maxQty (units the promo applies to): from an explicit "מוגבל N" / MaxQty field
  * when present, else derived from <RedemptionLimit> (Carrefour national-basket prices: no maxQty text,
  * RedemptionLimit redemptions × the rule's unit quantity - 1 unit for unit/percent/discount, minQty for
@@ -149,7 +152,16 @@ export function deriveRule({ rewardType = null, minQty = null, maxQty = null, di
   if (weighted) {
     if (RE.skip.test(text)) return null;
     const perMida = discountedPricePerMida != null && discountedPricePerMida > 0 ? discountedPricePerMida : null;
-    if (perMida && minQty >= 1 && price && Math.abs(perMida * minQty - price) < 0.05) return withCap({ type: 'unit', minQty, unitPrice: perMida, perKg: true });
+    // MinQty on a weighed item is a weight. 0.01 is the chains' "any weight" marker; from 50 g up it is a real
+    // threshold ("300 גרם ב-15": MinQty 0.30, DiscountedPrice 15.00, PerMida 50.000 at Shufersal / Carrefour /
+    // Yochananof). Then DiscountedPrice is the price of MinQty kg, and PerMida is the per-kg price the engine needs.
+    const fromKg = minQty != null && minQty >= 0.05 ? minQty : 0;
+    // Shuk City prices the marker itself (MinQty 0.01, DiscountedPrice 0.10, PerMida 9.9): PerMida is still the price.
+    const agrees = perMida && minQty > 0 && price && Math.abs(perMida * minQty - price) < (minQty >= 1 ? 0.05 : 0.01);
+    if (agrees) return withCap({ type: 'unit', minQty: fromKg, unitPrice: perMida, perKg: true });
+    // No PerMida to settle it (Victory repeats DiscountedPrice there: MinQty 0.25, 12, PerMida 12 on a 55/kg salami;
+    // Shuk City writes MinQty 0.1 next to a true per-kg price): the shelf price decides, in attachRule.
+    if (price && fromKg > 0 && fromKg !== 1) return withCap({ type: 'kgPrice', minQty: fromKg, price, perKg: true });
     if (price) return withCap({ type: 'unit', minQty: 0, unitPrice: price, perKg: true });
     const pctW = text.match(RE.percent);
     if (pctW) return withCap({ type: 'percent', minQty: 0, percent: parseFloat(pctW[1] ?? pctW[2]) });
@@ -283,12 +295,23 @@ export function parsePromoFile(xml, { chainId = null, now = new Date(), includeE
  * Resolve a rule against the item's shelf price and add the display flags.
  * qtyPrice: if the price is at least the shelf price it is the bundle total ("2 ב-16" when a unit costs 10);
  * otherwise it is the discounted unit price from minQty units. Returns null when it cannot be resolved.
+ * kgPrice (weighed, "from W kg" with one price): the price is either per kg or the price of W kg (price / W per kg).
+ * Of the readings that are still cheaper than the shelf price per kg, the one that leaves the smaller discount wins -
+ * 12 at 0.25 kg on a 55/kg salami is 48/kg from 250 g, never 12/kg; 59.9 at 0.1 kg on an 89.9/kg fillet stays 59.9/kg.
  */
 export function attachRule(rule, promo, shelfPrice, { isWeighted = null } = {}) {
   let r = rule;
   if (r.perKg) {
     if (isWeighted === false) return null;
     const { perKg, ...rest } = r; r = rest;
+  }
+  if (r.type === 'kgPrice') {
+    if (shelfPrice == null || shelfPrice <= 0) return null;
+    const cap = r.maxQty ? { maxQty: r.maxQty } : {};
+    const asPerKg = { type: 'unit', minQty: 0, unitPrice: r.price, ...cap };
+    const asWeightTotal = { type: 'unit', minQty: r.minQty, unitPrice: Math.round((r.price / r.minQty) * 100) / 100, ...cap };
+    r = [asPerKg, asWeightTotal].filter((x) => x.unitPrice < shelfPrice - 0.005).sort((a, b) => b.unitPrice - a.unitPrice)[0] ?? null;
+    if (!r) return null;
   }
   if (r.type === 'qtyPrice') {
     if (shelfPrice == null || shelfPrice <= 0) return null;
