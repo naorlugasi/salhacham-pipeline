@@ -18,21 +18,24 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, unlinkSync, statSync, mkdirSync } from 'node:fs';
 import { readPipelineStatus as readStatusFile, writePipelineStatus as writeStatusFile } from './lib/pipelineStatus.mjs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generateCatalog } from '../src/catalog/seedCatalogs.js';
-import { isPrivateLabel } from '../src/catalog/privateLabel.js';
+import { privateLabelSignal, WEAK_OWN_LABEL } from '../src/catalog/privateLabel.js';
+import { isCodeBrand } from '../src/catalog/brands.js';
 import { categorize, CATEGORIES, ICONS, DEPARTMENT_SLUGS, OTHER_DEPARTMENT_SLUG, OTHER_DEPARTMENT_NAME, departmentSlug, FOOD_CATEGORIES } from '../src/catalog/categorize.js';
 import { categoryLabel, displayName } from '../src/catalog/categoryLabels.js';
 export { categorize, CATEGORY_RULES, DEPARTMENT_SLUGS, OTHER_DEPARTMENT_SLUG, OTHER_DEPARTMENT_NAME, departmentSlug } from '../src/catalog/categorize.js';
-import { normalizeText } from '../src/catalog/matching.js';
-import { isGtin } from '../src/catalog/priceXml.js';
-import { concepts as defaultConcepts, assignConcept, conceptById, conceptFiles, hasFlavourMarker, resolveFamily, stripManufacturer, isUsableManufacturer, cleanManufacturerName, CONCEPTS_DIR, INDEX_FILE, TYPE_WORDS_FILE } from '../src/catalog/concepts.js';
+import { normalizeText, stem } from '../src/catalog/matching.js';
+import { isGtin, gtinCheckDigitOk } from '../src/catalog/priceXml.js';
+import { concepts as defaultConcepts, assignConcept, readConcepts, conceptRefines, conceptById, conceptFiles, typeWords, hasFlavourMarker, resolveFamily, stripManufacturer, isUsableManufacturer, cleanManufacturerName, CONCEPTS_DIR, INDEX_FILE, TYPE_WORDS_FILE } from '../src/catalog/concepts.js';
 import { verifiedRecord, applyVerified } from '../src/catalog/verified.js';
 import { conceptAssignment } from '../src/catalog/conceptAssignments.js';
-import { parseSize, sizeUnitsConfig, sizeUnitsTableForChain, sizeFromChainFields, resolveChainFieldSize } from '../src/catalog/size.js';
+import { parseSize, describeSize, statesSinglePiece, sizeUnitsConfig, sizeUnitsTableForChain, sizeFromChainFields, resolveChainFieldSize } from '../src/catalog/size.js';
 import { loadSalIsraelConfig } from '../src/basket/salIsraelConfig.js';
 import { extractAttrs, buildBrandLexicon, setBrandLexicon, computeAttrsVersion } from '../src/catalog/attrs.js';
 import { inheritPerIdRecords } from '../src/catalog/identity.js';
+import { findStrongAliases } from '../src/catalog/strongAliases.js';
 
 /** "הסל של ישראל" (config/sal-israel.json) gtins that must always make it into products.json, even
  *  sold by fewer than --min-chains chains (docs/SAL-ISRAEL.md) - tolerant of a missing/empty config,
@@ -150,6 +153,92 @@ const familyVotes = (named) => {
 const median = (nums) => { const a = nums.filter((n) => Number.isFinite(n) && n > 0).sort((x, y) => x - y); return a.length ? a[Math.floor(a.length / 2)] : null; };
 const mode = (values) => { const c = new Map(); for (const v of values) if (v) c.set(v, (c.get(v) ?? 0) + 1); return [...c.entries()].sort((a, b) => b[1] - a[1] || a[0].length - b[0].length)[0]?.[0] ?? null; };
 
+/** The pack structure the names of one barcode give between them (22.11.2026, receipt audit: a 5x100 tissue pack was
+ * "5 units" for three chains that wrote "חמישייה", "100 יח' במארז" for a fourth and "500 ממחטות" for a fifth, so it
+ * stood against a shopper's 500-sheet pack as five tissues). One name says the pack count in a word with no digit
+ * ("חמישייה", "זוג"), others state what a pack holds and the whole total, and the numbers fit: a x b = c with the
+ * total c written out by a name of its own. Two sources then agree on the structure and every bare count that is
+ * one of the three numbers is read as that pack of packs. A pack structure already written by a name ("5*100 יח")
+ * or by a promotion description does the same for the word and the numbers that match it. Without a written
+ * total, or a written structure, nothing is combined: "חמישייה" beside "100 יח'" could be five packs or one.
+ * `parsed` entries are mutated in place; `extra` (promotion descriptions) only supplies evidence. */
+export function reconcilePackCounts(parsed, extra = []) {
+  const all = [...parsed, ...extra];
+  const bare = all.filter((x) => x.size.unit === 'unit' && !x.size.perPack && x.size.value === 1 && x.size.count >= 2);
+  const words = bare.filter((x) => !/\d/.test(x.n));
+  const written = new Set(bare.filter((x) => /\d/.test(x.n)).map((x) => x.size.count));
+  const structures = new Map(); // `${count}x${perPack}` -> { count, perPack }
+  for (const x of all) if (x.size.unit === 'unit' && x.size.value === 1 && x.size.perPack > 1 && x.size.count > 1) structures.set(`${x.size.count}x${x.size.perPack}`, { count: x.size.count, perPack: x.size.perPack });
+  for (const w of words) {
+    const a = w.size.count;
+    if (a < 2 || a > 24) continue;
+    for (const b of written) if (b >= 2 && b !== a && written.has(a * b)) structures.set(`${a}x${b}`, { count: a, perPack: b });
+  }
+  if (!structures.size) return parsed;
+  // Several structures for one barcode are no agreement: only a single one is applied.
+  const byPack = [...structures.values()];
+  if (byPack.length !== 1) return parsed;
+  const { count: a, perPack: b } = byPack[0];
+  for (const x of parsed) {
+    const bareX = x.size.unit === 'unit' && !x.size.perPack && x.size.value === 1;
+    if (!bareX) continue;
+    const word = !/\d/.test(x.n);
+    if ((word && x.size.count === a) || (!word && (x.size.count === b || x.size.count === a * b))) x.size = { value: 1, unit: 'unit', count: a, perPack: b };
+  }
+  return parsed;
+}
+
+/** What a promotion description says about the size of ITS barcode (22.11.2026, receipt audit: a tealight pack whose
+ * name carries no number in any chain, while the promotion line of the same barcode reads "נרות חימום להבונים 100 יח").
+ * Only a promotion of a single barcode counts (a "variety" promotion lists the whole range under one text), the
+ * leading price chains glue onto the text ("19.90נרות") goes, and a text with a deal in it (a percentage, "2 ב-20",
+ * "מוגבל 3", "עד 6 יח", a shekel price) says how many the DEAL covers, not what the pack holds, so it is skipped.
+ * Returns the cleaned texts; the caller decides what to read from them. */
+const PROMO_DEAL_RE = /הנחה|מוגבל|מוג(\s|$)|קנה|קבל|מתנה|%|₪|ש"ח|שח|עד\s*\d|\d\s*ב\s*-?\s*\d|(^|\s)ב\s*-?\s*\d|\+\s*\d|(^|\s)\d+\.\d{1,2}(\s|$)/;
+/** A count next to a pocket-pack word ("טישו 15 יחידות פוקט") counts packs, not what the barcode holds in tissues. */
+const POCKET_RE = /פוקט|כיס/;
+export function promoSizeTexts(descriptions) {
+  const out = new Set();
+  for (const d of descriptions ?? []) {
+    const text = String(d ?? '').replace(/^\s*\d+\.\d{2}(?=\D)/, '').replace(/^\s*\d+(?=[^\d\s.,])/, ' ').replace(/\s+/g, ' ').trim();
+    if (!text || PROMO_DEAL_RE.test(text) || POCKET_RE.test(text)) continue;
+    out.add(text);
+  }
+  return [...out];
+}
+
+/** Size from promotion descriptions, the last thing tried before a reviewed web size: pieces only, in a concept counted
+ * in pieces (a measured size has a chain field behind it, and a deal text beside a weight is too easily another
+ * product's), only a count written in digits, and only when every description of the barcode says the same total. */
+export function promoUnitSize(texts, hint = {}) {
+  if (hint.unitHint !== 'unit') return null;
+  // A count the text writes in digits: a pack word alone ("זוג שקיות אוכל") says how many packs, never how much a pack holds,
+  // and a candidate sized by it would read as the same size as a shopper's "2 x 150".
+  texts = texts.filter((t) => /\d/.test(t));
+  const sizes = texts.map((t) => parseSize(t, hint)).filter(Boolean);
+  if (!sizes.length || sizes.some((z) => z.unit !== 'unit')) return null;
+  const total = (z) => (z.perPack ?? z.value) * (z.count || 1);
+  if (new Set(sizes.map(total)).size !== 1) return null;
+  return pickSize(texts, null, hint);
+}
+
+/** The names (and promotion descriptions) of one barcode that state a size other than the one it was given
+ * (22.11.2026, receipt audit): reported in a warn line, never overwritten. A count that is the pack count or the pieces
+ * of one pack of the chosen size, and a reading that has no size, are no conflict. */
+export function sizeConflictsOf(texts, size, hint = {}) {
+  if (!size) return [];
+  const total = (z) => (z.perPack ?? z.value) * (z.count || 1);
+  const out = [];
+  for (const t of new Set(texts)) {
+    const z = parseSize(t, hint);
+    if (!z || z.unit !== size.unit) { if (z && z.unit !== size.unit && !(z.unit === 'unit' || size.unit === 'unit')) out.push({ text: t, size: z }); continue; }
+    if (Math.abs(total(z) - total(size)) < 1e-6) continue;
+    if (z.unit === 'unit' && !z.perPack && (z.count === size.count || z.count === size.perPack)) continue;
+    out.push({ text: t, size: z });
+  }
+  return out;
+}
+
 /** Size (docs/CONCEPTS.md §3) is computed from every name the barcode has across chains, not only
  * the chosen display name - a truncated chain's name often lost the size/unit entirely.
  *
@@ -159,16 +248,80 @@ const mode = (values) => { const c = new Map(); for (const v of values) if (v) c
  * like the display name. A tie goes to the size in the name the shopper reads (one chain's "15 קג" typo tied
  * with "1.5 ק"ג" and won on being the longer name), then to the longest name. Inside the winning total, the
  * spelling most names use. */
-const pickSize = (names, shownName = null) => {
-  const totalKey = (s) => `${s.value * (s.count || 1)}|${s.unit}`;
+const pickSize = (names, shownName = null, hint = {}, extraTexts = []) => {
+  // A pack of packs counted in pieces ({ count: 2, perPack: 150 }) votes with the pieces it holds, so it agrees with
+  // the chain that wrote "300 יח" - `value` is 1 on it (src/catalog/size.js).
+  const totalKey = (s) => `${(s.perPack ?? s.value) * (s.count || 1)}|${s.unit}`;
+  const parsed = names.map((n) => ({ n, size: parseSize(n, hint) })).filter((x) => x.size);
+  // The same barcode's promotion descriptions (promoSizeTexts) help read the pack structure of the names; they never
+  // vote on their own here.
+  reconcilePackCounts(parsed, extraTexts.map((n) => ({ n, size: parseSize(n, hint) })).filter((x) => x.size));
+  // One chain's unit slip (20.11, receipt audit): "שישייה בטעם לימון 0.5 מ"ל" beside another chain's "0.5 ליטר" is the
+  // same half-litre bottle, and the slip published a six-pack of 0.5 ml. When one name's per-unit value is exactly
+  // a thousandth of another's in the same unit and is under 5 (no grocery pack is 0.5 ml or 1.5 g when a sibling
+  // name says 500 ml or 1.5 kg), the small reading is the larger one with the wrong unit word.
+  for (const x of parsed) {
+    if (x.size.unit === 'unit' || !(x.size.value < 5)) continue;
+    if (parsed.some((y) => y.size.unit === x.size.unit && Math.abs(y.size.value - x.size.value * 1000) < 1e-6)) x.size = { ...x.size, value: x.size.value * 1000 };
+  }
+  // A pack word beside a weight writes the TOTAL of the pack (27.11.2026, receipt audit #1032): "שישיית סבון מוצק 540 גרם" reads
+  // as six times 540 g, while another chain's "דאב90*6ג" is six times 90 g and 90 x 6 is the 540 the first one wrote. When a name
+  // of the same barcode states the pack as count x each (the same count, the same unit) and the written weight equals that
+  // product, the written weight is the total, not the weight of one piece.
+  for (const x of parsed) {
+    if (x.size.unit === 'unit' || x.size.perPack || !(x.size.count >= 2)) continue;
+    // Only a count that comes from a pack word: a name that itself multiplies ("100 גר*2", "2*200") states count x each and
+    // is never rewritten by another name's multiplication.
+    if (/\d\s*[*×xX]\s*\d/.test(x.n)) continue;
+    const each = parsed.find((y) => y !== x && y.size.unit === x.size.unit && !y.size.perPack && y.size.count === x.size.count && y.size.value !== x.size.value
+      && Math.abs(y.size.value * y.size.count - x.size.value) <= 0.005 * x.size.value);
+    if (each) x.size = { ...each.size };
+  }
+  // Net over drained (27.11.2026, receipt audit #159/#395/#418): a jar of pickles or olives is printed with its net weight by
+  // some chains and its drained weight by others ("560 גרם" and "320 גרם" of the same barcode), and the smaller one is never
+  // the pack. In a tinned or jarred product (`hint.netOverDrained`) a single weight of 1.4-2.1 times another that at least two chain
+  // families state (one family's slip is no reading), and that is stated by at least half as many names as the smaller one (a clear
+  // majority for the smaller weight - a 22 g sachet beside a lone 30 g - is no net/drained pair), is the net weight and the
+  // smaller readings are read as it. Packs of
+  // several (count > 1) and anything but grams are left to the vote.
+  if (hint.netOverDrained) {
+    const singles = parsed.filter((x) => x.size.unit === 'g' && x.size.count === 1 && !x.size.perPack);
+    const votes = new Map();
+    for (const x of singles) votes.set(x.size.value, (votes.get(x.size.value) ?? 0) + 1);
+    const drainedOf = (value) => singles.filter((x) => value / x.size.value >= 1.4 && value / x.size.value <= 2.1);
+    // Acts only when exactly ONE weight has partners in the window (two competing net weights, "550/560" or "830/850", are
+    // a tie for the vote to settle as before), and never when the net and the drained readings have equal votes (a 2-2 tie).
+    const nets = [...votes.entries()]
+      .filter(([value, n]) => n >= 2 && drainedOf(value).length && drainedOf(value).length <= 2 * n && drainedOf(value).length !== n);
+    const net = nets.length === 1 ? nets[0] : null;
+    if (net) for (const x of drainedOf(net[0])) x.size = { ...x.size, value: net[0] };
+  }
+  // A length with no count, a count with no length (27.11.2026): in a concept measured in metres, "רדיד אלומיניום ארוך 45 ס"מ 7.5 מטר"
+  // states the length of a roll and no number of rolls, while five other names of the barcode say "זוג". When the bare counts of
+  // the names all say one number of 2 or more, stated by at least two names, a length read as one roll is that many rolls.
+  if (hint.unitHint === 'm') {
+    const counts = [...new Set(parsed.filter((x) => x.size.unit === 'unit' && !x.size.perPack && x.size.count >= 2).map((x) => x.size.count))];
+    const stated = parsed.filter((x) => x.size.unit === 'unit' && !x.size.perPack && x.size.count >= 2).length;
+    if (counts.length === 1 && stated >= 2) for (const x of parsed) if (x.size.unit === 'm' && x.size.count === 1) x.size = { ...x.size, count: counts[0] };
+  }
+  // A count stated in a name beats a per-piece weight (27.11.2026, receipt audit #843): in a concept counted in pieces a
+  // chain that writes only "2ג" (the weight of one bag) beside names that all say "25 יחידות" / "25 שקיקים" is the 25-bag
+  // box, not a 2 g pack - the weight stays as the piece measure ({ value: 2, unit: 'g', count: 25 }). Only when the names
+  // that count agree on one number of 10 or more, only a lone reading of 3 g or less (the same bound as "25 שקיקים * 1.5 גרם"
+  // in parseSize), and never in a concept sold by weight or volume. No name states a count -> nothing is added.
+  if (hint.unitHint === 'unit') {
+    const stated = new Set(parsed.filter((x) => x.size.unit === 'unit' && !x.size.perPack && x.size.count >= 10).map((x) => x.size.count));
+    if (stated.size === 1) {
+      const [n] = stated;
+      for (const x of parsed) if (x.size.unit === 'g' && x.size.count === 1 && x.size.value <= 3) x.size = { ...x.size, count: n };
+    }
+  }
   const byTotal = new Map();
-  for (const n of names) {
-    const size = parseSize(n);
-    if (!size) continue;
+  for (const { n, size } of parsed) {
     const entry = byTotal.get(totalKey(size)) ?? { votes: 0, longest: 0, spellings: new Map() };
     entry.votes++;
     entry.longest = Math.max(entry.longest, n.length);
-    const spelling = `${size.value}|${size.count}`;
+    const spelling = `${size.value}|${size.count}|${size.perPack ?? ''}`;
     const s = entry.spellings.get(spelling) ?? { size, count: 0, longest: 0 };
     s.count++; s.longest = Math.max(s.longest, n.length);
     entry.spellings.set(spelling, s);
@@ -178,19 +331,95 @@ const pickSize = (names, shownName = null) => {
   // A bare count ("שישיית קוקה קולה" -> 6 units) says how many, not how much: when some name gives a weight or a
   // volume, the count stops competing with it and backs the measured reading with the same pack count instead -
   // otherwise three chains writing "שישייה" outvote two writing "6 * 1.5 ליטר", and a 9 L pack prices as 6 units.
-  const measured = [...byTotal.entries()].filter(([k]) => !k.endsWith('|unit'));
+  // The same holds against a name that says what each pack holds in pieces (20.11): "חמישייה" backs "5*100 יח".
+  const isBare = (e) => [...e.spellings.values()].every((s) => s.size.unit === 'unit' && !s.size.perPack);
+  const measured = [...byTotal.entries()].filter(([, e]) => !isBare(e));
   if (measured.length) {
-    for (const [k, e] of [...byTotal.entries()].filter(([key]) => key.endsWith('|unit'))) {
+    for (const [k, e] of [...byTotal.entries()].filter(([, entry]) => isBare(entry))) {
       const count = [...e.spellings.values()][0].size.count;
-      for (const [, m] of measured) if ([...m.spellings.values()].some((s) => s.size.count === count)) m.votes += e.votes;
+      // The count backs the total and, in a concept counted in pieces, on a tie inside it the spelling that has that
+      // pack count: "4 יח" beside "4*100מ" and another chain's "400מ"ל" is a four-pack of ice creams, and the tie went
+      // to the longer name. Only a tie (the spelling most chains use still wins), and only where the concept itself
+      // counts pieces, so its bare-count neighbours ("4 יח") stay comparable with it by the pack count; a weighed
+      // concept keeps the one total its neighbours are sized by.
+      for (const [, m] of measured) {
+        const same = [...m.spellings.values()].filter((s) => s.size.count === count);
+        if (!same.length) continue;
+        m.votes += e.votes;
+        if (hint.unitHint === 'unit') for (const s of same) s.backed = true;
+      }
       byTotal.delete(k);
     }
   }
-  const shown = shownName ? parseSize(shownName) : null;
+  const shown = shownName ? parseSize(shownName, hint) : null;
   const shownKey = shown ? totalKey(shown) : null;
   const [, win] = [...byTotal.entries()].sort(([ka, a], [kb, b]) => b.votes - a.votes || (kb === shownKey) - (ka === shownKey) || b.longest - a.longest)[0];
-  return [...win.spellings.values()].sort((a, b) => b.count - a.count || b.longest - a.longest)[0].size;
+  // Inside the winning total: the spelling most names use; among counts of pieces the one that keeps the pack
+  // structure ("2*150 יחידות" over "300 יח"); then the longest name.
+  const structured = (s) => (s.size.unit === 'unit' && s.size.count > 1 && s.size.perPack > 1 ? 1 : 0);
+  return [...win.spellings.values()].sort((a, b) => b.count - a.count || !!b.backed - !!a.backed || structured(b) - structured(a) || b.longest - a.longest)[0].size;
 };
+
+/** How many chain FAMILIES state the size a product got from its names (27.11.2026): 0 when the size is not from the names. */
+export function sizeNameVotes(names, size, hint = {}) {
+  if (!size) return 0;
+  const total = (z) => (z.perPack ?? z.value) * (z.count || 1);
+  return names.filter((n) => { const z = parseSize(n, hint); return z && z.unit === size.unit && Math.abs(total(z) - total(size)) < 1e-6; }).length;
+}
+
+/** A decimal point lost in ONE chain's name (27.11.2026, receipt audit #301): Rami Levy writes "48 גרם" on three Labello
+ * lip balms that weigh 4.8 g, and every other chain names no size. The number is dropped to unknown (never guessed), or
+ * read from another name of the same barcode that states a tenth of it, when all of this holds: the size is a single
+ * g/ml reading from one chain family's name; it does not end in 0 (a true 5 g is written 5, a lost point leaves a last
+ * digit: 48, never 50 or 1000); the concept has at least three sized products of OTHER brands and it is at least three
+ * times the largest of them; and the SAME brand has another product in the concept whose size is within 15% of a tenth of
+ * it (Labello's own 4.8 g and 5.2 g sticks) - the evidence that a tenth is what that brand sells. A real 1 kg bag, a 400 ml
+ * jar or a 346 g mixed pack is never touched: it ends in 0, or no sibling of its brand is a tenth of it. `info`: id ->
+ * { votes, conflicts } from projectProduct. Returns the ids changed, with before -> after, for the warn line and the tests. */
+export function dropLostDecimalSizes(products, info = new Map()) {
+  const byConcept = new Map();
+  for (const p of products) {
+    if (!p.conceptId || p.isWeighted || !p.size || p.size.count !== 1 || !(p.size.unit === 'g' || p.size.unit === 'ml') || !(p.size.value > 0)) continue;
+    const k = `${p.conceptId}|${p.size.unit}`;
+    if (!byConcept.has(k)) byConcept.set(k, []);
+    byConcept.get(k).push(p);
+  }
+  const changed = [];
+  for (const members of byConcept.values()) {
+    for (const p of members) {
+      const v = p.size.value;
+      if (p.sizeSource !== 'name' || (info.get(p.id)?.votes ?? 0) !== 1 || !Number.isInteger(v) || v < 10 || v % 10 === 0) continue;
+      const peers = members.filter((q) => q !== p && (q.brand ?? null) !== (p.brand ?? null)).map((q) => q.size.value);
+      if (peers.length < 3) continue;
+      const hi = Math.max(...peers);
+      if (!(v >= 3 * hi)) continue;
+      if (!members.some((q) => q !== p && (q.brand ?? null) === (p.brand ?? null) && p.brand && Math.abs(q.size.value - v / 10) <= 0.15 * (v / 10))) continue;
+      const tenth = (info.get(p.id)?.conflicts ?? []).find((c) => c.size.unit === p.size.unit && c.size.count === 1 && Math.abs(c.size.value * 10 - v) < 1e-6);
+      changed.push({ p, id: p.id, name: p.name, before: p.size, after: tenth ? { ...tenth.size } : null });
+    }
+  }
+  // Applied after every product has been judged, so one dropped size is never the evidence for another.
+  for (const c of changed) { c.p.size = c.after; if (!c.after) c.p.sizeSource = null; delete c.p; }
+  return changed;
+}
+
+/** What the build knows about how a product is measured, for what parseSize cannot read from a name alone
+ * (20.11.2026). `unitHint` is the concept's own sizeUnit. `bareUnit` is what a number with no unit ("4*140") is
+ * taken to be: pieces for a concept counted in pieces outside the food departments (tissues, wipes, bags); in the
+ * food departments what it always was - drinks pour, the rest weigh, also for a pack of rolls or ice creams that
+ * its concept counts in pieces; and nothing at all for a product with no measured concept in cleaning, household,
+ * baby, pharmacy, pets or כללי, where a bare multiplication is no size rather than invented grams. */
+const NO_BARE_UNIT_CATEGORIES = new Set(['ניקיון וטואלטיקה', 'תינוקות', 'בעלי חיים', 'בית וכלים', 'טיפוח ויופי', 'פארם ותוספים', 'כללי']);
+export function sizeHint(conceptId, category, list = defaultConcepts()) {
+  const unit = conceptId ? conceptById(conceptId, list)?.sizeUnit : null;
+  const unitHint = unit === 'g' || unit === 'ml' || unit === 'unit' || unit === 'm' ? unit : null;
+  // A cut count word ("100 יחי", "24 י") is not read on a weighed or poured product, nor on make-up that is not
+  // counted in pieces: "אייליינר גל עמיד - 86 י" and "שפתון 51 יחי" end in a shade number.
+  const cuts = unitHint === 'unit' || unitHint === 'm' || (unitHint === null && category !== 'טיפוח ויופי');
+  if (unitHint === 'g' || unitHint === 'ml') return { unitHint, bareUnit: unitHint, cuts };
+  if (!category || NO_BARE_UNIT_CATEGORIES.has(category)) return { unitHint, bareUnit: unitHint, cuts };
+  return { unitHint, bareUnit: category === 'משקאות' ? 'ml' : 'g', cuts };
+}
 
 /** Size fallback (10.10.2026) when no chain NAME yields one: the chains' own price-file fields
  * (Quantity/UnitOfMeasure/UnitQty, config/size-units.json), only ever called on a barcode whose
@@ -238,7 +467,184 @@ const FLAVOUR_NAME_WEIGHT = 5;
  * (stripping first would make two different manufacturers' names collide into one shorter string and
  * confuse "is this a prefix of that one"), and only the survivors are stripped and voted.
  */
-const pickConcept = (named, conceptList, gtin) => {
+/**
+ * Fresh and frozen are two products (Naor, 28.9), and which one a BARCODE is, is a fact about the barcode, not
+ * about one chain's wording of it. A chain that writes "פילה סלמון קפוא תנו" and three that write "דגי תנובה
+ * פילה סלמון" are selling the same frozen fillet; read name by name, the barcode came out frozen at the first
+ * and fresh at the other three, and the frozen fillet was the cheapest row of the FRESH per-kilo card there
+ * (receipt audit 20.11, 7290000659312). So the state word of any chain's name counts for the whole barcode.
+ *
+ * A state pair is a concept and its `<id>-frozen` twin (scripts/frozen-twins.mjs writes them; salmon /
+ * salmon-frozen is the hand-written pair of the same shape). Evidence is only ever a state WORD, read from the
+ * name after the manufacturer is stripped: type-words.json `frozenTwins.word` for frozen, its `fresh` list
+ * (טרי) for fresh. Never the manufacturer or the brand line, never a price, and a name with no state word says
+ * nothing - an unmarked barcode stays exactly where its names put it. A name counts only when it is itself a
+ * product of some state pair (its own concept has a twin), so a chain that reuses the barcode for a frozen pizza
+ * cannot freeze a chicken breast. Names that state both (one chain טרי, another קפוא) settle nothing and the
+ * vote stands.
+ */
+const statePairsCache = new WeakMap();
+const statePairs = (list) => {
+  let pairs = statePairsCache.get(list);
+  if (!pairs) {
+    const ids = new Set(list.map((c) => c.id));
+    pairs = new Map(); // id -> { fresh, frozen } for both members of a pair
+    for (const id of ids) if (ids.has(`${id}-frozen`)) { const pair = { fresh: id, frozen: `${id}-frozen` }; pairs.set(pair.fresh, pair); pairs.set(pair.frozen, pair); }
+    statePairsCache.set(list, pairs);
+  }
+  return pairs;
+};
+let stateWordsCached = null;
+const stateWords = () => {
+  if (!stateWordsCached) {
+    const raw = JSON.parse(readFileSync(path.join(CONCEPTS_DIR, TYPE_WORDS_FILE), 'utf8'));
+    stateWordsCached = {
+      frozen: raw.frozenTwins?.word ? new RegExp(raw.frozenTwins.word, 'iu') : null,
+      fresh: (raw.fresh ?? []).length ? new RegExp(raw.fresh.map((p) => `(?:${p})`).join('|'), 'iu') : null,
+    };
+  }
+  return stateWordsCached;
+};
+/** 'frozen' | 'fresh' | null for one name (already stripped of its manufacturer); null when it states both or neither. */
+const stateOfName = (stripped) => {
+  const text = normalizeText(stripped ?? '');
+  if (!text) return null;
+  const { frozen, fresh } = stateWords();
+  const isFrozen = Boolean(frozen?.test(text));
+  const isFresh = Boolean(fresh?.test(text));
+  return isFrozen === isFresh ? null : isFrozen ? 'frozen' : 'fresh';
+};
+/**
+ * The state a barcode's names agree on: `entries` is `[{ stripped, conceptId }]`, one per name. Returns 'frozen'
+ * or 'fresh' when at least one name that belongs to a state pair says so and none says the opposite, else null.
+ */
+const statedState = (entries, list) => {
+  const pairs = statePairs(list);
+  const seen = new Set();
+  for (const { stripped, conceptId } of entries) {
+    if (!conceptId || !pairs.has(conceptId)) continue;
+    const state = stateOfName(stripped);
+    if (state) seen.add(state);
+  }
+  return seen.size === 1 ? [...seen][0] : null;
+};
+/** `conceptId` moved to the side of its state pair that `state` names; unchanged when it has no pair or no state. */
+export const conceptInState = (conceptId, state, list = defaultConcepts()) => {
+  const pair = conceptId && state ? statePairs(list).get(conceptId) : null;
+  return pair ? pair[state] : conceptId;
+};
+/**
+ * The concept of one weighed catalogue ROW (the tag slimCatalog writes and the row buildConceptProducts prices a
+ * card from). It is read from the row's own name, as before, with one exception: a barcoded row whose own name
+ * states no state and reads as the FRESH side of a state pair, while its product was voted frozen, is the
+ * frozen twin of what its own name says. The barcode is frozen at every chain that sells it, not only at the
+ * chain that wrote the word.
+ *
+ * What the row is stays the row's own reading - a chain that names the barcode "נתחי פילה סלמון" where the
+ * product is a whole frozen fillet is tagged as frozen portions, not as the fillet (chains do reuse and misname
+ * barcodes, and a row is priced into the card its own name describes). Only the state crosses. It crosses one
+ * way: a product is on the frozen side because a name said so (statedState, or the twin's own frozen word),
+ * while the fresh side is also where a barcode lands when nobody said anything, so a product's fresh side is
+ * never evidence against a row. A row that itself says טרי keeps its own reading too - chains that contradict
+ * each other settle nothing. A row with no barcode has no product to follow; a row whose product folded into its
+ * card follows that product through `foldedGtin` (the caller adds the folded products to `productConcepts`).
+ */
+export function rowConcept(item, list = defaultConcepts(), productConcepts = null) {
+  const stripped = stripManufacturer(item.name, manufacturerCandidates(item), list);
+  // Every row read here is weighed (conceptItemCandidate), so a packed-only kind gives way (weighedForm).
+  const own = weighedForm(assignConcept(stripped, list), Boolean(item.isWeighted), list);
+  // The row's barcode: its own, or the one it carried until its product folded into the concept card
+  // (foldIntoConceptCards keeps it as `foldedGtin`). A folded row is still a row of that barcode, so one chain's
+  // "קפוא" still counts at the chains that left the word out (22.11: 7290000652177 was Nile perch frozen at
+  // Hatzi Hinam and fresh at Carrefour and Yochananof, on one barcode).
+  const barcode = item.gtin ?? item.foldedGtin ?? null;
+  if (!own || !barcode || !productConcepts) return own;
+  const pairs = statePairs(list);
+  const ownPair = pairs.get(own);
+  const votedPair = pairs.get(productConcepts.get(barcode));
+  if (!ownPair || !votedPair || own !== ownPair.fresh || productConcepts.get(barcode) !== votedPair.frozen) return own;
+  return stateOfName(stripped) === 'fresh' ? own : ownPair.frozen;
+}
+
+/**
+ * A kind that only a PACK can be (receipt audit 26.11, X176). Some concepts are a form the factory gives the
+ * product: yellow-cheese-sliced is the cheese sliced and sealed in a 200 g pack. At the deli counter slicing is a
+ * service - Shufersal's "עמק 28% פרוס כ 400ג א" is the same Emek 28% as the block next to it, sold by the kilo at
+ * the same 52.85 - and the packed kind's members are all packed everywhere else, so a weighed product filed
+ * there is offered at no other chain (form-of-sale). Such a concept names, in its own JSON, the concept its
+ * weighed products are (`"weighedAs": "yellow-cheese-block"`): a weighed product or weighed row that reads as
+ * it is that concept instead, whatever its name says about slicing. A packed product keeps the kind its names
+ * state. `isWeighted` is the product fact (the chains' majority, projectProduct); nothing is read from the id.
+ */
+export const weighedForm = (conceptId, isWeighted, list = defaultConcepts()) =>
+  (conceptId && isWeighted ? conceptById(conceptId, list)?.weighedAs ?? conceptId : conceptId);
+
+/**
+ * A GENERIC concept yields to the kind a chain did state (receipt audit 20.11, twin concepts). Some concepts are
+ * what a name reads as when the chain left the telling word out: "טחינה 500 גרם" reads as raw tahini and "סבון
+ * נוזלי" as a liquid soap of no stated use, while another chain names the same barcode "סלט טחינה 500 גרם" or
+ * "סבון גוף". The silent names used to outvote the one that speaks (Tzabar's 400 g tahini salad: 7 names read raw,
+ * 5 read salad), so one product line was split over two concepts by which chains happen to sell each pack.
+ * Such a concept lists the kinds it yields to in its own JSON (`yieldsTo`, config/concepts): when it wins the
+ * vote and at least one name of the barcode reads as one of them, the barcode is that kind - the most voted of
+ * them, ties by id. It is one-way and declared per concept: a concept that names a kind of its own never yields,
+ * and a concept nobody voted for is never chosen.
+ */
+export function yieldToStatedKind(winner, counts, list = defaultConcepts(), against = new Map()) {
+  const stated = (conceptById(winner, list)?.yieldsTo ?? []).filter((id) => counts.has(id));
+  if (!stated.length) return winner;
+  // The most voted kind; on equal votes the one fewer names refused (r5-tr-food-membership, 27.11.2026): "חומוס בשקית" names read as
+  // ready hummus, 'גרגירי חומוס מושרים ומבושלים מוקפאים' reads as frozen chickpeas and refuses the dry ones, and a tie on
+  // votes (frozen 1, dry 1) was settled by the alphabet in favour of the kind that name had just refused.
+  const net = (id) => counts.get(id) - (against.get(id) ?? 0);
+  return stated.sort((a, b) => counts.get(b) - counts.get(a) || net(b) - net(a) || a.localeCompare(b))[0];
+}
+
+/**
+ * The vote itself (receipt audit 20.11, pickconcept-vote-rules). Every full name of the barcode is read against
+ * the concepts once (readConcepts) and does two things:
+ *
+ *  - it votes FOR the one concept it reads as (weight 1, or FLAVOUR_NAME_WEIGHT when it spells out a flavour);
+ *  - it REFUSES every concept whose positive rules accept the name and whose exclusions (its `none` list, the
+ *    fresh/processed guard, the pet and vegan scopes) reject it. That name is not silent about the concept:
+ *    "אספרגוס מוחמץ" says the product is not fresh asparagus, "רוטב אגוזי לוז" that it is not loose walnuts,
+ *    "מגבונים להסרת איפור" that it is not a baby wipe. A refusal used to count as an abstention, so one chain's
+ *    terse name ("רוטב בלגה אגוז", 1 vote) gave the whole barcode the nut concept against two names that ruled it
+ *    out. A refusal weighs 1 whatever the name: it is one chain's statement, and the flavour weight exists to
+ *    let a full name beat truncations, not to count a flavour phrase five times against a concept. A name whose
+ *    positive rules a concept does not accept still says nothing about it either way.
+ *
+ * Refusals are used twice, and differently.
+ *
+ *  1. A concept more names refuse than vote for is OUT, whoever refused it (a product without a concept is
+ *     still listed; a product in the wrong one is offered as a substitute for it). An even split leaves it in:
+ *     the exclusion lists were written by hand, one name at a time, and one refusing name against one voting
+ *     name is not proof.
+ *  2. Among the concepts still in, a concept is ranked by its votes minus the refusals that come from a RIVAL
+ *     READING ON ITS OWN SHELF: a name that votes for another concept of the same department, or a name a
+ *     product-wide scope rules out (vegan, pet). That is the case of a kind some names state and others leave
+ *     out: three chains write "גבינה צהובה גוש חלב" and three "... פרוסה" - 3:3 on votes, and the alphabet used to
+ *     hand it to yellow-cheese-block - but block's own `none` says פרוס, so the sliced names count against it and
+ *     it is 3 against 1. A refusal by a name that reads as something from ANOTHER department does not rank
+ *     (it still counts for 1.): "נרות חימום שקד" reads as an almond snack and is refused by the tealight concept,
+ *     and that is a scent being misread, not a second opinion about what kind of candle it is.
+ *
+ * A tie is no longer settled by the alphabet. Equal scores go to the concept with more votes (balanced evidence
+ * leaves the majority where it was), then to the concept fewer names refuse ("אננס שלם 850 גרם" reads as the
+ * fruit and "פרוסות אננס בסירופ קל" as the tin, 1:1 - and the second name is refused by the fresh concept), then
+ * away from a general concept that declares it yields to the other (`yieldsTo`), then to the narrower concept
+ * when the rules themselves prove one is narrower (conceptRefines, the same proof matchingConcepts uses within
+ * one name). Otherwise the names do not say which of the two the barcode is and it gets none, with a warn line
+ * (`tied`, printed by the build) so a person can settle it in the concept rules or in verified.json. One product
+ * never blocks the publish.
+ *
+ * Returns { winner, tied, out, counts, stated, against, ballots, read }: `counts` is the FOR weight per concept,
+ * `stated` the part of it that belongs to concepts still in (what yieldToStatedKind reads), `against` every refusal per concept (a state pair under its fresh id), `tied` the concepts of an unresolved tie
+ * (winner null), `out` the concepts some name read as when none of them is left standing (winner null, no tie),
+ * `ballots` one entry per name ({ name, conceptId, refused, weight }), `read` every voting name
+ * with its concept (for the state word).
+ */
+export function conceptVote(named, conceptList = defaultConcepts(), gtin = null) {
   const byName = new Map(); // name -> brand of its first occurrence (ties are inconsequential - one barcode's manufacturer rarely differs by chain)
   for (const { name, brand } of named) {
     if (!name || name.length <= 2) continue;
@@ -254,18 +660,140 @@ const pickConcept = (named, conceptList, gtin) => {
   // own leftover word happened to double as some unrelated concept's trigger (a Kinder "הפי היפו" wafer's
   // truncated names, stripped of the brand, read as loose hazelnuts/walnuts).
   const reviewedCompanyBrand = companyLikeReviewedBrand(gtin);
-  const counts = new Map();
+  // Fresh and frozen are voted as ONE candidate (a state pair, see statePairs above): which side the barcode is on
+  // is the state question, settled after the vote by the state words of all its names, so "פילה סלמון קפוא" and
+  // "פילה סלמון" are two votes for salmon and the first is not a refusal of the second.
+  const pairs = statePairs(conceptList);
+  const unit = (id) => pairs.get(id)?.fresh ?? id;
+  const counts = new Map(); // FOR, per concept id as read
+  const votes = new Map(); // FOR, per unit
+  const against = new Map(); // every refusal, per unit
+  const rivalled = new Map(); // the refusals that rank (see 2. above), per unit
+  const read = []; // every voting name with its own concept, for the state word (statedState)
+  const ballots = [];
+  const texts = []; // every full name, stripped and normalized, with the concept it reads as, for the product-level veto below
   for (const n of (full.length ? full : clean)) {
     const ownBrand = byName.get(n);
     const candidates = isUsableManufacturer(ownBrand) ? [ownBrand] : [ownBrand, reviewedCompanyBrand];
     const stripped = stripManufacturer(n, candidates, conceptList);
-    const id = assignConcept(stripped, conceptList);
-    if (!id) continue;
-    counts.set(id, (counts.get(id) ?? 0) + (hasFlavourMarker(stripped) ? FLAVOUR_NAME_WEIGHT : 1));
+    const { hits, refused, scoped } = readConcepts(stripped, conceptList);
+    const own = hits.length === 1 ? hits[0] : null;
+    texts.push({ text: normalizeText(stripped), own });
+    if (!own && !refused.length) continue;
+    const weight = hasFlavourMarker(stripped) ? FLAVOUR_NAME_WEIGHT : 1;
+    ballots.push({ name: n, conceptId: own?.id ?? null, refused: refused.map((c) => c.id), weight });
+    const refusedUnits = new Map(); // unit -> does this refusal rank
+    for (const c of refused) {
+      if (own && unit(own.id) === unit(c.id)) continue; // its own state twin
+      refusedUnits.set(unit(c.id), refusedUnits.get(unit(c.id)) || scoped.includes(c) || Boolean(own && own.category === c.category));
+    }
+    for (const [id, ranks] of refusedUnits) {
+      against.set(id, (against.get(id) ?? 0) + 1);
+      if (ranks) rivalled.set(id, (rivalled.get(id) ?? 0) + 1);
+    }
+    if (!own) continue;
+    read.push({ stripped, conceptId: own.id });
+    counts.set(own.id, (counts.get(own.id) ?? 0) + weight);
+    votes.set(unit(own.id), (votes.get(unit(own.id)) ?? 0) + weight);
   }
-  if (!counts.size) return null;
-  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+  // The side of a state pair the names put the barcode on before any state word is read: the side more of them
+  // read as, and the fresh side when they are level (it is also where a barcode nobody describes lands).
+  const side = (id) => {
+    const pair = pairs.get(id);
+    return pair && (counts.get(pair.frozen) ?? 0) > (counts.get(pair.fresh) ?? 0) ? pair.frozen : id;
+  };
+  const score = (id) => votes.get(id) - (rivalled.get(id) ?? 0);
+  // The product-level veto (receipt audit r5, 27.11.2026), declared per concept (`"noneAnyName": true`, like `yieldsTo`): a
+  // word the concept's `none` list rules out, found in ANY of the barcode's names, takes the concept out of the vote -
+  // also when the name that holds it is one whose positive rules the concept does not accept, which is not a refusal
+  // above, as long as that name itself reads as another concept (a rival kind said in the excluded word; a name that reads as nothing says
+  // nothing). Rami Levy's "טישו צבעוני שלשיות 3*100" reads as a tissue and holds "טישו", a baby-wipes `none` word, but says no "מגבוני", so it
+  // never refused baby wipes and the three chains that wrote "מגבונים שלישיה צבעוני" outvoted it 3:1 (the receipt's
+  // tissue was filed as wipes). Opt-in on purpose: applied to every concept (measured over the 19.11 catalogue) it moved
+  // 805 products, and the `none` lists of most concepts hold scent, flavour and state words that one chain's name may
+  // carry without the barcode being something else (M&M to chocolate bars, frozen mince to nothing, a tealight
+  // candle to almonds). A concept declares it only when its exclusions are identity words of rival products.
+  const vetoed = new Set();
+  for (const id of counts.keys()) {
+    const c = conceptById(id, conceptList);
+    if (c?.noneAnyName && c._none?.length && texts.some(({ text, own }) => own && unit(own.id) !== unit(id) && c._none.some((re) => re.test(text)))) vetoed.add(unit(id));
+  }
+  const standing = [...votes.keys()].filter((id) => !vetoed.has(id) && votes.get(id) >= (against.get(id) ?? 0)).sort((a, b) => score(b) - score(a) || a.localeCompare(b));
+  // `stated`: the votes of the concepts still in - what a general winner may yield to (yieldToStatedKind).
+  const stated = new Map([...counts].filter(([id]) => standing.includes(unit(id))));
+  const base = { counts, stated, against, read, ballots, reviewedCompanyBrand, tied: [], out: [] };
+  // Nothing stands: every concept a name read as is refused by more names than read as it (`out`, as read).
+  if (!standing.length) return { ...base, winner: null, out: [...counts.keys()] };
+  // Equal scores. In order: the concept more names vote for (when the evidence is balanced the majority keeps
+  // it: "נקניק קורנדביף" from two chains does not take a barcode four chains call קורנדביף); the concept fewer
+  // names refuse; a general concept gives way to a kind it declares it yields to (yieldToStatedKind's rule, here
+  // between equals); the provably narrower one.
+  let top = standing.filter((id) => score(id) === score(standing[0]));
+  const most = Math.max(...top.map((id) => votes.get(id)));
+  top = top.filter((id) => votes.get(id) === most);
+  const fewest = Math.min(...top.map((id) => against.get(id) ?? 0));
+  top = top.filter((id) => (against.get(id) ?? 0) === fewest);
+  if (top.length > 1) {
+    const kept = top.filter((id) => !(conceptById(id, conceptList)?.yieldsTo ?? []).some((other) => top.includes(other)));
+    if (kept.length) top = kept;
+  }
+  if (top.length === 1) return { ...base, winner: side(top[0]) };
+  const narrowest = top.filter((id) => top.every((other) => other === id || conceptRefines(id, other, conceptList)));
+  if (narrowest.length === 1) return { ...base, winner: side(narrowest[0]) };
+  return { ...base, winner: null, tied: top };
+}
+
+/** Barcodes whose names tied between concepts in the last buildProducts run (conceptVote): gtin -> concept ids.
+ *  Filled by pickConcept, reset by buildProducts, printed by the CLI as one warn line. Never fatal. */
+const conceptVoteTies = new Map();
+
+/** `reviewedNames`: names a person wrote for this barcode (the verified record's `name`). They never vote for
+ *  a concept; they are read for the state word only, like one more chain's name. */
+const pickConcept = (named, conceptList, gtin, reviewedNames = [], undecided = null) => {
+  const { winner: voted, tied, out, stated, against, read, reviewedCompanyBrand } = conceptVote(named, conceptList, gtin);
+  if (tied.length && gtin) conceptVoteTies.set(gtin, tied);
+  if (undecided) { undecided.tied = tied; undecided.out = out; }
+  if (!voted) return null;
+  const winner = yieldToStatedKind(voted, stated, conceptList, against);
+  if (!statePairs(conceptList).has(winner)) return winner;
+  for (const n of reviewedNames) {
+    if (!n || n.length <= 2) continue;
+    const stripped = stripManufacturer(n, [reviewedCompanyBrand], conceptList);
+    read.push({ stripped, conceptId: assignConcept(stripped, conceptList) });
+  }
+  return conceptInState(winner, statedState(read, conceptList), conceptList);
 };
+
+/**
+ * The department of a barcode the vote left without a concept (receipt audit 22.11, review of the vote).
+ * categorize() with no concept guesses the department from keywords in ONE name, and for these barcodes the
+ * guess threw away what the vote did establish: "גבינה צפתית במים 5%" (tzfat / maasdam tie, both dairy) went to
+ * משקאות on the word מים, a chocolate gift bag to ניקיון וטואלטיקה on שקית, a cava to שימורים. The names did not
+ * agree on the concept; most of the time they agree on the shelf.
+ *
+ *  - A TIE. Each tied concept is asked where it would put the product (categorize with that concept, so a
+ *    reviewed label and the concept-rejection rules apply as usual). One answer: that department - every
+ *    reading of the names puts it there. Several answers: the keyword guess stands only when it is one of
+ *    them (two independent readings agree); otherwise the department is unknown, and unknown is כללי.
+ *  - OUT (every concept a name read as is refused by more names than read as it). The refused concept's
+ *    department is not evidence - "לינדט אקסלנס" is not on the hair-dye shelf - so the keyword guess stands,
+ *    unless it and the refused readings disagree on whether the product is food at all ("סלק וואקום שקית":
+ *    names read as beet, keywords say cleaning). Then nothing here knows, and it is כללי.
+ *
+ * `keyword` is the department categorize() gave without a concept. Returns the department to use.
+ */
+export function shelfWithoutConcept(name, { tied = [], out = [] } = {}, keyword, id = null) {
+  if (tied.length) {
+    const shelves = new Set(tied.map((conceptId) => categorize(name, conceptId, id)));
+    if (shelves.size === 1) return [...shelves][0];
+    return shelves.has(keyword) ? keyword : 'כללי';
+  }
+  if (out.length && keyword !== 'כללי') {
+    const shelves = out.map((conceptId) => categorize(name, conceptId, id));
+    if (shelves.some((shelf) => shelf !== 'כללי' && FOOD_CATEGORIES.has(shelf) !== FOOD_CATEGORIES.has(keyword))) return 'כללי';
+  }
+  return keyword;
+}
 
 /** config/products/aliases.json (docs/ALIASES.md): reviewed GTIN aliases - barcodes a human confirmed are
  *  the same product sold under two codes (typically a packaging change), so the build should merge their
@@ -354,8 +882,49 @@ export function loadReviewedSizes(filePath = SIZES_PATH) {
 let reviewedSizes = null;
 const reviewedSizeEntry = (gtin) => (reviewedSizes ??= loadReviewedSizes()).get(gtin) ?? null;
 /** The reviewed size as a plain {value, unit, count} (tests inject either shape). */
-const reviewedSize = (gtin) => { const e = reviewedSizeEntry(gtin); return e ? (e.size ?? e) : null; };
+const reviewedSize = (gtin) => { const e = reviewedSizeEntry(gtin); return e ? packsOfPieces(e.size ?? e) : null; };
+/** A reviewed size counted in pieces is published in the one shape the names produce (src/catalog/size.js, 20.11):
+ *  `value` of a count is always 1. A lookup page's "3 packs of 50" was entered as { value: 50, unit: 'unit', count: 3 }
+ *  (five entries of 10-11.10); it leaves here as { value: 1, unit: 'unit', count: 3, perPack: 50 }, so it compares
+ *  with a bare three-pack the way "3*50 יח" in a name does. A count written as the value alone (count 1) is that
+ *  count. g / ml sizes, and anything that is not whole numbers, pass untouched. The config file is not rewritten. */
+export function packsOfPieces(size) {
+  if (!size || size.unit !== 'unit' || !(size.value > 1) || !Number.isInteger(size.value)) return size;
+  const count = size.count ?? 1;
+  if (!Number.isInteger(count) || count < 1) return size;
+  return count > 1 ? { value: 1, unit: 'unit', count, perPack: size.value } : { value: 1, unit: 'unit', count: size.value };
+}
 const reviewedOverrides = (gtin) => { const e = reviewedSizeEntry(gtin); return !!(e && e.override === true); };
+/**
+ * Reviewed (web-tier) sizes that the product's own price says are wrong (20.11.2026, receipt audit: "שום גבישי
+ * בשקית" carried 1 kg from a lookup page at a shelf price of 4.9 - a tenth of what its concept costs per gram -
+ * and so was never offered for the 80 g bag it is). A web size is the only tier no chain wrote, and nothing
+ * checked it. For every product sized from the web, its price per gram / millilitre / piece is compared with
+ * the median of the products of the same concept whose size a chain's name or fields gave (five or more of
+ * them, same unit); further than `ratio` times away either way is reported. A report only - the caller prints
+ * a warn line and the build goes on (one product never blocks the publish); the fix is the entry in
+ * config/products/sizes.json.
+ */
+export function implausibleWebSizes(products, { ratio = 6, minPeers = 5 } = {}) {
+  const perMeasure = (p) => (p.size && p.basePrice > 0 && p.size.value > 0 ? p.basePrice / (p.size.value * (p.size.count || 1)) : null);
+  const peers = new Map(); // conceptId|unit -> per-measure prices of name/chain-sized products
+  for (const p of products) {
+    if (!p.conceptId || p.isWeighted || !(p.sizeSource === 'name' || p.sizeSource === 'chain')) continue;
+    const v = perMeasure(p); if (v === null) continue;
+    const k = `${p.conceptId}|${p.size.unit}`;
+    (peers.get(k) ?? peers.set(k, []).get(k)).push(v);
+  }
+  const out = [];
+  for (const p of products) {
+    if (p.sizeSource !== 'web' || !p.conceptId || p.isWeighted) continue;
+    const v = perMeasure(p); const list = peers.get(`${p.conceptId}|${p.size?.unit}`);
+    if (v === null || !list || list.length < minPeers) continue;
+    const mid = median(list);
+    if (v > mid * ratio || v * ratio < mid) out.push({ id: p.id, name: p.name, conceptId: p.conceptId, size: p.size, basePrice: p.basePrice, timesTheConcept: Math.round((v / mid) * 100) / 100 });
+  }
+  return out;
+}
+
 /** Test-only cache reset (mirrors src/catalog/verified.js's resetVerified), so test/buildProducts.test.js
  *  can inject a reviewed size for a made-up gtin without writing to the real config file. */
 export function resetReviewedSizes(map = null) { reviewedSizes = map; }
@@ -391,6 +960,44 @@ export function applyGtinAliases(items, aliases) {
   return out;
 }
 
+/** config/products/not-aliases.json: groups of barcodes a person ruled "different" (docs/ALIASES.md). Tolerant of a
+ *  missing file, like the aliases. */
+export function loadNotAliases(filePath = path.join(ROOT, 'config', 'products', 'not-aliases.json')) {
+  if (!existsSync(filePath)) return [];
+  const raw = JSON.parse(readFileSync(filePath, 'utf8'));
+  return (Array.isArray(raw) ? raw : raw.notAliases ?? []).map((n) => n.gtins).filter((g) => Array.isArray(g));
+}
+
+/** Automatic barcode aliases on strong evidence only (ruling 9, Naor 22.11.2026; src/catalog/strongAliases.js, docs/CONCEPTS.md).
+ *  Reads every chain row of THIS build, folds each strong pair into one barcode in place (applyGtinAliases, the same rewrite
+ *  the reviewed aliases get: the chain's own code and storeItemId stay), and returns what it did. `aliases` is the list to
+ *  hand buildProducts next to the reviewed ones (so the product carries `gtinAliases`); `queue` is every near miss - a pair
+ *  that shares a normalised name and fails exactly one test, with the failing test named - and is never applied. */
+export function applyStrongAliases(chains, reviewedAliases = [], { notAliases = loadNotAliases(), warn = (m) => console.error(m) } = {}) {
+  const rows = [];
+  for (const [chain, data] of Object.entries(chains)) {
+    for (const i of data.catalog.items) if (i.gtin && !i.isWeighted) rows.push({ chain, gtin: i.gtin, name: i.name, manufacturer: i.brand, isWeighted: false });
+  }
+  const result = findStrongAliases(rows, {
+    familyOf: familyHead, reviewedSize: (g) => reviewedSize(g),
+    notAliases, configCanonicals: new Set(reviewedAliases.map((a) => a.canonical)),
+  });
+  // One at a time against the reviewed list (28.11.2026): the reviewed file is a person's config and a bad entry there still
+  // stops the build (loadGtinAliases), but an unexpected automatic pairing in one day's files must never cancel the publish
+  // ("one product never blocks the publish"). A pairing that does not validate is not applied; it goes to the review queue.
+  const accepted = [];
+  for (const alias of result.aliases) {
+    try { validateGtinAliases([...reviewedAliases, ...accepted, alias]); accepted.push(alias); }
+    catch (err) {
+      result.queue.push({ gtins: [alias.alias, alias.canonical], failing: ['alias-config-conflict'], names: [], error: err.message });
+      warn(`warn: automatic barcode alias ${alias.alias} -> ${alias.canonical} not applied, sent to the review queue: ${err.message}`);
+    }
+  }
+  result.aliases = accepted;
+  for (const data of Object.values(chains)) data.catalog.items = applyGtinAliases(data.catalog.items, result.aliases);
+  return result;
+}
+
 /** `aliases` defaults to config/products/aliases.json but a caller may pass its own list - in particular
  *  `[]` for a truly raw, unfolded load (tests; a tool that needs to see a gtin exactly as the chains
  *  published it, before any alias rewrite - docs/ALIASES.md). */
@@ -417,6 +1024,18 @@ export function loadChains(aliases = loadGtinAliases()) {
 
 /** Which family head, if any, marks this gtin as its private label: the head with the most raw
  * (catalog.full.json) items flagging the signal wins; ties broken alphabetically for determinism. */
+/** Which signal marks this chain row as the chain's own label (src/catalog/privateLabel.js), or null. The row is
+ * read together with the reviewed brand of its barcode (config/products/brands.json), so a row whose own name was
+ * cut before the brand word - Carrefour's 20 characters, "אורז פרסי 1 ק\"ג -" - is still known by the brand the
+ * catalogue shows ('brand').
+ *
+ * A reviewed brand comes from a lookup and is sometimes the wrong chain's name on a product everybody sells (on
+ * 19.11: mushrooms recorded as "טיב טעם", a cheese snack sold by seven chains as "קשת טעמים"), and nothing in the
+ * row itself backs it. So 'brand' counts only for a barcode that ONE chain family sells: groupItemsByGtin holds
+ * those votes apart until it knows the sellers, and slimCatalog is told which barcodes passed (`ownLabelOf`). */
+/** Signals that mark a row only when ONE chain family sells the barcode (privateLabel.js). */
+const ownLabelSignal = (item, chainId) => privateLabelSignal(item.gtin ? { ...item, catalogBrand: reviewedBrand(item.gtin) } : item, chainId);
+
 const resolvePrivateLabelOf = (g) => {
   if (!g.plFamilies.size) return null;
   return [...g.plFamilies.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
@@ -554,7 +1173,7 @@ const withinConceptBand = (price, base) =>
  * (Naor, 28.9: 30 separate "חזה עוף" cards). Fresh and frozen are separate concepts there
  * (scripts/frozen-twins.mjs), so each card is one form. */
 const WEIGHED_CARD_CATEGORIES = new Set(['בשר ועוף', 'חלב וביצים', 'שימורים', 'חטיפים וממתקים', 'מעדנייה']);
-function buildConceptProducts(chains, list) {
+function buildConceptProducts(chains, list, productConcepts = null) {
   const weightConcepts = new Set(list.filter((c) => c.sizeUnit === null || WEIGHED_CARD_CATEGORIES.has(c.category)).map((c) => c.id));
   if (!weightConcepts.size) return { products: [], disagreed: [], band: [] };
   const perConcept = new Map(); // conceptId -> Map(familyHead -> {price, name, chain} of the cheapest row)
@@ -563,7 +1182,8 @@ function buildConceptProducts(chains, list) {
     const head = familyHead(chainId);
     for (const item of catalog.items) {
       if (!conceptItemCandidate(item)) continue;
-      const conceptId = assignConcept(stripManufacturer(item.name, manufacturerCandidates(item), list), list);
+      // rowConcept: a barcoded row is fresh or frozen as its barcode is, not as this chain happened to word it.
+      const conceptId = rowConcept(item, list, productConcepts);
       if (!conceptId || !weightConcepts.has(conceptId) || BUCKET_CONCEPTS.has(conceptId) || packerOutOfPlace(item, conceptId, list)) continue;
       const byHead = perConcept.get(conceptId) ?? new Map();
       const best = byHead.get(head);
@@ -650,6 +1270,19 @@ export function manufacturerFields(rawValues) {
   return { manufacturer: best, manufacturerKnown: best !== null };
 }
 
+/** Can this raw ManufacturerName stand as the product's `brand` when no reviewed brand exists? Not a filler, and
+ * not a value without a single letter: a bare "," (Carrefour's empty field, the brand of 2,738 products on
+ * 19.11), "-" or a supplier NUMBER is a code, not a name. Deliberately narrower than isUsableManufacturer, which
+ * also turns down company-form strings ("גידרון תעשיות בע\"מ") and two-letter names ("גד", "JK") that are the
+ * only brand those products have. */
+const namesABrand = (b) => Boolean(b) && /\p{L}/u.test(b) && !isCodeBrand(b) && !/^(לא ידוע|unknown|כללי|n\/a|none)$/i.test(b);
+
+/** True when some chain's name of the barcode carries a word that marks it as for an animal (type-words `pet`). */
+export function namesForAnimal(named) {
+  const { _pet } = typeWords();
+  return Boolean(_pet) && named.some(({ name }) => name && _pet.test(normalizeText(name)));
+}
+
 export function projectProduct(gtin, g, list = defaultConcepts()) {
   // A manual display name (config/categories/names.json, decision 22.9) beats the common name when the
   // common name is the supplier's series and says nothing; the common name stays searchable as an alias.
@@ -662,8 +1295,19 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   const commonName = bestName(familyVotes(g.named));
   const categoryName = bestName(g.names);
   const manualName = displayName(`g${gtin}`);
-  const picked = pickConcept(g.named, list, gtin);
-  const heuristicCategory = categorize(manualName ?? categoryName, picked, `g${gtin}`); // reviewed label > concept category > keyword rules
+  const undecided = {};
+  // A weighed product of a packed-only kind is the concept that kind names (weighedForm); the same majority
+  // as isWeighted below.
+  const picked = weighedForm(pickConcept(g.named, list, gtin, [verifiedRecord(`g${gtin}`)?.name], undecided), g.weighted > g.chains.size / 2, list);
+  const guessedCategory = categorize(manualName ?? categoryName, picked, `g${gtin}`); // reviewed label > concept category > keyword rules
+  // No concept because the names tied or all refused: the vote still says something about the shelf.
+  const shelf = picked ? guessedCategory : shelfWithoutConcept(manualName ?? categoryName, undecided, guessedCategory, `g${gtin}`);
+  // A word that marks a product as FOR AN ANIMAL (type-words `pet`) in ANY chain's name puts the barcode on the pet shelf
+  // (receipt audit r5, 27.11.2026): the aisle is read from one name only (see above), and "גורמה רווליישן פטה סלמון" (one
+  // chain's name) says no pet word while another chain's "פנסי רבולושין פטה סלמון" does - the cat food sat in בשר ועוף.
+  // The same statement is product-wide in the concept vote (readConcepts `scoped`), so the shelf follows it. A reviewed
+  // label for the barcode still wins. Only the NAMES are read, never the manufacturer field.
+  const heuristicCategory = !categoryLabel(`g${gtin}`) && namesForAnimal(g.named) ? 'בעלי חיים' : shelf;
   // isWeighted decides the price unit (docs/PIPELINE-CONTRACT.md) and is computed before size so
   // the chain-field fallback below can respect it: a weighed product never gets a size from these
   // fields (owner hard rule, 10.10.2026), even when it is weighed only at SOME of the chains that
@@ -681,9 +1325,13 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // overrides category/concept/name, without changing where the pre-verification guess came from.
   // Naor, 11.10: a product sold by weight has no package size at all - its price is per kg - so a name's
   // "זוג סטייק" or "מוגבל עד 4 ק"ג" is not a size either (80 weighed products carried one until today).
-  const nameSize = isWeighted ? null : pickSize(familyVotes(g.named), manualName ?? commonName);
+  const hint = sizeHint(picked, heuristicCategory, list);
+  const promoTexts = promoSizeTexts(g.promoDescriptions);
+  // A jarred or tinned product's names may state its net weight or its drained weight (pickSize, `netOverDrained`).
+  const nameSize = isWeighted ? null : pickSize(familyVotes(g.named), manualName ?? commonName, { ...hint, netOverDrained: heuristicCategory === 'שימורים' }, promoTexts);
   let size = nameSize;
   let sizeSource = nameSize ? 'name' : null;
+  let promoSized = false;
   // A reviewed size marked `override` (verified against the pack) beats both the name and the chain
   // fields - that is what it is for; without the flag the reviewed size stays the third tier below.
   if (!isWeighted && reviewedOverrides(gtin)) { size = reviewedSize(gtin); sizeSource = 'web'; }
@@ -695,10 +1343,24 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     const webSize = reviewedSize(gtin);
     if (webSize) { size = webSize; sizeSource = 'web'; }
   }
+  // The same barcode's promotion line (22.11, receipt audit): a count of pieces it states, when no name, no chain field and no reviewed web size does.
+  if (!size && !isWeighted) {
+    const promoSize = promoUnitSize(promoTexts, hint);
+    if (promoSize) { size = promoSize; sizeSource = 'promo'; promoSized = true; }
+  }
+  // Last (20.11): a name that says "יחידה" / "בודד" and no number is one piece - only in a concept whose products
+  // are single pieces (counted in pieces, defaultSize 1 or 2: a bath sponge, a toothbrush). In a concept that
+  // counts what a pack holds, "מגבונים בודד" is one PACK of wipes, and on produce "יחידה" is how it is sold.
+  if (!size && !isWeighted) {
+    const concept = picked ? conceptById(picked, list) : null;
+    if ((concept?.sizeUnit === 'unit' || concept?.sizeUnit === 'm') && concept.defaultSize >= 1 && concept.defaultSize <= 2 && g.named.some((x) => statesSinglePiece(x.name))) {
+      size = { value: 1, unit: 'unit', count: 1 }; sizeSource = 'name';
+    }
+  }
   // A verified record (config/products/verified.json, docs/PLAN-PRODUCT-TRUTH.md §2) beats every heuristic,
   // field by field; `verified` on the product says whether one exists. The common name stays searchable.
   const v = applyVerified(verifiedRecord(`g${gtin}`), {
-    name: manualName ?? commonName, brand: reviewedBrand(gtin) ?? mode(g.brands.filter((b) => b && !/^(לא ידוע|unknown|כללי)$/i.test(b))) ?? null,
+    name: manualName ?? commonName, brand: reviewedBrand(gtin) ?? mode(g.brands.filter(namesABrand)) ?? null,
     category: heuristicCategory, conceptId: conceptForCategory(picked, heuristicCategory, list), size,
   });
   const { name, category } = v;
@@ -710,7 +1372,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     id: `g${gtin}`, name, category, brand: v.brand,
     unit: isWeighted ? 'ק"ג' : "יח'", isWeighted, gtin, basePrice: median(g.prices), icon: ICONS[category], chains: g.chains.size,
     conceptId, conceptFamily: conceptFamilyFor(conceptId, list), conceptGroup: conceptGroupFor(conceptId, list, category), size: v.size,
-    // Additive (10.10.2026): 'name' | 'chain' | 'web' | null, see the comment above `nameSize` - null
+    // Additive (10.10.2026; 'promo' 28.11.2026, a count read only from a promotion line): 'name' | 'chain' | 'web' | 'promo' | null, see the comment above `nameSize` - null
     // exactly when there is no size at all (kept in lockstep with `v.size` here, not with
     // `size`, so a rare verified-only size - the heuristic found nothing but the record itself
     // carries one - still reads as a source rather than breaking the "null iff no size" rule).
@@ -724,6 +1386,10 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     // VERIFIED RECORD explicitly carries a `conceptId` key (rec && 'conceptId' in rec) - "decided,
     // including to null" as opposed to a product no rule/record/assignment ever touched.
     conceptIdDecided: Boolean(rec && Object.prototype.hasOwnProperty.call(rec, 'conceptId')),
+    // Unpublished (warn line only): names that state another size than the one chosen (sizeConflictsOf).
+    promoSized,
+    sizeConflicts: isWeighted ? [] : sizeConflictsOf([...familyVotes(g.named), ...promoTexts], v.size, hint),
+    sizeVotes: isWeighted || sizeSource !== 'name' || promoSized || v.size !== size ? 0 : sizeNameVotes(familyVotes(g.named), v.size, hint),
   };
 }
 
@@ -734,8 +1400,14 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
  */
 export function groupItemsByGtin(chains) {
   const byGtin = new Map();
-  const seen = (gtin) => byGtin.get(gtin) ?? byGtin.set(gtin, { chains: new Set(), names: [], named: [], brands: [], prices: [], weighted: 0, plFamilies: new Map(), chainFields: [] }).get(gtin);
+  const seen = (gtin) => byGtin.get(gtin) ?? byGtin.set(gtin, { chains: new Set(), names: [], named: [], brands: [], prices: [], weighted: 0, plFamilies: new Map(), plByBrand: new Map(), chainFields: [], promoDescriptions: [] }).get(gtin);
   for (const [chainId, { catalog, online }] of Object.entries(chains)) {
+    // A promotion that covers several barcodes of the chain ("variety") carries one text for all of them.
+    const barcodesOfPromotion = new Map();
+    for (const item of catalog.items) {
+      if (!item.gtin) continue;
+      for (const p of item.promotions ?? []) if (p.promotionId != null) (barcodesOfPromotion.get(p.promotionId) ?? barcodesOfPromotion.set(p.promotionId, new Set()).get(p.promotionId)).add(item.gtin);
+    }
     for (const item of catalog.items) {
       if (!item.gtin) continue;
       // Chains publish till rows that are not products at all ("זיכוי/חיוב שיקלי", "משלוח ענק אונליין");
@@ -750,9 +1422,11 @@ export function groupItemsByGtin(chains) {
       g.chains.add(chainId); g.names.push(cleanName(item.name)); g.named.push({ chain: chainId, name: cleanName(item.name), brand: itemBrand }); g.brands.push(itemBrand); g.prices.push(item.price); if (item.isWeighted) g.weighted++;
       // Private-label detection (src/catalog/privateLabel.js) only looks at what the chain itself
       // publishes (catalog.full.json), never the storefront overlay - see the loop below.
-      if (isPrivateLabel(item, chainId)) {
+      const ownLabel = ownLabelSignal(item, chainId);
+      if (ownLabel) {
         const head = familyHead(chainId);
-        g.plFamilies.set(head, (g.plFamilies.get(head) ?? 0) + 1);
+        const votes = WEAK_OWN_LABEL.has(ownLabel) ? g.plByBrand : g.plFamilies; // 'brand' and 'cut-short' wait for the sellers, below
+        votes.set(head, (votes.get(head) ?? 0) + 1);
       }
       // size-from-chain-fields (10.10.2026, src/catalog/size.js's sizeFromChainFields): a chain's
       // own Quantity/UnitOfMeasure/UnitQty only when THIS ROW itself is not weighted - an owner
@@ -762,6 +1436,7 @@ export function groupItemsByGtin(chains) {
       // per-kg basis on its own weighed rows regardless of the real item, so a weighed row's
       // fields never mean anything about package size in the first place.
       if (!item.isWeighted) {
+        for (const p of item.promotions ?? []) if (p.description && (p.promotionId == null || barcodesOfPromotion.get(p.promotionId)?.size === 1)) g.promoDescriptions.push(p.description);
         g.chainFields.push({ chain: chainId, quantity: item.quantity, unitOfMeasure: item.unitOfMeasure, unitQty: item.unitQty, unitPrice: item.unitPrice, price: item.price });
       }
     }
@@ -771,11 +1446,17 @@ export function groupItemsByGtin(chains) {
       g.chains.add(chainId); g.names.push(cleanName(p.name)); g.named.push({ chain: `${chainId}:online`, name: cleanName(p.name), brand: null }); g.prices.push(p.price); if (p.isWeighted) g.weighted++;
     }
   }
+  // The catalogue-brand votes count only where one chain family is the only seller (ownLabelSignal).
+  for (const g of byGtin.values()) {
+    if (!g.plByBrand.size || new Set([...g.chains].map(familyHead)).size !== 1) continue;
+    for (const [head, n] of g.plByBrand) g.plFamilies.set(head, (g.plFamilies.get(head) ?? 0) + n);
+  }
   return byGtin;
 }
 
 export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, concepts: conceptList, salIsraelGtins, report, aliases: gtinAliasConfig = [] } = {}) {
   const list = conceptList ?? defaultConcepts();
+  conceptVoteTies.clear();
   const salBasketGtins = salIsraelGtins ?? loadSalIsraelGtins();
   // gtin -> alias codes folded into it (config/products/aliases.json, docs/ALIASES.md). The rewrite that
   // actually merges the rows happens earlier, per chain, in loadChains() (applyGtinAliases); by the time
@@ -803,8 +1484,12 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
   // even for a product only 1-2 chains happen to publish (docs/SAL-ISRAEL.md, coordinator follow-up 22.9).
   const salIsraelExtras = entries.filter(([gtin, g]) => !sharedGtins.has(gtin) && !privateLabelGtins.has(gtin) && named(g) && salBasketGtins.has(gtin));
   const candidates = [...sharedSlice, ...privateLabelExtras, ...salIsraelExtras];
+  const sizeInfo = new Map();
   const products = candidates.map(([gtin, g]) => {
-    const { commonName, name, ...projected } = projectProduct(gtin, g, list);
+    const { commonName, name, sizeConflicts, sizeVotes, promoSized, ...projected } = projectProduct(gtin, g, list);
+    sizeInfo.set(projected.id, { votes: sizeVotes, conflicts: sizeConflicts });
+    if (report && promoSized) (report.promoSized ??= []).push({ id: projected.id, name, size: projected.size });
+    if (report && sizeConflicts?.length) (report.sizeConflicts ??= []).push({ id: projected.id, name, size: projected.size, sizeSource: projected.sizeSource, conflicts: sizeConflicts });
     const gtinAliases = aliasesByCanonical.get(gtin);
     return {
       id: projected.id, name, category: projected.category, brand: projected.brand,
@@ -816,14 +1501,22 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
       ...(gtinAliases?.length ? { gtinAliases } : {}),
     };
   });
+  const lostDecimals = dropLostDecimalSizes(products, sizeInfo);
+  if (report && lostDecimals.length) report.lostDecimalSizes = lostDecimals;
   // Concept products (weighted goods with no GTIN) are added on top, like private-label extras: they
   // never compete for the --max cap since they aren't in `entries`/`shared` at all.
-  const concept = buildConceptProducts(chains, list);
+  // The cards are priced from rows, and a barcoded row takes its fresh/frozen side from its product (rowConcept):
+  // gtin -> the concept just projected for it. A barcode outside the published slice has no product to follow.
+  const productConcepts = new Map(products.map((p) => [p.gtin, p.conceptId ?? null]));
+  const concept = buildConceptProducts(chains, list, productConcepts);
   products.push(...concept.products);
   // Chains dropped for disagreeing are the signal that a concept's match rules or a chain's price file
   // moved; `report` lets the CLI print them without buildProducts having to know about the console.
   if (report) {
     report.conceptDisagreements = concept.disagreed;
+    // Barcodes whose names tied between two concepts and that no reviewed record settled (conceptVote): left
+    // without a concept, listed so a person can settle each in the concept rules or in verified.json.
+    report.conceptVoteTies = products.filter((p) => p.gtin && !p.conceptId && conceptVoteTies.has(p.gtin)).map((p) => ({ id: p.id, name: p.name, tied: conceptVoteTies.get(p.gtin) }));
     report.conceptBand = concept.band;
     // Every chain's raw name per published barcode, for the cross-checks (src/catalog/productChecks.js).
     report.namesByGtin = new Map(candidates.map(([gtin, g]) => [gtin, g.named]));
@@ -978,14 +1671,20 @@ const dropChainFieldExtras = (item) => {
   return out;
 };
 
-export function slimCatalog(chainId, { catalog, online, codes }, gtins, { conceptPrices = new Map(), conceptList, status } = {}) {
+export function slimCatalog(chainId, { catalog, online, codes }, gtins, { conceptPrices = new Map(), conceptList, status, productConcepts = null, ownLabelOf = null } = {}) {
   const byGtin = new Map();
+  // `ownLabelOf` (gtin -> the family head a product is the own label of, additive option 22.11): the 'brand' signal
+  // marks a row only when its product passed the one-family test (ownLabelSignal). Without the map it marks none.
+  const ownLabelRow = (item) => {
+    const signal = ownLabelSignal(item, chainId);
+    return WEAK_OWN_LABEL.has(signal) ? ownLabelOf?.get(item.gtin) === familyHead(chainId) : signal != null;
+  };
   // Price rule (17.9.2026): prices come ONLY from the price file the chain publishes under the
   // transparency regulations. The storefront API overlay never sets a price: it verifies the file
   // (mismatch statistics kept in source.online.verify), marks what the online store does not sell
   // (inStock) and contributes product images. Products the overlay knows but the file does not are
   // not added - no published price, no price shown.
-  for (const item of catalog.items) if (item.gtin && gtins.has(item.gtin)) byGtin.set(item.gtin, applySiteCodes({ ...(online ? { ...dropChainFieldExtras(item), inStock: false, onlinePrice: false } : dropChainFieldExtras(item)), ...(isPrivateLabel(item, chainId) ? { privateLabel: true } : {}) }, codes));
+  for (const item of catalog.items) if (item.gtin && gtins.has(item.gtin)) byGtin.set(item.gtin, applySiteCodes({ ...(online ? { ...dropChainFieldExtras(item), inStock: false, onlinePrice: false } : dropChainFieldExtras(item)), ...(ownLabelRow(item) ? { privateLabel: true } : {}) }, codes));
   // Concept products (weighted goods, docs/CONCEPTS.md follow-up 19.9.2026): every item that assigns to an
   // emitted concept rides along, tagged with conceptId so MappingEngine can resolve it.
   //
@@ -1009,7 +1708,10 @@ export function slimCatalog(chainId, { catalog, online, codes }, gtins, { concep
     const list = conceptList ?? defaultConcepts();
     for (const item of catalog.items) {
       if (!conceptItemCandidate(item)) continue;
-      const conceptId = assignConcept(stripManufacturer(item.name, manufacturerCandidates(item), list), list);
+      // `productConcepts` (gtin -> the product's conceptId, additive option 20.11): a barcoded row is tagged on
+      // its product's side of a fresh/frozen pair, so one barcode is never fresh at one chain and frozen at the
+      // next (rowConcept). Without the map the row is read from its own name alone, as before.
+      const conceptId = rowConcept(item, list, productConcepts);
       if (conceptId == null || packerOutOfPlace(item, conceptId, list)) continue;
       if (!withinConceptBand(item.price, conceptPrices.get(conceptId))) continue;
       if (item.gtin && byGtin.has(item.gtin)) { byGtin.set(item.gtin, { ...byGtin.get(item.gtin), conceptId }); continue; }
@@ -1066,26 +1768,49 @@ export function slimCatalog(chainId, { catalog, online, codes }, gtins, { concep
  * (one family against one) no family keeps it. Only concepts count: a family whose name assigns none never
  * disagrees. */
 const SHARED_PRODUCE_CODE = /^7290000000\d{3}$/;
+const PRODUCE_DEPARTMENT = 'ירקות ופירות';
+/* How a loose produce row is sold, not what it is: never a word two names "share". */
+const GENERIC_PRODUCE_WORDS = new Set(['ארוז', 'ארוזה', 'ארוזימ', 'טרי', 'טריה', 'מגש', 'במגש', 'במגשית', 'מגשית', 'יח', 'ליח', 'מארז', 'שקית', 'בשקית', 'כשר', 'א', 'אא']);
 export function demoteClashingSharedCodes(chains, list = defaultConcepts()) {
   const byCode = new Map(); // code -> Map(familyHead -> conceptId)
+  const byDept = new Map(); // code -> Map(familyHead -> true when the name reads as a produce name)
   for (const [chainId, { catalog }] of Object.entries(chains)) {
     for (const item of catalog.items) {
       if (!item.gtin || !SHARED_PRODUCE_CODE.test(item.gtin) || !item.name) continue;
-      const conceptId = assignConcept(stripManufacturer(item.name, manufacturerCandidates(item), list), list);
+      const stripped = stripManufacturer(item.name, manufacturerCandidates(item), list);
+      const conceptId = assignConcept(stripped, list);
+      const head = familyHead(chainId);
+      // 27.11.2026, receipt audit r5 (ruling 10 round): a name with no concept never disagrees on a CONCEPT, but it can
+      // disagree on the DEPARTMENT - a drone and a delivery fee filed under produce PLU 91 beside "פלפל אדום".
+      // The department a name reads as by itself (its concept's, else the keyword rules'); the words it holds, to
+      // tell a produce name the keyword rules do not know ("תירס החוף ארוז", read as canned) from a foreign one.
+      const dept = conceptId ? (conceptById(conceptId, list)?.category ?? categorize(item.name)) : categorize(item.name);
+      const depts = byDept.get(item.gtin) ?? new Map();
+      if (!depts.has(head)) depts.set(head, { produce: dept === PRODUCE_DEPARTMENT, words: identityWords(item, list).filter((w) => !GENERIC_PRODUCE_WORDS.has(w)) });
+      byDept.set(item.gtin, depts);
       if (!conceptId) continue;
       const fams = byCode.get(item.gtin) ?? new Map();
-      if (!fams.has(familyHead(chainId))) fams.set(familyHead(chainId), conceptId);
+      if (!fams.has(head)) fams.set(head, conceptId);
       byCode.set(item.gtin, fams);
     }
   }
   const demote = new Map(); // code -> Set(familyHead) that loses it
+  // A shared produce code belongs to produce: the families whose name is not a produce name lose it when at least one
+  // family's is (the produce families keep it; a clash among them is the concept vote below).
+  for (const [code, depts] of byDept) {
+    // a name another family on the code shares a word with is read as produce too (two chains saying "תירס" settle it)
+    const shares = (h, w) => [...depts].some(([o, v]) => o !== h && v.words.some((x) => sameWord(w, x, true) || sameWord(x, w, true)));
+    const isProduce = new Map([...depts].map(([h, v]) => [h, v.produce || v.words.some((w) => shares(h, w))]));
+    if (![...isProduce.values()].some(Boolean) || [...isProduce.values()].every(Boolean)) continue;
+    demote.set(code, new Set([...isProduce].filter(([, yes]) => !yes).map(([h]) => h)));
+  }
   for (const [code, fams] of byCode) {
     if (new Set(fams.values()).size < 2) continue;
     const votes = new Map();
     for (const c of fams.values()) votes.set(c, (votes.get(c) ?? 0) + 1);
     const [top, n] = [...votes.entries()].sort((a, b) => b[1] - a[1])[0];
     const majority = n * 2 > fams.size ? top : null;
-    demote.set(code, new Set([...fams].filter(([, c]) => c !== majority).map(([head]) => head)));
+    demote.set(code, new Set([...(demote.get(code) ?? []), ...[...fams].filter(([, c]) => c !== majority).map(([head]) => head)]));
   }
   const demoted = [];
   for (const [chainId, data] of Object.entries(chains)) {
@@ -1098,6 +1823,141 @@ export function demoteClashingSharedCodes(chains, list = defaultConcepts()) {
   return demoted;
 }
 
+/**
+ * A chain's SHORT code for a weighed item is often the tail of the barcode the other chains publish for the same
+ * item: Victory files Dean's Moroccan olive as 9077490 where Shufersal and Hatzi Hinam file 7290009077490, and
+ * Yochananof files Tnuva's parmesan as 46563 where four chains file 7290000046563. With no barcode the row was
+ * only ever its concept card's cheapest kilo, and the product itself read "not sold" at the chain a receipt for
+ * it came from (receipt audit 20.11).
+ *
+ * A short code is also a number each chain is free to use for anything (Victory's 1664384 is beef bones,
+ * 7290001664384 is Hatzi Hinam's veal fillet), so nothing is padded blindly. A row gets the barcode only on
+ * evidence inside the published files, all of it:
+ *   - the row is sold by weight, has no barcode, and its code is 5 to 7 digits;
+ *   - 729 + the code, zero-padded to 13 digits, passes the GS1 check digit;
+ *   - another chain family publishes that barcode on a weighed row, and this family does not (a family that
+ *     files both the short code and the barcode is telling us they are two items);
+ *   - the two names agree on the product: neither is fresh where the other is frozen or organic where the other
+ *     is not, their concepts do not differ, their kilo prices are within the concept band of each other, and
+ *     every identity word of the shorter name is in the longer one (identityWords: manufacturer stripped,
+ *     selling-form words dropped, a cut last word read as a prefix). A name of one word agrees with too much
+ *     ("זיתים" is every olive), so the shorter name needs two words unless the two names are the same.
+ *
+ * The row keeps `code` and `storeItemId` (what the chain's site and till know it by); only `gtin` is set, which
+ * is what groups it with the other chains' rows. Mutates the rows, returns what it linked. No alias between two
+ * BARCODES is ever made here (that is config/products/aliases.json, reviewed by a person).
+ */
+const SHORT_CHAIN_CODE = /^\d{5,7}$/;
+/** 729 + the code zero-padded to 13 digits when the GS1 check digit holds, else null. */
+export const paddedIsraeliBarcode = (code) => {
+  const padded = `729${String(code).padStart(10, '0')}`;
+  return SHORT_CHAIN_CODE.test(String(code)) && gtinCheckDigitOk(padded) ? padded : null;
+};
+/* How the kilo is sold, not what it is. */
+const SELLING_FORM_WORDS = new Set(['במשקל', 'משקל', 'שקיל', 'בשקילה', 'לשקילה', 'קג', 'לקג', 'ק', 'מחיר', 'לפי', 'בסגנונ', 'סגנונ']);
+const identityWords = (item, list) => normalizeText(stripManufacturer(item.name, manufacturerCandidates(item), list))
+  .split(' ').filter((t) => t && !SELLING_FORM_WORDS.has(t)).map(stem);
+/* The same word, or the LAST word of a name cut short ("זית מבוקע/חרוזית/יוו"): three letters or more that begin the other. */
+const sameWord = (a, b, aIsLast) => a === b || (aIsLast && a.length >= 3 && b.startsWith(a));
+const wordsWithin = (small, large) => small.every((w, i) => large.some((x, j) => sameWord(w, x, i === small.length - 1) || sameWord(x, w, j === large.length - 1)));
+const namesAgree = (a, b) => {
+  if (!a.length || !b.length) return false;
+  const [small, large] = a.length <= b.length ? [a, b] : [b, a];
+  if (!wordsWithin(small, large)) return false;
+  return small.length >= 2 || (large.length === 1);
+};
+/**
+ * Ruling 9 (Naor 22.11.2026), the SHORT weighed codes: a row that passes every test above except the NAME test is
+ * never linked on its own. It is written to the review queue (`queue`, data/local/strong-alias-queue.json
+ * `shortCodeQueue`, never published) with its evidence, and a person decides. A person's accept is an entry of
+ * `shortCodeLinks` in config/products/aliases.json ({ chain, code, gtin, why, since }; loadShortCodeLinks), passed
+ * here as `reviewed`: the row is linked on the next build by this same function - one code path with the evidence
+ * links - provided it is still a short weighed code of that chain, 729 + the code is the entry's barcode, and the
+ * chain's family does not publish that barcode itself. Nothing is added to namesAgree and the one-word guard stays.
+ */
+const REVIEWED_LINK_KEY = (chainId, code) => `${chainId}|${code}`;
+export function loadShortCodeLinks(filePath = ALIASES_PATH) {
+  if (!existsSync(filePath)) return [];
+  const links = JSON.parse(readFileSync(filePath, 'utf8')).shortCodeLinks ?? [];
+  const seen = new Set();
+  for (const l of links) {
+    if (!l?.chain || paddedIsraeliBarcode(l.code) !== l.gtin) throw new Error(`short code link ${l?.chain} ${l?.code} -> ${l?.gtin}: gtin must be 729 + the code zero-padded to 13 digits with a valid check digit`);
+    const key = REVIEWED_LINK_KEY(l.chain, l.code);
+    if (seen.has(key)) throw new Error(`short code link ${l.chain} ${l.code}: used twice`);
+    seen.add(key);
+  }
+  return links;
+}
+export function linkShortWeighedCodes(chains, list = defaultConcepts(), { reviewed = [], queue = null } = {}) {
+  const pairs = statePairs(list);
+  const freshSide = (conceptId) => pairs.get(conceptId)?.fresh ?? conceptId;
+  const read = (item) => {
+    const stripped = stripManufacturer(item.name, manufacturerCandidates(item), list);
+    return { words: identityWords(item, list), conceptId: assignConcept(stripped, list), state: stateOfName(stripped), organic: ORGANIC_RE.test(item.name), price: item.price };
+  };
+  const accepted = new Map(reviewed.map((l) => [REVIEWED_LINK_KEY(l.chain, l.code), l]));
+  const candidates = []; // { chainId, item, padded }
+  const wanted = new Set();
+  for (const [chainId, { catalog }] of Object.entries(chains)) {
+    for (const item of catalog.items) {
+      if (item.gtin || !conceptItemCandidate(item)) continue;
+      const padded = paddedIsraeliBarcode(item.code);
+      if (!padded) continue;
+      candidates.push({ chainId, item, padded });
+      wanted.add(padded);
+    }
+  }
+  if (!candidates.length) return [];
+  const published = new Map(); // barcode -> [{ head, item }] of every row that carries it
+  for (const [chainId, { catalog }] of Object.entries(chains)) {
+    for (const item of catalog.items) if (item.gtin && wanted.has(item.gtin) && item.name) published.set(item.gtin, [...(published.get(item.gtin) ?? []), { head: familyHead(chainId), item }]);
+  }
+  const linked = [];
+  for (const { chainId, item, padded } of candidates) {
+    const rows = published.get(padded) ?? [];
+    const head = familyHead(chainId);
+    if (rows.some((r) => r.head === head)) continue;
+    const review = accepted.get(REVIEWED_LINK_KEY(chainId, item.code));
+    if (!rows.length) {
+      if (review) console.log(`short code link ${chainId} ${item.code}: skipped, no other family publishes ${padded} any more`);
+      continue;
+    }
+    const own = read(item);
+    // Every test but the name: the same tests as before, now split so a name-only refusal can be queued.
+    const sameThing = (r) => {
+      if (!conceptItemCandidate(r.item)) return null;
+      const other = read(r.item);
+      if (own.organic !== other.organic) return null;
+      if (own.state && other.state && own.state !== other.state) return null;
+      if (own.conceptId && other.conceptId && freshSide(own.conceptId) !== freshSide(other.conceptId)) return null;
+      return withinConceptBand(own.price, other.price) ? other : null;
+    };
+    const same = rows.map((r) => ({ r, other: sameThing(r) })).filter((x) => x.other);
+    // A reviewed accept (a person said the names are the same thing) still has to pass every other test it was
+    // accepted on - chains reuse short codes, so a stale accept must not link a reassigned code.
+    if (review && review.gtin === padded) {
+      if (same.length) {
+        linked.push({ chain: chainId, code: item.code, gtin: padded, name: item.name, as: same[0].r.item.name, reviewed: true });
+        item.gtin = padded;
+      } else console.log(`short code link ${chainId} ${item.code}: skipped, it no longer passes the organic/state/concept/kilo-price tests`);
+      continue;
+    }
+    const witness = same.find((x) => namesAgree(own.words, x.other.words));
+    if (witness) {
+      linked.push({ chain: chainId, code: item.code, gtin: padded, name: item.name, as: witness.r.item.name });
+      item.gtin = padded;
+    } else if (same.length && queue) {
+      queue.push({
+        rule: 'short-code-name-only', reason: 'name', chain: chainId, code: item.code, gtin: padded,
+        name: item.name, price: item.price, conceptId: own.conceptId ?? null, words: own.words,
+        candidates: same.map(({ r, other }) => ({ family: r.head, name: r.item.name, price: r.item.price, conceptId: other.conceptId ?? null, words: other.words })),
+        accept: { chain: chainId, code: item.code, gtin: padded },
+      });
+    }
+  }
+  return linked;
+}
+
 /** A weighed card already carries every chain's loose kilo of its concept, yet a chain that published that
  * kilo under a 13-digit code also got a product of its own beside the card: searching "מלפפון" showed the
  * card and then "מלפפון" again, "רק בשופרסל", "רק בחצי חינם" (Naor, 28.9 - 138 such cards across the produce
@@ -1105,7 +1965,7 @@ export function demoteClashingSharedCodes(chains, list = defaultConcepts()) {
  *
  * Such a product folds into the card: it leaves products.json and its rows lose the code, so they ride along
  * as the card's concept rows exactly like a chain's internal produce codes - the card, its sources and the
- * basket price are unchanged. Only a product that IS the card folds: every row sold by weight and admitted
+ * basket price are unchanged. Each row keeps the barcode it lost as `foldedGtin` (additive, 22.11). Only a product that IS the card folds: every row sold by weight and admitted
  * by conceptItemCandidate (so never organic), priced inside the card's band, and a name that is the
  * concept's own name, a synonym, or a name some chain already prices the card by, once the packaging words
  * are gone ("מלפפון ארוז", "עגבניה (ק)", "תפוח עץ סמיט"). Several chains sharing one produce code fold the
@@ -1139,8 +1999,68 @@ export function foldIntoConceptCards(products, chains, list = defaultConcepts())
     if (!names.has(produceCore(p.name))) continue;
     fold.add(p.gtin);
   }
-  for (const { catalog } of Object.values(chains)) for (const item of catalog.items) if (item.gtin && fold.has(item.gtin)) item.gtin = null;
+  // `foldedGtin` (additive, 22.11): the barcode the row carried. The row prices the card like a chain's internal
+  // code. Informational: inside the build rowConcept reads it to keep the row on its product's fresh/frozen side,
+  // and it is published on the chain's catalogue row, but NO consumer reads it - a receipt barcode is not priced
+  // from this row (28.11.2026, docs/PIPELINE-CONTRACT.md).
+  for (const { catalog } of Object.values(chains)) for (const item of catalog.items) if (item.gtin && fold.has(item.gtin)) { item.foldedGtin = item.gtin; item.gtin = null; }
   return { products: products.filter((p) => !fold.has(p.gtin)), folded: products.filter((p) => fold.has(p.gtin)) };
+}
+
+/**
+ * `formerIds` (additive, 28.11.2026, docs/PIPELINE-CONTRACT.md §2.1): the published product ids that now resolve to
+ * this product. A product id leaves products.json when its card or barcode is folded, merged or deleted, and a saved
+ * basket or a backend row that holds it would resolve to nothing; the consumer looks the id up in `formerIds` instead.
+ * Three sources, none a list in code, all of them stable from one build to the next (so a successor keeps the id
+ * for good, not only on the day the old one vanished):
+ *   - config/products/retired-ids.json: `{ retired: { <oldId>: { successor, reason, date } } }` for ids a person
+ *     retired (a deleted concept card, a split concept); `successor: null` says there is none (a note, no formerId);
+ *   - every barcode in a product's `gtinAliases` (config/products/aliases.json and the strong aliases of ruling 9):
+ *     the alias barcode's `g<alias>` id was a product of its own before it folded into the twin;
+ *   - every product foldIntoConceptCards folded into its weighed card: its `g<gtin>` id belongs to `c-<conceptId>`.
+ * `previousIds` (the ids of the last published products.json) turns the build into a check: an id that was published
+ * and is neither a product now nor accounted for by the three sources is a warn line, never a failure.
+ * Returns `{ attached, vanished, unaccounted, problems }`; the products are changed in place.
+ */
+export function attachFormerIds(products, { folded = [], retired = {}, previousIds = null } = {}) {
+  const byId = new Map(products.map((p) => [p.id, p]));
+  const former = new Map(); // successor id -> Set of old ids
+  const accounted = new Set();
+  const problems = [];
+  const add = (successorId, oldId) => {
+    if (!oldId || oldId === successorId || byId.has(oldId)) return;
+    if (!former.has(successorId)) former.set(successorId, new Set());
+    former.get(successorId).add(oldId);
+    accounted.add(oldId);
+  };
+  for (const [oldId, entry] of Object.entries(retired)) {
+    if (byId.has(oldId)) { problems.push(`retired id ${oldId} is a product again - its entry in config/products/retired-ids.json is stale`); continue; }
+    accounted.add(oldId);
+    if (!entry?.successor) continue;
+    if (!byId.has(entry.successor)) { problems.push(`retired id ${oldId}: successor ${entry.successor} is not a product in this build`); continue; }
+    add(entry.successor, oldId);
+  }
+  for (const p of products) for (const g of p.gtinAliases ?? []) add(p.id, `g${g}`);
+  const cardOf = new Map(products.filter((p) => p.kind === 'concept').map((p) => [p.conceptId, p]));
+  for (const f of folded) { const card = cardOf.get(f.conceptId); if (card) add(card.id, f.id); }
+  for (const [successorId, ids] of former) byId.get(successorId).formerIds = [...ids].sort();
+  const vanished = previousIds ? [...previousIds].filter((id) => !byId.has(id)).sort() : [];
+  const unaccounted = vanished.filter((id) => !accounted.has(id));
+  return { attached: [...former.values()].reduce((n, s) => n + s.size, 0), vanished, unaccounted, problems };
+}
+
+export const RETIRED_IDS_PATH = path.join(ROOT, 'config', 'products', 'retired-ids.json');
+export function loadRetiredIds(filePath = RETIRED_IDS_PATH) {
+  if (!existsSync(filePath)) return {};
+  return JSON.parse(readFileSync(filePath, 'utf8')).retired ?? {};
+}
+/** The ids of the last PUBLISHED products.json: git HEAD of data/ (read-only; the runner commits data, so HEAD is the
+ *  previous publish), or null when git cannot say (no repository, no such file) - the check is then skipped. */
+export function previousPublishedIds(root = ROOT) {
+  try {
+    const raw = execFileSync('git', ['show', 'HEAD:data/products.json'], { cwd: root, maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8');
+    return new Set(JSON.parse(raw).map((p) => p.id));
+  } catch { return null; }
 }
 
 /**
@@ -1171,7 +2091,7 @@ export function attachProductAttrs(products, { namesByGtin = new Map(), brandsBy
     // A reviewed brand (config/products/brands.json) is the brand; it is listed first and, below, wins outright.
     const reviewed = reviewedBrand(p.gtin);
     const brandField = reviewed ? [reviewed] : [p.brand, ...(brandsByGtin.get(p.gtin) ?? [])];
-    const { attrs, conflicts } = extractAttrs(names, { brandField, conceptId: p.conceptId });
+    const { attrs, conflicts } = extractAttrs(names, { brandField, conceptId: p.conceptId, manufacturer: p.manufacturer ?? null, reviewedBrand: !!reviewed });
     const rec = verifiedOf(p.id);
     const decided = (key) => !!rec?.attrs && Object.prototype.hasOwnProperty.call(rec.attrs, key.split('.')[0]);
     // A source label that is already a synthetic tag ("(brand field, majority)") is printed as-is; a real
@@ -1190,7 +2110,7 @@ export function attachProductAttrs(products, { namesByGtin = new Map(), brandsBy
       const detail = `${key}: "${shown[0].value}" (${chainsFor(shown[0].name)}) מול "${shown[1].value}" (${chainsFor(shown[1].name)})${values.length > 2 ? ` ועוד ${values.length - 2} ערכים` : ''}`;
       checks.push({ rule: 'attrs-conflict', priority: 'low', detail, suggestion: `attrs.${key} = "${shown[0].value}"` });
     }
-    if (rec?.attrs) for (const [k, v] of Object.entries(rec.attrs)) attrs[k] = v; // a verified attrs value always wins
+    if (rec?.attrs) for (const [k, v] of Object.entries(rec.attrs)) { if (v === null) delete attrs[k]; else attrs[k] = v; } // a verified attrs value always wins; null = the attribute is read wrongly off a mislabelled chain name, drop it (22.11.2026)
     if (Object.keys(attrs).length) {
       p.attrs = attrs;
       for (const key of Object.keys(attrs)) bump(key, 'read');
@@ -1260,15 +2180,36 @@ if (isMain) {
   if (!Object.keys(chains).length) { console.error('no downloaded price data in data/prices - run scripts/fetch-prices.mjs first'); process.exit(1); }
   const demotedCodes = demoteClashingSharedCodes(chains);
   if (demotedCodes.length) console.log(`shared produce codes a chain reuses for something else, kept internal there: ${demotedCodes.length} row(s) - ${demotedCodes.slice(0, 8).map((d) => `${d.chain} ${d.code.slice(-3)} "${d.name}"`).join(', ')}`);
+  // Ruling 9 (22.11.2026): barcodes that are one product on strong evidence are folded here, on the rows of this build.
+  const strong = applyStrongAliases(chains, gtinAliases);
+  const buildAliases = [...gtinAliases, ...strong.aliases];
+  console.log(`strong barcode aliases applied: ${strong.aliases.length}${strong.aliases.length ? ` - ${strong.aliases.slice(0, 8).map((a) => `${a.alias} -> ${a.canonical}`).join(', ')}` : ''}; near misses for review: ${strong.queue.length} (data/local/strong-alias-queue.json)`);
+  const shortCodeQueue = [];
+  const linkedCodes = linkShortWeighedCodes(chains, undefined, { reviewed: loadShortCodeLinks(), queue: shortCodeQueue });
+  console.log(`short weighed codes that fail only the name test, for review: ${shortCodeQueue.length} (data/local/strong-alias-queue.json, shortCodeQueue; an accept goes to config/products/aliases.json shortCodeLinks)`);
+  mkdirSync(path.join(ROOT, 'data', 'local'), { recursive: true });
+  writeFileSync(path.join(ROOT, 'data', 'local', 'strong-alias-queue.json'), JSON.stringify({ version: 1, rule: 'docs/CONCEPTS.md: barcode aliases on strong evidence', applied: strong.aliases, queue: strong.queue, refused: strong.refused, shortCodeQueue }, null, 1) + '\n');
+  if (linkedCodes.length) console.log(`short weighed chain codes tied to the barcode they are the tail of: ${linkedCodes.length} row(s) - ${linkedCodes.slice(0, 8).map((l) => `${l.chain} ${l.code} "${l.name}" = ${l.gtin}`).join(', ')}`);
   const report = {};
-  const { products, folded } = foldIntoConceptCards(buildProducts(chains, { report, aliases: gtinAliases }), chains);
+  const { products, folded } = foldIntoConceptCards(buildProducts(chains, { report, aliases: buildAliases }), chains);
   if (folded.length) console.log(`weighed products folded into their concept card (the card already carries that chain's kilo): ${folded.length} - ${folded.slice(0, 8).map((p) => `"${p.name}"`).join(', ')}`);
   // Per-id config follows the alias map for merges that already exist (docs/ALIASES.md) - the identity
   // candidate search that would propose NEW merges runs offline, scripts/identity-merge.mjs, not here.
   const verifiedConflictItems = applyAliasPerIdInheritance(products);
+  // formerIds: the ids that now resolve to a product (docs/PIPELINE-CONTRACT.md §2.1). Read before anything is written:
+  // the previous publish is git HEAD, so a local build that has already rewritten data/ cannot confuse the check.
+  const formerResult = attachFormerIds(products, { folded, retired: loadRetiredIds(), previousIds: previousPublishedIds() });
+  console.log(`formerIds: ${formerResult.attached} retired product id(s) now resolve to a successor; ${formerResult.vanished.length} id(s) left products.json since the last publish`);
+  for (const pr of formerResult.problems) console.error(`warn: ${pr}`);
+  if (formerResult.unaccounted.length) console.error(`warn: ${formerResult.unaccounted.length} published product id(s) vanished with no successor (add them to config/products/retired-ids.json, successor null when there is none): ${formerResult.unaccounted.slice(0, 12).join(', ')}${formerResult.unaccounted.length > 12 ? ' ...' : ''}`);
   const gtins = new Set(products.map((p) => p.gtin));
   const conceptProducts = products.filter((p) => p.kind === 'concept');
   const conceptPrices = new Map(conceptProducts.map((p) => [p.conceptId, p.basePrice]));
+  // gtin -> the product's concept, for the fresh/frozen side of a barcoded weighed row (slimCatalog, rowConcept).
+  // A folded product is gone from `products`, and its rows still follow its side (rowConcept, `foldedGtin`).
+  const productConcepts = new Map([...products.filter((p) => p.gtin && p.kind !== 'concept'), ...folded].map((p) => [p.gtin, p.conceptId ?? null]));
+  // gtin -> the family whose own label the product is, for the rows the catalogue brand alone marks (slimCatalog).
+  const ownLabelOf = new Map(products.filter((p) => p.gtin && p.privateLabelOf).map((p) => [p.gtin, p.privateLabelOf]));
   // Phase 1 of the product-attribute layer (docs/ATTRS.md): every barcoded product gets `attrs` before
   // products.json is written, so the field ships in the same file on the same build, not a follow-up pass.
   const attrsResult = attachProductAttrs(products, { namesByGtin: report.namesByGtin, brandsByGtin: report.brandsByGtin, verifiedOf: (id) => verifiedRecord(id) });
@@ -1300,7 +2241,7 @@ if (isMain) {
   const summary = [];
   for (const [chainId, data] of Object.entries(chains)) {
     const status = pipelineStatus?.chains?.[chainId];
-    const slim = slimCatalog(chainId, data, gtins, { conceptPrices, status });
+    const slim = slimCatalog(chainId, data, gtins, { conceptPrices, status, productConcepts, ownLabelOf });
     writeFileSync(path.join(catalogDir, `${chainId}.json`), JSON.stringify(slim) + '\n');
     const v = slim.source.online?.verify;
     const privateLabelCount = slim.items.filter((i) => i.privateLabel).length;
@@ -1356,7 +2297,7 @@ if (isMain) {
     const { parseSize } = await import('../src/catalog/size.js');
     const { categoryLabel, displayName } = await import('../src/catalog/categoryLabels.js');
     const checks = productChecks(products, report.namesByGtin ?? new Map(), {
-      conceptById: (id) => conceptById(id, defaultConcepts()), parseSize,
+      conceptById: (id) => conceptById(id, defaultConcepts()), parseSize, sizeHint: (conceptId, category) => sizeHint(conceptId, category),
       keywordCategory: (name) => categorize(name), labelOf: (id) => categoryLabel(id), manualName: (id) => displayName(id), verifiedOf: (id) => verifiedRecord(id), departmentGuards,
     });
     // Attribute conflicts (docs/ATTRS.md, attachProductAttrs above) join the same queue, in the same item
@@ -1374,6 +2315,20 @@ if (isMain) {
     if (attrsResult.queueItems.length) console.error(`warn: ${attrsResult.queueItems.length} product(s) queued for an attrs conflict (attrs-conflict) - data/review-queue.json`);
     if (verifiedConflictItems.length) console.error(`warn: ${verifiedConflictItems.length} merged product(s) with a per-id record conflict (verified-conflict) - data/review-queue.json`);
   }
+  // A barcode whose names tie between two concepts gets none (conceptVote). A warn line, never an abort.
+  const voteTies = report.conceptVoteTies ?? [];
+  if (voteTies.length) console.error(`warn: ${voteTies.length} product(s) left without a concept because their chain names tie between two - settle in the concept rules or config/products/verified.json: ${voteTies.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.tied.join(' / ')})`).join('; ')}`);
+  // A size one chain's name or promotion line states differently from the one the vote chose: a warn line, never an
+  // abort, and never an overwrite (22.11).
+  const promoSizedList = report.promoSized ?? [];
+  if (promoSizedList.length) console.error(`warn: ${promoSizedList.length} product(s) are sized from a promotion line only (the size goes when the promotion ends): ${promoSizedList.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.size)})`).join('; ')}${promoSizedList.length > 6 ? ' ...' : ''}`);
+  const sizeConflicts = report.sizeConflicts ?? [];
+  if (sizeConflicts.length) console.error(`warn: ${sizeConflicts.length} product(s) have a name that states another size than the one chosen - check the names: ${sizeConflicts.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.size)} <- ${r.sizeSource}; "${r.conflicts[0].text}" = ${describeSize(r.conflicts[0].size)})`).join('; ')}${sizeConflicts.length > 6 ? ' ...' : ''}`);
+  const lostDecimalSizes = report.lostDecimalSizes ?? [];
+  if (lostDecimalSizes.length) console.error(`warn: ${lostDecimalSizes.length} product(s) had a size with a lost decimal point (one chain's name, ten times the concept's other brands) - the size is dropped or read from another name: ${lostDecimalSizes.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.before)} -> ${r.after ? describeSize(r.after) : 'no size'})`).join('; ')}${lostDecimalSizes.length > 6 ? ' ...' : ''}`);
+  // A web-tier size its own price contradicts (implausibleWebSizes). A warn line, never an abort.
+  const oddWebSizes = implausibleWebSizes(products);
+  if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure - check the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);
   // How much room the weighed band still has. A warn line, never an abort: one bad product must not cancel
   // a day's publish (docs/RUNNER-MAC.md). It is here because the margin is shrinking as concepts multiply -
   // the widest concept sat 2.38x from its median when 3x was chosen, 2.50x after the 24.9 split and 2.76x

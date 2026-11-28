@@ -864,6 +864,24 @@ test('a shared produce code a chain reuses for something else stays that chain\'
   assert.equal(chains.osherad.catalog.items[1].gtin, '7290000000978');
 });
 
+test('a shared produce code is not merged with a name that is no produce at all (receipt audit r5, 27.11.2026)', () => {
+  // produce code 91: shufersal weighs red pepper, yochananof files a camera drone and ramilevy a delivery fee under the same number
+  const row = (gtin, name) => item(gtin, name, 10);
+  const chains = {
+    shufersal: { catalog: { items: [row('7290000000091', 'פלפל אדום'), row('7290000000092', 'חסה כשר')] }, online: null },
+    yochananof: { catalog: { items: [row('7290000000091', 'רחפן שלט עם מצלמה'), row('7290000000092', 'חסה')] }, online: null },
+    ramilevy: { catalog: { items: [row('7290000000091', 'דמי משלוח - אתר אינטרנט')] }, online: null },
+  };
+  const demoted = demoteClashingSharedCodes(chains, loadConcepts());
+  assert.deepEqual(demoted.map((d) => d.chain).sort(), ['ramilevy', 'yochananof']);
+  assert.equal(chains.shufersal.catalog.items[0].gtin, '7290000000091', 'the produce name keeps the code');
+  assert.equal(chains.yochananof.catalog.items[0].gtin, null);
+  assert.equal(chains.yochananof.catalog.items[1].gtin, '7290000000092', 'a code whose names agree is untouched');
+  // a single family never disagrees with itself: nothing is demoted when no produce name is on the code
+  const lone = { yochananof: { catalog: { items: [row('7290000000084', 'רחפן שלט')] }, online: null } };
+  assert.deepEqual(demoteClashingSharedCodes(lone, loadConcepts()), []);
+});
+
 test('buildProducts: size is voted on the total a package holds, a bare count backs a weight instead of outvoting it, and a tie goes to the shown name', () => {
   const chains = (names) => Object.fromEntries(names.map(([chain, gtin, name]) => [chain, { catalog: { chainId: chain, storeId: '1', items: [item(gtin, name, 10)] }, online: null }]));
   const total = (s) => s && `${s.value * s.count}${s.unit}`;
@@ -1079,4 +1097,13 @@ test('buildProducts: a reviewed size marked override beats the chain fields and 
   } finally {
     resetReviewedSizes(null);
   }
+});
+
+test('a colourless potato name yields to a chain that states the colour (receipt audit r5, 27.11.2026)', () => {
+  // six chains file the microwave potatoes without a colour, one says אדום: the barcode is the red potato, not the white default
+  const row = (chain, name) => ({ catalog: { chainId: chain, storeId: '1', items: [item('7290006704511', name, 8.9)] }, online: null });
+  const red = buildProducts({ a: row('a', 'תפוא ננסי מיקרוגל'), b: row('b', 'תפו"א זעיר למיקרוגל'), c: row('c', 'תפוא אדמה למיקרו'), d: row('d', 'תפוא אדום למיקרוגל') }, { minChains: 1, max: 10 });
+  assert.equal(red.find((p) => p.gtin === '7290006704511').conceptId, 'potato-red');
+  const plain = buildProducts({ a: row('a', 'תפו"א זעיר למיקרוגל'), c: row('c', 'תפוא אדמה למיקרו') }, { minChains: 1, max: 10 });
+  assert.equal(plain.find((p) => p.gtin === '7290006704511').conceptId, 'potato-white', 'no chain states a colour: the default stays');
 });

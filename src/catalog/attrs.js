@@ -20,6 +20,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { normalizeText } from './matching.js';
+import { conceptById } from './concepts.js';
+import { isCodeBrand } from './brands.js';
 import { rules as loadSubstituteRules, RULES_FILE, variantSignature, dietSignature } from '../pricing/substituteRules.js';
 
 export const ATTRS_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'config', 'attributes.json');
@@ -212,7 +214,7 @@ export function normalizeBrandField(raw) {
   // first would leave a bare "בע מ" the suffix pattern no longer recognizes.
   let s = String(raw ?? '').replace(BRAND_SUFFIX_RE, ' ');
   s = s.replace(/["'״׳`.,]/g, ' ').replace(/\s+/g, ' ').trim();
-  if (!s || BRAND_FILLER_RE.test(s)) return null;
+  if (!s || BRAND_FILLER_RE.test(s) || isCodeBrand(s)) return null; // a lot code is no brand (brands.js isCodeBrand)
   return s;
 }
 
@@ -298,7 +300,31 @@ function readBrand(fullNames, brandField, lexicon) {
   return { value: null, sources: [], conflict: null };
 }
 
+/** True when a pattern of one of `groups` matches the WHOLE of `word` (not a prefix of it): "קפוא", "בשקית" - but not
+ * ספרייט (Sprite), which only begins with the spray container's "ספריי". */
+function isAttributeWord(word, groups) {
+  const w = normalizeText(word);
+  return groups.some((g) => g.pos.some((re) => { const m = re.exec(w); return m && m.index === 0 && m[0].length === w.length; }));
+}
+
 // --- extractAttrs ------------------------------------------------------------
+
+/**
+ * 22.11.2026 (receipt audit r4, step tr-cherry-variety-members): a produce product's "brand" that is only a word of its OWN concept
+ * (name or synonyms) is the product word, not a brand - "שרי" on cherry tomatoes (read off the name by the lexicon, so the
+ * variety "תמר" stayed a flavour next to a brand "שרי"), "אדמה" on potatoes, "שמיר" on dill, "שדה" on strawberries ("תות שדה").
+ * Nothing stands behind it: no known manufacturer, no reviewed brand, and the word really sits in one of the product's names.
+ * Produce only (ירקות ופירות): in other shelves a product word can be a real brand name. Never decided per gtin. */
+export function isProductWordBrand(brand, conceptId, fullNames, manufacturer = null) {
+  if (!brand || manufacturer || !conceptId) return false;
+  const c = conceptById(conceptId);
+  if (!c || c.category !== 'ירקות ופירות') return false;
+  const words = new Set([c.name, ...(c.synonyms ?? [])].flatMap((x) => normalizeText(String(x)).split(' ')).filter((w) => w.length >= 2));
+  const bw = normalizeText(brand).split(' ').filter(Boolean);
+  if (!bw.length || !bw.every((w) => words.has(w))) return false;
+  const inNames = new Set((fullNames ?? []).flatMap((n) => normalizeText(String(n)).split(' ')));
+  return bw.every((w) => inNames.has(w));
+}
 
 /**
  * `extractAttrs(names, { brandField, conceptId, substRules }) -> { attrs, conflicts, sources }`
@@ -317,7 +343,7 @@ function readBrand(fullNames, brandField, lexicon) {
  * turns these into review-queue entries. `sources` maps each key attrs carries to the name(s)/field that
  * produced it, for anyone auditing a reading.
  */
-export function extractAttrs(names, { brandField = [], conceptId = null, substRules } = {}) {
+export function extractAttrs(names, { brandField = [], conceptId = null, substRules, manufacturer = null, reviewedBrand = false } = {}) {
   const r = substRules ?? loadSubstituteRules();
   const cfg = attributesConfig();
   const clean = [...new Set((names ?? []).filter((n) => n && n.length > 2))];
@@ -363,6 +389,11 @@ export function extractAttrs(names, { brandField = [], conceptId = null, substRu
   conflicts.push(...codes.conflicts);
 
   const brand = readBrand(fullNames, brandField, lexiconCache);
+  // 22.11.2026 (receipt audit r5, tr-identity-labels): a brand read off the NAME (the lexicon fallback, no brand field said
+  // anything) that is itself a state or container word (קפוא, טרי, בשקית, קופסת) is that attribute, not a brand - "קפוא" on a frozen fillet
+  // whose only brand field was a lot code. Never applied to a brand a chain's field names, nor to form/scent words: ספרייט (Sprite) reads as a spray form, ארומה as a scent, and both are real brands.
+  if (brand.value && brand.sources[0]?.name !== '(brand field, majority)' && isAttributeWord(brand.value, [...scalarKeys.state, ...scalarKeys.container])) { brand.value = null; brand.sources = []; }
+  if (brand.value && !reviewedBrand && isProductWordBrand(brand.value, conceptId, fullNames, manufacturer)) { brand.value = null; brand.sources = []; }
   if (brand.value) { attrs.brand = brand.value; sources.brand = brand.sources; }
   if (brand.conflict) conflicts.push({ key: 'brand', values: brand.conflict });
 

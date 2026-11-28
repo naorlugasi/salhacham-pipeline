@@ -52,6 +52,7 @@ const MAX_SIZE = 20000;
 export function normalizeSize(size) {
   if (!size || typeof size !== 'object') return null;
   let { value, unit, count } = size;
+  const perPack = size.perPack;
   value = Number(value);
   if (unit === 'kg') { unit = 'g'; value *= 1000; }
   else if (unit === 'l') { unit = 'ml'; value *= 1000; }
@@ -62,6 +63,9 @@ export function normalizeSize(size) {
   if (count == null) count = 1;
   if (!(Number.isInteger(count) && count >= 1)) return null;
   if (value * count > MAX_SIZE) return null;
+  // The pack-of-packs shape the build publishes ({ value: 1, unit: 'unit', count: N, perPack: M }, 22.11.2026) survives a
+  // re-import; perPack is kept only where it means something (pieces, a whole number >= 2).
+  if (unit === 'unit' && value === 1 && Number.isInteger(perPack) && perPack >= 2) return { value, unit, count, perPack };
   return { value, unit, count };
 }
 

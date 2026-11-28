@@ -63,9 +63,9 @@ test('near-miss: curly noodles, cellentani, a cheese-pasta meal and curly lettuc
 
 // --- beauty ---------------------------------------------------------------------------------------------------
 
-test('lip-stick: Vaseline for the lips sits with the Vaseline lip stick', () => {
+test('lip-balm: Vaseline for the lips sits with the Vaseline care stick (27.11.2026 r5-tr-nonfood-membership: was lip-stick, both are lip balms)', () => {
   // 305210256712 / 305210437371 had no concept; 7290116532776 "שפתון לחות וזלין" is their mate.
-  for (const name of ['וזלין מיני לשפתיים אורגינל', 'וזלין אוריגינל לשפתיים7ג', 'וזלין מיני לשפתיים ורוד עדין', 'שפתון לחות וזלין אורגינל']) is(name, 'lip-stick');
+  for (const name of ['וזלין מיני לשפתיים אורגינל', 'וזלין אוריגינל לשפתיים7ג', 'וזלין מיני לשפתיים ורוד עדין', 'שפתון לחות וזלין אורגינל']) is(name, 'lip-balm');
 });
 
 test('near-miss: lip oil, lip liner and a body Vaseline are not a lip stick', () => {
@@ -78,10 +78,12 @@ test('frozen-vegetables: fine peas in a 600 g bag and the Teva-Frost line are fr
   // The receipt's "אפונה עדינה 600 ג": Yochananof and Rami Levy publish their own-label frozen bag with no frozen word.
   for (const name of ['אפונה עדינה 600 גרם', 'אפונה עדינה 600ג רמילוי', 'אפונה ירוקה עדינה טבעפרוסט 800 גר', 'טבע פרוסט אפונה וגזר 800 גרם', 'ברוקולי טבעפרוסט 800 גר']) is(name, 'frozen-vegetables');
   is('אפונה עדינה קפואה 600 גרם יכין', 'frozen-vegetables');
+  // 22.11 (r2-tr-concept-membership): a kilo of fine peas is a freezer bag, no tin or dry bag is sold as "עדינה" at that weight
+  is('אפונה עדינה 1 קילו', 'frozen-vegetables');
 });
 
 test('near-miss: a can, a dry bag and a bare "אפונה עדינה" with another weight stay out of the frozen concept', () => {
-  for (const name of ['אפונת גינה 325 גר רמי לוי', 'אפונה 1 ק"ג סוגת', 'אפונה עדינה 1 קילו', 'אפונה עדינה אינדירה', 'אפונה ירוקה שופרסל500גרם']) isNot(name, 'frozen-vegetables');
+  for (const name of ['אפונת גינה 325 גר רמי לוי', 'אפונה 1 ק"ג סוגת', 'אפונה עדינה אינדירה', 'אפונה ירוקה שופרסל500גרם']) isNot(name, 'frozen-vegetables');
   is('אפונה גזר יכין 550 ג', 'peas-canned');
 });
 
@@ -156,8 +158,10 @@ test('conceptForCategory: a processed meat concept survives on a product the lab
 
 test('the brand strip does not turn Remilk into coffee or a Golan pudding into a chocolate bar', () => {
   // Remilk "החלב החדש מושלם לקפה": without the reviewed brand the name is "מושלם לקפה", and "for coffee" is not coffee.
+  // 27.11.2026 (r5-tr-milk-drinks): "החלב החדש" is now the trigger of animal-free-milk, so the strip keeps it (a
+  // candidate that is a concept's own name is never removed) and the product is that milk: null -> 'animal-free-milk'.
   const remilk = 'החלב החדש מושלם לקפה 750 מל';
-  assert.equal(assignConcept(stripManufacturer(remilk, ['לא ידוע', 'החלב החדש'], concepts), concepts), null);
+  assert.equal(assignConcept(stripManufacturer(remilk, ['לא ידוע', 'החלב החדש'], concepts), concepts), 'animal-free-milk');
   for (const name of ['מושלם לקפה 750 מל', 'ציקורי תחליף לקפה 150גר', "חוויג' לקפה"]) isNot(name, 'coffee-roasted-other');
   is('קפה שחור עלית 200 גרם', 'coffee-roasted-other');
   // "מעדן הגולן שוקולד מריר" is chocolate pudding as written; stripped of the brand it was a dark chocolate bar,

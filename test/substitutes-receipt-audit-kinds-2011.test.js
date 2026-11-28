@@ -143,7 +143,9 @@ test('lettuce, cleaning-wipes, scouring-pad, paper-towel, pita, lip-stick, cooki
     ['אנטי קאלק מטליות לחות לניקוי כללי סנו 50 יחידות', null]]);
   kinds('scouring-pad', [['כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה', 'shabbat'], ['כריות קרצוף לשבת קודש 2 יח TNX', 'shabbat'],
     ['כרית קרצוף נירוסטה רמילוי', 'steel-wool'], ['כריות יפניות רמי לוי 4 יח', null]]);
-  kinds('paper-towel', [['מגבות הפלא בגליל כפול, 6 גלילים במארז', 'double-roll'], ['מגבות נייר כפול 6 יח רמילוי', 'double-roll'],
+  // (a double roll left the kinds on 27.11.2026 for the `_more` axis variant.axes.paper-towel.roll - more paper on one
+  // core, another size; test/substitutes-ruling-orders-2711.test.js)
+  kinds('paper-towel', [['מגבות הפלא בגליל כפול, 6 גלילים במארז', null], ['מגבות נייר כפול 6 יח רמילוי', null],
     ['מגבות הפלא בגליל ארוך פי 3, 4 גלילים במארז', 'long-roll'], ["גליל נייר מגבת ג'מבו XL דו שכבתי – חגיגית", 'industrial'], ['מגבות נייר XPO 8 גלילים', null],
     ["מגבות נייר דו שכבתיות טאצ' 6 גלילים", null]]);
   kinds('pita', [['מארז 11 פיתות ביס תימני', 'mini'], ['פיתות מיני עננים עשירייה 50גר יח', 'mini'], ['פיתה ביס כוסמין מלא 10יח', 'mini-spelt'],
@@ -175,9 +177,11 @@ test('bamba and chocolate-bar-white: the kind-words that make another product', 
   assert.deepEqual(variantSignature('חטיף במבה ביסלי מיקס בצל', r, 'bamba'), ['ביסלי']);
   assert.deepEqual(variantSignature('חטיף במבה קלאסית כלפ', r, 'bamba'), []);
   assert.deepEqual(variantSignature('במבה פרו 80 גרם', r, 'bamba'), ['פרו']);
-  // (the global word שוקולד is read on both sides; that is the phase-2 cause, not this one)
-  assert.deepEqual(variantSignature('שוקולד לבן עם פסטוקי', r, 'chocolate-bar-white'), ['פסטוקי', 'שוקולד']);
-  assert.deepEqual(variantSignature('מילקה שוקולד לבן 100 גרם', r, 'chocolate-bar-white'), ['שוקולד']);
+  // (the base is read on both sides - whole, as "שוקולד לבן", since phase 2. The chocolate bars are not in
+  // variant.exempt: without the base the sea-salt, peel and nut bars read as the plain one, and those kinds
+  // are not written yet.)
+  assert.deepEqual(variantSignature('שוקולד לבן עם פסטוקי', r, 'chocolate-bar-white'), ['פסטוקי', 'שוקולד לבנ']);
+  assert.deepEqual(variantSignature('מילקה שוקולד לבן 100 גרם', r, 'chocolate-bar-white'), ['שוקולד לבנ']);
 });
 
 test('unchanged on purpose: the pasta leaves keep one shared kind list, and a pita style is not a kind', () => {
@@ -208,9 +212,11 @@ test('olives: one kind per colour / origin and cut, singular or plural', () => {
   assert.equal(compatible({ product: jar('זיתים ירוקים טבעות A2 בית השיטה 280 גרם', 280), candidate: jar('זיתים ירוקים מנזלינו גדול 340 גר רמי לוי', 340), requireSize: true }).reason, 'variant');
   // singular against plural used to be two different words
   assert.deepEqual(missing(jar('זיתים ירוקים גדולים560ג', 560), jar('זית ירוק ענק', 560)), { ok: true });
-  // kept (a refuted finding): a Syrian olive and the chains' 'סורי/מרוקאי' item are one kind
+  // kept (a refuted finding): a Syrian olive and the chains' 'סורי/מרוקאי' item are one kind - for a cracked Syrian line
+  // since 28.11.2026 (ruling 12 follow-through, `_asKind.unknownCut`) the last resort 'other-kind': it states no cut
   const weighed = (name) => ({ name, conceptId: 'olives', category: 'שימורים', isWeighted: true, size: null });
-  assert.deepEqual(missing(weighed('זית סורי שבור'), weighed('זית סורי/מרוקאי במשק')), { ok: true });
+  assert.deepEqual(missing(weighed('זית סורי'), weighed('זית סורי/מרוקאי במשק')), { ok: true });
+  assert.deepEqual(missing(weighed('זית סורי שבור'), weighed('זית סורי/מרוקאי במשק')), { ok: true, caveats: ['other-kind'], assumed: true, confirmOnly: true });
   assert.equal(missing(weighed('זית מרוקאי'), weighed('זית מבוקע/חרוזית/יוו')).reason, 'variant');
   assert.equal(missing(weighed('זית מרוקאי'), weighed('זית שחור ענק')).reason, 'variant');
 });

@@ -14,13 +14,14 @@ const idsOf = (name) => matchingConcepts(name, concepts).map((c) => c.id);
 
 test('okra now matches the gram-weight forms the shared exclusion used to refuse', () => {
   assert.deepEqual(idsOf('במיה 600 גר'), ['okra']);
-  assert.deepEqual(idsOf('במיה ערוגות 800 גרם'), ['okra']);
+  // 22.11 (r2-tr-concept-membership): "ערוגות 800 גרם" is the frozen Arugot line, not the fresh pod
+  assert.deepEqual(idsOf('במיה ערוגות 800 גרם'), ['frozen-vegetables']);
 });
 
 test('blueberry: capture and near-miss', () => {
   assert.deepEqual(idsOf('אוכמניות כחולות 250 גר'), ['blueberry']);
-  // a lipstick scented "blueberry" is not the fruit
-  assert.deepEqual(idsOf('שפתון ליובש אוכמניות לבלו 48 גרם'), ['lip-stick']);
+  // a lip care stick scented "blueberry" is not the fruit (24.11: 'lip-stick'; 27.11 r5-tr-nonfood-membership: Labello is a lip balm)
+  assert.deepEqual(idsOf('שפתון ליובש אוכמניות לבלו 48 גרם'), ['lip-balm']);
 });
 
 test('herb-basil: capture and near-miss', () => {
@@ -58,7 +59,9 @@ test('broccoli: capture and near-miss', () => {
 });
 
 test('asparagus: capture and near-miss', () => {
-  assert.deepEqual(idsOf('אספרגוס לבן שלם ויליגר 330 גרם'), ['asparagus']);
+  assert.deepEqual(idsOf('אספרגוס ארוז חוות תקוע'), ['asparagus']);
+  // 22.11 (receipt audit round 2): the 330 g jar of whole white asparagus is asparagus-canned, not the fresh bundle
+  assert.deepEqual(idsOf('אספרגוס לבן שלם ויליגר 330 גרם'), ['asparagus-canned']);
   assert.deepEqual(idsOf('שמן ארומטי-אספרגוס'), []);
 });
 

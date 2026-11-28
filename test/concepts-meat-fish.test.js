@@ -437,12 +437,10 @@ test('salmon-portions refuses its near-miss', () => {
   assert.notEqual(assignConcept('פילה סלמון טרי', concepts), 'salmon-portions');
 });
 
-test('salmon-cuts captures a real salmon cuts listing', () => {
-  assert.equal(assignConcept('נתחי פילה סלמון טרי', concepts), 'salmon-cuts');
-});
-
-test('salmon-cuts refuses its near-miss', () => {
-  assert.notEqual(assignConcept('פילה סלמון טרי', concepts), 'salmon-cuts');
+// 20.11 (receipt audit): salmon-cuts was merged into salmon-portions - chains write נתחי and מנות for the same
+// barcode (test/concepts-receipt-audit-salmon-2011.test.js).
+test('salmon-portions captures a real salmon cuts listing', () => {
+  assert.equal(assignConcept('נתחי פילה סלמון טרי', concepts), 'salmon-portions');
 });
 
 test('surimi captures a real surimi listing', () => {

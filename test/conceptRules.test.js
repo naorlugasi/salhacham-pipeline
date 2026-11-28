@@ -219,7 +219,7 @@ test('feta-cheese: refuses a Monge pet-food pâté-and-chunks line (the central 
   // conflicting with them (a silent conflict had been hiding the bug) - the central pet-word guard in
   // type-words.json fixes all of them at once, not just the feta collision.
   assert.notEqual(assignConcept('מונג נתחי בקר 100 גרם', concepts), 'beef-cuts');
-  assert.notEqual(assignConcept('מונג נתחי סלמון 100 גרם', concepts), 'salmon-cuts');
+  assert.notEqual(assignConcept('מונג נתחי סלמון 100 גרם', concepts), 'salmon-portions'); // salmon-cuts until 20.11, merged
 });
 
 test('deli-salad-other: "סלט" refuses an empty disposable serving bowl', () => {

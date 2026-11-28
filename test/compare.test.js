@@ -190,3 +190,49 @@ test('a collection point charges its pickup fee, never a delivery fee of zero (2
   assert.deepEqual([unknown.feeType, unknown.deliveryFee, unknown.deliveryKnown], ['pickup', 0, false], 'no pickup fee published = unknown, not free');
   assert.deepEqual([delivers.feeType, delivers.deliveryFee, delivers.pickupFee], ['delivery', 10, null]);
 });
+
+test('a promotion capped at maxQty is shared by every basket line it prices (receipt audit 27.11.2026, capPools)', () => {
+  // milk 3% and milk 1% at shufersal (6.9 each, no promotions in the seed) put under one capped promotion
+  const items = mapping.catalogs.shufersal.items.filter((i) => ['7290000042220', '7290000103211'].includes(i.gtin));
+  assert.equal(items.length, 2);
+  const saved = items.map((i) => i.promotions);
+  const rule = { type: 'unit', minQty: 1, unitPrice: 4.9, maxQty: 2, promotionId: 'seed-cap-2', description: 'חלב ב-4.90 מוגבל 2 יח\'' };
+  for (const i of items) i.promotions = [rule];
+  try {
+    const cart = { lines: [{ productId: 'milk-3', qty: 2 }, { productId: 'milk-1', qty: 1 }] };
+    const shufersal = compareCart({ cart, chains: seed.chains, mapping }).rows.find((r) => r.chainId === 'shufersal');
+    const [three, one] = shufersal.lines;
+    assert.equal(three.lineTotal, 9.8, 'the earlier line keeps both units inside the cap');
+    assert.equal(one.lineTotal, 6.9, 'the third unit pays the shelf price');
+    assert.equal(one.promo, null);
+    assert.equal(one.promoDetail, null);
+    assert.deepEqual(one.pooled, { promotionId: 'seed-cap-2', with: [three.name] });
+    assert.equal(three.promoDetail.maxQty, 2);
+    assert.equal(shufersal.subtotal, 16.7);
+  } finally {
+    items.forEach((i, n) => { i.promotions = saved[n]; });
+  }
+});
+
+test('a "מגוון" bundle covers the dearest units and leaves the cheapest at shelf price (receipt audit 28.11.2026, findings 256-258)', () => {
+  // milk 3% (6.9) and white cheese (5.7) at shufersal put under one "4 ב-20" promotion, three of each
+  const items = mapping.catalogs.shufersal.items.filter((i) => ['7290000042220', '7290000042510'].includes(i.gtin));
+  assert.equal(items.length, 2);
+  const saved = items.map((i) => i.promotions);
+  const rule = { type: 'multi', minQty: 4, totalPrice: 20, promotionId: 'seed-pool-4', description: '4 ב-20 מגוון' };
+  for (const i of items) i.promotions = [rule];
+  try {
+    const cart = { lines: [{ productId: 'milk-3', qty: 3 }, { productId: 'white-cheese', qty: 3 }] };
+    const shufersal = compareCart({ cart, chains: seed.chains, mapping }).rows.find((r) => r.chainId === 'shufersal');
+    const [milk, cheese] = shufersal.lines;
+    // bundle: 6.9 x3 + 5.7 = 26.4 -> 20, two cheeses left at 5.7: 31.4 (the old order, dearest left out: 33.8)
+    assert.equal(shufersal.subtotal, 31.4);
+    assert.equal(Math.round((milk.lineTotal + cheese.lineTotal) * 100) / 100, 31.4);
+    assert.ok(milk.savings > 0 && cheese.savings > 0, 'shares pro rata to shelf value: no line pays above its shelf price');
+    assert.ok(milk.lineTotal < 20.7 && cheese.lineTotal < 17.1);
+    assert.deepEqual(milk.pooled, { promotionId: 'seed-pool-4', with: [cheese.name] });
+    assert.equal(milk.promoDetail.promotionId, 'seed-pool-4');
+  } finally {
+    items.forEach((i, n) => { i.promotions = saved[n]; });
+  }
+});

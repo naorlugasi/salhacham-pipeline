@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './helpers.js';
 import { parsePromoFile, deriveRule, attachRule, israelDate } from '../src/catalog/promoRules.js';
-import { buildCatalogFromFiles } from '../src/catalog/priceXml.js';
+import { buildCatalogFromFiles, parsePriceFile } from '../src/catalog/priceXml.js';
 import { priceLine } from '../src/pricing/promotions.js';
 
 // Fixtures are real promotions copied from the chains' PromoFull files of 17-18.9.2026 (test/fixtures/promo/).
@@ -236,4 +236,144 @@ test('weighed salami: 0.304 kg costs 15.20 at 50/kg, and under 300 g the shelf p
   assert.equal(line(0.304).total, 15.2, 'the receipt: 0.304 kg, paid 15.20');
   assert.equal(line(0.2).total, 12.2, 'under the promo weight: 0.2 x 61');
   assert.equal(line(1).total, 50);
+});
+
+// ------------------------------------------------------------------ weighed promotions, raw rows
+// test/fixtures/promo/weighed/<chain>.{promo,price}.xml are the chains' own elements, verbatim, from the PromoFull /
+// PriceFull files of 22.9.2026 (inside a <Promotion> only the PromotionItem of the listed barcodes is kept: one Shufersal
+// coupon lists 13,792 items). Each test below is one SHAPE of MinQty / DiscountedPrice / DiscountedPricePerMida on a
+// weighed item, taken through the whole path: parsePromoFile -> buildCatalogFromFiles (attachRule against the shelf
+// price) -> priceLine for a weight under and over the promotion's threshold.
+const RAW_NOW = new Date('2026-09-22T12:00:00+03:00');
+const rawCatalog = (chain) => {
+  const read = (kind) => readFileSync(path.join(ROOT, 'test/fixtures/promo/weighed', `${chain}.${kind}.xml`), 'utf8');
+  const promo = parsePromoFile(read('promo'), { chainId: chain, now: RAW_NOW });
+  const cat = buildCatalogFromFiles({ chainId: chain, price: parsePriceFile(read('price')), promo });
+  const item = (code) => { const it = cat.items.find((i) => i.code === code); assert.ok(it, `${chain} ${code} in the price fixture`); return it; };
+  const rules = (code) => item(code).promotions.map(({ type, minQty, unitPrice, maxQty, club }) => ({ type, minQty, unitPrice, ...(maxQty ? { maxQty } : {}), club }));
+  const line = (code, qty) => { const it = item(code); assert.equal(it.isWeighted, true); return priceLine({ unitPrice: it.price, qty, promotions: it.promotions, isWeighted: true }); };
+  return { promo, item, rules, line };
+};
+const SALAMI = '7290000530024';
+
+test('raw rows, shape "MinQty 0.30 / 15.00 / PerMida 50.000": 300 g for 15 is 50 per kg from 300 g (Shufersal, Carrefour, Yochananof)', () => {
+  const shufersal = rawCatalog('shufersal');
+  assert.equal(shufersal.item(SALAMI).price, 61);
+  // The same barcode sits in three more Shufersal promotions (a 599 NIS basket gift and two voucher coupons, MinQty 0.01,
+  // DiscountedPrice 61.00 = the shelf price): none of them is a price.
+  assert.deepEqual(shufersal.promo.promotions.filter((p) => p.skipped).map((p) => p.skipped).sort(), ['coupon', 'coupon', 'min-purchase']);
+  assert.deepEqual(shufersal.rules(SALAMI), [{ type: 'unit', minQty: 0.3, unitPrice: 50, club: false }]);
+  assert.equal(shufersal.line(SALAMI, 0.304).total, 15.2, '0.304 x 50, not 0.304 x 15 = 4.56');
+  assert.equal(shufersal.line(SALAMI, 0.2).total, 12.2, 'under 300 g: 0.2 x 61');
+
+  const carrefour = rawCatalog('carrefour'); // no weight in the description ("סלמי פיין/ פפרוני/ תה מעושן/ הרמון זוגלו"): the fields carry it
+  assert.equal(carrefour.item(SALAMI).price, 59);
+  assert.deepEqual(carrefour.rules(SALAMI), [{ type: 'unit', minQty: 0.3, unitPrice: 50, club: false }]);
+  assert.equal(carrefour.line(SALAMI, 0.304).total, 15.2);
+  assert.equal(carrefour.line(SALAMI, 0.2).total, 11.8, 'under 300 g: 0.2 x 59');
+
+  // Yochananof is the chain of the audited receipt: 0.304 kg, gross 16.72 (55 per kg), discount 1.52, paid 15.20.
+  const yochananof = rawCatalog('yochananof');
+  assert.equal(yochananof.item('530024').price, 55);
+  assert.deepEqual(yochananof.rules('530024'), [{ type: 'unit', minQty: 0.3, unitPrice: 50, club: false }]);
+  assert.equal(yochananof.line('530024', 0.304).base, 16.72);
+  assert.equal(yochananof.line('530024', 0.304).total, 15.2);
+  assert.equal(yochananof.line('530024', 0.304).savings, 1.52);
+  assert.equal(yochananof.line('530024', 0.2).total, 11);
+});
+
+test('raw rows, shape "MinQty 0.25 / 12 / PerMida 12": Victory repeats the price, the shelf price settles it at 48 per kg from 250 g', () => {
+  const victory = rawCatalog('victory');
+  assert.equal(victory.item(SALAMI).price, 55);
+  assert.deepEqual(victory.promo.promotions.find((p) => p.id === '602715').items[0].rule, { type: 'kgPrice', minQty: 0.25, price: 12, perKg: true });
+  assert.deepEqual(victory.rules(SALAMI), [{ type: 'unit', minQty: 0.25, unitPrice: 48, club: false }]);
+  assert.equal(victory.line(SALAMI, 0.304).total, 14.59, '0.304 x 48, not 0.304 x 12 = 3.65');
+  assert.equal(victory.line(SALAMI, 0.2).total, 11, 'under 250 g: 0.2 x 55');
+});
+
+test('raw rows, shape "MinQty 0.01, PerMida = price": the any-weight marker keeps a per-kg price from any weight', () => {
+  const osherad = rawCatalog('osherad'); // "פילה סלמון קפוא 49.90 מוג 4": 0.01, 49.90, PerMida 49.90 on a 79.90 fillet
+  assert.deepEqual(osherad.rules('7290001354674'), [{ type: 'unit', minQty: 0, unitPrice: 49.9, maxQty: 4, club: false }]);
+  assert.equal(osherad.line('7290001354674', 0.2).total, 9.98);
+  assert.equal(osherad.line('7290001354674', 0.304).total, 15.17);
+  assert.equal(osherad.line('7290001354674', 5).total, 279.5, '4 kg at 49.90, the fifth at 79.90');
+
+  const keshet = rawCatalog('keshet'); // flat layout: MinQty 0.01 on the <Promotion>, a club price
+  assert.equal(keshet.promo.layout, 'flat');
+  assert.deepEqual(keshet.rules('17000'), [{ type: 'unit', minQty: 0, unitPrice: 16.9, club: true }]);
+  assert.equal(keshet.line('17000', 0.304).total, 6.05, 'the club price stays out of the regular total');
+  assert.equal(keshet.line('17000', 0.304).club.total, 5.14);
+});
+
+test('raw rows, Shuk City: the marker priced itself (0.01 / 0.10 / 9.9) and the 0.1 marker beside a true per-kg price', () => {
+  const shukcity = rawCatalog('shukcity');
+  // "כבד עוף קפוא נטו/חתם סופר 9.90": 0.10 is the price of 10 g; 9.90 per kg on an 11.90 item
+  assert.deepEqual(shukcity.rules('7290002610250'), [{ type: 'unit', minQty: 0, unitPrice: 9.9, maxQty: 3, club: false }]);
+  assert.equal(shukcity.line('7290002610250', 0.304).total, 3.01);
+  assert.equal(shukcity.line('7290002610250', 0.2).total, 1.98);
+  // "פילה סלמון קוהו קפוא 59.90": 0.1000 / 59.90 / 59.90 on an 89.90 fillet. 59.90 for 100 g would be 599 per kg.
+  assert.deepEqual(shukcity.rules('7290002603740'), [{ type: 'unit', minQty: 0, unitPrice: 59.9, club: false }]);
+  assert.equal(shukcity.line('7290002603740', 0.304).total, 18.21);
+  assert.equal(shukcity.line('7290002603740', 0.05).total, 3, 'no threshold: 50 g at 59.90 per kg');
+});
+
+test('raw rows, Shuk City "3 ב120" behind the 0.1 marker: 3 kg for 120, the shelf price under 3 kg', () => {
+  const shukcity = rawCatalog('shukcity');
+  // "שניצל עוף טרי 3 ב120": MinQty 0.1000, 120.00, PerMida 120.00 on a 54.90 per kg item. Neither 120 per kg nor
+  // 1,200 per kg is a discount; the text is the only place the 3 kg is written.
+  assert.deepEqual(shukcity.rules('18004'), [{ type: 'unit', minQty: 3, unitPrice: 40, club: false }]);
+  assert.equal(shukcity.line('18004', 3).total, 120);
+  assert.equal(shukcity.line('18004', 0.304).total, 16.69, '0.304 x 54.90');
+  assert.equal(shukcity.line('18004', 2).total, 109.8);
+  // The text is trusted only with the row's own numbers behind it.
+  const base = { rewardType: 3, minQty: 0.1, discountedPrice: 120, discountedPricePerMida: 120, isWeighted: true };
+  assert.deepEqual(deriveRule({ ...base, description: 'שניצל עוף טרי 3 ב120' }), { type: 'unit', minQty: 3, unitPrice: 40, perKg: true });
+  assert.deepEqual(deriveRule({ ...base, description: 'שניצל עוף טרי 3 ב99' }), { type: 'kgPrice', minQty: 0.1, price: 120, perKg: true }, 'the total in the text is not the row\'s price');
+  assert.deepEqual(deriveRule({ ...base, minQty: 5, description: 'שניצל עוף טרי 3 ב120' }), { type: 'kgPrice', minQty: 5, price: 120, perKg: true }, 'MinQty names another weight');
+  assert.deepEqual(deriveRule({ ...base, description: '300ב120 שניצל' }), { type: 'kgPrice', minQty: 0.1, price: 120, perKg: true }, '"300ב" is grams, never 300 kg');
+  // A rounded MinQty is not the text's count (28.11.2026): 1.5 kg with "2 ב50" is not 2 kg for 50; the row's own weight decides.
+  const noPerMida = { rewardType: 3, discountedPrice: 50, isWeighted: true };
+  assert.deepEqual(deriveRule({ ...noPerMida, minQty: 1.5, description: 'שניצל עוף טרי 2 ב50' }), { type: 'kgPrice', minQty: 1.5, price: 50, perKg: true }, 'MinQty 1.5 is not 2');
+  assert.deepEqual(deriveRule({ ...noPerMida, minQty: 2, description: 'שניצל עוף טרי 2 ב50' }), { type: 'unit', minQty: 2, unitPrice: 25, perKg: true }, 'MinQty 2 is the same number of kg');
+  assert.deepEqual(deriveRule({ ...noPerMida, minQty: 0.01, description: 'שניצל עוף טרי 2 ב50' }), { type: 'unit', minQty: 2, unitPrice: 25, perKg: true }, 'the 0.01 marker');
+});
+
+test('raw rows, N kg bundles: PerMida x MinQty agrees (Shufersal 1.5, Yochananof 1.9), or the price is repeated (Victory, Mahsanei HaShuk)', () => {
+  const shufersal = rawCatalog('shufersal'); // "ב2-ב58כרעיים/קוקטייל/ירכיים עוף טרי-ישיר": 1.5 / 43.5 / 29 on a 29.90 item
+  assert.deepEqual(shufersal.rules('7290000937243'), [{ type: 'unit', minQty: 1.5, unitPrice: 29, club: false }]);
+  assert.equal(shufersal.line('7290000937243', 2).total, 58);
+  assert.equal(shufersal.line('7290000937243', 0.304).total, 9.09, 'under the threshold: 0.304 x 29.90');
+
+  const yochananof = rawCatalog('yochananof'); // "שישליק הודו 2קג ב65- רשתי": 1.9 / 61.75 / 32.5 on a 39.90 item
+  assert.deepEqual(yochananof.rules('400433'), [{ type: 'unit', minQty: 2, unitPrice: 32.5, club: false }]);
+  assert.equal(yochananof.line('400433', 2).total, 65);
+  assert.equal(yochananof.line('400433', 0.304).total, 12.13);
+
+  const mck = rawCatalog('mck');
+  // "שילוט להחלטה-119894": 2 / 125 / 125 on a 69.90 item - 125 per kg is no discount, 125 for 2 kg is
+  assert.deepEqual(mck.rules('41124'), [{ type: 'unit', minQty: 2, unitPrice: 62.5, club: false }]);
+  assert.equal(mck.line('41124', 2).total, 125);
+  assert.equal(mck.line('41124', 0.304).total, 21.25);
+  // "*סטייק פרגית קפוא ב49.90ש עד4ק": 1 / 49.9 / 49.9 - a per-kg price from 1 kg, as before the 20.11 change
+  assert.deepEqual(mck.rules('2610243'), [{ type: 'unit', minQty: 1, unitPrice: 49.9, maxQty: 4.4, club: false }]);
+  assert.equal(mck.line('2610243', 1).total, 49.9);
+  assert.equal(mck.line('2610243', 0.304).total, 16.39);
+});
+
+test('raw rows, Victory "2ב50 ... מוגבל מימוש": one redemption of a 2 kg bundle is 2 kg, not 1', () => {
+  const victory = rawCatalog('victory'); // 2 / 50 / 50, RedemptionLimit 1, on a 39.90 per kg fish
+  assert.deepEqual(victory.rules('360201'), [{ type: 'unit', minQty: 2, unitPrice: 25, maxQty: 2, club: false }]);
+  assert.equal(victory.line('360201', 2).total, 50, 'a cap of 1 kg under a 2 kg threshold never applied');
+  assert.equal(victory.line('360201', 3).total, 89.9, 'the third kg at the shelf price');
+  assert.equal(victory.line('360201', 0.304).total, 12.13);
+  // The cap of a weight-total rule is settled before the shelf price is known, per redemption of the stated weight.
+  assert.deepEqual(deriveRule({ description: 'x', minQty: 2, discountedPrice: 50, discountedPricePerMida: 50, isWeighted: true, redemptionLimit: 1 }), { type: 'kgPrice', minQty: 2, price: 50, perKg: true, maxQty: 2 });
+  assert.deepEqual(deriveRule({ description: 'x', minQty: 0.01, discountedPrice: 49.9, discountedPricePerMida: 49.9, isWeighted: true, redemptionLimit: 3 }), { type: 'unit', minQty: 0, unitPrice: 49.9, perKg: true, maxQty: 3 }, 'a per-kg price from any weight: unchanged');
+});
+
+test('raw rows, Tiv Taam packaging credit (0.5 / 19.46 / PerMida 19.462): a per-kg price, 38.92 per kg is no discount', () => {
+  const tivtaam = rawCatalog('tivtaam');
+  assert.deepEqual(tivtaam.rules('7290019600077'), [{ type: 'unit', minQty: 0, unitPrice: 19.46, club: false }]);
+  assert.equal(tivtaam.line('7290019600077', 0.304).total, 5.92);
+  assert.equal(tivtaam.line('7290019600077', 0.2).total, 3.89);
 });

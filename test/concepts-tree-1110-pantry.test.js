@@ -358,9 +358,11 @@ test('zucchini-spread: "מחית" counts as a spread word too, not only "ממר�
   isNot('זרעי קישוא זוקיני', 'zucchini-spread');
 });
 
-test('chickpeas-dry: the Shoresh "חומוס גדול" big-chickpeas line, not the Sabra-style prepared dip', () => {
+test('chickpeas-dry: the "חומוס גדול" big-chickpeas line (Shoresh, and Maya / Selected / Indira in a vacuum bag), not the Sabra-style prepared dip', () => {
   is('חומוס גדול 500 גרם שורש', 'chickpeas-dry');
-  isNot('חומוס גדול 500 גרם', 'chickpeas-dry');
+  // 28.11 (r9 membership): the bare name is the Maya Selected dry bean sold in a vacuum bag (it needs soaking), not a dip
+  is('חומוס גדול 500 גרם', 'chickpeas-dry');
+  isNot('חומוס צבר 500 גרם', 'chickpeas-dry');
 });
 
 test('pasta-other: Barilla shape names (Girandole, Spaghettoni...) are still just pasta, the maker is not the product; Tortiglioni is a tube (3.11)', () => {

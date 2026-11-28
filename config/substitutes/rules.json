@@ -4,7 +4,7 @@
   "_doc": "A MISSING line whose concept has no candidate at the chain may borrow from its concept's family (Naor 12.10: 'כשאין מוצר מאותו עלה ברשת, להציע מהמשפחה עם הסתייגות מאותה משפחה'), always with the caveat other-family and never auto-applied. The families are the concept tree's (config/concepts family / families.json prefixes, src/catalog/concepts.js families(); cartBackend reads them from products' conceptFamily) - this block only takes away. Key = family id, or id@category when one id names families in two departments. { substitutes: false } = the family mixes things a shopper would not swap; { without: [conceptIds] } = those leaves stay out. Measured 12.10 (docs/CONCEPTS.md §4): every family whose products span two departments, plus the 40 largest by eye. Fresh/frozen twins are kept apart by the engine itself (concept ids), not here.",
   "wine": {
    "substitutes": false,
-   "why": "red/white/rose/sparkling - and the still wines are policy none"
+   "why": "red/white/rose/sparkling are not one another; since ruling 7 (22.11.2026) a still wine is offered only a wine of its own concept (confirmOnly)"
   },
   "disposable": {
    "substitutes": false,
@@ -52,7 +52,7 @@
   },
   "salmon": {
    "substitutes": false,
-   "why": "whole fish vs portions vs cuts"
+   "why": "whole fish vs fillet vs portions (23.11: the tree merged salmon-cuts into salmon-portions and salmon-cuts-frozen into salmon-portions-frozen, so cuts and portions are one leaf on each side; fresh and frozen stay two leaves and this family is never a source)"
   },
   "amnon": {
    "substitutes": false,
@@ -512,10 +512,47 @@
   "toilet-cleaner": {
    "substitutes": false,
    "why": "gel/liquid bowl cleaner, rim/cistern block (סבון אסלה, כדוריות) and tablets/powder are three products a shopper never swaps; split into toilet-cleaner (gel/liquid), toilet-cleaner-block, toilet-cleaner-tablet 3.11"
-  }
+  },
+  "sprout@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (alfalfa, mung, sunflower sprouts)"
+  },
+  "pepper@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (mini sweet, red, yellow, green, orange peppers)"
+  },
+  "garlic@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (garlic, fresh garlic, peeled garlic)"
+  },
+  "tomato@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (cherry, plain and Magi tomatoes (receipt audit 964/965/1134/1135: a plain or Magi tomato was offered for cherry tomatoes))"
+  },
+  "zucchini@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (zucchini, dark zucchini)"
+  },
+  "pumpkin@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (pumpkin, Japanese pumpkin)"
+  },
+  "mushroom@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (button, portobello, shiitake, shimeji, enoki, mix, oyster, king oyster)"
+  },
+  "potato@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (white and red potatoes)"
+  },
+  "onion@ירקות ופירות": {
+   "substitutes": false,
+   "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (yellow and red onions)"
+  },
+  "_doc_2211_r10": "Ruling 10 (Naor 22.11.2026, \"כן, כולן\"): a vegetable family or a fat-percent neighbour is not a substitute source across kinds. The nine vegetable families of ירקות ופירות are switched off (above); the fruit families (grapes, pear, melon, apple, plum) are not vegetables and keep their family stand-in. The fat-percent leaves (cottage-3/5/9/12, white-cheese-5/9, bulgarian-cheese-5/16/24, cheese-pirassos-5/9/16, milk-1/3) keep their families, but across them the engine accepts another percent only from the same brand, and only the nearest one (rules.json percent, compatible())."
  },
  "conceptPolicy": {
-  "_doc": "full (default): offered both as 'cheaper' on an available line and for a missing line. missingOnly: the concept is a shelf, not a product (96 cookies from 33 brands) - offered only when the line is missing at the chain. none: never offered (incompatible systems, sizes the name carries, personal/medical).",
+  "_doc": "full (default): offered both as 'cheaper' on an available line and for a missing line. missingOnly: the concept is a shelf, not a product (96 cookies from 33 brands) - offered only when the line is missing at the chain. none: never offered (incompatible systems, sizes the name carries, personal/medical). confirmOnly (below) turns a 'none' concept into 'confirm' in an engine that knows it: 22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules).",
   "cookies": "missingOnly",
   "pasta-other": "missingOnly",
   "pasta-kids-shapes": "missingOnly",
@@ -572,6 +609,7 @@
   "wine-red": "none",
   "wine-white": "none",
   "wine-rose": "none",
+  "wine-sparkling": "none",
   "arak": "none",
   "cider": "none",
   "pet-food-dog": "none",
@@ -580,7 +618,27 @@
   "pacifier": "none",
   "sunscreen": "none",
   "band-aids": "none",
-  "perfume": "none"
+  "perfume": "none",
+  "_none_shades_2611": "26.11.2026 (receipt audit, review of r2-en-pack-pricing-band): colour cosmetics - the shade is the product (hair dye 12/0 against 7-0, lip gloss 22 against 24, foundation 4W3) and names state it as a code no rule reads; the pack-price band was the only thing that refused most of them, and ruling 4 reads the band per unit. Never offered, like perfume. Not lip-stick (it also holds the lip balms, which the audit wants offered: confirmed 299, 309, 567) and not nail-polish (base and top coats) until the tree separates them.",
+  "hair-color": "none",
+  "hair-color-spray": "none",
+  "foundation": "none",
+  "concealer": "none",
+  "lip-stick-liquid": "none",
+  "lip-gloss": "none",
+  "lip-pencil": "none",
+  "eye-shadow": "none",
+  "blush-liquid": "none"
+ },
+ "confirmOnly": {
+  "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules). A stand-in must be the same kind exactly and is always an offer the shopper confirms, never filled in on its own under any apply mode: offered for a line the chain cannot fill (never a cheaper offer), from the concept itself (never its family). Wine: colour is the concept, type and sweetness are variant.groups (cooler / fortified / sparkling / moscato-style dessert / semi-sweet / semi-dry / sweet; a name that states none is a still wine; since the review of 27.11.2026 sweetness is also variant.axes sweetness, so a candidate that states no sweetness is refused for a shopper whose wine states one), grape stays a kind. Capsules: machine system is variant.axes system (both sides must state the same system), decaf a variant.groups kind. Every concept listed here keeps conceptPolicy 'none', so an engine that predates this key offers nothing. Panty liners and sanitary pads joined on 27.11.2026, owner ruling 11 (Naor approved, receipt audit r7-en-ruling11-16-policies): the same policy as wine and capsules - an offer of the exact same kind only (variant.groups panty-liners / sanitary-pads: incontinence, postpartum, night, and since that day the shape - long, thong - with the scent inside it), the pack count is the size class (rulings 2 and 3), never added to the chain total by itself. Tampons are not covered (the ruling names liners and pads). Arak, cider, baby formula and the rest of the 'none' list are not covered. Sparkling wine joined on 28.11.2026 (ruling 7, Naor approved 22.11.2026; receipt audit round 9, step r9-en-ruling-gaps): it is a wine, and it was in neither list, so its stand-ins arrived without confirmOnly and an apply-all took them (ramilevy's 'קאווה צ'ילינג חצי יבש מבעבע' for 'יין לבן חצי יבש מבעבע גוטה דה מרוויה'); its kinds are variant.groups wine-sparkling (gift set, alcohol-free, grape juice, cooler, rosé lambrusco, lambrusco, rosé moscato, moscato, rosé) and its sweetness variant.axes wine-sparkling sweetness. The other concepts of config/concepts/drinks.json were checked that day: vermouth is an aromatised fortified drink filed on the spirits shelf and is not covered (a question for Naor), and arak, cider, whiskey, liqueur, brandy, cognac, gin, rum, vodka, tequila, ouzo, beer, kvass and alcoholic-mixed-drink are not wine; juice-grape (tirosh) is a juice.",
+  "wine-red": true,
+  "wine-white": true,
+  "wine-rose": true,
+  "wine-sparkling": true,
+  "coffee-capsules": true,
+  "panty-liners": true,
+  "sanitary-pads": true
  },
  "form": {
   "_doc": "Physical form of a food. Both names must carry the same set - grated is not sliced, frozen is not fresh. Applied to food categories only (a 'dry hair' shampoo is not dried).",
@@ -590,7 +648,8 @@
    "(?<![א-ת])קפואה",
    "(?<![א-ת])קפואימ",
    "(?<![א-ת])קפואות",
-   "(?<![א-ת])פרוזנ"
+   "(?<![א-ת])פרוזנ",
+   "(?<![א-ת])קפו(?![א-ת])"
   ],
   "fresh": [
    "(?<![א-ת])טרי(?![א-ת])",
@@ -688,10 +747,174 @@
    "(?<![א-ת])אורגנית",
    "(?<![א-ת])אורגניימ",
    "(?<![א-ת])אורגניות"
-  ]
+  ],
+  "_axes": {
+   "_doc": "22.11 (receipt audit). The groups that answer one question. The catalogue's attrs.state / attrs.form (src/catalog/attrs.js reads them from every chain's name of the barcode with these same groups, config/attributes.json reuseForm) are read on their axis by compatible(): a resealable pack of sliced gouda whose own name has no slice word is sliced, and frozen peas whose name omits the word are frozen. A group listed on no axis (roasted, raw, peeled, wafer, organic) is an axis of its own and is read from the names only. Keep the two lists equal to attributes.json state.reuseForm and form.reuseForm.",
+   "state": [
+    "fresh",
+    "frozen",
+    "dried",
+    "canned",
+    "smoked",
+    "cooked"
+   ],
+   "shape": [
+    "sliced",
+    "grated",
+    "block",
+    "ground",
+    "whole",
+    "powder",
+    "concentrate",
+    "puree",
+    "chopped"
+   ]
+  },
+  "_unstated": {
+   "_doc": "department or conceptId -> groups a name there may leave out without saying anything (22.11). For a line the chain cannot fill, a shopper's product whose name states nothing on the axis accepts a candidate that states only such a group ('חלב 3%' against 'חלב טרי 3%', a salmon fillet against 'פילה סלמון שלם', a loaf against 'לחם פרוס'), ranked after every candidate that matches outright. Never the other way round (a candidate that states less than the shopper's name is refused: X105, X177), never for a cheaper offer, never across a family. Every group not listed is one a name always writes: not saying grated, dried, powder or organic means it is not (X60, X355, X376, X606), an unmarked product is never offered a frozen one, and a cheese that does not say sliced is not offered slices. Measured on the 19.11 catalogue before a word was listed: 'canned' in שימורים offered tinned beans for dry beans, 'smoked' in מעדנייה smoked herring for pickled, 'ground' in משקאות Turkish coffee for instant - so those three are listed only for the concepts where the word is the product itself. 'sliced' in מעדנייה offered zigzag 'פרוסות' fries for frozen fries (the department also holds the freezer), so it is listed for the cold-cut concepts only. sausage-tea (27.11.2026): the tea salamis the tree moved out of salami (r5-tr-food-membership) keep salami's smoked/sliced entry - a concept rename is followed here.",
+   "בשר ועוף": [
+    "whole",
+    "fresh"
+   ],
+   "מעדנייה": [
+    "fresh"
+   ],
+   "חלב וביצים": [
+    "fresh"
+   ],
+   "ירקות ופירות": [
+    "fresh"
+   ],
+   "מאפים ולחם": [
+    "sliced"
+   ],
+   "salami": [
+    "smoked",
+    "sliced"
+   ],
+   "pastrami-other": [
+    "sliced"
+   ],
+   "pastrami-turkey": [
+    "sliced"
+   ],
+   "sausage-turkey": [
+    "sliced"
+   ],
+   "sausage-servelat": [
+    "sliced"
+   ],
+   "roast-beef": [
+    "sliced"
+   ],
+   "salmon-smoked": [
+    "sliced"
+   ],
+   "coffee-turkish": [
+    "ground"
+   ],
+   "spice-cumin": [
+    "ground"
+   ],
+   "turmeric": [
+    "ground"
+   ],
+   "sausage-tea": [
+    "smoked",
+    "sliced"
+   ]
+  },
+  "_notAForm": {
+   "_doc": "conceptId -> groups that are no second form inside that concept (22.11). A frozen legume is blanched before freezing: 'שעועית לבנה מבושלת' in the freezer is the frozen white beans, and the name-reading refused it for 'שעועית לבנה קפואה' on form. In the biscuit concepts 'ביסקוויט' is the product's own noun, not the wafer form: half of the petit-beurre packs are named 'ביסקוויט פתי בר' and the other half 'פתי בר', and they refused one another. (The word stays a form everywhere else: a chocolate snack 'ביסקוויט' against the other fillings is ruling X513.)",
+   "frozen-vegetables": [
+    "cooked"
+   ],
+   "biscuit-petit-beurre": [
+    "wafer"
+   ],
+   "biscuit-chocolate-coated": [
+    "wafer"
+   ],
+   "biscuit-caramel": [
+    "wafer"
+   ],
+   "biscuit-plain-tea": [
+    "wafer"
+   ],
+   "biscuit-animal-shaped": [
+    "wafer"
+   ],
+   "biscuit-sandwich-filled": [
+    "wafer"
+   ],
+   "biscuit-stick": [
+    "wafer"
+   ],
+   "biscuit-nutella": [
+    "wafer"
+   ],
+   "biscuit-spread": [
+    "wafer"
+   ],
+   "chocolate-filled-snack": [
+    "wafer"
+   ],
+   "_doc_2211_r5": "22.11.2026, ruling 5 (Naor approved, \"כן, כולן\"): in chocolate-filled-snack 'ביסקוויט' is the filling of a chocolate snack (Click biscuit / Oogi / Kriot / Mix / Cornflakes are fillings of one 65 g bag), a flavour and no form - read as one through variant.concepts. Until 22.11 the word was a form here so that the other Click fillings were never offered (old ruling X513); ruling 5 offers another flavour as a last resort, with the caveat.",
+   "_doc_2311": "23.11 (rules follow-through of the tree round). In the wafer leaves 'וופל' is the product's own noun exactly as 'ביסקוויט' is in the biscuit leaves: 'רבע לשבע טורטית לבנה' and 'רבע לשבע גלילי ופל במילוי קרם בטעם חלבה' are two rolls of one brand and refused one another on form once the tree put them in wafers-rolls; 12 of 180 names in wafers, 14 of 20 in wafers-cone, 3 of 6 in wafers-kitkat omit the word. In wafers-cubes 'קוביות' is the product too (3 of 22 names omit it). In rusks 'קלויה' is the toast itself ('פת קלויה' is a rusk, not a roast level): the three Osem toasts were refused every 'צנימים' pack. Coffee and cornflakes, the same word: every ground, Turkish or bean coffee on the shelf is roasted and 'פתיתי תירס קלויים' is how one chain writes cornflakes - 9 of 12 ground coffees say 'קלוי וטחון' and refused the three that do not.",
+   "wafers": [
+    "wafer"
+   ],
+   "wafers-rolls": [
+    "wafer"
+   ],
+   "wafers-cubes": [
+    "wafer",
+    "chopped"
+   ],
+   "wafers-chocolate-coated": [
+    "wafer"
+   ],
+   "wafers-tortina": [
+    "wafer"
+   ],
+   "wafers-kitkat": [
+    "wafer"
+   ],
+   "wafers-cone": [
+    "wafer"
+   ],
+   "rusks": [
+    "roasted"
+   ],
+   "coffee-ground": [
+    "roasted"
+   ],
+   "coffee-turkish": [
+    "roasted"
+   ],
+   "coffee-beans": [
+    "roasted"
+   ],
+   "cereal-cornflakes": [
+    "roasted"
+   ],
+   "_doc_2711_produce": "27.11.2026 (r4-en-produce-unit-offers, ruling 8 follow-through, Naor approved 22.11.2026 \"כן, כולן\"): a department key is read for every concept of the department. In ירקות ופירות a concept that is not frozen by definition holds fresh products only - the frozen ones are their own twin concepts (frozen-vegetables, herbs-frozen-*) - so 'טרי' on a name there says nothing: 'בצל ירוק בשקית חסלט כפרי טרי' refused every green onion at yochananof on form, its own Hasalat bag ('בצל ירוק חסלט') among them. Only that word goes: a candidate whose name says frozen is still another form, and in a frozen-by-definition concept of the department the word is kept (there it names the fresh twin). Meat, fish, dairy and the deli keep 'fresh' as a form (X105, X177: an unmarked fillet is never offered for a fresh one). Review fix 27.11.2026: a department key drops the word from what the NAMES say only - a catalogue attribute (attrs.state dried / frozen, either side) keeps its conflict, and there a candidate silent on the axis is the department's default (fresh), so a product the catalogue knows is dried or frozen is never offered a silent or an attrs-fresh one (a dried shiitake took a fresh pack).",
+   "ירקות ופירות": [
+    "fresh"
+   ]
+  }
  },
  "diet": {
-  "_doc": "Dietary variants. Both names must carry the same set: lactose-free milk is never replaced by regular milk, nor the other way round. Patterns are written in normalized form (final letters folded: עזימ, צאנ, כבשימ) - read them that way before concluding a word is missing (3.10).",
+  "_doc": "Dietary variants. Both names must carry the same set: lactose-free milk is never replaced by regular milk, nor the other way round. Patterns are written in normalized form (final letters folded: עזימ, צאנ, כבשימ) - read them that way before concluding a word is missing (3.10). The abbreviations are written the same way, without the quote mark: ללג is לל\"ג (gluten-free, 149 names on 19.11), ללתס / ללס are ללת\"ס / לל\"ס (23.11).",
+  "_notADiet": {
+   "_doc": "conceptId -> diet groups that are no variant inside that concept (23.11). לל\"ג on a chocolate bar is a line on the wrapper, not a product of its own: the Elite bars are named with it at one chain and without it at the next ('שוקולד פרה חלב 100 גרם בד\"צ לל\"ג' / 'שוקולד פרה חלב'), and reading it left the cornflakes bar of the same line with no stand-in (audit finding 225). Not chocolate-bar-white: the Carmit star mix sits there and its gluten-free line ('מיקס כוכבים ללא גלוטן', its own barcode) is a product of its own, so the exemption would let the ordinary stars stand in for it and back (review 26.11); the one Elite white bar that prints לל\"ג is refused the unlabelled white bars instead, a refusal and not a wrong offer. Everywhere else (wafers, biscuits, bakery, flour, pasta, oats) a gluten-free product is its own product. Open for Naor: the leaves that are gluten-free by nature and only sometimes say so (coconut water, rice noodles, salt, powdered sugar, popcorn kernels, nachos) are still read.",
+   "chocolate-bar-milk": [
+    "gluten-free"
+   ],
+   "chocolate-bar-dark": [
+    "gluten-free"
+   ]
+  },
   "lactose-free": [
    "ללא לקטוז",
    "נטול לקטוז"
@@ -706,7 +929,10 @@
   ],
   "gluten-free": [
    "ללא גלוטנ",
-   "נטול גלוטנ"
+   "נטול גלוטנ",
+   "(?<![א-ת])לא גלוטנ",
+   "ללא גלו(?![א-ת])",
+   "(?<![א-ת])ללג(?![א-ת])"
   ],
   "sugar-free": [
    "ללא סוכר",
@@ -722,7 +948,9 @@
    "(?<![א-ת])בלי סוכר(?![א-ת])",
    "דל קלוריות",
    "פפסי מקס",
-   "pepsi max"
+   "pepsi max",
+   "(?<![א-ת])לל(ת?ס|ת(?! ?מל))(?![א-ת])",
+   "ללא תוס סוכר"
   ],
   "vegan": [
    "(?<![א-ת])טבעוני",
@@ -754,6 +982,11 @@
   ],
   "low-lactose": [
    "דל לקטוז"
+  ],
+  "low-carb": [
+   "(?<![א-ת])קיטו(?![א-ת])",
+   "דלת? פחמימ",
+   "ללא פחמימ"
   ]
  },
  "required": {
@@ -860,9 +1093,293 @@
    "ג'ינג'ר",
    "זנגביל",
    "קינמונ",
-   "הל"
+   "הל",
+   "שוקולד לבנ",
+   "שוקולד מריר"
   ],
+  "fold": {
+   "_doc": "One flavour written several ways (20.11, receipt audit). Key = the canonical word the signature carries; value = the other spellings, each read like a listed word. Chocolate petit-beurre: one chain writes שוקו, the catalogue שוקולד, a third קקאו - three signatures, and the same biscuit of another brand was refused on variant. Singular and plural of one fruit or nut are one flavour. The two-word chocolates (שוקולד לבן, שוקולד מריר) are flavours of their own and are read whole, before the plain שוקולד. A fold none of whose spellings is in words (תפוא / תפוח אדמה) is not a global flavour: it only brings a concept's own kind-words (variant.concepts) to one spelling.",
+   "ביסקוויט": [
+    "ביסקויט"
+   ],
+   "חמאה": [
+    "חמא"
+   ],
+   "שוקולד": [
+    "שוקו",
+    "קקאו"
+   ],
+   "אגוז": [
+    "אגוזימ",
+    "אגוזי"
+   ],
+   "שקד": [
+    "שקדימ"
+   ],
+   "טיוב": [
+    "טיובימ"
+   ],
+   "מבעבע": [
+    "מבעבעימ",
+    "מבעבעת",
+    "מוגז",
+    "מוגזימ",
+    "מוגזת"
+   ],
+   "בדואי": [
+    "בדואית"
+   ],
+   "קמומיל": [
+    "בבונג"
+   ],
+   "רוייבוס": [
+    "רויבוס"
+   ],
+   "בוטנ": [
+    "בוטנימ"
+   ],
+   "תות": [
+    "תותימ"
+   ],
+   "תפוח": [
+    "תפוחימ"
+   ],
+   "תפוז": [
+    "תפוזימ",
+    "אורנג",
+    "orange"
+   ],
+   "ליימ": [
+    "lime"
+   ],
+   "דובדבנ": [
+    "דובדבנימ"
+   ],
+   "תמר": [
+    "תמרימ"
+   ],
+   "לימונדה": [
+    "לימונייד"
+   ],
+   "חריפ": [
+    "חריפה",
+    "חריפימ",
+    "חריפות"
+   ],
+   "מתוק": [
+    "מתוקה",
+    "מתוקימ",
+    "מתוקות"
+   ],
+   "מלוח": [
+    "מלוחימ",
+    "מלוחות"
+   ],
+   "ממולא": [
+    "ממולאימ",
+    "ממולאת",
+    "ממולאות",
+    "מילוי"
+   ],
+   "מנטה": [
+    "מנט"
+   ],
+   "ג'ינג'ר": [
+    "זנגביל"
+   ],
+   "שוקולד לבנ": [
+    "שוקו לבנ"
+   ],
+   "שוקולד מריר": [
+    "שוקו מריר"
+   ],
+   "תפוח אדמה": [
+    "תפוחי אדמה",
+    "תפוא"
+   ],
+   "גרוס": [
+    "גרוסימ"
+   ],
+   "טחונ": [
+    "טחונימ"
+   ],
+   "דג": [
+    "לדג"
+   ],
+   "מרוסק": [
+    "מרוסקימ"
+   ],
+   "כבוש": [
+    "כבושימ"
+   ],
+   "אצבע": [
+    "אצבעות"
+   ],
+   "מרציפנ": [
+    "מרצפנ"
+   ],
+   "פצפוצי": [
+    "פיצפוצי"
+   ]
+  },
+  "conceptFold": {
+   "_doc": "27.11.2026 (review of r5-en-variant-vocabulary): a fold read inside one concept only - { conceptId: { canonical: [spellings] } }, read like variant.fold but nowhere else. popcorn: \"גבינת צדר\" (Straz, a till cut \"גבינת צ\") and \"גבינה\" (Cartor's) are one cheese taste; as a global fold the construct form would have made every \"בטעם גבינת צ'דר\" plain cheese (a cheddar vegan slice against a mozzarella-style one, measured on the 19.11 snapshot), so it is folded here only. sausage-tea (27.11.2026, r6-en-ruling-followthrough): \"בציפוי פלפל\" is the peppered kind \"מפולפל\" (variant.concepts.sausage-tea), so the two spellings are one kind and never a plain or smoked tea salami.",
+   "popcorn": {
+    "גבינה": [
+     "גבינת"
+    ]
+   },
+   "sausage-tea": {
+    "מפולפל": [
+     "פלפל"
+    ]
+   }
+  },
+  "neutral": [
+   "תפוח אדמה",
+   "תפוחי אדמה",
+   "מוצקי קקאו",
+   "אגוז מוסקט",
+   "לא חריפ",
+   "לא חריפה",
+   "לא חריפימ",
+   "לא חריפות"
+  ],
+  "_neutral": "neutral: phrases that hold a flavour word and are not a flavour (20.11). תפוח אדמה is a potato, not an apple; מוצקי קקאו describes the chocolate itself; אגוז מוסקט is nutmeg, not a nut. Blanked before the global words are read - a concept's own words (variant.concepts) are read first, so the potato filling of a boureka, a kreplach, a gnocchi or a deli salad stays its kind. A taste a name denies is not that taste (20.11 review): \"פלפלים כבושים לא חריפים\" is the not-hot jar - read with the word, it matched the hot ones once the plural became a spelling of חריף.",
+  "exempt": {
+   "_doc": "A concept's own base or default taste is not a flavour inside it (20.11, receipt audit): every silan is date silan, a walnut is a nut, Bamba is peanut, a pretzel is salted, a wafer is filled, a chicken seasoning is for the grill. One chain writes the word and the next omits it, and the same product was refused on variant. Key = concept id; value = words of variant.words / variant.fold that are not read in that concept. An exemption removes a refusal for every pair of the concept, also the accidental ones that were hiding a missing kind-word - so each concept here gets, in variant.concepts, the kind-words its newly compatible pairs showed (read by name, 20.11 review): oil, ground and mixed nuts in walnuts; a sesame spread in silan; a pretzel spread; mustard and fish seasoning; the wafer flavours the vocabulary lacked. Not here until their kinds are written (r1-en-kind-groups): dates (paste and crushed against whole), the chocolate-bar concepts (sea salt, peel, nuts), the other nut concepts (roasted, sugared). corn-canned (r1-en-kind-groups): canned corn kernels are \"תירס מתוק\" whether the name says so or not - the word refused the same sugar-free corn of another maker. Popcorn is here since 27.11.2026 (receipt audit 261-265, 270, 508-510; ruling 5; r5-en-variant-vocabulary): salted is what ready popcorn is, as for pretzels - \"פופקורן מלוח מוכן\" refused every ready bag that does not write the word, and the judges of the restored findings ruled that reading wrong (verify-restored). X139/X140, which held מלוח as a variant word, also rested on the price band, and the band still keeps their two cells (ramilevy 3.20, yochananof 3.90 against 9.90) missing. Its newly compatible pairs that differ in kind stay apart: the tastes are popcorn kind-words in variant.concepts (salted caramel, sweet-salty, caramel, toffee, butter, cheese, chocolate, sweet; offered from the same brand only, kindwordIsFlavour), and a bag of 400 g or more is the bulk kind (variant.sizeKinds: kernels, unnamed microwave multipacks). Nor is mint in dental-picks: ruling X128 keeps the mint floss pick ahead of an unflavoured one.",
+   "walnuts": [
+    "אגוז"
+   ],
+   "silan": [
+    "תמר"
+   ],
+   "bamba": [
+    "בוטנ"
+   ],
+   "pretzels": [
+    "מלוח"
+   ],
+   "popcorn": [
+    "מלוח"
+   ],
+   "seasoning-mix-chicken": [
+    "גריל"
+   ],
+   "wafers": [
+    "ממולא"
+   ],
+   "corn-canned": [
+    "מתוק"
+   ],
+   "whipping-cream": [
+    "מתוק"
+   ],
+   "wafers-rolls": [
+    "ממולא"
+   ],
+   "wafers-cubes": [
+    "ממולא"
+   ],
+   "wafers-chocolate-coated": [
+    "ממולא"
+   ],
+   "chocolate-bar-dark": [
+    "שוקולד"
+   ],
+   "_doc_2711": "27.11.2026 (receipt audit 749-753, r2-en-kind-leftovers). soda-lemon-lime: lemon-lime is the concept itself - every Sprite, 7Up and Schweppes lemon-lime is it, and one chain writes \"לימון- ליים\" or \"LIME\" where the next writes nothing (\"ספרייט זירו 1.5 ליטר\"). Read as a flavour, the same diet 1.5 L of the same maker was \"another flavour\" of the shopper's and lost to a 500 ml 7Up. Only the base words: lemon-mint (נענע) and pink lemonade (לימונדה, its own word) stay flavours of their own, and the diet groups still keep a Zero apart from the sugared soda.",
+   "_doc_2311": "23.11 (rules follow-through of the tree round). whipping-cream: the tree folded cream-sweet into it - every whipping cream is 'שמנת מתוקה' (sweet as against sour cream), one chain writes the word and the next omits it, and the cheaper 32% cream was refused on variant; 32% against 38% stays apart through the percent rule. wafers-rolls / wafers-cubes / wafers-chocolate-coated: the leaves the tree moved wafers products into carry what their parent had - a wafer is filled whether the name says so or not (the hollow roll 'למילוי' is a kind of wafers-rolls and stays apart), and the parent's flavour words are repeated for them in variant.concepts.",
+   "wine-red": [
+    "מתוק"
+   ],
+   "wine-white": [
+    "מתוק"
+   ],
+   "wine-rose": [
+    "מתוק"
+   ],
+   "coffee-capsules": [
+    "קפה",
+    "אספרסו"
+   ],
+   "soda-lemon-lime": [
+    "לימונ",
+    "ליימ",
+    "למונ"
+   ]
+  },
+  "_compounds": "27.11.2026 (receipt audit 325/608, r3-en-kind-taste-brand): a taste two words name together that holds one of them. { all: [words], covers: [words] }: a name stating every word of `all` and one stating `covers` and nothing else of `all` read as the same taste, either way round. Lemon-lime holds lemon: Schweppes lemon soda stands in for a lemon-lime soda with no caveat, in every concept (water-soda, juices, cleaning) - not only inside soda-lemon-lime, where both words are exempt anyway. Lime alone, mint-lime and lemon-mint are not lemon-lime. Read after the fold and the exemptions; never across a kind or an axis.",
+  "_joined": "27.11.2026 (review of r3-en-kind-taste-brand): a word a chain writes run together from two taste words, read as the two words wherever a name states it - 'לימונענע' is lemon and mint, as 'לימון נענע' is. Until it was read, the run-together word stated no taste at all: 'מיץ לימונענע 400 מ\\\"ל פרימור' read only the 'לימון' of another chain's name, and variant.compounds took a lemon-mint drink for lemon-lime with no caveat. { word: [parts] }; a word joins the list from the catalogue (every taste word of the vocabulary that a name writes glued to another), never from one receipt. Read before the kind, the axes and the flavours; whole word only, behind an attached prefix letter.",
+  "joined": {
+   "לימונענע": [
+    "לימון",
+    "נענע"
+   ]
+  },
+  "compounds": [
+   {
+    "all": [
+     "לימונ",
+     "ליימ"
+    ],
+    "covers": [
+     "לימונ"
+    ]
+   }
+  ],
+  "stated": [
+   "חריפ",
+   "מתוק",
+   "חמוצ",
+   "מלוח",
+   "פיקנטי",
+   "ממולא",
+   "צילי",
+   "סחוג"
+  ],
+  "_stated": "stated: tastes a name always states when they are true (20.11). A product whose names carry no flavour word accepts a candidate's scent on a missing line in the departments of unstated (unknown passes on the shopper's side: a soap that names no scent against a lavender one) - but never one of these: a name that does not say hot is not hot (ruling 2.10), not sweetened, not stuffed.",
+  "unstated": [
+   "ניקיון וטואלטיקה",
+   "טיפוח ויופי",
+   "בית וכלים"
+  ],
+  "_unstated": "unstated: the departments where a name that states no scent says nothing about it (20.11): a hand soap, a shampoo, a softener or a candle whose names carry no scent word accepts a scented candidate on a missing line. Food is not here on purpose: a food name with no flavour word is the plain product (plain basmati is not strawberry basmati, 14.10), and another flavour is offered only as the same-brand other-flavour pick.",
+  "unstatedExcept": [
+   "hair-color*",
+   "lip-stick*",
+   "lip-balm",
+   "lip-gloss",
+   "lip-pencil",
+   "nail-polish",
+   "nail-polish-gel",
+   "makeup*",
+   "foundation",
+   "concealer",
+   "mascara",
+   "eye-pencil",
+   "eye-shadow",
+   "eye-liner",
+   "brow-pencil",
+   "face-powder",
+   "bronzer",
+   "blush*",
+   "highlighter",
+   "skin-tint",
+   "perfume",
+   "body-mist*"
+  ],
+  "_unstatedExcept": "unstatedExcept: concepts of the unstated departments where the vocabulary's words are not a scent the name may have left out but the product itself (20.11 review): the shade of a hair dye, a lipstick, a nail polish or any make-up (חום שוקולד, דבש, קרמל, חמוציות), the scent of a perfume. A black dye whose name carries no such word is not 'any shade', and it accepted chocolate brown. Concept ids; one ending in * covers every concept that starts with it.",
   "concepts": {
+   "chocolate-filled-snack": [
+    "ביסקוויט",
+    "ביסקויט",
+    "עוגי",
+    "עוגיות",
+    "כריות",
+    "מיקס",
+    "קורנפלקס",
+    "קוקומנ"
+   ],
    "bourekas-frozen": [
     "גבינה",
     "גבינת",
@@ -933,7 +1450,9 @@
     "אבוקדו",
     "מטבוחה",
     "טחינה",
-    "חומוס"
+    "חומוס",
+    "תפוח אדמה",
+    "תפוחי אדמה"
    ],
    "hummus-prepared": [
     "פטריות",
@@ -983,16 +1502,6 @@
     "אדומה",
     "שחורה"
    ],
-   "wine-red": [
-    "יבש",
-    "חצי יבש",
-    "מתוק"
-   ],
-   "wine-white": [
-    "יבש",
-    "חצי יבש",
-    "מתוק"
-   ],
    "bissli": [
     "גריל",
     "בצל",
@@ -1013,7 +1522,8 @@
     "בסלי",
     "מאנצ",
     "פרו",
-    "אוורירית"
+    "אוורירית",
+    "בומבה"
    ],
    "potato-chips": [
     "מלח",
@@ -1029,7 +1539,12 @@
     "פיצה",
     "קטשופ",
     "ברביקיו",
-    "מלח"
+    "מלח",
+    "בצל",
+    "שמנת",
+    "שווארמה",
+    "החמוצימ",
+    "פלאפל"
    ],
    "labaneh": [
     "סחוג",
@@ -1040,9 +1555,29 @@
     "לימונ",
     "טבעוני"
    ],
+   "tea-herbal": [
+    "שומר",
+    "בדואי",
+    "בדואית",
+    "מרווה",
+    "טיליה",
+    "היביסקוס",
+    "רוייבוס",
+    "רויבוס"
+   ],
+   "water-still": [
+    "מבעבע",
+    "מבעבעימ",
+    "מבעבעת",
+    "מוגז",
+    "מוגזימ",
+    "מוגזת"
+   ],
    "yogurt-fruit": [
     "סקוויז",
-    "פאוצ"
+    "פאוצ",
+    "טיוב",
+    "טיובימ"
    ],
    "cat-food-wet": [
     "עופות",
@@ -1131,18 +1666,194 @@
     "בצל"
    ],
    "pretzels": [
-    "שומשומ"
+    "שומשומ",
+    "ממרח"
+   ],
+   "popcorn": [
+    "קרמל מלוח",
+    "מתוק מלוח",
+    "קרמל",
+    "מקורמל",
+    "טופי",
+    "חמאה",
+    "חמא",
+    "גבינה",
+    "גבינת",
+    "שוקולד",
+    "מתוק"
    ],
    "chocolate-bar-white": [
     "פסטוקי",
     "פסטוק",
     "עוגיות",
     "סוכריות",
-    "פרעצל"
+    "פרעצל",
+    "מלח",
+    "קליפות",
+    "נאט",
+    "פקאנ",
+    "בראוניס",
+    "מקורמלימ",
+    "פרלינ",
+    "מרציפנ",
+    "מרצפנ",
+    "אוראו",
+    "עדשימ",
+    "קורנפלקס",
+    "לוטוס",
+    "סמארטיס",
+    "פצפוצי",
+    "פיצפוצי",
+    "מטבעות",
+    "טראפלס",
+    "קרקר"
+   ],
+   "gnocchi": [
+    "תפוח אדמה",
+    "תפוחי אדמה",
+    "תפוא"
+   ],
+   "kreplach": [
+    "תפוח אדמה",
+    "תפוחי אדמה",
+    "תפוא"
+   ],
+   "walnuts": [
+    "שמנ",
+    "גרוס",
+    "גרוסימ",
+    "טחונ",
+    "טחונימ",
+    "מיקס",
+    "נמר",
+    "ממרח",
+    "רוטב",
+    "ממתק",
+    "פאי",
+    "אקלר",
+    "גלילית",
+    "גליליות",
+    "קראנצ",
+    "ברנדי",
+    "דגנימ",
+    "צבע",
+    "שוק",
+    "ברי"
+   ],
+   "silan": [
+    "ממרח",
+    "שומשומ"
+   ],
+   "seasoning-mix-chicken": [
+    "חרדל",
+    "דג",
+    "לדג"
+   ],
+   "wafers": [
+    "טראפלס",
+    "בראוניז",
+    "טירמיסו",
+    "קפוצינו",
+    "חלבה",
+    "ריבת חלב"
+   ],
+   "wafers-rolls": [
+    "טראפלס",
+    "בראוניז",
+    "טירמיסו",
+    "קפוצינו",
+    "חלבה",
+    "ריבת חלב"
+   ],
+   "wafers-cubes": [
+    "טראפלס",
+    "בראוניז",
+    "טירמיסו",
+    "קפוצינו",
+    "חלבה",
+    "ריבת חלב"
+   ],
+   "wafers-chocolate-coated": [
+    "טראפלס",
+    "בראוניז",
+    "טירמיסו",
+    "קפוצינו",
+    "חלבה",
+    "ריבת חלב"
+   ],
+   "chocolate-bar-dark": [
+    "מלח",
+    "קליפות",
+    "נאט",
+    "פקאנ",
+    "בראוניס",
+    "מקורמלימ",
+    "פרלינ",
+    "מרציפנ",
+    "מרצפנ",
+    "אוראו",
+    "עדשימ",
+    "קורנפלקס",
+    "לוטוס",
+    "סמארטיס",
+    "סוכריות",
+    "פצפוצי",
+    "פיצפוצי",
+    "מטבעות",
+    "טראפלס",
+    "קרקר",
+    "אורנגי",
+    "גינ",
+    "מוס",
+    "נוגט",
+    "דפדפי"
+   ],
+   "chocolate-bar-milk": [
+    "מלח",
+    "קליפות",
+    "נאט",
+    "פקאנ",
+    "בראוניס",
+    "מקורמלימ",
+    "פרלינ",
+    "מרציפנ",
+    "מרצפנ",
+    "אוראו",
+    "עדשימ",
+    "קורנפלקס",
+    "לוטוס",
+    "סמארטיס",
+    "סוכריות",
+    "פצפוצי",
+    "פיצפוצי",
+    "מטבעות",
+    "טראפלס",
+    "קרקר"
+   ],
+   "dates": [
+    "מחית",
+    "מרוסק",
+    "מרוסקימ",
+    "כבוש",
+    "כבושימ",
+    "ממרח",
+    "מסוכרימ",
+    "קפוא",
+    "עמבה",
+    "רוטב",
+    "הינדי",
+    "אצבע",
+    "אצבעות"
+   ],
+   "sausage-tea": [
+    "מפולפל",
+    "פלפל"
    ]
   },
   "groups": {
    "baby-wipes": {
+    "_doc": "28.11.2026 (receipt audit 422, step r9-en-stated-unknown; the asymmetric rule of 20.11): `_attr` names the catalogue attribute (src/catalog/attrs.js, read from every chain name of the barcode, explicit scent words only) that states the same kinds as these groups. For a shopper whose product states a kind, a candidate is read from its two names AND from that attribute, as one set: a candidate any of whose readings states another kind is refused (one chain calls a Huggies pack 'ללא בישום' while the names the engine sees name only its aloe). A candidate whose names and attribute state nothing is judged as before, and the shopper's own side is not read from the attribute.",
+    "_attr": "scent",
     "unscented": [
      "ללא (בישומ|ריח|ניחוח)",
      "לא מבושמ",
@@ -1163,6 +1874,13 @@
     ]
    },
    "oil-olive": {
+    "lighting": [
+     "חנוכה",
+     "חנוכיה",
+     "כוסיות",
+     "להדלקה",
+     "פתיל"
+    ],
     "spray": [
      "תרסיס",
      "ספריי"
@@ -1758,6 +2476,21 @@
      "ביצימ"
     ]
    },
+   "beans-white": {
+    "_doc": "26.11.2026 (review of r2-en-pack-pricing-band): one concept holds dry beans, canned ones and beans in tomato sauce - three purchases. A name that states neither is the dry bag. Before ruling 4 the pack-price band kept a 6.9 can from a 14.7 kilo of dry beans; per gram they are in band.",
+    "in-sauce": [
+     "רוטב",
+     "אפויה"
+    ],
+    "canned": [
+     "שימורי",
+     "מי מלח",
+     "(?<![א-ת])במימ(?![א-ת])",
+     "מבושל",
+     "קופסה",
+     "טטרה"
+    ]
+   },
    "noodles": {
     "konjac": [
      "קונג?אק",
@@ -1859,10 +2592,12 @@
    },
    "lentils": {
     "red": [
-     "אדומימ"
+     "אדומימ",
+     "אדומות"
     ],
     "green": [
-     "ירוקימ"
+     "ירוקימ",
+     "ירוקות"
     ],
     "black": [
      "שחורות"
@@ -1926,6 +2661,10 @@
    "fries-frozen": {
     "sweet-potato": [
      "בטטה"
+    ],
+    "mash-shapes": [
+     "סמיילי",
+     "(?<![א-ת])פירה"
     ]
    },
    "kreplach": {
@@ -1969,7 +2708,8 @@
      "color protect"
     ],
     "straightened": [
-     "החלקה"
+     "החלקה",
+     "מוחלק"
     ],
     "curly": [
      "תלתל",
@@ -1984,7 +2724,9 @@
     "oily": [
      "שיער שמנ(?!י)(?! ?(קוקו|ארג|זית|אבוקד|שקד|מקדמ|ג.?וג.?וב|חוחוב))",
      "שומני",
-     "שמנונית"
+     "שמנונית",
+     "קרקפת שמנ",
+     "רגיל.?שמנ(?![א-ת])"
     ],
     "dry-hair": [
      "שיער יבש",
@@ -2034,7 +2776,12 @@
     "kids": [
      "לילד",
      "ילד",
-     "לגילאי"
+     "לגילאי",
+     "קידס",
+     "גוניור",
+     "(?<![a-z])kids",
+     "junior",
+     "(?<![א-ת])גיל ?[0-9]"
     ],
     "sensitive": [
      "רגישות",
@@ -2045,14 +2792,41 @@
      "מלבינה",
      "להלבנה",
      "ווייט",
-     "אופטיק"
+     "אופטיק",
+     "ווי?יט(?![א-ת])",
+     "(?<![a-z])white"
     ]
    },
    "toothbrush": {
     "kids": [
      "לילד",
      "ילד",
-     "לגילאי"
+     "לגילאי",
+     "קידס",
+     "גוניור",
+     "(?<![a-z])kids",
+     "junior",
+     "(?<![א-ת])גיל ?[0-9]"
+    ]
+   },
+   "food-storage-bags": {
+    "roasting": [
+     "צליי?ה",
+     "לתנור"
+    ],
+    "zipper": [
+     "זיפר",
+     "סליידר",
+     "פסגור"
+    ],
+    "paper": [
+     "מנייר"
+    ],
+    "vacuum": [
+     "ואקומ"
+    ],
+    "breast-milk": [
+     "חלב אמ"
     ]
    },
    "disposable-cups": {
@@ -2111,6 +2885,15 @@
      "(?<![א-ת])קש(?![א-ת])"
     ]
    },
+   "tablecloth-disposable": {
+    "non-woven": [
+     "(?<![א-ת])אל ?בד(?![א-ת])"
+    ],
+    "pvc": [
+     "(?<![a-z])pvc(?![a-z])",
+     "(?<![א-ת])פי ?וי ?סי(?![א-ת])"
+    ]
+   },
    "liquid-hand-soap-general": {
     "baby": [
      "לתינוק",
@@ -2130,14 +2913,6 @@
      "(?<![א-ת])נשימ",
      "לאישה",
      "(?<![א-ת])אישה"
-    ]
-   },
-   "wet-wipes-surface": {
-    "floor": [
-     "לרצפה",
-     "לריצפה",
-     "(?<![א-ת])הרצפה",
-     "(?<![א-ת])רצפה"
     ]
    },
    "tampons": {
@@ -2170,8 +2945,7 @@
    },
    "popcorn": {
     "to-prepare": [
-     "למיקרוגל",
-     "במיקרוגל",
+     "(?<![א-ת])[לב]?מיקרו(גל)?(?![א-ת])",
      "להכנה",
      "גרעינ.{0,15}(תירס|פופקורנ)",
      "(תירס|פופקורנ).{0,15}גרעינ"
@@ -2218,6 +2992,55 @@
     ]
    },
    "wine-red": {
+    "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules): type and sweetness are kinds, read before the grape - the first group a name matches is its kind, a name that matches none is a still dry wine of no stated grape. Dry (\"יבש\", \"ברוט\") is that plain wine, not a kind of its own; since the review of 27.11.2026 the sweetness is also an axis (variant.axes), so a dry shopper is offered only a candidate that states dry.",
+    "cooler": [
+     "באזז",
+     "buzz",
+     "מבוסס יינ",
+     "על בסיס יינ",
+     "סנגריה",
+     "קוקטייל",
+     "(?<![א-ת])גינ(?![א-ת])"
+    ],
+    "fortified": [
+     "(?<![א-ת])פורט(?![א-ת])",
+     "(?<![א-ת])פורטו(?![א-ת])",
+     "מרסלה",
+     "יינ מחוזק"
+    ],
+    "sparkling": [
+     "מבעבע",
+     "מוגז",
+     "למברוסקו",
+     "ספומנטה",
+     "פריזנטה",
+     "פרוסקו",
+     "קאווה",
+     "שמפניה"
+    ],
+    "dessert": [
+     "מוסקט",
+     "מוסקאט",
+     "בציר מאוחר",
+     "יינ קינוח"
+    ],
+    "semi-sweet": [
+     "חצי מתו",
+     "(?<![א-ת])חצי מ(?![א-ת])",
+     "סמי סוויט"
+    ],
+    "semi-dry": [
+     "חצי יב",
+     "(?<![א-ת])חצי י(?![א-ת])",
+     "סמי דריי"
+    ],
+    "sweet": [
+     "(?<![א-ת])מתוק",
+     "סוויט",
+     "ממותק",
+     "(?<![א-ת])קידוש",
+     "קונקורד"
+    ],
     "cabernet": [
      "קברנה"
     ],
@@ -2226,18 +3049,67 @@
     ],
     "shiraz": [
      "שיראז",
-     "סירה"
+     "סירה",
+     "שירז"
     ],
     "malbec": [
      "מלבק"
     ]
    },
    "wine-white": {
+    "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules): type and sweetness are kinds, read before the grape - the first group a name matches is its kind, a name that matches none is a still dry wine of no stated grape. Dry (\"יבש\", \"ברוט\") is that plain wine, not a kind of its own; since the review of 27.11.2026 the sweetness is also an axis (variant.axes), so a dry shopper is offered only a candidate that states dry.",
+    "cooler": [
+     "באזז",
+     "buzz",
+     "מבוסס יינ",
+     "על בסיס יינ",
+     "סנגריה",
+     "קוקטייל",
+     "(?<![א-ת])גינ(?![א-ת])"
+    ],
+    "fortified": [
+     "(?<![א-ת])פורט(?![א-ת])",
+     "(?<![א-ת])פורטו(?![א-ת])",
+     "מרסלה",
+     "יינ מחוזק"
+    ],
+    "sparkling": [
+     "מבעבע",
+     "מוגז",
+     "למברוסקו",
+     "ספומנטה",
+     "פריזנטה",
+     "פרוסקו",
+     "קאווה",
+     "שמפניה"
+    ],
+    "dessert": [
+     "מוסקט",
+     "מוסקאט",
+     "בציר מאוחר",
+     "יינ קינוח"
+    ],
+    "semi-sweet": [
+     "חצי מתו",
+     "(?<![א-ת])חצי מ(?![א-ת])",
+     "סמי סוויט"
+    ],
+    "semi-dry": [
+     "חצי יב",
+     "(?<![א-ת])חצי י(?![א-ת])",
+     "סמי דריי"
+    ],
+    "sweet": [
+     "(?<![א-ת])מתוק",
+     "סוויט",
+     "ממותק",
+     "(?<![א-ת])קידוש"
+    ],
     "chardonnay": [
      "שרדונה"
     ],
     "sauvignon-blanc": [
-     "סו?ביניונ בלאנ"
+     "סו?בי?ניונ בלאנ"
     ],
     "gewurztraminer": [
      "גוורצטרמינר",
@@ -2862,6 +3734,18 @@
     ],
     "mankai": [
      "מנקאי"
+    ],
+    "artichoke": [
+     "ארטישוק"
+    ],
+    "corn": [
+     "תירס"
+    ],
+    "leek": [
+     "כרישה"
+    ],
+    "lentil": [
+     "(?<![א-ת])עדש"
     ]
    },
    "tofu-smoked": {
@@ -2882,7 +3766,8 @@
    },
    "gyoza-dimsum": {
     "soup-dumpling": [
-     "(?<![א-ת])מרק"
+     "(?<![א-ת])מרק",
+     "(?<![א-ת])סופ(?![א-ת])"
     ],
     "egg-roll": [
      "אגרול"
@@ -3090,7 +3975,7 @@
      "(?<![א-ת])גבר",
      "גברי",
      "(?<![a-z])men(?![a-z])",
-     "(?<![א-ת])מנ(?![א-ת])"
+     "(?:^|[^א-ת])מנ(?![א-ת])"
     ],
     "intimate": [
      "אינטימי",
@@ -3160,6 +4045,7 @@
     ]
    },
    "sanitary-pads": {
+    "_doc": "27.11.2026, owner ruling 11: a long pad (לונג / ארוך) is its own kind, after night (a long night pad is a night pad). 28.11.2026 (review of step r7-en-ruling11-16-policies, exact same kind): a teen pad (יאנג / לנערות / teen) is its own kind, after postpartum; מקסי left the long kind - on a pad Maxi is the thickness, read on variant.axes.sanitary-pads.thickness. Measured on the 19.11 snapshot over every ordered pair: only refusals were added.",
     "incontinence": [
      "בריחת שתנ",
      "(?<![א-ת])שתנ",
@@ -3170,10 +4056,20 @@
     "postpartum": [
      "לאחר לידה"
     ],
+    "teen": [
+     "יאנג",
+     "לנערות",
+     "(?<![a-z])teen"
+    ],
     "night": [
      "(?<![א-ת])לילה",
      "(?<![א-ת])נייט",
      "night"
+    ],
+    "long": [
+     "ארוכ",
+     "(?<![א-ת])לונג",
+     "(?<![a-z])long"
     ]
    },
    "sunscreen": {
@@ -3225,21 +4121,152 @@
      "פלדה",
      "ברזל",
      "מתכת"
+    ],
+    "cut": [
+     "חתוכ",
+     "סרטי קרצופ"
     ]
    },
    "panty-liners": {
+    "_doc": "27.11.2026, owner ruling 11 (liners are confirmOnly: an offer of the exact same kind only). The shape is a kind: a thong (טנגה / חוטיני) or a long (ארוך / לונג / מקסי) liner is not the regular one. Groups are exclusive and the first match wins, so the scent is read inside the shape (tanga-scented, long-unscented ...) and a scented long liner is never a stand-in for an unscented long one. '0% בישום' and 'fragrance free' are unscented, 'fragrance' alone is scented. 28.11.2026 (review of step r7-en-ruling11-16-policies, exact same kind): a large liner (לארג / L / large) is its own kind, read with the scent like the shape and after it; a teen liner (יאנג / לנערות / teen) is its own kind, right after incontinence. Measured on the 19.11 snapshot over every ordered pair of the concept: only refusals were added.",
     "incontinence": [
      "בריחת שתנ"
     ],
+    "teen": [
+     "יאנג",
+     "לנערות",
+     "(?<![a-z])teen"
+    ],
+    "tanga-unscented": [
+     "^(?=.*(?:טנגה))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:טנגה))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:טנגה))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:טנגה))(?=.*(?:fragrance free))",
+     "^(?=.*(?:חוטיני))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:חוטיני))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:חוטיני))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:חוטיני))(?=.*(?:fragrance free))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:fragrance free))"
+    ],
+    "tanga-scented": [
+     "^(?=.*(?:טנגה))(?=.*(?:מבושמ))",
+     "^(?=.*(?:טנגה))(?=.*(?:בניחוח))",
+     "^(?=.*(?:טנגה))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:טנגה))(?=.*(?:ריחני))",
+     "^(?=.*(?:טנגה))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:חוטיני))(?=.*(?:מבושמ))",
+     "^(?=.*(?:חוטיני))(?=.*(?:בניחוח))",
+     "^(?=.*(?:חוטיני))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:חוטיני))(?=.*(?:ריחני))",
+     "^(?=.*(?:חוטיני))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:מבושמ))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:בניחוח))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:ריחני))",
+     "^(?=.*(?:(?<![a-z])(?:tanga|thong)))(?=.*(?:(?<![a-z])fragrance))"
+    ],
+    "tanga": [
+     "טנגה",
+     "חוטיני",
+     "(?<![a-z])(?:tanga|thong)"
+    ],
+    "long-unscented": [
+     "^(?=.*(?:ארוכ))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:ארוכ))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:ארוכ))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:ארוכ))(?=.*(?:fragrance free))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:fragrance free))",
+     "^(?=.*(?:מקסי))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:מקסי))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:מקסי))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:מקסי))(?=.*(?:fragrance free))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:fragrance free))"
+    ],
+    "long-scented": [
+     "^(?=.*(?:ארוכ))(?=.*(?:מבושמ))",
+     "^(?=.*(?:ארוכ))(?=.*(?:בניחוח))",
+     "^(?=.*(?:ארוכ))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:ארוכ))(?=.*(?:ריחני))",
+     "^(?=.*(?:ארוכ))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:מבושמ))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:בניחוח))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:ריחני))",
+     "^(?=.*(?:(?<![א-ת])לונג))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:מקסי))(?=.*(?:מבושמ))",
+     "^(?=.*(?:מקסי))(?=.*(?:בניחוח))",
+     "^(?=.*(?:מקסי))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:מקסי))(?=.*(?:ריחני))",
+     "^(?=.*(?:מקסי))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:מבושמ))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:בניחוח))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:ריחני))",
+     "^(?=.*(?:(?<![a-z])long))(?=.*(?:(?<![a-z])fragrance))"
+    ],
+    "long": [
+     "ארוכ",
+     "(?<![א-ת])לונג",
+     "מקסי",
+     "(?<![a-z])long"
+    ],
+    "large-unscented": [
+     "^(?=.*(?:לארג))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:לארג))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:לארג))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:לארג))(?=.*(?:fragrance free))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:fragrance free))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:ללא (בישומ|ריח|ניחוח)))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:לא מבושמ))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:(?<![0-9])0% בישומ))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:fragrance free))"
+    ],
+    "large-scented": [
+     "^(?=.*(?:לארג))(?=.*(?:מבושמ))",
+     "^(?=.*(?:לארג))(?=.*(?:בניחוח))",
+     "^(?=.*(?:לארג))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:לארג))(?=.*(?:ריחני))",
+     "^(?=.*(?:לארג))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:מבושמ))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:בניחוח))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:ריחני))",
+     "^(?=.*(?:(?<![a-z])l(?![a-z])))(?=.*(?:(?<![a-z])fragrance))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:מבושמ))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:בניחוח))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:(?<![א-ת])ניחוח))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:ריחני))",
+     "^(?=.*(?:(?<![a-z])large))(?=.*(?:(?<![a-z])fragrance))"
+    ],
+    "large": [
+     "לארג",
+     "(?<![a-z])l(?![a-z])",
+     "(?<![a-z])large"
+    ],
     "unscented": [
      "ללא (בישומ|ריח|ניחוח)",
-     "לא מבושמ"
+     "לא מבושמ",
+     "(?<![0-9])0% בישומ",
+     "fragrance free"
     ],
     "scented": [
      "מבושמ",
      "בניחוח",
      "(?<![א-ת])ניחוח",
-     "ריחני"
+     "ריחני",
+     "(?<![a-z])fragrance"
     ]
    },
    "mouthwash": {
@@ -3267,17 +4294,38 @@
     ]
    },
    "cleaning-wipes": {
+    "_doc": "23.11: the tree merged wet-wipes-surface (59 products) and six cloth-* wipes into this concept, so the surface a name states is the kind. First match wins: the surface comes before 'disinfect' (a disinfecting bath or toilet-seat wipe is bought for that surface). A parquet wipe is its own kind (oil-based, not the general floor wipe). 'רצפות' / 'הריצפה' were not read by the floor patterns: seven floor wipes read as general ones. 'לשיש' only with the ל: 'בעיצוב שיש לבן' is the print on a general pack.",
+    "parquet": [
+     "פרקט"
+    ],
     "floor": [
      "לרצפה",
      "לריצפה",
      "(?<![א-ת])הרצפה",
-     "(?<![א-ת])רצפה"
+     "(?<![א-ת])רצפה",
+     "(?<![א-ת])ה?רי?צפ(?:ה|ות)(?![א-ת])"
     ],
     "eyelid": [
      "עפעפ"
     ],
     "dust": [
      "(?<![א-ת])אבק"
+    ],
+    "leather": [
+     "מוצרי עור",
+     "(?<![א-ת])לעור(?![א-ת])"
+    ],
+    "furniture": [
+     "רהיט"
+    ],
+    "marble": [
+     "(?<![א-ת])לשיש(?![א-ת])"
+    ],
+    "bath": [
+     "אמבטי"
+    ],
+    "toilet": [
+     "אסלה"
     ],
     "disinfect": [
      "חיטוי",
@@ -3396,14 +4444,41 @@
      "^(?!.*(בטעמ|במילוי|בסגנונ|לימונ|שוקו|אגוז|(^| )200( |ג|$))).*בלגי"
     ],
     "stroopwafel": [
-     "סטרופ"
+     "סטרופ",
+     "הולנדי"
     ],
     "cake": [
      "(?<![א-ת])עוגת וופל"
     ],
     "thin-sheet": [
-     "(?<![א-ת])(דפי|עלי) וופל",
+     "(?<![א-ת])(דפי|עלי) וו?א?פל",
      "בסיס לעוגה"
+    ]
+   },
+   "icecream-multipack": {
+    "_doc": "23.11: the tree moved 16 barcodes here (9 from icecream-tub). The shape of the piece is the kind a name states: a cone and an ice-cream sandwich (a cassata is one) are not the stick or the bar the plain multipack is. mochi / protein / sorbet are the kinds of icecream-tub, repeated so a product that moved keeps them.",
+    "cone": [
+     "טילונ",
+     "קורנטו",
+     "(?<![א-ת])גביעי"
+    ],
+    "sandwich": [
+     "סנדוו?יצ",
+     "סנדבי.?צ",
+     "(?<![א-ת])קסטה",
+     "wich(?![a-z])"
+    ],
+    "mochi": [
+     "מוצי",
+     "(?<![a-z])mochi"
+    ],
+    "protein": [
+     "חלבונ"
+    ],
+    "sorbet": [
+     "סורבה",
+     "שרבת",
+     "(?<![א-ת])סורבט"
     ]
    },
    "icecream-tub": {
@@ -3412,8 +4487,7 @@
      "(?<![a-z])mochi"
     ],
     "protein": [
-     "חלבונ",
-     "טורבו"
+     "חלבונ"
     ],
     "sorbet": [
      "סורבה",
@@ -3727,18 +4801,54 @@
     ]
    },
    "wine-rose": {
+    "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules): type and sweetness are kinds, read before the grape - the first group a name matches is its kind, a name that matches none is a still dry wine of no stated grape. Dry (\"יבש\", \"ברוט\") is that plain wine, not a kind of its own; since the review of 27.11.2026 the sweetness is also an axis (variant.axes), so a dry shopper is offered only a candidate that states dry.",
     "cooler": [
      "באזז",
      "buzz",
      "מבוסס יינ",
      "סנגריה",
      "קוקטייל",
-     "(?<![א-ת])גינ(?![א-ת])"
+     "(?<![א-ת])גינ(?![א-ת])",
+     "על בסיס יינ"
+    ],
+    "fortified": [
+     "(?<![א-ת])פורט(?![א-ת])",
+     "(?<![א-ת])פורטו(?![א-ת])",
+     "מרסלה",
+     "יינ מחוזק"
     ],
     "sparkling": [
      "מבעבע",
      "מוגז",
-     "למברוסקו"
+     "למברוסקו",
+     "ספומנטה",
+     "פריזנטה",
+     "פרוסקו",
+     "קאווה",
+     "שמפניה"
+    ],
+    "dessert": [
+     "מוסקט",
+     "מוסקאט",
+     "בציר מאוחר",
+     "יינ קינוח"
+    ],
+    "semi-sweet": [
+     "חצי מתו",
+     "(?<![א-ת])חצי מ(?![א-ת])",
+     "סמי סוויט"
+    ],
+    "semi-dry": [
+     "חצי יב",
+     "(?<![א-ת])חצי י(?![א-ת])",
+     "סמי דריי"
+    ],
+    "sweet": [
+     "(?<![א-ת])מתוק",
+     "סוויט",
+     "ממותק",
+     "(?<![א-ת])קידוש",
+     "קונקורד"
     ]
    },
    "whiskey": {
@@ -3807,6 +4917,18 @@
     ]
    },
    "wine-sparkling": {
+    "_doc": "28.11.2026, ruling 7 (Naor approved 22.11.2026: a wine stand-in must match kind exactly - colour, sweetness/dryness and type; receipt audit round 9, step r9-en-ruling-gaps). The first group a name matches is its kind; a name that matches none is a sparkling white wine of no stated type. Read before the type: a gift set (another product with the bottle), an alcohol-free sparkling drink and a sparkling grape juice (tirosh) filed here are not a sparkling wine; the colour of a lambrusco or a moscato (rosé against white/red) is read with it. The sweetness is the axis variant.axes wine-sparkling sweetness.",
+    "gift-set": [
+     "(?<![א-ת])מארז"
+    ],
+    "alcohol-free": [
+     "ללא אלכוהול",
+     "נטול אלכוהול",
+     "(?<![א-ת])זירו(?![א-ת])"
+    ],
+    "grape-juice": [
+     "תירוש"
+    ],
     "cooler": [
      "באזז",
      "buzz",
@@ -3814,8 +4936,16 @@
      "מבוסס יינ",
      "קוקטייל"
     ],
+    "lambrusco-rose": [
+     "למברוסקו.*(רוזה|ורוד|פינק|רוזאטו|רוזטו)",
+     "(רוזה|ורוד|פינק|רוזאטו|רוזטו).*למברוסקו"
+    ],
     "lambrusco": [
      "למברוסקו"
+    ],
+    "moscato-rose": [
+     "(מוסקטו|אסטי).*(רוזה|ורוד|פינק|רוזאטו|רוזטו)",
+     "(רוזה|ורוד|פינק|רוזאטו|רוזטו).*(מוסקטו|אסטי)"
     ],
     "moscato": [
      "מוסקטו",
@@ -4700,6 +5830,15 @@
      "רבע לשבע",
      "טורטית"
     ],
+    "click-bar": [
+     "(?<![א-ת])אינ קרמ",
+     "קליק אינ(?![א-ת])",
+     "קליק אוקיי",
+     "קליק cream",
+     "קליק טבלת",
+     "קליק אקסטרא"
+    ],
+    "_doc_2211": "22.11.2026 (ruling 5 step): a Click bar - Click In, Click OK, Click Cream, the Click tablet, Click XL - is another kind than the 65 g bag of Click bites (whose fillings, ביסקוויט / עוגי / כריות / מיקס / קורנפלקס / קוקומן, are flavours: variant.concepts). Listed before 'click' so that it is read first. Without it, once the fillings became flavours, two 38 g Click In bars on a 3.20 promotion were the last-resort stand-in for a 65 g bag of Click biscuit.",
     "click": [
      "(?<![א-ת])קליק"
     ],
@@ -4896,8 +6035,13 @@
      "אורכ לפי",
      "(?<![א-ת])מגה(?![א-ת])"
     ],
-    "double-roll": [
-     "כפול"
+    "_doc_2711": "27.11.2026 (receipt audit X41, step r5-en-ruling-orders): a double roll ('כפול') left the kinds for variant.axes.paper-towel.roll. It is more paper on one core - a size, not another product: a regular 6-roll shopper takes a double 6-roll as another size, a double-roll shopper still takes only double rolls (confirmed 683, 685, 691)."
+   },
+   "hair-removal-cream": {
+    "_doc_2711": "27.11.2026 (r5-en-ruling-orders sweep): a men's cream is its own product. Before ruling 6's both-sides brand strip it was told apart only by accident ('ויט קרם לגבר' read 'לגבר' as the flavour after 'קרם' while the brand stood in front).",
+    "men": [
+     "לגבר",
+     "for men"
     ]
    },
    "spice-mix": {
@@ -5031,7 +6175,30 @@
      "(?<![a-z])spf",
      "ני?וטרוגינה",
      "בליסטר",
-     "שפתונ לחות (אורי?גינל|לשפתיימ)"
+     "שפתונ לחות (אורי?גינל|לשפתיימ)",
+     "דיסני",
+     "שפתונ מרגיע",
+     "חמאת קקאו"
+    ]
+   },
+   "lip-balm": {
+    "scrub": [
+     "סקראב"
+    ],
+    "balm": [
+     "וזלינ",
+     "לבלו",
+     "ליובש",
+     "יבשות",
+     "משקמ",
+     "מקדמ הגנה",
+     "(?<![a-z])spf",
+     "ני?וטרוגינה",
+     "בליסטר",
+     "שפתונ לחות (אורי?גינל|לשפתיימ)",
+     "דיסני",
+     "שפתונ מרגיע",
+     "חמאת קקאו"
     ]
    },
    "olives": {
@@ -5100,28 +6267,986 @@
     "pitted": [
      "(ללא גלע|ל גלע|בלי גלע|נטולי גלע|ללא גרע|בלי גרע|מגולענ|חרוז)"
     ]
+   },
+   "jachnun": {
+    "baked": [
+     "(?<![א-ת])אפוי"
+    ]
+   },
+   "corn-canned": {
+    "popcorn": [
+     "פופקורנ",
+     "להכנת פו",
+     "לפופ"
+    ],
+    "roasted": [
+     "קלוי"
+    ],
+    "baby": [
+     "גמדי",
+     "תירס צעיר"
+    ],
+    "light": [
+     "(?<![א-ת])קל(?![א-ת])"
+    ]
+   },
+   "coffee-capsules": {
+    "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules): decaf is another product, and so are a Turkish-coffee capsule and a milk drink (cappuccino, latte, oat drink) against an espresso; a name that does not say it is regular coffee. Strength (07 against 11) and flavour (vanilla, caramel) are not kinds: another strength is offered, another flavour is a flavour.",
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])",
+     "דקאפ",
+     "decaf"
+    ],
+    "turkish": [
+     "טורקי"
+    ],
+    "milk-drink": [
+     "קפוצינו",
+     "קפוציונו",
+     "לאטה",
+     "מקיאטו",
+     "שיבולת שועל",
+     "(?<![א-ת])חלב(?![א-ת])"
+    ]
    }
+  },
+  "axes": {
+   "_doc": "An attribute of a concept that its names state only sometimes (receipt audit 20.11, r1-en-kind-groups). { conceptId: { axisId: { valueId: [patterns] } } }, patterns as in `groups` (normalized text, no final letters); inside an axis the first value that matches is the name's value. The difference from a kind (`groups`): there a name that states nothing IS the plain product of the concept and never matches a named kind; here it is UNKNOWN. Unknown passes on the shopper's side only: a product that states a value (its catalogue name, or the chains' names for a line no chain fills, when they agree) accepts only a candidate whose names state the same value; a product that states none accepts every candidate. An axis with `_unknown: pass` also accepts a candidate that states nothing and refuses only a stated conflict. A mismatch is reported as `variant` and is never softened into other-flavour. Use an axis where most names are silent (a tray's lid, an age band), a kind where the plain product is a product of its own (baked jachnun against the raw one). A `_mismatch: other-flavour` axis (27.11.2026, ruling 5) is the exception: its values are tastes, every value a name states is read as one set, and a stated conflict is a flavour difference - refused as a cheaper offer, offered as other-flavour for a missing line under the flavour rules (same brand only outside crossBrandFlavour); it needs `_unknown: pass`.",
+   "aluminum-foil": {
+    "width": {
+     "_doc": "28.11.2026 (receipt audit 123/127, step r9-en-stated-unknown): the width of a roll of aluminium foil (30 or 45 cm). Unknown passes on the shopper's side only: a shopper's roll whose names state no width (most of them) takes every width; one that states a width refuses a candidate stating the other, and a candidate stating none is `_candidateUnknown: assumed` - listed, never the lead while one of the stated width exists, never a cheaper offer. Read: a number right before ס\"מ (\"30 ס\\\"מ\", \"45 ס\\\"מ רוחב\"), after the word רוחב, or a decimal metre width (\"0.30*7.5\", \"7.5*0.45\", normalized to \"0.30 7.5\"). A sheet's two dimensions (\"30*30 ס\\\"מ\", \"38X42\") and a length in metres are no roll width and are not read.",
+     "_unknown": "pass",
+     "_candidateUnknown": "assumed",
+     "w30": [
+      "(?<![\\d.]\\s?)30 ?סמ",
+      "רוחב 30(?![\\d.])",
+      "(?<![\\d.])0[.,]30?(?!\\d)"
+     ],
+     "w45": [
+      "(?<![\\d.]\\s?)45 ?סמ",
+      "רוחב 45(?![\\d.])",
+      "(?<![\\d.])0[.,]45(?!\\d)"
+     ]
+    }
+   },
+   "plastic-wrap": {
+    "width": {
+     "_doc": "28.11.2026 (receipt audit 123/127, step r9-en-stated-unknown): the width of a roll of cling film (28.5-30 or 45 cm). Unknown passes on the shopper's side only: a shopper's roll whose names state no width (most of them) takes every width; one that states a width refuses a candidate stating the other, and a candidate stating none is `_candidateUnknown: assumed` - listed, never the lead while one of the stated width exists, never a cheaper offer. Read: a number right before ס\"מ (\"30 ס\\\"מ\", \"45 ס\\\"מ רוחב\"), after the word רוחב, or a decimal metre width (\"0.30*7.5\", \"7.5*0.45\", normalized to \"0.30 7.5\"). A sheet's two dimensions (\"30*30 ס\\\"מ\", \"38X42\") and a length in metres are no roll width and are not read.",
+     "_unknown": "pass",
+     "_candidateUnknown": "assumed",
+     "w30": [
+      "(?<![\\d.]\\s?)(28[.,]5|30) ?סמ",
+      "רוחב (28[.,]5|30)(?![\\d.])",
+      "(?<![\\d.])0[.,]30?(?!\\d)"
+     ],
+     "w45": [
+      "(?<![\\d.]\\s?)45 ?סמ",
+      "רוחב 45(?![\\d.])",
+      "(?<![\\d.])0[.,]45(?!\\d)"
+     ]
+    }
+   },
+   "baking-paper": {
+    "width": {
+     "_doc": "28.11.2026 (receipt audit 123/127, step r9-en-stated-unknown): the width of a roll of baking paper (30 or 45 cm; sheets state two dimensions and are not read). Unknown passes on the shopper's side only: a shopper's roll whose names state no width (most of them) takes every width; one that states a width refuses a candidate stating the other, and a candidate stating none is `_candidateUnknown: assumed` - listed, never the lead while one of the stated width exists, never a cheaper offer. Read: a number right before ס\"מ (\"30 ס\\\"מ\", \"45 ס\\\"מ רוחב\"), after the word רוחב, or a decimal metre width (\"0.30*7.5\", \"7.5*0.45\", normalized to \"0.30 7.5\"). A sheet's two dimensions (\"30*30 ס\\\"מ\", \"38X42\") and a length in metres are no roll width and are not read.",
+     "_unknown": "pass",
+     "_candidateUnknown": "assumed",
+     "w30": [
+      "(?<![\\d.]\\s?)30 ?סמ",
+      "רוחב 30(?![\\d.])",
+      "(?<![\\d.])0[.,]30?(?!\\d)"
+     ],
+     "w45": [
+      "(?<![\\d.]\\s?)45 ?סמ",
+      "רוחב 45(?![\\d.])",
+      "(?<![\\d.])0[.,]45(?!\\d)"
+     ]
+    }
+   },
+   "scouring-pad": {
+    "japanese": {
+     "_doc": "28.11.2026 (receipt audit 101, review of owner ruling 15): a Japanese scouring pad ('כריות יפניות') is sold beside plain scouring pads ('כריות קרצוף') by the same chain, so a name that does not say 'יפני' is not known to be one. `_candidateUnknown: assumed`: for a Japanese line the chain cannot fill such a candidate is listed but never leads while a Japanese one exists, and it is never a cheaper offer; a line that does not say 'יפני' takes either. `_unknown: pass` is what an engine that predates `_candidateUnknown` keeps doing.",
+     "_unknown": "pass",
+     "_candidateUnknown": "assumed",
+     "japanese": ["(?<![א-ת])יפני"]
+    }
+   },
+   "paper-towel": {
+    "roll": {
+     "_doc": "27.11.2026 (receipt audit X41, ruling 3; step r5-en-ruling-orders): a double roll is two rolls' worth on one core. `_more: other-size`: a shopper's product whose names state no roll value (a regular roll) takes a double-roll candidate as another size (caveat other-size, a missing line only); a double-roll shopper takes only double rolls - a regular roll states nothing and is refused (confirmed 683, 685, 691). Was a kind (variant.groups.paper-towel.double-roll, P4 20.11) until 27.11.2026.",
+     "_more": "other-size",
+     "double": [
+      "כפול"
+     ]
+    }
+   },
+   "disposable-aluminum-trays": {
+    "_doc": "A tray sold with its lids is bought for the lid (confirmed 167: a deep 19x31 tray with lids was offered loaf pans and lid-less 10-packs).",
+    "lid": {
+     "lidded": [
+      "מכסה",
+      "מכסימ"
+     ]
+    }
+   },
+   "toothbrush": {
+    "_doc": "The age band of a kids' brush is the head size (confirmed 208: a 2-5 brush for a 6+ one). Names are normalized, so '6+' reads '6' and '2-5' reads '2 5'. A band that straddles two (4-8, 2+) states nothing.",
+    "age": {
+     "_unknown": "pass",
+     "baby": [
+      "(?<![\\d.])0 [23](?!\\d)",
+      "תינוק",
+      "שלב 1(?!\\d)"
+     ],
+     "small": [
+      "(?<![\\d.])[23] [56](?!\\d)",
+      "שלב 2(?!\\d)"
+     ],
+     "big": [
+      "(?<![\\d.])6 (9|12)(?!\\d)",
+      "(גילאי|גיל|ילדימ) ?[67](?! ?\\d)(?! ?יח)",
+      "ילד.* [67]$"
+     ]
+    }
+   },
+   "goat-cheese-other": {
+    "_doc": "A goat-cheese log (גליל, bûche) is cut into rounds; a tub of white goat cheese is spread (confirmed 365: a 5% 250 g tub led for a 180 g log). The fat percent is often missing from the log's name, so the shape is read.",
+    "shape": {
+     "log": [
+      "גליל",
+      "(?<![א-ת])בושה(?![א-ת])"
+     ]
+    }
+   },
+   "pasta-other": {
+    "_doc": "pasta-other holds the shapes with no leaf of their own; long strands and nests against short cut shapes (confirmed 863: Bavette nests for girandole). The grain kinds stay in `groups` (3.11).",
+    "cut": {
+     "_unknown": "pass",
+     "long": [
+      "בבטה",
+      "בוקא?טיני",
+      "קפי?לי?ני?(?![א-ת])",
+      "אטריות",
+      "ספגטי",
+      "טליאטלה",
+      "מפא?לד",
+      "לינגוי?ני",
+      "פטוצ",
+      "קנ לציפור",
+      "פפרדל",
+      "ורמיצ"
+     ],
+     "short": [
+      "גי?רנדול",
+      "תלתל",
+      "קונכי",
+      "קונצי",
+      "קסרצ",
+      "קזארצ",
+      "קאזארס",
+      "רא?דיאטורי",
+      "(?<![א-ת])פנה(?![א-ת])",
+      "פנטה",
+      "פוזילי",
+      "ספירל",
+      "סלנטאני",
+      "צילנטני",
+      "לומא?ק",
+      "לומצינה",
+      "חונקי",
+      "סטורט",
+      "רי?גי?טיני",
+      "טריגאטלי",
+      "סדניני",
+      "חצי ירח",
+      "סהרונ",
+      "(?<![א-ת])גליל(?![א-ת])",
+      "מסולסל",
+      "אורזו",
+      "פצא?רי",
+      "קלמרטה",
+      "(?<![א-ת])אלבו(?![א-ת])",
+      "(?<![א-ת])צורות(?![א-ת])"
+     ]
+    }
+   },
+   "thyme": {
+    "_doc": "A packed fresh herb against a jar of dried leaves (confirmed 671). The jar often says only 'טימין 20 גרם', so the fresh pack is what gets read; a bare 'טימין' on the shopper's side still accepts both (ruling 2.10). Frozen cubes and marked jars stay kinds.",
+    "state": {
+     "fresh": [
+      "ארוז",
+      "(?<![א-ת])טרי(?![א-ת])",
+      "צרור",
+      "(?<![א-ת])יח(?![א-ת])",
+      "יחידה",
+      "מגש"
+     ]
+    }
+   },
+   "wine-red": {
+    "sweetness": {
+     "_doc": "27.11.2026, review of ruling 7 (Naor approved 22.11.2026, receipt audit r2-en-policy-wine-capsules): the sweetness a shopper's wine states, the candidate must state too. A candidate whose names state no sweetness is unknown and refused (most wines do not state it, and some unstated ones are sweet kiddush wines); a shopper's wine that states none accepts any candidate the kind groups allow (unknown passes on the shopper's side only). Values are exclusive and read in order: semi-dry and semi-sweet before dry and sweet. A dessert wine (moscato, late harvest) and a Concord-grape wine state sweet.",
+     "semi-dry": [
+      "חצי יב",
+      "(?<![א-ת])חצי י(?![א-ת])",
+      "סמי דריי"
+     ],
+     "semi-sweet": [
+      "חצי מתו",
+      "(?<![א-ת])חצי מ(?![א-ת])",
+      "סמי סוויט"
+     ],
+     "sweet": [
+      "(?<![א-ת])מתוק",
+      "סוויט",
+      "ממותק",
+      "(?<![א-ת])קידוש",
+      "קונקורד",
+      "מוסקט",
+      "מוסקאט",
+      "בציר מאוחר",
+      "יינ קינוח"
+     ],
+     "dry": [
+      "(?<![א-ת])יבש(?![א-ת])",
+      "(?<![א-ת])ברוט(?![א-ת])",
+      "(?<![א-ת])דריי(?![א-ת])"
+     ]
+    }
+   },
+   "wine-white": {
+    "sweetness": {
+     "_doc": "27.11.2026, review of ruling 7 (Naor approved 22.11.2026, receipt audit r2-en-policy-wine-capsules): the sweetness a shopper's wine states, the candidate must state too. A candidate whose names state no sweetness is unknown and refused (most wines do not state it, and some unstated ones are sweet kiddush wines); a shopper's wine that states none accepts any candidate the kind groups allow (unknown passes on the shopper's side only). Values are exclusive and read in order: semi-dry and semi-sweet before dry and sweet. A dessert wine (moscato, late harvest) and a Concord-grape wine state sweet.",
+     "semi-dry": [
+      "חצי יב",
+      "(?<![א-ת])חצי י(?![א-ת])",
+      "סמי דריי"
+     ],
+     "semi-sweet": [
+      "חצי מתו",
+      "(?<![א-ת])חצי מ(?![א-ת])",
+      "סמי סוויט"
+     ],
+     "sweet": [
+      "(?<![א-ת])מתוק",
+      "סוויט",
+      "ממותק",
+      "(?<![א-ת])קידוש",
+      "קונקורד",
+      "מוסקט",
+      "מוסקאט",
+      "בציר מאוחר",
+      "יינ קינוח"
+     ],
+     "dry": [
+      "(?<![א-ת])יבש(?![א-ת])",
+      "(?<![א-ת])ברוט(?![א-ת])",
+      "(?<![א-ת])דריי(?![א-ת])"
+     ]
+    }
+   },
+   "wine-rose": {
+    "sweetness": {
+     "_doc": "27.11.2026, review of ruling 7 (Naor approved 22.11.2026, receipt audit r2-en-policy-wine-capsules): the sweetness a shopper's wine states, the candidate must state too. A candidate whose names state no sweetness is unknown and refused (most wines do not state it, and some unstated ones are sweet kiddush wines); a shopper's wine that states none accepts any candidate the kind groups allow (unknown passes on the shopper's side only). Values are exclusive and read in order: semi-dry and semi-sweet before dry and sweet. A dessert wine (moscato, late harvest) and a Concord-grape wine state sweet.",
+     "semi-dry": [
+      "חצי יב",
+      "(?<![א-ת])חצי י(?![א-ת])",
+      "סמי דריי"
+     ],
+     "semi-sweet": [
+      "חצי מתו",
+      "(?<![א-ת])חצי מ(?![א-ת])",
+      "סמי סוויט"
+     ],
+     "sweet": [
+      "(?<![א-ת])מתוק",
+      "סוויט",
+      "ממותק",
+      "(?<![א-ת])קידוש",
+      "קונקורד",
+      "מוסקט",
+      "מוסקאט",
+      "בציר מאוחר",
+      "יינ קינוח"
+     ],
+     "dry": [
+      "(?<![א-ת])יבש(?![א-ת])",
+      "(?<![א-ת])ברוט(?![א-ת])",
+      "(?<![א-ת])דריי(?![א-ת])"
+     ]
+    }
+   },
+   "wine-sparkling": {
+    "sweetness": {
+     "_doc": "28.11.2026, ruling 7 (Naor approved 22.11.2026: a wine stand-in must match kind exactly, sweetness/dryness included; receipt audit round 9, step r9-en-ruling-gaps): the same axis as the still wines - the sweetness a shopper's sparkling wine states, the candidate must state too; a candidate whose names state none is unknown and refused, a shopper's wine that states none accepts any candidate the kind groups allow (unknown passes on the shopper's side only). Values are exclusive and read in order: semi-dry ('חצי יבש', 'סמי סקו', 'סמי דריי') and semi-sweet before sweet and dry. Brut is dry, as on the still-wine axis ('ברוט' / 'יבש' / 'דריי'; 'יבש מאוד' too); 'חצי ברוט' states none of them. Sweet: 'מתוק', 'דולצ'ה', and a moscato or an Asti, which are sweet sparkling wines.",
+     "semi-dry": [
+      "חצי יב",
+      "(?<![א-ת])חצי י(?![א-ת])",
+      "סמי דריי",
+      "סמי סקו",
+      "דמי סק"
+     ],
+     "semi-sweet": [
+      "חצי מתו",
+      "(?<![א-ת])חצי מ(?![א-ת])",
+      "סמי סוויט"
+     ],
+     "sweet": [
+      "(?<![א-ת])מתוק",
+      "סוויט",
+      "ממותק",
+      "דולצ",
+      "dolce",
+      "מוסקטו",
+      "מוסקט",
+      "אסטי"
+     ],
+     "dry": [
+      "(?<![א-ת])יבש(?![א-ת])",
+      "(?<!חצי )(?<![א-ת])ברוט(?![א-ת])",
+      "(?<![א-ת])דריי(?![א-ת])",
+      "(?<![a-z])brut(?![a-z])"
+     ]
+    }
+   },
+   "coffee-capsules": {
+    "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules): the machine system. Names rarely state it (19.11: only Elite's 'למכונות נספרסו' and L'Or's 'תואמות נספרסו'), and a capsule of an unknown system is not known to fit any machine - so both sides must state the same system (_shopperUnknown refuse), and a capsule whose name states none is offered nothing. Vertuo before Nespresso: a Vertuo name also says Nespresso.",
+    "system": {
+     "_shopperUnknown": "refuse",
+     "vertuo": [
+      "ורטואו",
+      "ורטו(?![א-ת])",
+      "vertuo"
+     ],
+     "nespresso": [
+      "נספרסו",
+      "nespresso"
+     ],
+     "dolce-gusto": [
+      "דולצה גוסטו",
+      "dolce gusto"
+     ],
+     "a-modo-mio": [
+      "מודו מיו",
+      "a modo mio"
+     ],
+     "tassimo": [
+      "טסימו",
+      "tassimo"
+     ]
+    }
+   },
+   "frozen-vegetables": {
+    "_doc": "27.11.2026 (receipt audit 336, r3-en-kind-taste-brand): fine peas (אפונה עדינה, petits pois) and garden peas (אפונת גינה) are two products of one kind - a bag of garden peas led for fine peas because it was the bigger, cheaper pack. An axis, not a kind: most bags (\"אפונה ירוקה מוקפאת\") state neither, and a shopper's bag that states neither accepts both. `_unknown: pass`: a stated conflict (garden for fine, fine for garden) is refused; a silent bag stays a stand-in for a fine or garden one as it was before (20.11, test substitutes-receipt-audit-axes-2011: plain frozen peas of another brand for fine peas). The same word holds for fine green beans (שעועית עדינה); the kind (pea, green bean, broad bean) is still the group's.",
+    "grade": {
+     "_unknown": "pass",
+     "fine": [
+      "(?<![א-ת])עדינ"
+     ],
+     "garden": [
+      "(?<![א-ת])גינה(?![א-ת])"
+     ]
+    }
+   },
+   "corn-snack-other": {
+    "_doc": "27.11.2026 (receipt audit 260, r2-en-kind-leftovers): the form of a Cheetos-style corn snack - baked puffs (Puffs / פאפס) against the crunchy rods (Crunch / קראנצ' / קראנצ'י). The same brand and flavour in the other form was offered as \"another flavour\" (PUFFS read as a flavour word). Most of the shelf (Doritos, Kipli, Krancheros, Pof) states neither, so it is an axis, not a kind: a line that states no form accepts every candidate; a line that states one accepts only a candidate that states the same. Krancheros (קראנצוס) is a brand, not the form: the patterns are whole words.",
+    "form": {
+     "puffs": [
+      "(?<![א-ת])פאפס(?![א-ת])",
+      "(?<![a-z])puffs?(?![a-z])"
+     ],
+     "crunch": [
+      "(?<![א-ת])קראנצ(?:י)?(?![א-ת])",
+      "(?<![a-z])crunch(?:y)?(?![a-z])"
+     ]
+    }
+   },
+   "olives": {
+    "_doc": "27.11.2026 (receipt audit 138, ruling 5 - Naor 22.11.2026, \"כן, כולן\": the last resort softens a flavour, never a kind; step r5-en-variant-vocabulary, narrowed by its review the same day). Whether the olive is cracked, read from the explicit words only: \"מבוקע / מובקע / שבור / פצוע / דפוק\". A cracked olive is another kind than a whole one: shufersal offered the whole Moroccan black olive for \"זית סורי שבור\" with no caveat. The Moroccan olive is the whole one (a black salt-dried olive). \"סורי\" alone states no cut: the first cut of this step read every Syrian olive as cracked, which separated Syrian from Moroccan olives everywhere (25 missing-line pairs and 64 cheaper offers on the 19.11 snapshot) and so decided QUESTIONS-FOR-NAOR P4 q4 (one kind or two?) in effect, and read a black Syrian olive as cracked; the review sent it back. An axis, not a kind: most olive names state no cut (`_unknown: pass` - a jar that says nothing is not refused on the cut, its kind decides), so a cracked line refuses only a candidate whose names state whole, and a whole line only one that states cracked. The chains' item \"זית סורי/מרוקאי\" states neither: it stays the stand-in for a Syrian line (refuted X52) and for a Moroccan one (confirmed 134/147/379). The kind groups are unchanged: the Syrian/Moroccan group stays one (P4 q4 is open), and the generic cracked kinds stay apart from it.",
+    "cut": {
+     "_unknown": "pass",
+     "_asKind": {
+      "_doc": "27.11.2026, owner ruling 12 (Naor approved: cracked and whole olives are DIFFERENT KINDS; whole may stand in for cracked only as a last resort with a visible other-kind caveat; 'Moroccan style' is not offered for it - receipt audit 137/148/384, step r7-en-ruling12-olive-cut). For a line whose names state the cut `value` (cracked) and whose kind is one of `kinds` (or none), the cut IS the kind: a candidate that states the same cut and whose kind is one of `kinds` (or none) is the same kind - victory's weighed 'זית שבור' (kind cracked) for 'זית סורי שבור' (kind syrian-moroccan), a green cracked jar for a Syrian cracked one. A candidate that states no cut is judged by its kind as before (since 28.11.2026 the one that passes is the last resort 'other-kind' with confirmOnly: `unknownCut`, `_unknownCut` below): the same kind passes (yochananof's 'זית סורי/מרוקאי', refuted X52), a counter row whose names state no kind at all (victory's weighed 'זיתים') is let through as `assumed` and `confirmOnly` for a line the chain cannot fill - only weighed against weighed (`unknownKind: weighed`: a packed product of the shelf that names no kind is a snack or a bread filed here, 'קריספי טאפאס זיתים', 'פאו דה קז'ו זיתים' - measured 28.11 on the 19.11-r6 snapshot), ranked after every stated match and never applied on its own: unknown on the candidate's side is never the same product, and a kind of `lastResort.kinds`, or of `lastResort.wholeKinds` whose names state `lastResort.wholeWords` (a whole olive stated as such: Greek, Kalamata, 'ירוקים שלמים' - the whole form those words read, `lastResort.form`, is the other kind itself and is not refused on 'form' for it), is offered for a line the chain cannot fill with the caveat 'other-kind' - unless a name states it is not whole (`lastResort.notWords`: pitted, halves, rings or slices, stuffed: 'זית ירוק יווני מגולען', 'חצאי זיתים שחורים קלמטה') and `confirmOnly` - a last resort, after every same-kind candidate (substitutes.js SOFTENED), never with another softening, never a cheaper offer, never across a family. A candidate that states the other cut (the Moroccan whole olive, `whole` above) is still refused, and so is every other kind (stuffed, pitted, rings, black). One way only: a whole line still refuses a candidate that states cracked. Black cracked olives keep their own kind (colour is not the cut). QUESTIONS-FOR-NAOR P4 q4 is decided for the cut only; a Syrian line that states no cut is unchanged.",
+      "value": "cracked",
+      "kinds": [
+       "syrian-moroccan",
+       "cracked",
+       "green-cracked"
+      ],
+      "unknownKind": "weighed",
+      "_unknownCut": "28.11.2026, owner ruling 12 follow-through (Naor approved 27.11.2026; receipt audit 138, round 9 step r9-en-ruling-gaps). Unknown passes on the shopper's side only: for a line that states cracked, a candidate whose names state NO cut may be whole - so the one that passed on its kind above (the same Syrian kind: shufersal's 'זית סורי במשקל' and yochananof's 'זית סורי/מרוקאי' for 'זית סורי שבור'; or no kind at all: 'זית סופר ממוט במשקל') is the last-resort 'other-kind' with confirmOnly, for a line the chain cannot fill only (no cheaper offer, never across a family), ordered after every candidate that states cracked (substitutes.js SOFTENED, backend bestCardRow). `mixWords`: a candidate that states cracked beside one of these words - pitted, halves, rings or slices, stuffed - is not the line's kind and is refused (yochananof's tray 'זית מבוקע/חרוזית/יוו', refuted X52: 'the cracked mix is never the stand-in'). A line that states no cut is unchanged.",
+      "unknownCut": "other-kind",
+      "mixWords": [
+       "(ללא גלע|ל גלע|בלי גלע|נטולי גלע|ללא גרע|בלי גרע|מגולענ|חרוז)",
+       "(?<![א-ת])חצא",
+       "(טבעות|פרוס)",
+       "ממולא"
+      ],
+      "lastResort": {
+       "kinds": [
+        "greek",
+        "kalamata"
+       ],
+       "wholeKinds": [
+        "green"
+       ],
+       "wholeWords": [
+        "(?<![א-ת])שלמ(?:ימ|ות|ה)?(?![א-ת])"
+       ],
+       "form": "whole",
+       "notWords": [
+        "(ללא גלע|ל גלע|בלי גלע|נטולי גלע|ללא גרע|בלי גרע|מגולענ|חרוז)",
+        "(?<![א-ת])חצא",
+        "(טבעות|פרוס)",
+        "ממולא"
+       ]
+      }
+     },
+     "cracked": [
+      "מבוקע",
+      "מובקע",
+      "שבור",
+      "דפוק",
+      "פצוע"
+     ],
+     "whole": [
+      "(?<!סורי.{0,3})מרוקאי(?!.{0,3}סורי)"
+     ]
+    }
+   },
+   "tea-green": {
+    "taste": {
+     "_doc": "28.11.2026, ruling 5 (Naor approved 22.11.2026, \"כן, כולן\": the last-resort softening is for a FLAVOUR difference only, never a KIND - 'no Earl Grey for mint tea'; receipt audit round 9, step r9-en-ruling-gaps). The taste of a green tea, read as one set from every name of the product (the r6 crispbread mechanism): osherad offered Wissotzky's 'תה ירוק ארל גריי' for its 'תה ירוק סיני קלאסי' with no caveat, because no global word reads Earl Grey and 'קלאסי' after no marker is no flavour. 'plain' is the classic tea stated as such ('קלאסי'); Chinese ('סיני'), organic, the pack and the leaf are not tastes and are not read. Read only when both sides state a taste (`_unknown: pass`): a name that states none ('תה ירוק 100 שקיקים') passes on either side. A stated conflict is a taste difference (`_mismatch: other-flavour`): never a cheaper offer, and - tea-green being in variant.flavourIsKind, where the taste of a flavoured or green tea is its kind - refused for a missing line too, from every brand, as every other tea taste already is. Lemon ('לימון') and lemongrass/verbena ('לימונית', 'לואיזה', 'למון גראס') are two tastes. A concept rename must follow this key.",
+     "_unknown": "pass",
+     "_mismatch": "other-flavour",
+     "plain": [
+      "קלאסי",
+      "קלסי"
+     ],
+     "earl-grey": [
+      "ארל ?גריי",
+      "ארל גרי",
+      "ברגמוט",
+      "earl ?grey"
+     ],
+     "mint": [
+      "נענע",
+      "מנטה",
+      "מנתה",
+      "(?<![a-z])mint"
+     ],
+     "jasmine": [
+      "יסמינ",
+      "jasmine"
+     ],
+     "lemon": [
+      "לימונ(?!ית)",
+      "(?<![a-z])lemon(?! ?grass)"
+     ],
+     "lemongrass": [
+      "לימונית",
+      "לואיז",
+      "למונ ?גראס",
+      "למ גראס",
+      "lemon ?grass"
+     ],
+     "ginger": [
+      "גי?נגר",
+      "ginger"
+     ],
+     "cinnamon": [
+      "קינמונ"
+     ],
+     "honey": [
+      "(?<![א-ת])ו?דבש"
+     ],
+     "chai": [
+      "מסאלה",
+      "מסלה"
+     ],
+     "chamomile": [
+      "קמומיל"
+     ],
+     "melissa": [
+      "מליסה"
+     ],
+     "turmeric": [
+      "כורכומ"
+     ],
+     "mango": [
+      "מנגו"
+     ],
+     "apple": [
+      "תפוח"
+     ],
+     "orange": [
+      "תפוז",
+      "(?<![a-z])orange"
+     ],
+     "peach": [
+      "אפרסק"
+     ],
+     "pomegranate": [
+      "רימונ"
+     ],
+     "raspberry": [
+      "פטל"
+     ],
+     "strawberry": [
+      "(?<![א-ת])ו?תות",
+      "strawberry",
+      "starwberry"
+     ],
+     "cranberry": [
+      "חמוציות"
+     ],
+     "blueberry": [
+      "אוכמניות"
+     ],
+     "passionfruit": [
+      "פסיפלורה"
+     ],
+     "pineapple": [
+      "אננס"
+     ],
+     "lychee": [
+      "ליצי"
+     ],
+     "coconut": [
+      "קוקוס"
+     ],
+     "mojito": [
+      "מוחיטו"
+     ],
+     "pina-colada": [
+      "פינה קולדה"
+     ],
+     "citrus": [
+      "הדרימ"
+     ],
+     "fruit": [
+      "(?<![א-ת])ו?פירות"
+     ]
+    }
+   },
+   "crispbread-mixed-grain": {
+    "_doc": "27.11.2026, receipt audit 858 and 1160 (ruling 5, Naor 22.11.2026, \"כן, כולן\": the last-resort softening is for a FLAVOUR difference only, never a KIND; step r6-en-crispbread-flavours). The taste of a crispbread - the vegetable, the seasoning, the salt, the plain one - is written only by some names and named by none of the global words: Energy's potato-and-beet triangle (\"פריכיות משולשות-תפו\\\"א וסלק\"), its chickpea-and-sea-salt one and Shufersal's ARDO \"טבעי\" all read no taste, so the sea-salt triangle stood in with no caveat and the plain ARDO was offered as 'the same for less'. Read only when both sides state a taste (`_unknown: pass`): a name that states none (\"פיטנס פריכיות דקות מיקס שלושה דגנים וקינואה\") is unknown and passes on either side. The base of the cake - the grains, legumes and seeds (rice, quinoa, chickpea, lentils, corn, spelt, sesame, chia, flax) - is the concept, not a taste, and is not read. 'plain' is \"טבעי\" / \"אוריגינל\": in this shelf it is the plain taste of a line that has others (ARDO: טבעי, פלפל שחור, מלח ים; Slim Delice: טבעי, זיתים ועירית, עגבניות; Real Foods: טבעי, שומשום, סויה) - 3 of the 58 products of the three concepts write it, each the plain one of its maker's line (measured on the 19.11 snapshot); the global VARIANT_NOT_A_FLAVOUR still drops it after a marker everywhere else. Salt after ללא / לל\"ת / תוספת / דל is not salt (the diet rules read low sodium). Measured on the 19.11 snapshot (every ordered pair, both purposes): crispbread-mixed-grain 81 cheaper offers and 50 missing-line stand-ins closed, 16 missing-line stand-ins now carry other-flavour; crackers-corn 3 cheaper offers closed (Himalayan salt for the plain, or the tomato-and-herbs, corn cake); crackers-legume is NOT listed: its 4 pairs would refuse the Fitness sea-salt legume crisps for Energy's kale-and-beet ones, an offer refuted finding 498 protects (a question for Naor, phase2/r6-en-crispbread-flavours.md); crispbread-protein, crispbread-wheat, crackers-rice and buckwheat-crispbread change nothing and are not listed. A concept rename must follow this list.",
+    "taste": {
+     "_unknown": "pass",
+     "_mismatch": "other-flavour",
+     "potato": [
+      "תפוא",
+      "תפוחי? אדמה"
+     ],
+     "sweet-potato": [
+      "בטטה"
+     ],
+     "beet": [
+      "סלק(?![א-ת])"
+     ],
+     "pea": [
+      "אפונה"
+     ],
+     "kale": [
+      "קייל"
+     ],
+     "onion": [
+      "בצל(?![א-ת])"
+     ],
+     "tomato": [
+      "עגבני"
+     ],
+     "herbs": [
+      "עשבי תיבול"
+     ],
+     "nigella": [
+      "קצח"
+     ],
+     "seasoned": [
+      "מתובל",
+      "בתיבול עדינ"
+     ],
+     "salt": [
+      "(?<!(?:ללא|ללת|תוספת|דל) )(?<![א-ת])ו?מלח(?![א-ת])"
+     ],
+     "plain": [
+      "(?<![א-ת])טבעית?(?![א-ת])",
+      "אורי?גינל"
+     ]
+    }
+   },
+   "crackers-corn": {
+    "_doc": "The taste axis of crispbread-mixed-grain (27.11.2026, ruling 5, receipt audit 858/1160): the same values; see its _doc.",
+    "taste": {
+     "_unknown": "pass",
+     "_mismatch": "other-flavour",
+     "potato": [
+      "תפוא",
+      "תפוחי? אדמה"
+     ],
+     "sweet-potato": [
+      "בטטה"
+     ],
+     "beet": [
+      "סלק(?![א-ת])"
+     ],
+     "pea": [
+      "אפונה"
+     ],
+     "kale": [
+      "קייל"
+     ],
+     "onion": [
+      "בצל(?![א-ת])"
+     ],
+     "tomato": [
+      "עגבני"
+     ],
+     "herbs": [
+      "עשבי תיבול"
+     ],
+     "nigella": [
+      "קצח"
+     ],
+     "seasoned": [
+      "מתובל",
+      "בתיבול עדינ"
+     ],
+     "salt": [
+      "(?<!(?:ללא|ללת|תוספת|דל) )(?<![א-ת])ו?מלח(?![א-ת])"
+     ],
+     "plain": [
+      "(?<![א-ת])טבעית?(?![א-ת])",
+      "אורי?גינל"
+     ]
+    }
+   },
+   "sanitary-pads": {
+    "_doc": "28.11.2026 (owner ruling 11, Naor 27.11.2026: liners and pads are an offer of the exact same kind only; review of step r7-en-ruling11-16-policies). What a pad is sold by besides its kind (variant.groups): its absorbency, its thickness, and the size of a sized pad. An axis, not a kind: a name that states no value is unknown - a shopper whose pad states a value takes only a candidate that states the same value, a shopper whose pad states none takes any (unknown passes on the shopper's side only). The till drops a \"+\", so \"נורמל+\" reads as normal; only a spelled-out \"פלוס\" is the plus absorbency. Measured on the 19.11 snapshot over every ordered pair of the concept: only refusals were added.",
+    "absorbency": {
+     "mini": [
+      "(?<![א-ת])מיני(?![א-ת])",
+      "(?<![a-z])mini"
+     ],
+     "super-plus": [
+      "(?<![א-ת])סופר פלוס",
+      "(?<![a-z])super plus"
+     ],
+     "super": [
+      "(?<![א-ת])סופר(?![א-ת])",
+      "(?<![a-z])super",
+      "זרימה מוגברת"
+     ],
+     "normal-plus": [
+      "(?<![א-ת])נורמל פלוס",
+      "(?<![a-z])normal plus"
+     ],
+     "normal": [
+      "(?<![א-ת])נורמל",
+      "(?<![a-z])normal",
+      "זרימה רגילה"
+     ],
+     "extra": [
+      "אקסטר(ה|א)(?! לארג)",
+      "(?<![a-z])extra(?! large)"
+     ]
+    },
+    "thickness": {
+     "thin": [
+      "אולטר(ה|א)",
+      "(?<![א-ת])דק(ה|ות|יק|יקות)?(?![א-ת])",
+      "(?<![a-z])(ultra|thin)"
+     ],
+     "thick": [
+      "(?<![א-ת])עב(ה|ות|ימ)?(?![א-ת])",
+      "(?<![א-ת])מקסי",
+      "(?<![a-z])maxi"
+     ]
+    },
+    "size": {
+     "extra-large": [
+      "אקסטר(ה|א) לארג",
+      "(?<![a-z])(xl|extra large)(?![a-z])"
+     ],
+     "large": [
+      "(?<![א-ת])לארג",
+      "(?<![a-z])large"
+     ],
+     "medium": [
+      "(?<![א-ת])מדיומ"
+     ],
+     "small": [
+      "(?<![א-ת])סמול"
+     ]
+    }
+   }
+  },
+  "orderAxes": {
+   "_doc": "27.11.2026 (receipt audit 192, rulings 2 and 3; step r5-en-ruling-orders): an attribute that only ORDERS a missing line's stand-ins and never refuses one. Inside a size class (ruling 3's exact size, or another size) a candidate whose names state the shopper's value goes ahead of one stating another or none. { conceptId: { axisId: { _read: dimensions } | { valueId: [patterns] } } }; `_read: dimensions` is the two largest numbers of 'A*B' or 'A*B*C' in a name (a tray's footprint; depth dropped, order free).",
+   "disposable-aluminum-trays": {
+    "footprint": {
+     "_read": "dimensions"
+    }
+   }
+  },
+  "sizeKinds": {
+   "_doc": "27.11.2026 (receipt audit 261-265, 270, 508-510; ruling 5 - Naor 22.11.2026, \"כן, כולן\": a kind is never softened; step r5-en-variant-vocabulary). A kind of the concept that the pack's weight states where no name does. { conceptId: { kindId: { atLeastGrams: n } } }: a product whose names state no kind of variant.groups and whose size is at least n grams (value x count) is of kind kindId (a kind of its own unless it is one of the concept's groups); a product with no size is not (a size is never guessed). popcorn: a bag of 400 g or more is kernels to pop or a multipack of microwave bags that does not say so (\"פופקורן מיה 500 גרם\", \"פופקורן 1 ק\"ג\", \"פופקורן טבעי 5 * 100 גרם\"): the kind 'bulk', apart from the ready snack (sold in bags of 50 to 250 g) and from the named to-prepare kind (a named microwave pack is not a kilo of kernels). The tree moves the kernel bags out to seeds-popcorn-kernels (r5-tr-food-membership, the same 400 g line); this keeps the engine right on a catalogue built before that, and for the multipacks the tree keeps in popcorn. Measured over the frozen 19.11 snapshot (scripts/substitute-audit.mjs --concept popcorn): without it, once מלוח stopped being a flavour of popcorn, every unflavoured kilo of kernels became the ready popcorn's stand-in.",
+   "popcorn": {
+    "bulk": {
+     "atLeastGrams": 400
+    }
+   }
+  },
+  "kindUnstated": {
+   "_doc": "27.11.2026 (receipt audit 1182; the asymmetric rule of 20.11 - unknown passes on the shopper's side only; step r5-en-variant-vocabulary). The concepts where a name that states no kind is NOT the plain product of the concept but an unknown one. { conceptId: [group ids] }: for a line the chain cannot fill, a shopper's product none of whose names states a kind accepts a candidate of one of the listed kinds, as `assumed` - ranked after every candidate that matches outright, never a cheaper offer, never across a family, and with no second softening (the flavours and kind-words must match). One way only: a shopper's product that states a kind still refuses a candidate that states none, and a kind the list leaves out stays another product. Everywhere else (the default) no kind is the plain product of the concept (11.10): plain olives do not take stuffed ones, pretzels do not take coated ones - measured 27.11.2026 over the frozen 19.11 snapshot, letting every concept's unstated kind pass would have opened 331,155 such pairs in 222 of the 239 concepts with kinds - perfume, shampoo, wine, deodorant, toothpaste, olives - before any other rule (phase2/r5-en-variant-vocabulary.md). oil-olive: \"שמן זית קלאסי\" names no grade and is extra virgin or refined; the spray stays a product of its own. The lighting oil (review of 27.11.2026): the Hanukkah cups and kits the tree files in oil-olive (\"כוסיות שמן זית מוצק\", \"ערכת חנוכה שמן זית\") name no grade, and as an unknown grade took 49 cooking oils each as `assumed`; they are the kind 'lighting' of variant.groups.oil-olive (חנוכה, חנוכיה, כוסיות, להדלקה, פתיל), which this list leaves out, so no cooking oil stands in for them and they stand in for none. The tree track is asked to move them out of oil-olive.",
+   "oil-olive": [
+    "extra-virgin",
+    "refined"
+   ]
   },
   "groupsOnly": [
    "baby-wipes"
-  ]
+  ],
+  "crossBrandFlavour": {
+   "_doc": "Rulings 5 and 6 (Naor 22.11.2026, \"כן, כולן\"), review of 27.11.2026: the concepts where the flavour is the free dimension of one product, so another brand's other flavour is a valid last-resort stand-in (offered, the shopper's brand first, as the one difference). An allow-list: everywhere else another brand's 'other flavour' is read as another product and refused, the same brand keeps its softening. Measured 27.11 on the 19.11 snapshot: without the list another brand softened across shelves of named products - Cheetos peanut balls for Reese's Nutrageous (peanut-snack-bar), Kinder fingers for a Snickers bar, a Mars 5-pack for a Snickers 5-pack (chocolate-filled-snack), Krembo for a Rio mousse, Elite rum chocolate for a Raffaello tablet. Seeded with the receipts' concepts (sliced jalapeno, tahini salad, soda water) and the drinks and jams whose flavour is their only difference. Produce has no brand, so it is 'another brand' here: of produce only the cherry tomatoes are listed (the variety - date-shaped, yellow, a named cultivar - is the free dimension; confirmed finding 836), every other produce variety (habanero against plain chili, nashi against pear) is not softened. A concept rename must follow this list.",
+   "concepts": [
+    "pickled-peppers",
+    "tahini-salad",
+    "water-soda",
+    "soda-lemon-lime",
+    "soda-fruit-flavored",
+    "soda-orange",
+    "soda-lemonade",
+    "juice-apple",
+    "juice-grape",
+    "juice-mixed",
+    "flavored-syrup",
+    "jam",
+    "tomato-cherry"
+   ]
+  },
+  "kindwordIsFlavour": {
+   "_doc": "Ruling 5 (Naor 22.11.2026, \"כן, כולן\"), review of 27.11.2026: the concepts whose own kind-words (variant.concepts) name TASTES - the filling of a Click bag, the seasoning of a Bissli or a chip, the cream of a wafer, the inclusion of a chocolate bar (cornflakes against rice crisps, receipt audit 225), the filling of a Bamba, the topping of a frozen pizza, the taste of a pet food. Only there a kind-word difference is offered as 'other-flavour' for a line the chain cannot fill, from the same brand only (as before 22.11). In every other concept of variant.concepts a kind-word is a kind and is refused from every brand, the same brand included: no walnut oil, walnut pie or mixed nuts for the same brand's walnuts, no potato boureka for a cheese one (bourekas, filled pastry, puff pastry), no chicken kebab or sausage for a beef one, no tuna in oil for tuna in brine, no black quinoa or red lentils for white or green, no pretzel spread for pretzels, no date paste for dates. Chocolate coins or truffles inside a chocolate-bar concept are a concept-membership question for the tree, not a taste. A concept rename must follow this list.",
+   "concepts": [
+    "chocolate-filled-snack",
+    "bissli",
+    "potato-chips",
+    "corn-snack-other",
+    "wafers",
+    "wafers-rolls",
+    "wafers-cubes",
+    "wafers-chocolate-coated",
+    "chocolate-bar-white",
+    "chocolate-bar-dark",
+    "chocolate-bar-milk",
+    "bamba",
+    "frozen-pizza-ready",
+    "cat-food-wet",
+    "dog-food-wet",
+    "cat-treats",
+    "dog-treats",
+    "cat-food-kitten",
+    "popcorn"
+   ]
+  },
+  "flavourIsKind": {
+   "_doc": "Ruling 5 (Naor 22.11.2026, \"כן, כולן\"): the last-resort other-flavour softening is for a FLAVOUR difference only, never a KIND difference - no Earl Grey for mint tea, no other vegetable. In these concepts the flavour words (variant.concepts, variant.words) name kinds: the herb of an infusion (the 20.11 ruling 4 sweep: herbal infusions are kinds by their herb), the taste of a flavoured or green tea, the vegetable of a ready salad (deli-salad-other: carrot, potato, cabbage, corn...). Another flavour there is refused on variant from any brand, the same brand included. The mirror of kindIsFlavour. Measured 26.11 on the receipts: without it chamomile was offered for apple-and-cinnamon tea (X380) and a potato salad for a carrot one (X243) once rulings 5 and 6 let another brand's flavour through.",
+   "concepts": [
+    "tea-herbal",
+    "tea-black",
+    "tea-black-other",
+    "tea-green",
+    "deli-salad-other"
+   ]
+  },
+  "kindIsFlavour": {
+   "tahini-salad": [
+    "green"
+   ],
+   "_doc_2211": "22.11.2026, ruling 5 (Naor approved, \"כן, כולן\"): the other-flavour softening is a last resort for a FLAVOUR difference only, never a kind. Green (parsley) tahini salad against the plain one is read as a flavour difference (the wording choice of the plan), so tahini-salad's green group is a taste. The round-1 entries below keep today's softening. From 22.11.2026 the softening is no longer same-brand only (ruling 6: the brand alone never refuses; the shopper's brand ranks first).",
+   "_doc": "Concepts whose kind groups name TASTES (22.11, review of r1-en-kind-groups). { conceptId: true | [group ids] }: true = every group of the concept. Between two of the listed tastes, or one of them and a name that states none, a kind mismatch is judged like a flavour mismatch - refused as a cheaper offer, offered from the same brand as other-flavour for a line the chain cannot fill - exactly as before 20.11. Every other kind mismatch is another product and is never softened (the alcoholic soda, the egg roll, the cake decoration, the giant pack stay kinds). Ruling 5 was decided 22.11.2026 (see _doc_2211 above): the softening stays, for a flavour difference only; this list keeps it where the kind IS the flavour.",
+   "soda-fruit-flavored": [
+    "watermelon",
+    "forest-fruits",
+    "grape",
+    "apple",
+    "orange",
+    "citrus",
+    "peach",
+    "pineapple",
+    "blueberry",
+    "strawberry-lime",
+    "mango",
+    "lychee",
+    "lime-mojito"
+   ],
+   "gyoza-dimsum": [
+    "shrimp",
+    "chicken",
+    "beef",
+    "mushroom",
+    "sweet-potato",
+    "vegetable"
+   ],
+   "ravioli": true,
+   "candy-hard": [
+    "mint",
+    "coffee",
+    "milk-caramel",
+    "soda"
+   ],
+   "candy-mentos": true,
+   "candy-tic-tac": true,
+   "candy-skittles": [
+    "sour",
+    "berry",
+    "dessert"
+   ],
+   "candy-butterscotch": [
+    "caramel",
+    "coffee",
+    "milk-caramel"
+   ],
+   "candy-filled": true,
+   "candy-chewy-fruit": true
+  },
+  "_concepts_2011": "20.11 review: the fold of one flavour's spellings (תמר / תמרים, שוקו / שוקולד / קקאו) and the base-word exemptions make names agree that used to differ by accident, and the accident was hiding a missing kind-word. Added with them, from the newly compatible pairs read by name: walnuts (oil, ground, mixed nuts, tiger nuts, and the other products the tree files there: spread, sauce, pie, eclair, hair dye - to be removed when the tree is fixed), silan (a sesame spread), pretzels (a pretzel spread), bamba (בומבה), seasoning-mix-chicken (mustard, fish), wafers (truffles, brownies, tiramisu, cappuccino, halva, dulce de leche), dates (paste, crushed, pressed, sugared, frozen, date fingers, tamarind and amba sauces), the three chocolate bars (sea salt, peel, pecan, marzipan, Oreo, lentils and the like). Not a full kind list for those shelves: that is r1-en-kind-groups."
  },
  "nearest": {
-  "_doc": "A measure the names of a concept state that is not its pack size (a disposable cup's volume; its size is the count). Read by statedMeasure / measureGap in src/pricing/substituteRules.js. It never admits or refuses a candidate and never changes a price: between two candidates of a missing line that are level on price per unit, private label and caveats, the one whose stated measure is nearest the shopper's comes first, and one that states none comes after one that does (receipt audit 20.11, ruling 539: at 9.90 a 9 oz cup answers a 10 oz line before an 8 oz one). Each entry: pattern (against normalizeText(name), first capture group = the number) and factor (to the common unit, millilitres for cups: 1 oz = 29.57).",
+  "_doc": "A measure the names of a concept state that is not its pack size (a disposable cup's volume; its size is the count). Read by statedMeasure / measureGap in src/pricing/substituteRules.js. It never changes a price, and a distance between two stated measures never refuses a candidate; but when the shopper's product states its measure (a name, or a millilitre size, which in such a concept is the volume of one piece) a candidate that states none is unknown on the candidate's side and is refused on 'size' (26.11.2026, receipt audit X537, compatible()). Beyond that, between two candidates of a missing line that are level on price per unit, private label and caveats, the one whose stated measure is nearest the shopper's comes first, and one that states none comes after one that does (receipt audit 20.11, ruling 539: at 9.90 a 9 oz cup answers a 10 oz line before an 8 oz one). Each entry: pattern (against normalizeText(name), first capture group = the number) and factor (to the common unit, millilitres for cups: 1 oz = 29.57), and optionally max (in the stated unit; a larger number is not read - 27.11.2026: 'כוסות קרטון 506 OZ' is fifty 6 oz cups run together, not one of 14,962 ml, so an ounce reading stops at 32 oz). A number followed by a bare מ at the very end of a name is a chain's name cut short ('50כוסות נייר בינוני 240מ') and reads as millilitres. 27.11.2026 (receipt audit 896/1053/1055/1223): on a missing line the pack COUNT of such a concept is read from every name of the barcode when the size is no count (a number beside יח, else one bare number that is not the cup's volume once these patterns are taken out: '50' in 'כוסות קרטון 50 10O' sized 300 ml), and counts are compared with the size tolerance while the two volumes compare as two ml sizes did (statedCount / pieceCounts).",
   "disposable-cups": [
    {
-    "pattern": "(?<![\\d.])(\\d+(?:\\.\\d+)?) ?(?:oz|אוז|אונז|אונקיות)(?![a-zא-ת])",
-    "factor": 29.57
+    "pattern": "(?<![\\d.])(\\d+(?:\\.\\d+)?) ?(?:oz(?![a-z])|(?:אוז|אונז|אונקיות)(?![a-zא-ת]))",
+    "factor": 29.57,
+    "max": 32
    },
    {
     "pattern": "(?<![a-zא-ת])(?:oz|אוז|אונז) ?(\\d+(?:\\.\\d+)?)(?![\\d.])",
-    "factor": 29.57
+    "factor": 29.57,
+    "max": 32
    },
    {
     "pattern": "(?<![\\d.])(\\d+(?:\\.\\d+)?) ?(?:מל|סמק|ml|cc)(?![a-zא-ת])",
     "factor": 1
+   },
+   {
+    "pattern": "(?<![\\d.])(\\d+(?:\\.\\d+)?) ?מ$",
+    "factor": 1
    }
   ]
+ },
+ "nearestPieces": {
+  "_doc": "27.11.2026 (review of r3-en-cups-per-piece): the piece words of a `nearest` concept. A number glued to one ('100כוסות לשתיה קרה 180מל', '50כוס') is the pack count statedCount reads, like a number beside יח. Every name of the barcode is read in no order and two names that state different counts give none; a bare number is never read as a count of 1 (a chain name cut short: 'כוס 180 ספלאש ארוז 1' for the 100-pack). Words against normalizeText(name), regular letters only, longest first is not required.",
+  "disposable-cups": [
+   "כוסות",
+   "כוס"
+  ]
+ },
+ "formOfSale": {
+  "_doc_2711_piece": "27.11.2026 (r4-en-produce-unit-offers, review fix; ruling 8, Naor approved 22.11.2026): two rows sold by the unit are one form of sale for a cheaper offer, but for a line the chain cannot fill, when only one side's names state a packed word (a bag 'בצל ירוק בשקית' against a bunch 'בצל ירוק יח'), they are the loose and the packed form: a stand-in priced per piece with the caveat 'other-form-of-sale', never applied on its own, never a family leaf. The caveat says nothing of the size (ranking keeps the exact-size class).",
+  "_doc": "Ruling 8 (Naor 22.11.2026, \"כן, כולן\"; receipt audit r2-en-loose-packed): loose (weighed) and packed forms of the same produce stand in for each other, with the price compared per kilo and the caveat 'other-form-of-sale'. departments: where it holds - produce only; nuts, dried fruit and spices sold loose are NOT covered (confirmed 100 stays Naor's call). packed: the words that make a WEIGHED row a packed bag or tray sold by the kilo ('תפוז ארוז', 'אבוקדו ברשת', 'ענבים במארז'); loose: the words that say loose outright and win over a packed word ('עגבניות שרי צהוב תפזורת'). A weighed name with neither is loose. 'במשקל' is no loose word: every weighed row is sold by weight, so it says nothing of the form ('קלמנטינה ארוז במשקל' is a packed bag). A bare 'שק' (sack) is not read: chains cut 'שקיל' (weighed) to 'שק' at their name width ('עגבניות שרי לובלו שק'). A row sold by the unit is packed whatever it says. The same form is always the default: a weighed card is priced from the chain's loose rows when it has one, and the other form is only a stand-in for a line the chain cannot fill, inside the concept, never a cheaper offer and never a family leaf. A box that states no weight cannot be compared per kilo and is no stand-in. Patterns run against normalizeText(name), regular letters only.",
+  "departments": [
+   "ירקות ופירות"
+  ],
+  "packed": [
+   "ארוז",
+   "מארז",
+   "רשת",
+   "שקית",
+   "מגש",
+   "סלסל",
+   "(?<![א-ת])ב?קופס",
+   "(?<![א-ת])ב?גביע",
+   "אריז"
+  ],
+  "loose": [
+   "תפזורת",
+   "(?<![א-ת])שקיל"
+  ]
+ },
+ "unbranded": {
+  "_doc": "27.11.2026 (r4-en-produce-unit-offers), under ruling 8 (Naor approved 22.11.2026, \"כן, כולן\"): departments whose products carry no consumer brand. The name of the grower or packer on a head of lettuce or a bunch of green onion ('מרינה', 'תקומה', 'חסלט') is no brand a shopper chose (manufacturer name is never a product word), so the shopper's brand policy 'privateLabel' - the chain's own label only - does not hold a cheaper offer back there: on a line the chain sells, any same-concept candidate compatible() accepts may be offered (the same form of sale, the price band, the kinds, everything else as for any cheaper offer). It is offered, never applied on its own (apply 'auto' leaves it an offer) - with one exception, `pieces` below (owner ruling 13). Missing lines are unchanged (they never read the policy).",
+  "departments": [
+   "ירקות ופירות"
+  ],
+  "pieces": {
+   "_doc": "Owner ruling 13 (Naor 27.11.2026, decided; review fix 28.11.2026): a much cheaper single piece of the same produce (a lettuce head at 3.90 against a bag at 7.90) is applied into the chain's total by itself, under the price band's lower side (compatible() `cheaperPiece`; compare.js / the backend's basket.ts applyCheaperPiece, `autoSwap`). Only on positive evidence that both are one piece of the same product - anything weaker stays the offer the shopper confirms, as before the ruling (`offerOnly`): (1) `concepts` - the produce sold as one head, one bunch or one stalk, where a product that states no size and is not weighed is one piece (a pack of mushrooms, broccoli, garlic or chili of unknown weight is not; no size means no size everywhere else); (2) the shopper's unit price at most `maxRatio` times the piece's (the ruling's own example is 2.03; 12 times is another product or a misread price); (3) no name of either side (the catalogue's, the chain's for the candidate) states a digit - a count, a weight or a size class ('שום 12 ראשים', '4 ראשים') - or a word of `refuse` (a pack form or a size class: 'מארז', 'אריזה מוגדלת', 'פרנה'), matched on the normalized name; (4) every word of the shopper's catalogue name - less its brand and manufacturer, digits, one-letter words and the words of `ignore` (the bag, the kashrut, the unit; a word a chain's file cut short counts) - is in the candidate's names: 'חסה גורגיה' is no 'חסה ערבית'. A concept rename must follow `concepts`.",
+   "concepts": [
+    "lettuce",
+    "herb-basil",
+    "herb-cilantro",
+    "herb-dill",
+    "herb-mint",
+    "herb-oregano",
+    "herb-parsley",
+    "herb-rosemary",
+    "herb-thyme",
+    "green-onion",
+    "leek"
+   ],
+   "maxRatio": 3,
+   "refuse": [
+    "מארז",
+    "מוגדל",
+    "משפחתי",
+    "(?<![א-ת])ענק",
+    "(?<![א-ת])פרנה",
+    "(?<![א-ת])צמה",
+    "(?<![א-ת])רשת",
+    "(?<![א-ת])מגש",
+    "עציצ",
+    "(?<![א-ת])זוג",
+    "שלישי",
+    "רביעי",
+    "ראשימ",
+    "(?<![א-ת])חצי(?![א-ת])",
+    "(?<![א-ת])מיני(?![א-ת])",
+    "(?<![א-ת])בייבי"
+   ],
+   "ignore": [
+    "שקית",
+    "ארוז",
+    "ארוזה",
+    "יח",
+    "יחידה",
+    "בודד",
+    "בודדת",
+    "מהדרינ",
+    "למהדרינ",
+    "כשר",
+    "בדצ"
+   ]
+  }
+ },
+ "percent": {
+  "_doc": "Ruling 10 (Naor 22.11.2026, \"כן, כולן\"): a fat-percent neighbour is not a substitute source across kinds; a dairy product of another fat percent is offered only as the nearest percent of the same product, with the caveat other-percent. departments: where a stated percent is fat - there a candidate whose names state no percent is unknown and refused when the shopper's product states one (unknown passes on the shopper's side only), and another percent is offered, for a missing line only, as the nearest percent the chain has: inside one concept from any brand (ruling 6 ranks the shopper's brand first), across a family from the same brand only. concepts: the percent a concept split by fat stands for, read when a name states none (a concept rename must follow this map). Everywhere else a percent (alcohol) stays as before: another one refuses, an unknown one passes.",
+  "departments": [
+   "חלב וביצים"
+  ],
+  "concepts": {
+   "milk-1": 1,
+   "milk-3": 3,
+   "cottage-3": 3,
+   "cottage-5": 5,
+   "cottage-9": 9,
+   "cottage-12": 12,
+   "white-cheese-5": 5,
+   "white-cheese-9": 9,
+   "bulgarian-cheese-5": 5,
+   "bulgarian-cheese-16": 16,
+   "bulgarian-cheese-24": 24,
+   "cheese-pirassos-5": 5,
+   "cheese-pirassos-9": 9,
+   "cheese-pirassos-16": 16
+  },
+  "unconfirmed": {
+   "_doc": "28.11.2026 (receipt audit 224, step r9-en-stated-unknown; the asymmetric rule of 20.11 - unknown passes on the shopper's side only). The concepts outside `departments` where a percent the shopper's product states is a property of the product the shopper chose - the cocoa share of a chocolate - and a candidate whose names state none is NOT the same product silently: for a line the chain cannot fill it is offered with the caveat 'percent-unconfirmed', `confirmOnly` (shown, entered only when the shopper picks it), ranked after every candidate that states the shopper's percent; it is never a cheaper offer on a line the chain sells and never a family stand-in. A candidate stating another percent is refused, as everywhere outside `departments`. Every other concept keeps the old rule (an unknown percent passes): measured 28.11.2026 over the frozen 19.11 snapshot, phase2/r9-en-stated-unknown.md. A concept rename must follow this list.",
+   "concepts": [
+    "chocolate-bar-dark",
+    "chocolate-bar-milk",
+    "chocolate-chips-baking"
+   ]
+  }
  },
  "priceBand": 2,
  "sizeTolerance": 0.25

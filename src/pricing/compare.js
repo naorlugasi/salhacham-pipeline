@@ -1,8 +1,9 @@
 import { priceLine, upsellHint, round2 } from './promotions.js';
-import { poolBundles } from './pooling.js';
+import { poolBundles, capPools } from './pooling.js';
 import { selectBranch, pickupBranches } from '../geo/branches.js';
 import { priceListMeta } from '../catalog/priceList.js';
 import { findSubstitute, findSubstitutes } from './substitutes.js';
+import { autoApplies } from './substituteRules.js';
 
 export const LINE_STATUS = {
   OK: 'ok',
@@ -43,11 +44,15 @@ function buildPricedLine({ product, usedProduct, resolved, qty, status, substitu
     matchMethod: resolved.method,
     matchScore: resolved.score,
     // "יש זול יותר" (docs/CONCEPTS.md §4): a same-concept candidate cheaper than this line, offered rather
-    // than applied (substitutes.apply === 'ask'). Null when apply === 'auto' or no cheaper candidate exists.
+    // than applied (substitutes.apply === 'ask'). Null when apply === 'auto' or no cheaper candidate exists -
+    // except a 'much-cheaper' candidate (owner ruling 15, 27.11.2026), which is never applied and so stays the
+    // offer on a line `auto` gave the in-band candidate behind it (confirmOnly).
     alternative: null,
-    // The full ranked list `alternative` (= alternatives[0]) comes from (Naor, 12.10): only ever filled
-    // for a line the chain cannot fill - a cheaper offer on an available line stays single (§4). Always an
-    // array, [] when there is nothing to choose, so a client branches on length (as with `caveats`).
+    // The full ranked list `alternative` (= alternatives[0]) comes from (Naor, 12.10): filled for a line the
+    // chain cannot fill. A cheaper offer on an available line stays single (§4), except when it is 'much-cheaper'
+    // (confirmOnly) and an in-band cheaper offer exists behind it: then [that offer, the in-band one] (review
+    // 28.11.2026), so a take-all can take the second. Always an array, [] when there is nothing to choose, so a
+    // client branches on length (as with `caveats`).
     alternatives: [],
     // promoDetail / club.detail (docs/PIPELINE-CONTRACT.md §4.3) are filled in by compareCart after
     // poolBundles() runs, from the winning rule kept below as _rule/_clubRule - pooling can change
@@ -88,39 +93,105 @@ function ruleDetail(rule, lineTotal, qty, club, label) {
  * whether because there was no explicit `substituteProductId`, or because one was given but did not
  * resolve at this chain (in which case it falls back here "as usual", §4).
  */
-function offerCheaperAlternative(built, { product, qty, chainId, mapping, substitutes }) {
+function offerCheaperAlternative(built, { product, qty, chainId, mapping, substitutes, keptOwn = false }) {
   if (substitutes.policy === 'none') return built;
   // A cheaper offer is same-concept only, and the customer's current price at this chain is the reference
   // the rules' price band is measured from (docs/CONCEPTS.md §4).
-  const candidate = findSubstitute({ product, qty, chainId, mapping, policy: substitutes.policy, purpose: 'cheaper', referencePrice: built.unitPrice });
+  // referenceLine (ruling 2, 22.11.2026): the offer must be cheaper for the shopper's quantity, not only smaller.
+  const args = { product, qty, chainId, mapping, policy: substitutes.policy, purpose: 'cheaper', referencePrice: built.unitPrice, referenceLine: built.lineTotal };
+  const candidate = findSubstitute(args);
   if (!candidate || candidate.lineTotal >= built.lineTotal - CHEAPER_EPSILON) return built;
+  // Owner ruling 15 (27.11.2026) only asks that a 'much-cheaper' candidate be confirmed; it never takes away the
+  // in-band offer behind it (review 28.11.2026). That one - what this line was offered or given before ruling 15 -
+  // is the one `apply: 'auto'` applies and a take-all may take; the much-cheaper leader stays shown beside it.
+  const inBand = isMuchCheaper(candidate) ? findSubstitute({ ...args, inBandOnly: true }) : candidate;
+  const inBandCheaper = inBand && inBand.lineTotal < built.lineTotal - CHEAPER_EPSILON ? inBand : null;
 
-  if (substitutes.apply === 'auto') {
+  // (a `confirmOnly` concept has no cheaper offer at all; should one ever reach here it is offered, never applied)
+  // Nor is a candidate the 'privateLabel' policy let through only because its department has no consumer brand
+  // (produce, rules.json `unbranded`; 27.11.2026): an offer the shopper confirms, never applied on its own.
+  // Nor one the price band's lower side let through only as a produce piece (compatible() `offerOnly`, 27.11.2026) by
+  // `auto`'s own branch: owner ruling 13 applies such a piece before it, under every `apply` (below).
+  // (compatible() `confirmOnly`, owner ruling 12, is a missing line's only; never applied should one reach here)
+  // Nor one under the price band's lower side (owner ruling 15, Naor 27.11.2026: caveat 'much-cheaper', `confirmOnly`).
+  const offerOnly = (c) => (substitutes.policy === 'privateLabel' && !c.privateLabel) || c.offerOnly === true || c.confirmOnly === true;
+  // Owner ruling 13 (Naor 27.11.2026): a much cheaper single piece of the same produce (a lettuce head at 3.90 for a
+  // bag at 7.90, let under the price band's lower side by compatible() `offerOnly`) is applied into the chain's total
+  // by itself, under every `apply` and every policy but 'none' - the one stand-in the server applies unasked.
+  // `keptOwn`: the shopper switched back to their own product (priceCartLine) - the piece stays the line's offer.
+  const piece = !keptOwn && autoApplies(product.conceptId) ? [candidate, inBandCheaper].find(isCheaperPiece) ?? null : null;
+  if (piece) return applyCheaperPiece(built, piece, candidate, { product, qty });
+  if (substitutes.apply === 'auto' && autoApplies(product.conceptId) && inBandCheaper && !offerOnly(inBandCheaper)) {
     const replaced = buildPricedLine({
       product,
-      usedProduct: candidate.product,
-      resolved: candidate.resolved,
+      usedProduct: inBandCheaper.product,
+      resolved: inBandCheaper.resolved,
       qty,
       status: LINE_STATUS.SUBSTITUTED,
       substituteReason: 'cheaper',
     });
     if (built.substituteTried) replaced.substituteTried = built.substituteTried;
+    // The much-cheaper leader, when cheaper still, stays an offer on the applied line (confirmOnly, never applied).
+    if (inBandCheaper !== candidate && candidate.lineTotal < replaced.lineTotal - CHEAPER_EPSILON) replaced.alternative = toCheaperAlternative(candidate, replaced.lineTotal);
     return replaced;
   }
 
-  built.alternative = {
+  built.alternative = toCheaperAlternative(candidate, built.lineTotal);
+  // A much-cheaper `alternative` (confirmOnly) is followed by the in-band offer the take-all may take instead
+  // (additive, 28.11.2026; `alternative` = alternatives[0] as on a missing line). [] otherwise, as before.
+  if (inBandCheaper && inBandCheaper !== candidate) built.alternatives = [built.alternative, toCheaperAlternative(inBandCheaper, built.lineTotal)];
+  return built;
+}
+
+/** Owner ruling 15 (27.11.2026): a candidate under the price band's lower side. */
+const isMuchCheaper = (c) => !!c?.caveats?.includes('much-cheaper');
+
+/**
+ * Owner ruling 13 (Naor 27.11.2026): a cheaper offer that passed ONLY as a produce piece under the price band's lower
+ * side (compatible() `offerOnly`: one piece against one piece, unbranded department, nothing weighed, no caveat) AND
+ * with compatible()'s positive evidence of one piece of the same product (`cheaperPiece`, review fix 28.11.2026: a
+ * concept sold by the head or the bunch, at most rules.json `unbranded.pieces.maxRatio` times cheaper, no count or pack
+ * form in a name, the shopper's name words in the candidate's). Any caveat, `confirmOnly` ('much-cheaper' included),
+ * another pack count or weaker evidence keeps it an offer, as before.
+ */
+const isCheaperPiece = (c) => !!c && c.offerOnly === true && c.cheaperPiece === true && !c.caveats?.length && !c.confirmOnly && !c.product.isWeighted
+  && !c.resolved.storeItem.isWeighted && (c.packs === undefined || c.packs === null);
+
+/**
+ * Ruling 13: the line priced at the piece (status 'substituted', substituteReason 'cheaper', caveat 'cheaper-piece')
+ * with the additive `autoSwap` naming what the shopper's own product costs here. The shopper switches back by sending
+ * the line's own productId as its substituteProductId (their own choice always wins). A 'much-cheaper' leader that is
+ * cheaper still stays the line's offer (confirmOnly), as on an auto-applied line.
+ */
+function applyCheaperPiece(built, piece, leader, { product, qty }) {
+  const swapped = buildPricedLine({ product, usedProduct: piece.product, resolved: piece.resolved, qty, status: LINE_STATUS.SUBSTITUTED, substituteReason: 'cheaper' });
+  if (built.substituteTried) swapped.substituteTried = built.substituteTried;
+  swapped.caveats = [...(swapped.caveats ?? []), 'cheaper-piece'];
+  swapped.autoSwap = { reason: 'cheaper-piece', original: { productId: product.id, unitPrice: built.unitPrice, linePrice: built.lineTotal } };
+  if (leader !== piece && leader.lineTotal < swapped.lineTotal - CHEAPER_EPSILON) swapped.alternative = toCheaperAlternative(leader, swapped.lineTotal);
+  return swapped;
+}
+
+/** One cheaper candidate as the API's cheaper-offer `alternative`, its saving measured from `against`. */
+function toCheaperAlternative(candidate, against, allCaveats = false) {
+  return {
     productId: candidate.product.id,
     name: candidate.product.name,
     storeItemName: candidate.resolved.storeItem.name,
     unitPrice: candidate.unitPrice,
     lineTotal: candidate.lineTotal,
-    savings: round2(built.lineTotal - candidate.lineTotal),
+    savings: round2(against - candidate.lineTotal),
     privateLabel: candidate.privateLabel,
     reason: 'cheaper',
     tier: candidate.tier,
     family: candidate.family,
+    // Owner ruling 15 (Naor 27.11.2026, additive): a cheaper offer under the price band's lower side carries the
+    // caveat 'much-cheaper' and `confirmOnly: true` - shown, entered only when the shopper confirms it, never by a
+    // take-all. Absent on every other cheaper offer (whose caveats, if any, were never emitted here). `allCaveats`: a
+    // much-cheaper missing-line stand-in kept as the offer on an auto-applied line keeps every caveat it has.
+    ...(isMuchCheaper(candidate) ? { caveats: allCaveats ? [...candidate.caveats] : ['much-cheaper'] } : {}),
+    ...(candidate.confirmOnly ? { confirmOnly: true } : {}),
   };
-  return built;
 }
 
 /**
@@ -130,8 +201,8 @@ function offerCheaperAlternative(built, { product, qty, chainId, mapping, substi
  * of measure first (`findSubstitutes`'s own doc) - `unavailableLine`'s single pick (`alternative`) is the
  * first of this list when it is non-empty.
  */
-function missingLineArgs({ product, qty, chainId, mapping }) {
-  return { product, qty, chainId, mapping, policy: 'cheapest', purpose: 'missing', referencePrice: product.basePrice ?? null };
+function missingLineArgs({ product, qty, chainId, mapping, inBandOnly = false }) {
+  return { product, qty, chainId, mapping, policy: 'cheapest', purpose: 'missing', referencePrice: product.basePrice ?? null, ...(inBandOnly ? { inBandOnly } : {}) };
 }
 function findMissingReplacements(args) {
   return findSubstitutes(missingLineArgs(args));
@@ -150,12 +221,20 @@ function missingLineFallback(args) {
   return findSubstitute({ ...base, scope: 'concept' }) ?? findSubstitute({ ...base, scope: 'family' });
 }
 
-/** One missing-line candidate as the API's `alternative` shape (`caveats` always present, [] = confirmed). */
-function toMissingAlternative(found) {
+/**
+ * One missing-line candidate as the API's `alternative` shape (`caveats` always present, [] = confirmed).
+ * `confirmOnly` (additive, 28.11.2026; rulings 7 and 11): the stand-in of a `confirmOnly` concept - wine, coffee
+ * capsules, panty liners, sanitary pads - is never applied and enters no total until the shopper picks it; the
+ * field says so to a client (the take-all button leaves it out). From 27.11.2026 (owner ruling 12) also a stand-in
+ * the engine marks `confirmOnly` itself: a whole olive for a cracked one (caveat 'other-kind'), or an olive whose
+ * names state no kind for a cracked one. Absent otherwise.
+ */
+function toMissingAlternative(found, confirmOnly = false) {
   return {
     productId: found.product.id, name: found.product.name, storeItemName: found.resolved.storeItem.name,
     unitPrice: found.unitPrice, lineTotal: found.lineTotal, savings: 0, privateLabel: found.privateLabel, reason: 'missing',
     tier: found.tier, family: found.family, caveats: found.caveats ?? [],
+    ...(confirmOnly ? { confirmOnly: true } : {}),
   };
 }
 
@@ -175,13 +254,24 @@ function unavailableLine({ product, qty, chainId, mapping, substitutes, primaryR
   // A replacement with a caveat (size unconfirmed, other flavour, other size, another leaf of the family) is
   // always asked about, never applied on its own - even under `apply: 'auto'`: the shopper has to see what is
   // different before it goes in the cart. A family stand-in therefore never reaches the `auto` branch below.
-  if (found && substitutes.apply === 'auto' && !found.caveats) {
-    const built = buildPricedLine({ product, usedProduct: found.product, resolved: found.resolved, qty, status: LINE_STATUS.SUBSTITUTED, substituteReason: 'missing' });
+  // Nor is a stand-in for a `confirmOnly` concept (ruling 7, 22.11.2026: wine, coffee capsules; ruling 11, 27.11.2026:
+  // panty liners, sanitary pads), caveat or not.
+  // Nor one the engine marks `confirmOnly` (owner ruling 12, 27.11.2026: a whole olive for a cracked one, an olive that
+  // states no kind).
+  // A 'much-cheaper' leader (owner ruling 15) is confirmed by the shopper, but it does not take away the in-band
+  // stand-in behind it (review 28.11.2026): `auto` applies that one, as before ruling 15, under the same conditions,
+  // and keeps the much-cheaper leader as the line's offer when it is cheaper still.
+  const autoOn = substitutes.apply === 'auto' && autoApplies(product.conceptId);
+  const pick = autoOn && isMuchCheaper(found) ? findSubstitutes(missingLineArgs({ product, qty, chainId, mapping, inBandOnly: true }))[0] ?? null : found;
+  if (pick && autoOn && !pick.caveats && !pick.confirmOnly) {
+    const built = buildPricedLine({ product, usedProduct: pick.product, resolved: pick.resolved, qty, status: LINE_STATUS.SUBSTITUTED, substituteReason: 'missing' });
     built.substituteTried = substituteTried;
-    built.substituteTier = found.tier;
-    built.substituteFamily = found.family;
+    built.substituteTier = pick.tier;
+    built.substituteFamily = pick.family;
+    if (pick !== found && found.lineTotal < built.lineTotal - CHEAPER_EPSILON) built.alternative = toCheaperAlternative(found, built.lineTotal, true);
     return built;
   }
+  const confirmOnly = !autoApplies(product.conceptId);
   return {
     productId: product.id,
     name: product.name,
@@ -191,11 +281,11 @@ function unavailableLine({ product, qty, chainId, mapping, substitutes, primaryR
     lineTotal: 0,
     priceDate: null,
     substituteTried,
-    alternative: found ? toMissingAlternative(found) : null,
+    alternative: found ? toMissingAlternative(found, confirmOnly || !!found.confirmOnly) : null,
     // The rest of `candidates` (Naor, 12.10): "אתה צריך להציע לו את כל האופציות להחלפה שיבחר לבד" - every
     // eligible candidate for the shopper to pick from, `alternative` being alternatives[0]; [] when nothing
     // was found at all.
-    alternatives: candidates.map(toMissingAlternative),
+    alternatives: candidates.map((c) => toMissingAlternative(c, confirmOnly || !!c.confirmOnly)),
   };
 }
 
@@ -205,6 +295,18 @@ function priceCartLine(line, chainId, { mapping, productsById, substitutes }) {
 
   const primaryResolved = mapping.resolve(product.id, chainId);
   const primaryAvailable = !!(primaryResolved && primaryResolved.storeItem.inStock);
+
+  // Switching back (ruling 13 follow-through, 28.11.2026): the shopper's "substitute" is the line's own product - the
+  // way back from an automatic swap (`autoSwap.original.productId`). Not a swap of a product for itself: the line is
+  // priced as the original (no substituteReason / substituteFor / autoSwap; missing where the chain lacks it), and
+  // nothing is swapped in by the engine on it - neither ruling 13's piece nor `apply: 'auto'`'s cheaper or missing
+  // pick - because the shopper's choice wins. What would have been swapped in stays the line's ordinary offer.
+  if (line.substituteProductId && line.substituteProductId === product.id) {
+    const own = { ...substitutes, apply: 'ask' };
+    if (!primaryAvailable) return unavailableLine({ product, qty: line.qty, chainId, mapping, substitutes: own, primaryResolved });
+    const built = buildPricedLine({ product, usedProduct: product, resolved: primaryResolved, qty: line.qty, status: LINE_STATUS.OK });
+    return offerCheaperAlternative(built, { product, qty: line.qty, chainId, mapping, substitutes: own, keptOwn: true });
+  }
 
   // An explicit customer substitute (docs/CONCEPTS.md §4) is checked first and, when it resolves and is
   // in stock at this chain, ALWAYS wins - regardless of whether the original itself is available.
@@ -230,8 +332,11 @@ function priceCartLine(line, chainId, { mapping, productsById, substitutes }) {
 
     let built = buildPricedLine({ product, usedProduct: product, resolved: primaryResolved, qty: line.qty, status: LINE_STATUS.OK });
     built.substituteTried = substitute ? substitute.name : null;
-    // Cheaper-alternative offers still apply as usual (§4) - the failed explicit choice doesn't suppress them.
-    built = offerCheaperAlternative(built, { product, qty: line.qty, chainId, mapping, substitutes });
+    // Cheaper-alternative offers still apply as usual (§4) - the failed explicit choice doesn't suppress them. But the
+    // shopper chose a product (precommit review 28.11.2026): ruling 13's piece is not swapped in by itself on this
+    // fallback (`keptOwn`), it stays the line's offer - the shopper's choice always wins. `apply: 'auto'`'s in-band
+    // cheaper pick is the shopper's own setting and is unchanged. Same in the backend's basket.ts priceOneLine.
+    built = offerCheaperAlternative(built, { product, qty: line.qty, chainId, mapping, substitutes, keptOwn: true });
     return built;
   }
 
@@ -313,6 +418,7 @@ export function compareCart({ cart, chains, mapping, address = null, now = new D
 
     const pricedLines = lines.map((line) => priceCartLine(line, chain.id, { mapping, productsById, substitutes }));
     poolBundles(pricedLines); // "מגוון": bundles shared across several barcodes of the same promotion
+    capPools(pricedLines); // a promotion's maxQty is shared by every basket line it prices, not granted per barcode
     for (const l of pricedLines) {
       l.promoDetail = ruleDetail(l._rule, l.lineTotal, l.qty, false, l.promo);
       if (l.club) l.club.detail = ruleDetail(l._clubRule, l.club.lineTotal, l.qty, true, l.club.label);

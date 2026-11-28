@@ -50,7 +50,9 @@ const chainA = {
   items: [
     item({ id: 'milk-orig', name: 'חלב פרימיום 3% מקורי 1 ליטר', price: 7.0 }),
     item({ id: 'milk-cheap', name: 'חלב רגיל 3% זול 1 ליטר', price: 6.0 }),
-    item({ id: 'milk-pl', name: 'חלב מותג החנות 900 מ"ל', price: 6.5, privateLabel: true }),
+    // 6.20 for 900 ml is 6.89 a litre: cheaper than milk-orig's 7.00 per litre too, so a cheaper offer (ruling 2,
+    // 22.11.2026: a pack cheaper only because it is smaller is none; it was 6.50 = 7.22 a litre before)
+    item({ id: 'milk-pl', name: 'חלב מותג החנות 900 מ"ל', price: 6.2, privateLabel: true }),
     item({ id: 'milk-far', name: 'חלב מארז ענק 1.3 ליטר', price: 5.0 }),
     item({ id: 'milk-gram', name: 'חלב גרמים', price: 5.5 }),
     item({ id: 'milk-nosize', name: 'חלב ללא גודל', price: 5.0 }),
@@ -137,7 +139,7 @@ test('findSubstitute: policy privateLabel only considers the chain\'s own brand;
   const pl = findSubstitute({ product: orig, qty: 1, chainId: 'chainA', mapping, policy: 'privateLabel' });
   assert.equal(pl.product.id, 'milk-pl');
   assert.equal(pl.privateLabel, true);
-  assert.equal(pl.lineTotal, 6.5);
+  assert.equal(pl.lineTotal, 6.2);
 
   const cheapest = findSubstitute({ product: orig, qty: 1, chainId: 'chainA', mapping, policy: 'cheapest' });
   assert.equal(cheapest.product.id, 'milk-cheap');
@@ -177,8 +179,8 @@ test('findSubstitute: no concept -> null; no eligible candidate -> null', () => 
 // ---------------------------------------------------------------------------
 
 // A cheaper offer ranks by LINE price (review 14.10: its claim is "you save ₪X on this line"); a missing
-// line ranks the same candidates per ml (Naor, 14.10: "מחיר פר גרם מהזול ליקר") - milk-pl (900 ml @ 6.5 =
-// 7.22 per litre) goes BEHIND milk-club (1000 ml @ 6.8) there, though its line is cheaper.
+// line ranks the same candidates per ml (Naor, 14.10: "מחיר פר גרם מהזול ליקר") - milk-pl (900 ml @ 6.2 =
+// 6.89 per litre) goes BEHIND milk-club (1000 ml @ 6.8) there, though its line is cheaper.
 test('findSubstitutes: a cheaper offer by line price, a missing line per ml; [0] matches findSubstitute, capped at limit', () => {
   const orig = products.find((p) => p.id === 'milk-orig');
   const args = { product: orig, qty: 1, chainId: 'chainA', mapping, policy: 'cheapest' };
@@ -189,7 +191,8 @@ test('findSubstitutes: a cheaper offer by line price, a missing line per ml; [0]
 
   const missing = { ...args, purpose: 'missing' };
   const perMl = findSubstitutes(missing);
-  // milk-far (1.3 L @ 5.0, outside ±25% so 'other-size') is the cheapest per ml and leads, caveat and all.
+  // milk-far (1.3 L @ 5.0, outside ±25% so 'other-size') is the cheapest per ml AND at the till, so it leads, caveat
+  // and all (ruling 3, 22.11.2026: a bigger pack that is also cheaper at the till stays the default).
   assert.deepEqual(perMl.map((e) => e.product.id), ['milk-far', 'milk-cheap', 'milk-club', 'milk-pl'], 'a missing line: cheapest per ml first (Naor, 14.10)');
   assert.deepEqual(perMl[0].caveats, ['other-size']);
   assert.deepEqual(perMl[0], findSubstitute(missing));
@@ -332,9 +335,9 @@ test('compareCart: substituteProductId: null behaves exactly like an absent fiel
     productId: 'milk-pl',
     name: 'חלב מותג החנות',
     storeItemName: 'חלב מותג החנות 900 מ"ל',
-    unitPrice: 6.5,
-    lineTotal: 6.5,
-    savings: 0.5,
+    unitPrice: 6.2,
+    lineTotal: 6.2,
+    savings: 0.8,
     privateLabel: true,
     reason: 'cheaper',
     tier: 'concept',
@@ -353,9 +356,9 @@ test('compareCart: apply "ask" (policy privateLabel, the default) attaches `alte
     productId: 'milk-pl',
     name: 'חלב מותג החנות',
     storeItemName: 'חלב מותג החנות 900 מ"ל',
-    unitPrice: 6.5,
-    lineTotal: 6.5,
-    savings: 0.5,
+    unitPrice: 6.2,
+    lineTotal: 6.2,
+    savings: 0.8,
     privateLabel: true,
     reason: 'cheaper',
     tier: 'concept',
@@ -573,7 +576,9 @@ test('compatible: each rule refuses with its own reason, and a plain same-concep
     assert.equal(meh.reason, 'required');
     const rev = compatible({ product: { ...base, name: 'גבינה 200 גרם' }, candidate: { ...base, name: 'גבינה מהדרין 200 גרם' }, requireSize: false });
     assert.deepEqual(rev, { ok: true }, 'a stricter kashrut on the candidate is fine');
-    assert.equal(ok({ name: 'גאודה פרוסה 200 גרם' }, { referencePrice: 45, candidatePrice: 9.8 }).reason, 'price-band');
+    // the band's lower side is an offer the shopper confirms (owner ruling 15, 27.11.2026), its upper side a refusal
+    assert.deepEqual(ok({ name: 'גאודה פרוסה 200 גרם' }, { referencePrice: 45, candidatePrice: 9.8 }), { ok: true, confirmOnly: true, muchCheaper: true });
+    assert.equal(ok({ name: 'גאודה פרוסה 200 גרם' }, { referencePrice: 9.8, candidatePrice: 45 }).reason, 'price-band');
     assert.deepEqual(ok({ name: 'גאודה פרוסה 200 גרם' }, { referencePrice: 45, candidatePrice: 16 }), { ok: true });
     // the chain's own, fuller name is read too: the unified name may be truncated
     assert.equal(ok({ name: 'גאודה 200 גרם' }, { candidateName: 'גאודה מגורדת 200 גרם' }).reason, 'form');
@@ -772,8 +777,15 @@ test('compatible: a missing line accepts an unknown size or another flavour of t
   const vanilla = { ...tub, name: 'בן אנד גריס גלידה בטעם וניל צרפתי 500 מ"ל' };
   assert.equal(compatible({ product: cookies, candidate: vanilla, requireSize: true }).reason, 'variant');
   assert.deepEqual(compatible({ product: cookies, candidate: vanilla, requireSize: true, purpose: 'missing' }), { ok: true, caveats: ['other-flavour'] });
+  // Rulings 5 and 6 (Naor 22.11.2026): the brand alone never refuses - another brand's other flavour is offered
+  // too, as the one difference (an unknown size or another size with it is refused), never as a cheaper offer.
+  // review 27.11.2026 (rulings 5 and 6): another brand's other flavour is offered only in a variant.crossBrandFlavour concept
   assert.equal(compatible({ product: cookies, candidate: { ...vanilla, brand: 'שטראוס' }, requireSize: true, purpose: 'missing' }).reason, 'variant');
+  // review 27.11.2026 (rulings 5 and 6): another brand's other flavour is offered only in a variant.crossBrandFlavour concept
   assert.equal(compatible({ product: cookies, candidate: { ...vanilla, brand: ',' }, requireSize: true, purpose: 'missing' }).reason, 'variant');
+  assert.equal(compatible({ product: cookies, candidate: { ...vanilla, brand: 'שטראוס', size: { value: 1000, unit: 'ml', count: 1 } }, requireSize: true, purpose: 'missing' }).reason, 'variant');
+  assert.equal(compatible({ product: { ...cookies, size: null }, candidate: { ...vanilla, brand: 'שטראוס' }, requireSize: true, purpose: 'missing' }).reason, 'variant');
+  assert.equal(compatible({ product: cookies, candidate: { ...vanilla, brand: 'שטראוס' }, requireSize: true }).reason, 'variant');
 
   const spice = { category: 'שימורים', isWeighted: false, conceptId: 'thyme', brand: 'מימון' };
   const unsized = { ...spice, name: 'טימין', size: null };

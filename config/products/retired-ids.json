@@ -1,0 +1,11 @@
+{
+  "_doc": "Product ids that left products.json with no barcode twin to take them over (docs/PIPELINE-CONTRACT.md 2.1, formerIds, 28.11.2026). retired: { <oldId>: { successor, reason, date } }; the build publishes each old id as `formerIds` on its successor product, so a saved basket line or a backend row holding it still resolves. successor null = no replacement exists (the entry only tells the build the id is known to be gone). Two sources need no entry, because the build derives them every day: a barcode in a product's gtinAliases, and a product folded into its weighed concept card. A published id that vanishes and is in none of the three gets a warn line in the build; add it here.",
+  "version": 1,
+  "retired": {
+    "c-salmon-cuts": { "successor": "c-salmon-portions", "reason": "concept salmon-cuts deleted 28.11.2026; its synonyms and rows moved to salmon-portions (fresh)", "date": "2026-11-28" },
+    "c-salmon-cuts-frozen": { "successor": "c-salmon-portions-frozen", "reason": "concept salmon-cuts-frozen deleted 28.11.2026; its synonyms and rows moved to salmon-portions-frozen", "date": "2026-11-28" },
+    "c-thyme": { "successor": "c-herb-thyme", "reason": "concept thyme split 28.11.2026: the fresh weighed herb is herb-thyme, the dried spice stays thyme (a packed product, no weighed card)", "date": "2026-11-28" },
+    "c-sole": { "successor": null, "reason": "the weighed sole card is no longer built: after the fresh/frozen split fewer than 3 chain families price fresh sole by weight; concept sole and sole-frozen remain as packed products", "date": "2026-11-28" },
+    "c-rice-white": { "successor": null, "reason": "the weighed rice card was priced by wrong rows (rice seasoning, rice mixes) and is no longer built; white rice is sold packed, by barcode (concept rice-white)", "date": "2026-11-28" }
+  }
+}

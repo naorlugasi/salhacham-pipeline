@@ -76,19 +76,18 @@ test('potato-white: varenyky, latkes, potato flakes and a potato seasoning are n
   for (const name of ['תפוח אדמה לבן', 'תפוח אדמה באטר בתפזורת', 'תפו"א לבן גורמה', 'תפוח אדמה למיקרו (ק)']) is(name, 'potato-white');
 });
 
-test('tomato-cherry: MUTTI is a can of cherry tomatoes; the documented "עגבניות תמר" synonym is untouched', () => {
+test('tomato-cherry: MUTTI is a can of cherry tomatoes; a bare "תמר" is no cherry (27.11.2026)', () => {
   isNot('MUTTI עגבניות שרי של', 'tomato-cherry');
   isNot('עגבניות שרי 400 גרם MUTTI', 'tomato-cherry');
-  for (const name of ['עגבניות שרי', 'עגבניות שרי תמר', 'עגבניות שרי לובלו (ק)', 'עגבניות תמר']) is(name, 'tomato-cherry');
+  for (const name of ['עגבניות שרי', 'עגבניות שרי תמר', 'עגבניות שרי לובלו (ק)']) is(name, 'tomato-cherry');
+  // 27.11.2026 (r5 tr-ruling10): the web (Time Out Tel Aviv: a flattened sauce tomato; "שרי תמר" is the cherry) says a bare "עגבניות תמר" is no cherry.
+  for (const name of ['עגבניות תמר', 'עגבניה תמר']) { is(name, 'tomato-tamar'); isNot(name, 'tomato-cherry'); }
 });
 
-test('herb-parsley: the root stays in the concept as its own kind and is never a stand-in for the leaf', () => {
-  // config/substitutes/rules.json variant.groups["herb-parsley"].root already separates them (celery does the same).
-  is('שורש פטרוזיליה', 'herb-parsley');
-  assert.deepEqual(variantSignature('שורש פטרוזיליה ארוז', undefined, 'herb-parsley'), ['kind:root']);
-  const p = (name) => ({ name, category: 'ירקות ופירות', conceptId: 'herb-parsley', isWeighted: false, size: null });
-  const r = compatible({ product: p('פטרוזיליה ארוזה'), candidate: p('שורש פטרוזיליה ארוז'), requireSize: false, purpose: 'missing' });
-  assert.deepEqual([r.ok, r.reason], [false, 'variant']);
+test('parsley root is another vegetable: its own concept, never a member of the leaf herb (ruling 10, 27.11.2026)', () => {
+  // was: the root stayed in herb-parsley as a kind (variant.groups). Naor 22.11.2026 ruling 10: another vegetable is never offered.
+  for (const name of ['שורש פטרוזיליה', 'שורש פטרוזיליה ארוז', 'שורש פטרוזיליה א. אדמה']) { is(name, 'parsley-root'); isNot(name, 'herb-parsley'); }
+  for (const name of ['פטרוזיליה', 'פטרוזיליה מהבוסתן', 'פטרוזיליה טרייה ארוזה']) { is(name, 'herb-parsley'); isNot(name, 'parsley-root'); }
 });
 
 // --- meat -----------------------------------------------------------------------------------------------------
@@ -128,15 +127,13 @@ test('pasta-other: a liqueur that shares the word פרפקטו is not pasta', ()
   for (const name of ['פרפקטו פסטה קסרצה 500 גרם', 'ברילה גירנדולה 500גרם']) is(name, 'pasta-other');
 });
 
-test('ras-el-hanout: the weighed meatball blend stays in the concept, because the card needs its chain (ruling 486)', () => {
-  // P2 excluded `לקציצות` for findings 847/977/992. Shufersal's 'תער.לקציצות ראס אל חנות' (7290001970157, 74/kg) is
-  // its only weighed row of the concept: without it two chain families are left (hazihinam 80, yochananof 80), the
-  // weighed card c-ras-el-hanout is not built (a card needs three; Naor kept that floor for cilantro and parsley on
-  // 22.9 and 23.9), and a loose ras el hanout line is priced nowhere and turns into a question between packed
-  // 100 g jars. So the exclusion was taken back. It returns only with Naor's word on the blend AND on a card of
-  // two chains (docs/QUESTIONS-FOR-NAOR.md, 20.11; receipt-audit-2026-11-20/phase01/V2-repair-pipeline.md).
+test('ras-el-hanout: the weighed meatball blend IS ras el hanout (owner ruling 14, Naor 27.11.2026)', () => {
+  // Naor ruled that shufersal's weighed 'תער.לקציצות ראס אל חנות' (7290001970157, 74/kg) is regular ras el hanout by
+  // weight: it stays in the concept and in the weighed card c-ras-el-hanout (three chains). There is no `לקציצות`
+  // exclusion, and none may be added. A generic meatball blend that does not say ras el hanout is not the concept.
   is('תער.לקציצות ראס אל חנות', 'ras-el-hanout');
   for (const name of ['ראס אל חנות', 'תבלין ראס אל חנות', 'ראס אל חנות 140 גרם']) is(name, 'ras-el-hanout');
+  for (const name of ['תערובת לקציצות', 'תיבול לקציצות', 'תבלין לקציצות בצנצנת 100 גרם', 'מיכל תערובת תיבול לקציצות, המבורגר וקבב 100גרם']) isNot(name, 'ras-el-hanout');
   // The exclusion from before the audit stays: a packed "תערובת" jar is not the loose spice's concept.
   isNot('תערובת ראס אל חנות100ג', 'ras-el-hanout');
 });
@@ -205,13 +202,16 @@ test('popcorn: a machine, a bowl, a paper box, a prawn cracker, popcorn chicken 
   for (const name of ['מכשיר פופקורן LA PREMIE', 'קערת פופקורן גדולה', 'קופסת פופקורן נייר כדורגל 10 יח', 'קופסאות פופקורן', 'פופקורן שרימפס 500 ג',
     'צונגו פופקורן מצופה 600 גר עוף טוב', 'צ\'ונגו פופקורן- מיני שניצל מצופה', 'צ\'ונגו פופקורן מצופה']) isNot(name, 'popcorn');
   is('גלידת שמנת משובחת שלגון עגול SVALYA פופקורן 58 גרם', 'icecream-stick');
-  for (const name of ['פופקורן מלוח מוכן', 'פופקורן קרמל 180 גר', 'פופקורן מיה 500 גרם', 'פופקורן למיקרוגל חמאה', 'חטיף פופקורן מקורמל']) is(name, 'popcorn');
+  // 27.11.2026 (r5-tr-food-membership): 'פופקורן מיה 500 גרם' was listed here as popcorn; a bulk pack with no word of readiness is kernels (seeds-popcorn-kernels, leftovers test)
+  for (const name of ['פופקורן מלוח מוכן', 'פופקורן קרמל 180 גר', 'פופקורן למיקרוגל חמאה', 'חטיף פופקורן מקורמל']) is(name, 'popcorn');
 });
 
 test('chocolate-filled-snack: a spread, cigarettes, a mop head, freeze pops and a hair balm are not the snack', () => {
   for (const name of ['ממרח תמרים טעמי הגלי', 'באונטי ממרח 350 גרם', 'אל אם קפסולה קליק פאקט', 'ראש מגב XL קליק סיסט',
     'חטיפי הקפאה קליקים 60*29 מ"ל טום וג\'רי wb', 'אוסיס באונטי באלם150מל', 'סיגריות ל.מ קליק קפס']) isNot(name, 'chocolate-filled-snack');
-  for (const name of ['קליק עוגי 65 גרם', 'רבע לשבע טורטית לבנה עלית 120 גרם', 'טעמי בייגלה 42 גרם', 'באונטי חטיף שוקולד קוקוס 57 גר חטיפי מרס']) is(name, 'chocolate-filled-snack');
+  // 22.11 (round 2): רבע לשבע is a wafer roll and moved to wafers-rolls (test/concepts-receipt-audit-leftovers-2211.test.js)
+  is('רבע לשבע טורטית לבנה עלית 120 גרם', 'wafers-rolls');
+  for (const name of ['קליק עוגי 65 גרם', 'טעמי בייגלה 42 גרם', 'באונטי חטיף שוקולד קוקוס 57 גר חטיפי מרס']) is(name, 'chocolate-filled-snack');
 });
 
 // --- kinds inside a concept (config/substitutes/rules.json variant.groups) --------------------------------------
@@ -222,7 +222,8 @@ test('chocolate-filled-snack: a Click bag is not offered for a רבע לשבע w
   // Shufersal and Victory lack 7290119383115 (120 g roll) and were offered "קליק עוגי 65 גרם" as other-size;
   // Hatzi Hinam lacks 7290112494283 (65 g Click) and was offered "טעמי בייגלה 42 גרם" ahead of its own Click bags.
   assert.deepEqual(variantSignature('רבע לשבע טורטית לבנה עלית 120 גרם', undefined, 'chocolate-filled-snack'), ['kind:wafer-roll']);
-  assert.deepEqual(variantSignature('קליק עוגי 65 גרם', undefined, 'chocolate-filled-snack'), ['kind:click']);
+  // (22.11.2026, ruling 5: the filling of a Click bag is its flavour - variant.concepts)
+  assert.deepEqual(variantSignature('קליק עוגי 65 גרם', undefined, 'chocolate-filled-snack'), ['kind:click', 'עוגי']);
   const roll = compatible({ product: snack('רבע לשבע טורטית לבנה עלית 120 גרם', 120), candidate: snack('קליק עוגי 65 גרם', 65), requireSize: true, referencePrice: 14.9, candidatePrice: 7.9, purpose: 'missing' });
   assert.deepEqual([roll.ok, roll.reason], [false, 'variant']);
   const click = compatible({ product: snack('קליק מעורב חום לבן 65 גרם', 65), candidate: snack('טעמי בייגלה 42 גרם', 42), requireSize: true, referencePrice: 8.9, candidatePrice: 4.6, purpose: 'missing' });

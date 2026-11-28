@@ -6,7 +6,7 @@
   "ממרח",
   "משקה",
   "מיצ",
-  "סלט",
+  "(?<!ח)סלט",
   "גלידה",
   "קפוא",
   "מוקפא",
@@ -52,6 +52,7 @@
   "לקט",
   "פשטידה",
   "סנפרוסט",
+  "(?<!לקט )ערוגות \\d",
   "רביולי",
   "טורטליני",
   "ניוקי"
@@ -77,6 +78,7 @@
   "בונזו(?![א-ת])",
   "ויסקא?ס",
   "גורמה גולד",
+  "גורמה (?:רו?וליישנ|revelations)",
   "דוגלי",
   "(^| )לה קט( |$)",
   "פורינה",
@@ -128,7 +130,13 @@
   "notuna",
   "(^| )נו ?טונה",
   "תחליפ (גבינ|טונה|בשר|עופ|דג|ביצ)",
-  "(^| )מהצומח"
+  "(^| )מהצומח",
+  "(^| )שאינו מנ החי",
+  "רימילק",
+  "remilk",
+  "(^| )החלב החדש( |$)",
+  "cow ?free",
+  "(^| )קאו ?פרי"
  ],
  "veganScope": {
   "categories": [
@@ -173,7 +181,8 @@
    "oat-milk-drink",
    "rice-milk-drink",
    "whipped-cream-ready",
-   "vegan-cheese"
+   "vegan-cheese",
+   "animal-free-milk"
   ]
  },
  "_doc_frozenTwins": "Naor, 28.9: fresh and frozen (and thawed, מופשר) meat, poultry and fish are two products. Each concept listed here refuses `word`, and scripts/frozen-twins.mjs writes its `<id>-frozen` twin (the same rules plus `word`) to meat-fish-frozen.json. Not listed: products that come in one form only (sausages, nuggets, pâté, kreplach, dried fish) and salmon, whose frozen side already is salmon-frozen. `word` also reads a name cut off mid-word (\"פילה סלמון נורווגי ק\", \"נסיכת הנילוס קפ\" - every such meat or fish row in the files is frozen, except a kilo after a number, \"1.2 ק\", and a chilled \"מצונן ק\") and ice-glazed fish (\"מכיל 80% דג\", \"מצופה קרח\"). A size grade on a fish fillet (\"5-7\", \"7-9\") is the frozen product too: Carrefour sells \"פילה אמנון 5-7 קפוא\" and \"5-7 בד\\\"צ\" at the same 33.90. \"מעובד\" on a meat cut is the Israeli counter disclosure that the cut was frozen and thawed (Naor 11.10 round: it sits next to מופשר or a truncated \"מופש\"/\"מו\" on 40 of the 51 meat and fish names that carry it, and the same maker sells \"צלעות כבש עטרה מעובד\" next to a fresh \"שריר לא מעובד עטרה\"), so it is the frozen twin's word too; \"לא מעובד\" is not, and the same lookbehind sits on the `processed` entry, because \"not processed\" is never evidence of processed.",
@@ -240,7 +249,6 @@
    "nile-perch",
    "mockfish-fillet",
    "salmon-portions",
-   "salmon-cuts",
    "mussel-meat",
    "beef-tongue",
    "beef-bones",

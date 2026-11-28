@@ -34,7 +34,8 @@ const tokenMatch = (a, b) => a === b || (a.length >= 3 && b.length >= 3 && (a.st
 const shareToken = (setA, setB) => { for (const a of setA) for (const b of setB) if (tokenMatch(a, b)) return true; return false; };
 const lastToken = (name) => { const t = String(name ?? '').trim().split(/\s+/).pop() ?? ''; return HEB_LETTER.test(t) ? t.replace(/[^א-ת]/g, '') : ''; };
 
-const sizeKey = (s) => (s && Number.isFinite(s.value) ? `${s.value * (s.count || 1)}${s.unit}` : null);
+// A pack of packs counted in pieces ({ count: 2, perPack: 150 }) is keyed by its pieces, beside the chain that wrote "300 יח".
+const sizeKey = (s) => (s && Number.isFinite(s.value) ? `${(s.perPack ?? s.value) * (s.count || 1)}${s.unit}` : null);
 
 /**
  * Do these size keys ("1200g", "900ml", "8unit") describe different packages? Measured on the 28.9 queue, 1,000
@@ -58,12 +59,12 @@ export function sizesDisagree(keys) {
 /**
  * @param {Array} products - the built catalog (barcoded products; concept products are skipped)
  * @param {Map<string, Array<{chain:string,name:string}>>} namesByGtin - every chain's raw name per barcode
- * @param {object} deps - { conceptById(id), parseSize(name), keywordCategory(name), labelOf(id), manualName(id), verifiedOf(id),
+ * @param {object} deps - { conceptById(id), parseSize(name, hint), sizeHint(conceptId, category), keywordCategory(name), labelOf(id), manualName(id), verifiedOf(id),
  *                          departmentGuards (compileDepartmentGuards(config/categories/department-guards.json)) }
  * @returns {{ items: Array, byRule: Record<string, number> }}
  */
 export function productChecks(products, namesByGtin, deps) {
-  const { conceptById, parseSize, keywordCategory, labelOf = () => null, manualName = () => null, verifiedOf = () => null, departmentGuards = null } = deps;
+  const { conceptById, parseSize, sizeHint = () => undefined, keywordCategory, labelOf = () => null, manualName = () => null, verifiedOf = () => null, departmentGuards = null } = deps;
   // A verified record that states a field is a decision someone already made about it (config/products/verified.json).
   // A check whose facts are all decided has nothing left to ask, so it stays quiet - otherwise every reviewed
   // product returns to the queue on every build, and the queue stops meaning "not looked at yet".
@@ -112,7 +113,10 @@ export function productChecks(products, namesByGtin, deps) {
     // 4. Different chain names parse to different sizes.
     if (distinct.length >= 2 && !decided(rec, 'size')) {
       const sizes = new Map();
-      for (const n of distinct) { const k = sizeKey(parseSize(n.name)); if (k) sizes.set(k, n.name); }
+      // Read with what the build knew when it voted (the concept's unit): a bare "4*140" has no unit of its own and
+      // is no size without it, so the tuna four-pack against one chain's "560 גרם" would never be compared.
+      const hint = sizeHint(p.conceptId, p.category);
+      for (const n of distinct) { const k = sizeKey(parseSize(n.name, hint)); if (k) sizes.set(k, n.name); }
       if (sizes.size > 1 && sizesDisagree([...sizes.keys()])) {
         flag(found, 'size-disagreement', 'low', `גדלים שונים מהשמות: ${[...sizes.entries()].map(([k, n]) => `${k} ("${n}")`).join(' / ')}; נבחר ${sizeKey(p.size) ?? 'ללא'}`, 'לאשר את הגודל ברשומה');
       }

@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConcepts, assignConcept } from '../src/catalog/concepts.js';
+import { herbFormWarnings } from '../src/catalog/herbForm.js';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const list = loadConcepts();
 const byId = new Map(list.map((c) => [c.id, c]));
@@ -38,3 +39,7 @@ for (const r of rows.slice(0, Number(process.env.TOP ?? 15))) {
   console.log(`\n ${r.bad}/${r.tot}  ${r.id} (${r.name}, ${r.cat}) [${r.file}] all=${r.all}`);
   for (const s of r.samples) console.log(`      ${s}`);
 }
+
+// Herb form (fresh bunch / dried jar): a warn line per product whose size contradicts its form, never a failure.
+const herbWarn = herbFormWarnings(products.map((p) => ({ ...p, conceptId: assignConcept(p.name, list) })), list);
+if (herbWarn.length) console.log(`\nwarn: ${herbWarn.length} herb products whose size contradicts their form\n${herbWarn.slice(0, 15).map((w) => `  ${w}`).join('\n')}`);

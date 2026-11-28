@@ -138,3 +138,9 @@ test('importSizes: a decided item (decision "size") is imported although its not
   assert.equal(sizes['7290000000001'], undefined, 'an undecided CONFLICT note still skips');
   assert.equal(summary.sizesReplaced, 1);
 });
+
+test('normalizeSize keeps the pack-of-packs shape (value 1, count N, perPack M) and drops a perPack that means nothing', () => {
+  assert.deepEqual(normalizeSize({ value: 1, unit: 'unit', count: 6, perPack: 72 }), { value: 1, unit: 'unit', count: 6, perPack: 72 });
+  assert.deepEqual(normalizeSize({ value: 500, unit: 'g', count: 1, perPack: 3 }), { value: 500, unit: 'g', count: 1 });
+  assert.deepEqual(normalizeSize({ value: 1, unit: 'unit', count: 6, perPack: 1.5 }), { value: 1, unit: 'unit', count: 6 });
+});

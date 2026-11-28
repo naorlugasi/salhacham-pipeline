@@ -39,6 +39,54 @@ function compileGroups(groups, where) {
   return out;
 }
 
+/**
+ * `variant.axes.<concept>.<axis>._asKind` (27.11.2026, owner ruling 12 - Naor approved: cracked and whole olives are
+ * different kinds). For a line whose names state the axis value `value` and whose kind is one of `kinds` (or none),
+ * the axis is the kind (sameVariant): a candidate stating the same value with a kind of `kinds` (or none) is the same
+ * kind; one stating no value is judged by its kind, a candidate with no kind at all being `assumed` and confirmOnly
+ * for a missing line; `lastResort` names the kinds offered for a missing line with the caveat 'other-kind' - `kinds`
+ * outright, `wholeKinds` only when a name states one of `wholeWords`, and neither when a name states one of `notWords`
+ * (not whole: pitted, halves); `unknownKind: "weighed"` lets the no-kind candidate through only weighed against
+ * weighed (a counter row); `form` is the form group (rules.json `form`) those
+ * words read, which compatible() waives for that last resort only (lastResortForm). Needs `_unknown: pass` and no `_more` /
+ * `_mismatch`; the kinds must be the concept's `variant.groups`. An engine that predates it skips the key.
+ * `unknownCut: "other-kind"` (28.11.2026, owner ruling 12 follow-through, receipt audit 138 - unknown passes on the
+ * shopper's side only): for such a line a candidate whose names state NO value of the axis may be the other kind (a
+ * Syrian olive that does not say cracked may be whole), so the one that passed on its kind (the same kind, or no kind
+ * at all under `unknownKind`) is the last resort 'other-kind' instead - a missing line only, confirmOnly, after every
+ * candidate that states the value; and `mixWords` are words that, said beside the value, make a candidate another
+ * kind than the line (pitted, halves, rings, stuffed: refused). Without the key: judged by the kind, as before.
+ */
+function compileAsKind(spec, values, groups, where, forms = {}) {
+  if ((values._unknown ?? 'refuse') !== 'pass' || values._more != null || values._mismatch != null) throw new Error(`substitute rules: ${where} needs _unknown: pass (and no _more or _mismatch)`);
+  if (typeof spec.value !== 'string' || spec.value.startsWith('_') || !Array.isArray(values[spec.value])) throw new Error(`substitute rules: ${where}.value = ${JSON.stringify(spec.value)} is not a value of the axis`);
+  const known = new Set(Object.keys(groups ?? {}).filter((k) => !k.startsWith('_')));
+  const kinds = (list, key) => {
+    if (!Array.isArray(list)) throw new Error(`substitute rules: ${where}.${key} must be a list of kinds`);
+    for (const k of list) if (!known.has(k)) throw new Error(`substitute rules: ${where}.${key}: "${k}" is not a kind of the concept (variant.groups)`);
+    return new Set(list.map((k) => `kind:${k}`));
+  };
+  const last = spec.lastResort ?? null;
+  if (![undefined, 'any', 'weighed'].includes(spec.unknownKind)) throw new Error(`substitute rules: ${where}.unknownKind = ${JSON.stringify(spec.unknownKind)} (any | weighed)`);
+  if (last?.form != null && (typeof last.form !== 'string' || last.form.startsWith('_') || !Array.isArray(forms[last.form]))) throw new Error(`substitute rules: ${where}.lastResort.form = ${JSON.stringify(last.form)} is not a group of rules.json form`);
+  if (![undefined, 'kind', 'other-kind'].includes(spec.unknownCut)) throw new Error(`substitute rules: ${where}.unknownCut = ${JSON.stringify(spec.unknownCut)} (kind | other-kind)`);
+  if (spec.mixWords != null && !Array.isArray(spec.mixWords)) throw new Error(`substitute rules: ${where}.mixWords must be a list of patterns`);
+  return {
+    value: spec.value,
+    kinds: kinds(spec.kinds, 'kinds'),
+    unknownWeighedOnly: spec.unknownKind === 'weighed',
+    unknownCutOtherKind: spec.unknownCut === 'other-kind',
+    mix: compileGroups({ mix: spec.mixWords ?? [] }, `${where}.mixWords`)[0]?.res ?? [],
+    lastResort: last ? {
+      kinds: kinds(last.kinds ?? [], 'lastResort.kinds'),
+      wholeKinds: kinds(last.wholeKinds ?? [], 'lastResort.wholeKinds'),
+      whole: compileGroups({ whole: last.wholeWords ?? [] }, `${where}.lastResort`)[0]?.res ?? [],
+      form: last.form ?? null,
+      not: compileGroups({ not: last.notWords ?? [] }, `${where}.lastResort`)[0]?.res ?? [],
+    } : null,
+  };
+}
+
 export function compileRules(raw) {
   // `families` (docs/CONCEPTS.md §4, 12.10) is an override layer on top of the concept tree's families. The tree is
   // the source; an entry here only takes away. Keyed by the family id ("spice") or id@category ("tomato@שימורים")
@@ -70,8 +118,20 @@ export function compileRules(raw) {
   const policy = {};
   for (const [c, p] of Object.entries(raw.conceptPolicy ?? {})) {
     if (c.startsWith('_')) continue;
-    if (!['full', 'missingOnly', 'none'].includes(p)) throw new Error(`substitute rules: conceptPolicy.${c} = "${p}" (full | missingOnly | none)`);
+    if (!['full', 'missingOnly', 'none'].includes(p)) throw new Error(`substitute rules: conceptPolicy.${c} = "${p}" (full | missingOnly | none; 'confirm' comes from confirmOnly)`);
     policy[c] = p;
+  }
+  // `confirmOnly` (ruling 7, Naor 22.11.2026): concepts whose stand-in must be the same kind exactly and is only
+  // ever OFFERED - wine (colour, sweetness, type) and coffee capsules (machine system, decaf). Compiled to the
+  // policy 'confirm': offered for a line the chain cannot fill and never as a cheaper offer, never from or into a
+  // family, and never applied on its own under any `apply` mode (autoApplies()). The file keeps such a concept at
+  // conceptPolicy 'none', so an engine that predates this key (it compiles to nothing there) offers nothing at
+  // all rather than an unchecked stand-in; a confirmOnly concept at any other policy is refused here.
+  for (const [c, on] of Object.entries(raw.confirmOnly ?? {})) {
+    if (c.startsWith('_')) continue;
+    if (on !== true) throw new Error(`substitute rules: confirmOnly.${c} = ${JSON.stringify(on)} (true)`);
+    if (policy[c] !== 'none') throw new Error(`substitute rules: confirmOnly.${c} needs conceptPolicy "none" (an older engine must offer nothing), found "${policy[c] ?? 'full'}"`);
+    policy[c] = 'confirm';
   }
   // Longest first so "פירות יער" is taken before "פירות"; a matched phrase is blanked so it cannot count twice.
   const wordList = (list) => (list ?? []).map((w) => normalizeText(w)).filter(Boolean).sort((a, b) => b.length - a.length);
@@ -82,10 +142,218 @@ export function compileRules(raw) {
   // and nothing else is read. For wipes the identity is scented vs unscented, however the chain spells it.
   const variantGroupsByConcept = new Map();
   for (const [conceptId, groups] of Object.entries(raw.variant?.groups ?? {})) if (!conceptId.startsWith('_')) variantGroupsByConcept.set(conceptId, compileGroups(groups, `variant.groups.${conceptId}`));
+  // `variant.axes` (20.11, receipt audit): an attribute of a concept that its names state only sometimes - the lid
+  // of an aluminium tray, the age band of a kids' toothbrush, the log shape of a goat cheese, long or short
+  // pasta, a packed fresh herb. { conceptId: { axisId: { valueId: [patterns] } } }; inside one axis the values are
+  // exclusive and the first that matches is the name's value. Unlike a kind (`groups`), a name that states no
+  // value is UNKNOWN, not "the plain product": unknown passes on the shopper's side only (sameVariant). An axis
+  // with `"_unknown": "pass"` also lets a silent candidate through and refuses only a stated conflict - for a
+  // concept where most names are silent and a wrong guess costs little (a pasta shape nobody listed). Compiles
+  // to nothing in an engine that predates it, so the file can ship ahead of the code.
+  const variantAxesByConcept = new Map();
+  for (const [conceptId, axes] of Object.entries(raw.variant?.axes ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const list = Object.entries(axes ?? {}).filter(([axisId]) => !axisId.startsWith('_')).map(([axisId, values]) => {
+      const unknown = values?._unknown ?? 'refuse';
+      if (!['refuse', 'pass'].includes(unknown)) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._unknown = "${unknown}" (refuse | pass)`);
+      // `_shopperUnknown: "refuse"` (22.11.2026, ruling 7): the axis cannot be guessed from the shopper's side
+      // either - a capsule whose name states no machine system is not known to fit any machine, so it is offered
+      // nothing. Stricter than the default (unknown passes on the shopper's side), never looser. An engine that
+      // predates it skips the key (compileGroups ignores `_` keys).
+      const shopperUnknown = values?._shopperUnknown ?? 'pass';
+      if (!['refuse', 'pass'].includes(shopperUnknown)) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._shopperUnknown = "${shopperUnknown}" (refuse | pass)`);
+      if (shopperUnknown === 'refuse' && unknown === 'pass') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId} refuses an unknown shopper but lets an unknown candidate pass`);
+      // `_more: "other-size"` (27.11.2026, receipt audit X41, ruling 3): the axis's values are MORE of the product, not
+      // another product - a double roll of paper towel is two rolls' worth on one core. A shopper's product that
+      // states no value (a regular roll) then takes a candidate that states one as another size (caveat
+      // 'other-size', a line the chain cannot fill only); a shopper's product that states one still takes only that
+      // value (six regular rolls are not six double ones). Never looser on the shopper's stated side.
+      const more = values?._more ?? null;
+      if (more !== null && more !== 'other-size') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._more = "${more}" (other-size)`);
+      if (more !== null && unknown === 'pass') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId} with _more cannot let an unknown candidate pass`);
+      // `_mismatch: "other-flavour"` (27.11.2026, receipt audit 858/1160; ruling 5 - Naor 22.11.2026, "כן, כולן": the
+      // last-resort softening is for a FLAVOUR difference only): the axis's values are TASTES the names state only
+      // sometimes - the vegetable and the seasoning of a crispbread ("תפו"א וסלק", "מלח ים", "טבעי"). A stated conflict is
+      // then a flavour difference, not another kind: refused as a cheaper offer, and for a line the chain cannot fill
+      // offered as 'other-flavour' under the flavour rules (the same brand only outside variant.crossBrandFlavour, no
+      // other softening with it). Every value a name states is read (a name states several tastes: potato AND beet),
+      // and two names agree only on the same set. Only with `_unknown: pass`: a silent name stays unknown on either side.
+      const mismatch = values?._mismatch ?? null;
+      if (mismatch !== null && mismatch !== 'other-flavour') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._mismatch = "${mismatch}" (other-flavour)`);
+      if (mismatch !== null && (unknown !== 'pass' || more !== null || shopperUnknown === 'refuse')) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId} with _mismatch needs _unknown: pass (and no _more or _shopperUnknown)`);
+      const asKind = values?._asKind ? compileAsKind(values._asKind, values, raw.variant?.groups?.[conceptId], `variant.axes.${conceptId}.${axisId}._asKind`, raw.form ?? {}) : null;
+      // `_candidateUnknown: "assumed"` (28.11.2026, review of owner ruling 15; receipt audit 101): between `refuse` and
+      // `pass` - a candidate whose names state no value of an axis the shopper's product states is UNKNOWN on the
+      // candidate's side: for a line the chain cannot fill it is let through as `assumed` (listed, never the lead while
+      // a candidate that states the value exists), and it is never a cheaper offer ("the same for less") nor a family
+      // stand-in. A stated conflict is refused as on any axis. Needs `_unknown: pass` (which an engine that predates
+      // the key keeps applying, so the file can ship ahead of the code) and no `_more`, `_mismatch` or `_asKind`.
+      const candidateUnknown = values?._candidateUnknown ?? null;
+      if (candidateUnknown !== null && candidateUnknown !== 'assumed') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._candidateUnknown = "${candidateUnknown}" (assumed)`);
+      if (candidateUnknown !== null && (unknown !== 'pass' || more !== null || mismatch !== null || asKind)) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId} with _candidateUnknown needs _unknown: pass (and no _more, _mismatch or _asKind)`);
+      return { id: axisId, unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compileGroups(values, `variant.axes.${conceptId}.${axisId}`) };
+    });
+    if (list.length) variantAxesByConcept.set(conceptId, list);
+  }
+  // `variant.orderAxes` (27.11.2026, receipt audit 192, rulings 2 and 3): an attribute that only ORDERS a missing line's
+  // stand-ins - never refuses one. { conceptId: { axisId: { _read: "dimensions" } | { valueId: [patterns] } } }. A
+  // candidate whose names state the value the shopper's product states goes ahead of one stating another or none, inside
+  // its size class (substitutes.js standInOrder). `_read: "dimensions"` reads the two largest numbers of a name's
+  // "A*B" or "A*B*C" (a tray's 26*32 footprint, its depth dropped; the order of the two does not matter).
+  const orderAxesByConcept = new Map();
+  for (const [conceptId, axes] of Object.entries(raw.variant?.orderAxes ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const list = Object.entries(axes ?? {}).filter(([axisId]) => !axisId.startsWith('_')).map(([axisId, values]) => {
+      const reader = values?._read ?? null;
+      if (reader !== null && reader !== 'dimensions') throw new Error(`substitute rules: variant.orderAxes.${conceptId}.${axisId}._read = "${reader}" (dimensions)`);
+      return { id: axisId, reader, values: reader ? [] : compileGroups(values, `variant.orderAxes.${conceptId}.${axisId}`) };
+    });
+    if (list.length) orderAxesByConcept.set(conceptId, list);
+  }
   // Concepts whose kind IS the whole variant (baby wipes: scented vs unscented, however the chain spells it) -
   // for them the generic flavour words are not read at all. Every other concept reads its kind AND its
   // flavours (11.10: before this, a kind group silently switched flavour comparison off for its concept).
   const groupsOnly = new Set((raw.variant?.groupsOnly ?? []).filter((id) => !String(id).startsWith('_')));
+  // `variant.kindIsFlavour` (22.11): concepts whose kind groups name TASTES - the fruit of a fruit soda, the
+  // filling of a gyoza, the flavour of a hard candy. { conceptId: true | [groupIds] }: `true` = every group of
+  // the concept, a list = those groups only (the alcoholic soda, the egg roll and the cake decoration stay
+  // kinds). Between two tastes, or a taste and a name that states none, the mismatch is judged like a flavour
+  // mismatch: refused for a cheaper offer, and for a line the chain cannot fill offered as 'other-flavour'
+  // (compatible(); from another brand too since rulings 5 and 6, 22.11.2026). Everywhere else another kind is
+  // another product and is never softened.
+  // Compiles to nothing in an engine that predates it.
+  const kindIsFlavour = new Map();
+  for (const [conceptId, value] of Object.entries(raw.variant?.kindIsFlavour ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const known = new Set((variantGroupsByConcept.get(conceptId) ?? []).map((g) => g.id));
+    if (value !== true && !Array.isArray(value)) throw new Error(`substitute rules: variant.kindIsFlavour.${conceptId} needs true or a list of the concept's group ids`);
+    const ids = value === true ? [...known] : value;
+    for (const id of ids) if (!known.has(id)) throw new Error(`substitute rules: variant.kindIsFlavour.${conceptId} names "${id}", which is not a group of variant.groups.${conceptId}`);
+    kindIsFlavour.set(conceptId, new Set(ids.map((id) => `kind:${id}`)));
+  }
+  // `variant.sizeKinds` (27.11.2026, receipt audit 261-265/270/508-510, ruling 5): a kind of the concept that a name
+  // does not state and the pack's weight does. { conceptId: { kindId: { atLeastGrams: n } } } - a product whose
+  // names state no kind (variant.groups) and whose size is at least n grams (value x count) is of kind `kindId`, a
+  // kind of its own unless it is one of the concept's groups. Popcorn: a bag of half a kilo or more is kernels to pop
+  // or a multipack of microwave bags ("פופקורן מיה 500 גרם", "פופקורן טבעי 5 * 100 גרם"), never the ready snack,
+  // which is sold in bags of 50 to 250 g; read as no kind, they were the ready popcorn's stand-in. A product with no
+  // size is no such kind (a size is never guessed). Compiles to nothing in an engine that predates it.
+  const sizeKinds = new Map();
+  for (const [conceptId, groups] of Object.entries(raw.variant?.sizeKinds ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const list = Object.entries(groups ?? {}).filter(([id]) => !id.startsWith('_')).map(([id, rule]) => {
+      const atLeast = Number(rule?.atLeastGrams);
+      if (!(atLeast > 0)) throw new Error(`substitute rules: variant.sizeKinds.${conceptId}.${id} needs atLeastGrams > 0`);
+      return { kind: `kind:${id}`, atLeastGrams: atLeast };
+    });
+    if (list.length) sizeKinds.set(conceptId, list);
+  }
+  // `variant.kindUnstated` (27.11.2026, receipt audit 1182; the asymmetric rule of 20.11): the concepts where a name
+  // that states no kind is NOT the plain product but an unknown one - an olive oil called "קלאסי" is extra virgin or
+  // refined, the name does not say. { conceptId: [groupIds] }: for a line the chain cannot fill, a shopper's product
+  // none of whose names states a kind accepts a candidate of one of the listed kinds, let through as `assumed` (it
+  // never leads, never a cheaper offer, never across a family). One way only: a shopper's product that states a kind
+  // still refuses a candidate that states none, and a kind not listed (spray oil) stays another product. Everywhere
+  // else "no kind" is the plain product of the concept (11.10). Compiles to nothing in an engine that predates it.
+  const kindUnstated = new Map();
+  for (const [conceptId, ids] of Object.entries(raw.variant?.kindUnstated ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const known = new Set((variantGroupsByConcept.get(conceptId) ?? []).map((g) => g.id));
+    if (!Array.isArray(ids) || !ids.length) throw new Error(`substitute rules: variant.kindUnstated.${conceptId} needs a list of the concept's group ids`);
+    for (const id of ids) if (!known.has(id)) throw new Error(`substitute rules: variant.kindUnstated.${conceptId} names "${id}", which is not a group of variant.groups.${conceptId}`);
+    kindUnstated.set(conceptId, new Set(ids.map((id) => `kind:${id}`)));
+  }
+  // 20.11 (receipt audit, docs/CONCEPTS.md §4 "חתימת הטעם"). Four small vocabularies next to the word lists; each
+  // compiles to nothing in an engine that predates it, so the file can ship ahead of the code.
+  //   fold     { canonical: [spellings] }  one flavour written several ways: שוקו / שוקולד / קקאו, תמר / תמרים.
+  //   neutral  [phrases]                   a phrase that holds a flavour word and is not a flavour: "תפוח אדמה",
+  //                                        "מוצקי קקאו". Blanked before the global words are read; a concept's own
+  //                                        words are read first, so the potato filling of a boureka stays a kind.
+  //   exempt   { conceptId: [words] }      the concept's own base or default taste: nut in walnuts, date in silan,
+  //                                        peanut in Bamba, salted in pretzels. Not read inside that concept.
+  //   stated   [words]                     tastes a name always states when they are true (hot, sweet, sour, salty,
+  //                                        stuffed): a name without them says "not hot", so they never pass on the
+  //                                        strength of a shopper's product that names no flavour (compatible()).
+  const foldOf = new Map();
+  for (const [canonical, list] of Object.entries(raw.variant?.fold ?? {})) {
+    if (canonical.startsWith('_')) continue;
+    const c = normalizeText(canonical);
+    for (const w of wordList(list)) {
+      if (foldOf.has(w) && foldOf.get(w) !== c) throw new Error(`substitute rules: variant.fold lists "${w}" under two flavours (${foldOf.get(w)}, ${c})`);
+      if (w !== c) foldOf.set(w, c);
+    }
+  }
+  for (const c of new Set(foldOf.values())) if (foldOf.has(c)) throw new Error(`substitute rules: variant.fold "${c}" is both a flavour and a spelling of ${foldOf.get(c)}`);
+  const canonical = (w) => foldOf.get(w) ?? w;
+  // `variant.conceptFold` (27.11.2026, review of r5-en-variant-vocabulary): a fold read inside one concept only,
+  // { conceptId: { canonical: [spellings] } } - popcorn's "גבינת צדר" is its "גבינה", but a cheddar vegan slice is
+  // not a mozzarella-style one. Read like variant.fold, after it. Compiles to nothing in an engine that predates it.
+  const conceptFold = new Map();
+  for (const [conceptId, folds] of Object.entries(raw.variant?.conceptFold ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const local = new Map();
+    for (const [canonicalWord, list] of Object.entries(folds ?? {})) {
+      if (canonicalWord.startsWith('_')) continue;
+      if (!Array.isArray(list) || !list.length) throw new Error(`substitute rules: variant.conceptFold.${conceptId}.${canonicalWord} needs a list of spellings`);
+      const c = canonical(normalizeText(canonicalWord));
+      for (const w of wordList(list)) {
+        if (local.has(w) && local.get(w) !== c) throw new Error(`substitute rules: variant.conceptFold.${conceptId} lists "${w}" under two flavours (${local.get(w)}, ${c})`);
+        if (w !== c) local.set(w, c);
+      }
+    }
+    for (const c of new Set(local.values())) if (local.has(c)) throw new Error(`substitute rules: variant.conceptFold.${conceptId} "${c}" is both a flavour and a spelling of ${local.get(c)}`);
+    if (local.size) conceptFold.set(conceptId, local);
+  }
+  // The spellings of a listed word are read like it, everywhere, and come back as its canonical flavour. A fold
+  // none of whose spellings is in `words` (תפוא / תפוח אדמה) is no global flavour: it only brings a concept's own
+  // kind-words (variant.concepts) to one spelling.
+  const foldGroups = new Map();
+  for (const [w, c] of foldOf) (foldGroups.get(c) ?? foldGroups.set(c, [c]).get(c)).push(w);
+  const globalSpellings = [...foldGroups.values()].filter((group) => group.some((w) => variantWords.includes(w))).flat();
+  const variantVocabulary = [...new Set([...variantWords, ...globalSpellings])].sort((a, b) => b.length - a.length);
+  const variantNeutral = wordList(raw.variant?.neutral);
+  const variantExempt = new Map();
+  for (const [conceptId, words] of Object.entries(raw.variant?.exempt ?? {})) if (!conceptId.startsWith('_')) variantExempt.set(conceptId, new Set(wordList(words).map(canonical)));
+  const variantStated = new Set(wordList(raw.variant?.stated).map(canonical));
+  // `variant.compounds` (27.11.2026, receipt audit 325/608): a taste that two words name together and that holds
+  // one of them - lemon-lime is a lemon taste. [{ all: [words], covers: [words] }]: when one side's names state
+  // every word of `all` and the other side states every word of `covers` and nothing of `all` beyond it, the
+  // other side is read as stating the whole compound (sameVariant). Every concept: wherever a name says
+  // lemon-lime. Read on the flavours only, after the exemptions (inside soda-lemon-lime both words are exempt and
+  // the compound never fires). Compiles to nothing in an engine that predates it.
+  const variantCompounds = [];
+  // `variant.joined` (27.11.2026, review of r3-en-kind-taste-brand): a word written run together from two taste
+  // words ("לימונענע") is read as its parts wherever a name states it - whole word, behind an attached prefix
+  // letter. { word: [parts] }. Without it the word stated no taste, and a lemon-mint drink read as lemon only.
+  const variantJoined = [];
+  for (const [word, parts] of Object.entries(raw.variant?.joined ?? {})) {
+    if (word.startsWith('_')) continue;
+    const w = normalizeText(word);
+    const p = wordList(parts);
+    if (!w || w.includes(' ') || p.length < 2) throw new Error(`substitute rules: variant.joined ${JSON.stringify(word)} needs one word and two or more parts`);
+    variantJoined.push({ re: new RegExp(`(?<![א-תa-z])(${PREFIX})${escapeRe(w)}(?![א-תa-z])`, 'gu'), parts: [...(parts ?? [])].map((x) => normalizeText(x)).filter(Boolean).join(' ') });
+  }
+  for (const entry of raw.variant?.compounds ?? []) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+    const all = [...new Set(wordList(entry.all).map(canonical))];
+    const covers = [...new Set(wordList(entry.covers).map(canonical))];
+    if (all.length < 2 || !covers.length || covers.some((w) => !all.includes(w)) || covers.length >= all.length) throw new Error(`substitute rules: variant.compounds ${JSON.stringify(entry)} needs two or more words in "all" and "covers" a proper part of them`);
+    variantCompounds.push({ all, covers });
+  }
+  //   unstated [categories]                the departments where a name that states no scent says nothing about it
+  //                                        (soap, shampoo, softener, candles). In food a name with no flavour word
+  //                                        IS the plain product - plain basmati is not strawberry basmati (14.10).
+  const variantUnstated = new Set((raw.variant?.unstated ?? []).filter((c) => typeof c === 'string' && !c.startsWith('_')));
+  //   unstatedExcept [concept ids]         concepts of those departments whose "flavour" words are the product itself
+  //                                        - the shade of a hair dye, a lipstick or a nail polish (חום שוקולד, דבש,
+  //                                        חמוציות), the scent of a perfume - so a name that states none is still
+  //                                        not "any of them". An id ending in * covers every concept that starts
+  //                                        with it (hair-color* = hair-color, hair-color-excellence, hair-color-spray).
+  const exceptIds = (raw.variant?.unstatedExcept ?? []).filter((c) => typeof c === 'string' && !c.startsWith('_'));
+  const variantUnstatedExcept = {
+    ids: new Set(exceptIds.filter((c) => !c.endsWith('*'))),
+    prefixes: exceptIds.filter((c) => c.endsWith('*')).map((c) => c.slice(0, -1)).filter(Boolean),
+  };
   // `nearest` (20.11): a measure a concept's names state that is not the pack size - the volume of a disposable
   // cup, whose size is "50 יח'". It refuses nothing and prices nothing: it only orders two candidates that are
   // level on everything else (statedMeasure / measureGap below). Each entry is { pattern, factor }: the first
@@ -95,26 +363,150 @@ export function compileRules(raw) {
   for (const [conceptId, list] of Object.entries(raw.nearest ?? {})) {
     if (conceptId.startsWith('_')) continue;
     if (!Array.isArray(list)) throw new Error(`substitute rules: nearest.${conceptId} needs a list of { pattern, factor }`);
-    nearestByConcept.set(conceptId, list.map(({ pattern, factor }, i) => {
+    nearestByConcept.set(conceptId, list.map(({ pattern, factor, max }, i) => {
       if (typeof pattern !== 'string' || !(Number(factor) > 0)) throw new Error(`substitute rules: nearest.${conceptId}[${i}] needs { pattern, factor > 0 }`);
       if (FINAL_LETTERS.test(pattern)) throw new Error(`nearest.${conceptId}: pattern "${pattern}" has a final-form letter; names are normalized to regular forms`);
-      return { re: new RegExp(pattern, 'iu'), factor: Number(factor) };
+      if (max !== undefined && !(Number(max) > 0)) throw new Error(`substitute rules: nearest.${conceptId}[${i}].max must be > 0`);
+      // max (optional, in the stated unit): a larger number is no measure of one piece but a count run on into it
+      return { re: new RegExp(pattern, 'iu'), factor: Number(factor), max: max === undefined ? Infinity : Number(max) };
     }));
   }
+  // `nearestPieces` (27.11.2026, review of r3-en-cups-per-piece): the piece words of a `nearest` concept; a number
+  // glued to one ("100כוסות") is the pack count statedCount reads. Compiles to nothing in an older engine.
+  const pieceWordsByConcept = new Map();
+  for (const [conceptId, words] of Object.entries(raw.nearestPieces ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    if (!Array.isArray(words) || !words.length || words.some((w) => typeof w !== 'string' || !w)) throw new Error(`substitute rules: nearestPieces.${conceptId} needs a list of words`);
+    if (words.some((w) => FINAL_LETTERS.test(w))) throw new Error(`nearestPieces.${conceptId}: a word has a final-form letter; names are normalized to regular forms`);
+    const alt = [...words].sort((a, b) => b.length - a.length).map(escapeRe).join('|');
+    pieceWordsByConcept.set(conceptId, new RegExp(`(?<![\\p{L}\\d.,*/])(\\d{1,4})(?:${alt})(?![א-ת])`, 'u'));
+  }
+  // `percent` (ruling 10, Naor 22.11.2026, "כן, כולן"): where a stated percentage is the fat of a dairy product.
+  //   departments: [department]      a candidate there whose names state no percent is unknown and refused when the
+  //                                  shopper's product states one (unknown passes on the shopper's side only); a
+  //                                  percent that differs is offered,
+  //                                  for a line the chain cannot fill, only as the nearest percent of the same
+  //                                  product, with the caveat 'other-percent';
+  //   concepts: { conceptId: n }     the percent a concept split by fat stands for (cottage-5 is 5%), read when a
+  //                                  name states none. A concept rename must follow this map.
+  // Outside these departments a percent (alcohol) stays identity: a different one is refused, an unknown one passes.
+  // Compiles to nothing in an engine that predates it.
+  // `variant.flavourIsKind` (ruling 5, Naor 22.11.2026): concepts whose flavour words name KINDS - the herb of an
+  // infusion, the taste of a flavoured tea, the vegetable of a ready salad. There another flavour is another
+  // product and is never softened into 'other-flavour' (no Earl Grey for mint tea, no potato salad for a carrot
+  // one), from any brand. The mirror of `kindIsFlavour`. Compiles to nothing in an engine that predates it.
+  const flavourIsKind = new Set((raw.variant?.flavourIsKind?.concepts ?? []).filter((id) => typeof id === 'string'));
+  // `variant.crossBrandFlavour` (rulings 5 and 6, review of 27.11.2026): the concepts where the flavour is the free
+  // dimension of one product - a pickled jalapeno sweet-sour or plain, a soda lemon-lime or plain - so another
+  // brand's other flavour is a valid last-resort stand-in. Everywhere else another brand's "other flavour" is read
+  // as another product (a shelf of named confections: Cheetos peanut balls for Reese's, a Mars 5-pack for a Snickers
+  // one, Krembo for a Rio mousse) and refused; the same brand keeps its softening. An allow-list, so a concept the
+  // list does not name stays as strict as before 22.11.2026. Compiles to nothing (no cross-brand softening at all)
+  // in an engine that predates it.
+  const crossBrandFlavour = new Set((raw.variant?.crossBrandFlavour?.concepts ?? []).filter((id) => typeof id === 'string'));
+  // `variant.kindwordIsFlavour` (ruling 5, review of 27.11.2026): the concepts whose own kind-words
+  // (`variant.concepts`) name TASTES - the filling of a Click bag, the seasoning of a chip, the cream of a wafer.
+  // Only there a kind-word difference is softened into 'other-flavour' (from the same brand only); in every other
+  // concept a kind-word is a kind and is refused from every brand (no walnut oil, walnut pie or mixed nuts for
+  // walnuts, the same brand included). Compiles to nothing in an engine that predates it.
+  const kindwordIsFlavour = new Set((raw.variant?.kindwordIsFlavour?.concepts ?? []).filter((id) => typeof id === 'string'));
+  // `formOfSale` (ruling 8, Naor 22.11.2026, "כן, כולן"): where loose (weighed) and packed forms of one product
+  // stand in for each other - the produce department only. `packed` are the words that make a weighed row a
+  // packed bag sold by the kilo ("תפוז ארוז", "אבוקדו ברשת", "ענבים במארז"); `loose` the words that say loose
+  // outright and win over a packed word. Read by saleForm() below. Compiles to nothing (weighed only against
+  // weighed, everywhere, as before) in an engine that predates it.
+  const saleWords = (list, where) => (list ?? []).filter((w) => typeof w === 'string').map((w) => {
+    if (FINAL_LETTERS.test(w)) throw new Error(`formOfSale.${where}: pattern "${w}" has a final-form letter; names are normalized to regular forms`);
+    return new RegExp(w, 'iu');
+  });
+  const formOfSale = raw.formOfSale
+    ? { departments: new Set((raw.formOfSale.departments ?? []).filter((d) => typeof d === 'string')), packed: saleWords(raw.formOfSale.packed, 'packed'), loose: saleWords(raw.formOfSale.loose, 'loose') }
+    : null;
+  const percentDepartments = new Set((raw.percent?.departments ?? []).filter((d) => typeof d === 'string'));
+  // `unbranded` (ruling 8 follow-through, Naor 22.11.2026, "כן, כולן"; 27.11.2026, r4-en-produce-unit-offers): the
+  // departments whose products have no consumer brand - the grower's or packer's name on a head of lettuce is no
+  // brand (manufacturer name is never a product word). There a cheaper offer may come from any label (noConsumerBrand).
+  const unbrandedDepartments = new Set((raw.unbranded?.departments ?? []).filter((d) => typeof d === 'string'));
+  // `unbranded.pieces` (owner ruling 13, Naor 27.11.2026; review fix 28.11.2026): the positive evidence a produce piece
+  // under the price band needs to be applied into the chain's total by itself (pieceAppliesItself). Absent: none is.
+  const rawPieces = raw.unbranded?.pieces;
+  let unbrandedPieces = null;
+  if (rawPieces) {
+    const maxRatio = Number(rawPieces.maxRatio);
+    if (!(maxRatio >= 1)) throw new Error('substitute rules: unbranded.pieces.maxRatio needs a number of 1 or more');
+    const words = (list, key) => (list ?? []).map((w) => {
+      if (typeof w !== 'string' || !w) throw new Error(`substitute rules: unbranded.pieces.${key} needs strings`);
+      return w;
+    });
+    unbrandedPieces = {
+      concepts: new Set(words(rawPieces.concepts, 'concepts')),
+      maxRatio,
+      refuse: words(rawPieces.refuse, 'refuse').map((w) => new RegExp(w, 'u')),
+      ignore: words(rawPieces.ignore, 'ignore').map((w) => normalizeText(w)),
+    };
+  }
+  const percentConcepts = new Map();
+  for (const [conceptId, value] of Object.entries(raw.percent?.concepts ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    if (!(Number(value) >= 0)) throw new Error(`substitute rules: percent.concepts.${conceptId} needs a number`);
+    percentConcepts.set(conceptId, Number(value));
+  }
+  // `percent.unconfirmed.concepts` (28.11.2026, receipt audit 224; the asymmetric rule of 20.11): outside the fat
+  // departments, the concepts where a percent the shopper's product states (the cocoa share of a chocolate) is a
+  // property of the product, so a candidate that states none is unknown on the CANDIDATE's side - for a line the
+  // chain cannot fill offered with the caveat 'percent-unconfirmed' and `confirmOnly`, never a cheaper offer, never
+  // across a family. Compiles to nothing (an unknown percent passes, as before) in an engine that predates it.
+  const percentUnconfirmed = new Set((raw.percent?.unconfirmed?.concepts ?? []).filter((id) => typeof id === 'string'));
+  // `variant.groups.<conceptId>._attr` (28.11.2026, receipt audit 422): the catalogue attribute (attrs.<key>) that states
+  // the same kinds as the concept's groups - read on the candidate's side with its names (sameVariant).
+  const variantGroupAttr = new Map();
+  for (const [conceptId, groups] of Object.entries(raw.variant?.groups ?? {})) {
+    if (conceptId.startsWith('_') || groups?._attr === undefined) continue;
+    if (typeof groups._attr !== 'string' || !groups._attr) throw new Error(`substitute rules: variant.groups.${conceptId}._attr needs an attribute key`);
+    variantGroupAttr.set(conceptId, groups._attr);
+  }
   return {
+    percentUnconfirmed,
+    variantGroupAttr,
+    formOfSale,
+    flavourIsKind,
+    crossBrandFlavour,
+    kindwordIsFlavour,
+    percentDepartments,
+    unbrandedDepartments,
+    unbrandedPieces,
+    percentConcepts,
     nearestByConcept,
+    pieceWordsByConcept,
     groupsOnly,
+    kindIsFlavour,
+    sizeKinds,
+    kindUnstated,
     families,
     familyOfConcept,
     familiesOff,
     familyWithout,
     policy,
     form: compileGroups(raw.form, 'form'),
+    ...compileFormExtras(raw.form),
     diet: compileGroups(raw.diet, 'diet'),
+    dietNotADiet: compileDietExtras(raw.diet),
     required: compileGroups(raw.required, 'required'),
     variantWords,
+    variantVocabulary,
+    variantFold: foldOf,
+    variantConceptFold: conceptFold,
+    variantNeutral,
+    variantExempt,
+    variantCompounds,
+    variantJoined,
+    variantStated,
+    variantUnstated,
+    variantUnstatedExcept,
     variantByConcept,
     variantGroupsByConcept,
+    variantAxesByConcept,
+    orderAxesByConcept,
     priceBand: Number(raw.priceBand) > 1 ? Number(raw.priceBand) : 3,
     sizeTolerance: Number(raw.sizeTolerance) > 0 ? Number(raw.sizeTolerance) : 0.25,
   };
@@ -168,70 +560,312 @@ export const familyOf = (conceptId, r = rules(), tree = null) => {
   if (id) return r.families[id];
   return tree?.get(conceptId) ?? null;
 };
+/** 'full' (the default), 'missingOnly', 'none', or 'confirm' (a `confirmOnly` concept: a missing line's offer
+ * only, same concept only, never applied on its own - ruling 7). */
 export const conceptPolicy = (conceptId, r = rules()) => r.policy[conceptId] ?? 'full';
+/**
+ * May a stand-in for a product of this concept be applied without the shopper confirming it (`apply: 'auto'`)?
+ * False for a `confirmOnly` concept (policy 'confirm', ruling 7, 22.11.2026: wine and coffee capsules are always
+ * an offer the shopper confirms). The caveat rule (a stand-in with a caveat is never applied) is the caller's.
+ */
+/**
+ * A department whose products carry no consumer brand (rules.json `unbranded`: produce; 27.11.2026, r4-en-produce-unit-offers,
+ * under ruling 8, Naor 22.11.2026): there the shopper's brand policy ('privateLabel') does not hold a cheaper offer back -
+ * any same-concept candidate compatible() accepts may be offered, never applied on its own. `category` is the concept's
+ * department (the raw config text). False without rules, or for a department not listed.
+ */
+export const noConsumerBrand = (category, r = rules()) => !!(r && category && r.unbrandedDepartments?.has(category));
+
+export const autoApplies = (conceptId, r = rules()) => !r || !conceptId || conceptPolicy(conceptId, r) !== 'confirm';
+
+/**
+ * diet._notADiet { conceptId: [diet group ids] } (23.11, receipt audit): a diet label that is no variant inside that
+ * concept. The abbreviation לל"ג is read as gluten-free like the words are, and in most leaves that is a product of
+ * its own (a gluten-free wafer, bourekas, flour). On a chocolate bar it is a line on the wrapper: the Elite bar is
+ * "שוקולד פרה חלב 100 גרם בד"צ לל"ג" at one chain and "שוקולד פרה חלב" at the next, and reading it left the
+ * cornflakes bar of the same line with no stand-in (audit finding 225). The key starts with "_", which compileGroups
+ * skips, so an engine that predates it reads the same groups as before.
+ */
+function compileDietExtras(diet) {
+  const ids = new Set(Object.keys(diet ?? {}).filter((id) => !id.startsWith('_')));
+  const out = new Map();
+  for (const [conceptId, list] of Object.entries(diet?._notADiet ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    for (const id of list ?? []) if (!ids.has(id)) throw new Error(`diet._notADiet.${conceptId}: "${id}" is not a diet group`);
+    out.set(conceptId, new Set(list ?? []));
+  }
+  return out;
+}
+
+/**
+ * What the form check knows beyond the word groups (22.11, receipt audit; every key starts with "_", which
+ * compileGroups skips, so an engine that predates them reads the same groups as before):
+ *   _axes       { state: [group ids], shape: [group ids] } - the groups that answer one question. The catalogue's
+ *               `attrs.state` / `attrs.form` (src/catalog/attrs.js reads them from every chain's name with these
+ *               same groups) are read on their axis; a group on no axis is an axis of its own.
+ *   _unstated   { department | conceptId: [group ids] } - groups a name there may leave out without saying
+ *               anything ("פילה סלמון" against "פילה סלמון שלם").
+ *   _notAForm   { conceptId: [group ids] } - words that are no second form inside that concept (a frozen legume
+ *               is blanched: "מבושלת" on a bag of frozen white beans is the same frozen beans). From 27.11.2026 a
+ *               key may also be a department ('ירקות ופירות': ['fresh']), read for every concept of it (sameForm).
+ */
+function compileFormExtras(form) {
+  const ids = new Set(Object.keys(form ?? {}).filter((id) => !id.startsWith('_')));
+  const known = (list, where) => (list ?? []).map((id) => {
+    if (!ids.has(id)) throw new Error(`form.${where}: "${id}" is not a form group`);
+    return id;
+  });
+  const formAxisOf = new Map();
+  const formAttrAxes = [];
+  for (const [axis, list] of Object.entries(form?._axes ?? {})) {
+    if (axis.startsWith('_')) continue;
+    for (const id of known(list, `_axes.${axis}`)) {
+      if (formAxisOf.has(id)) throw new Error(`form._axes: "${id}" is on two axes`);
+      formAxisOf.set(id, axis);
+    }
+    formAttrAxes.push(axis);
+  }
+  const formUnstated = new Map();
+  for (const [where, list] of Object.entries(form?._unstated ?? {})) {
+    if (!where.startsWith('_')) formUnstated.set(where, new Set(known(list, `_unstated.${where}`)));
+  }
+  const formNotAForm = new Map();
+  for (const [conceptId, list] of Object.entries(form?._notAForm ?? {})) {
+    if (!conceptId.startsWith('_')) formNotAForm.set(conceptId, new Set(known(list, `_notAForm.${conceptId}`)));
+  }
+  return { formAxisOf, formAttrAxes, formUnstated, formNotAForm };
+}
+
+/** The catalogue attribute that answers each axis of `form._axes` (docs/ATTRS.md: `state` and `form`). */
+const FORM_AXIS_ATTR = { state: 'state', shape: 'form' };
 
 const matchedGroups = (text, groups) => groups.filter((g) => g.res.some((re) => re.test(text))).map((g) => g.id).sort();
 
+/** A brand two products can be said to share: a filler ("," "לא ידוע" "כללי") is no brand at all. */
+const BRAND_FILLER = /^(לא ידוע|כללי|unknown|ללא|אחר|שונות|ישראל)$/i;
+
+const escapeRe = (w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** Whole word, optionally behind an attached prefix letter ("ושזיפ" carries שזיפ, "בשמנ" carries שמנ). */
+const wordRe = (w) => new RegExp(`(?<![א-תa-z])${PREFIX}${escapeRe(w)}(?![א-תa-z])`, 'u');
+const phraseRe = (w) => new RegExp(`(?<![א-תa-z0-9])${escapeRe(w)}(?![א-תa-z0-9])`, 'gu');
+
+/** The words that announce a flavour, a scent or a filling (src/catalog/concepts.js FLAVOUR_MARKERS, plus the
+ * bare "קרם X" filling). The word right after one names the flavour. */
+const VARIANT_MARKER = /^(בטעמ|בניחוח|בריח|במילוי|בציפוי|בתוספת|תמצית|מצופה|קרמ)$/;
+/** After a marker these end the flavour instead of naming it: "בטעם טבעי" and "בטעם קלאסי" are no flavour, and neither are the pack
+ * and purity words a phrase drags along (11.10, from the receipts: "תמצית וניל טהורה" vs "תמצית וניל טהור" read
+ * as two flavours, "במבה במילוי קרם נוגט מארז 5*30" read מארז as one).
+ * 23.11: nor is the texture or the colour of a coating - "שניצלונים בציפוי פריך" and "בציפוי זהוב" are the breaded
+ * schnitzel every other name of the concept calls just "שניצלונים"; read as a flavour, "פריך" refused each of them. */
+const VARIANT_NOT_A_FLAVOUR = /^(טהור|טהורה|טהורימ|טבעי|טבעית|קלאסי|קלאסית|מקורי|מקורית|רגיל|רגילה|אורגינל|מארז|מארזי|מארזימ|חבילת|שקית|קופסת|פריכ|פריכה|פריכימ|זהוב|זהובה)$/;
+/** How a chain writes the same announcement without the ב ("בייגלה שטוחים טעם תאילנדי"). Read only to settle a
+ * flavour another name of the same product cut to one letter: as a marker of its own it would take the second
+ * word of a brand ("טוב טעם") for a flavour. */
+const BARE_MARKER = /^(טעמ|ניחוח|ריח|מילוי|ציפוי)$/;
+/** Is the concept one whose unstated scent is NOT unknown (`variant.unstatedExcept`)? */
+const unstatedExcept = (conceptId, r) => !!conceptId && !!r.variantUnstatedExcept
+  && (r.variantUnstatedExcept.ids.has(conceptId) || r.variantUnstatedExcept.prefixes.some((p) => conceptId.startsWith(p)));
+/** The words that say "no flavour at all" - what settles a cut letter as the plain product ("בניחוח ק" of a name
+ * whose other spelling says "קלאסי"). Not the pack words of VARIANT_NOT_A_FLAVOUR: "שקית" says nothing of "בטעם ש". */
+const ATTACHED = new RegExp(`^${PREFIX.replace('?', '')}`, 'u');
+const PLAIN_WORD = /^(טבעי|טבעית|קלאסי|קלאסית|מקורי|מקורית|רגיל|רגילה|אורגינל)$/;
+
 /**
- * The words that make this product a particular variant of its concept: the flavour / filling phrases the
- * concept matcher strips ("בטעם וניל", "במילוי קרם אגוזים") plus bare variant words ("בורקס גבינה",
- * "דנונה אפרסק"). Returned as a sorted, de-duplicated list of normalized words.
+ * Reads one name: its kind (`kind:<id>`, the concept's exclusive group), the concept's own kind-words
+ * (`identity`: the filling of a boureka, oil vs brine), its flavours, and which of the flavours may be a word the
+ * till cut short (`loose`).
+ *
+ * 20.11, from the receipt audit (56 findings): a flavour is a word of the vocabulary, or the ONE word right after
+ * a marker ("בטעם חמאה"). Before, every word the flavour-phrase stripper removed counted, so the brand, the line
+ * and a cut-off tail became flavours - "סירופ בטעם ענבים יכין" read [יכינ, ענבימ], "עוגיות בטעם חמאה Danish
+ * Delights" read [danish, delights, חמאה], "ביסקוויט בטעם שוקו - פתי בר האופה" read [בר, פתי, שוקו] - and the same
+ * flavour of another brand was refused on `variant`. `strip` holds the product's brand and manufacturer: neither
+ * is ever a product word, so they leave the name before the flavours are read.
  */
-export function variantSignature(name, r = rules(), conceptId = null) {
-  const text = normalizeText(name);
-  if (!text) return [];
+function readVariant(name, r, conceptId, strip = null) {
+  // One basket line reads the shopper's names once per candidate, and a concept's candidates recur on every line:
+  // the reading is a pure function of its arguments, so it is kept per rule set (callers never mutate a result).
+  const cache = variantCaches.get(r) ?? variantCaches.set(r, new Map()).get(r);
+  const key = `${conceptId ?? ''}\u0000${(strip ?? []).join('\u0001')}\u0000${name}`;
+  let hit = cache.get(key);
+  if (!hit) {
+    if (cache.size >= 50000) cache.clear();
+    cache.set(key, hit = readVariantUncached(name, r, conceptId, strip));
+  }
+  return hit;
+}
+const variantCaches = new WeakMap();
+
+function readVariantUncached(name, r, conceptId, strip) {
+  const out = { kind: null, axes: {}, identity: new Set(), flavours: new Set(), loose: new Set(), free: new Set(), cut: new Set(), text: '' };
+  // (a run-together taste word, `variant.joined`, is read as its parts: "לימונענע" is "לימון נענע")
+  const full = (r.variantJoined ?? []).reduce((t, { re, parts }) => t.replace(re, (_, pre) => `${pre}${parts}`), normalizeText(name));
+  if (!full) return out;
+  out.text = full;
+  // The concept's axes (`variant.axes`): per axis, the first value the name states. Read from the whole name, like
+  // the kind, and before anything else - a `groupsOnly` concept has axes too.
+  for (const axis of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
+    // (a taste axis, `_mismatch: other-flavour`, reads every value the name states, as one set: "beet+potato")
+    if (axis.taste) {
+      const all = axis.values.filter((x) => x.res.some((re) => re.test(full))).map((x) => x.id).sort();
+      if (all.length) out.axes[axis.id] = all.join('+');
+      continue;
+    }
+    const value = axis.values.find((x) => x.res.some((re) => re.test(full)));
+    if (value) out.axes[axis.id] = value.id;
+  }
   // A concept with exclusive groups reads only them. Baby wipes, 3.10: "בבישום עדין" and "בניחוח עדין" are one
   // variant and "ללא בישום" another, but the generic reading saw "עדין" in the second and nothing in the other
   // two - so Hatzi Hinam's exact match was refused and an unscented pack was offered for a scented one.
   const groups = conceptId && r.variantGroupsByConcept?.get(conceptId);
-  const found = new Set();
   if (groups) {
     // The kind (docs/CONCEPTS.md: an exclusive group, first match wins) joins the signature as `kind:<id>`,
     // so a kind can never collide with a flavour word. 11.10: it used to REPLACE the flavour reading for the
     // whole concept - with 64 concepts carrying kinds, orange-mint and sea-salt dark chocolate had become
     // substitutes. Only a `variant.groupsOnly` concept (baby wipes) still reads nothing but its kind.
-    const g = groups.find((x) => x.res.some((re) => re.test(text)));
-    if (r.groupsOnly?.has(conceptId)) return g ? [`kind:${g.id}`] : [];
-    if (g) found.add(`kind:${g.id}`);
+    // Read from the whole name: a kind pattern may key on the line the brand names.
+    const g = groups.find((x) => x.res.some((re) => re.test(full)));
+    if (g) out.kind = `kind:${g.id}`;
+    if (r.groupsOnly?.has(conceptId)) return out;
   }
+  const localFold = (conceptId && r.variantConceptFold?.get(conceptId)) || null;
+  const canonical = (w) => localFold?.get(w) ?? r.variantFold?.get(w) ?? w;
+  const exempt = (conceptId && r.variantExempt?.get(conceptId)) || null;
+  const conceptWords = (conceptId && r.variantByConcept.get(conceptId)) || [];
+  const vocabulary = r.variantVocabulary ?? r.variantWords;
+  // The brand and the manufacturer leave the name - whole phrase only, and not a brand that is itself one word of
+  // the vocabulary (a tea whose brand field says "יסמין" is still jasmine tea: the two cannot be told apart).
+  const brands = (strip ?? []).map((b) => normalizeText(b)).filter((b) => b.length >= 2 && !BRAND_FILLER.test(b) && !vocabulary.includes(b) && !conceptWords.includes(b));
+  const unbranded = (t) => brands.reduce((acc, b) => acc.replace(phraseRe(b), ' '), t);
+  const text = unbranded(full).replace(/\s+/g, ' ').trim();
+  if (!text) return out;
+
+  // The word right after a marker - up to the first number: what follows the flavour at the end of a name is the
+  // size and the pack ("קרם עוגיות 500 מ"ל", "בטעם וניל 1 ליטר"; read as flavour, a 500 ml tub refused a 473 ml
+  // one of the same flavour on `variant`, 1.10).
   const core = withoutFlavourPhrases(text);
   if (core !== text) {
-    // Whatever the stripper removed (minus the marker prepositions) names the flavour - up to the first number.
-    // The phrase can run to the end of the name, and what follows the flavour there is the size and the pack
-    // ("קרם עוגיות 500 מ"ל", "בטעם וניל 1 ליטר"): read as flavour, a 500 ml tub refused a 473 ml one of the
-    // same flavour on `variant` (1.10, the backend session's finding).
     const kept = new Set(core.split(' '));
-    for (const w of text.split(' ')) {
+    const tokens = text.split(' ');
+    let expecting = false;
+    let marker = '';
+    for (let i = 0; i < tokens.length; i += 1) {
+      const w = tokens[i];
       if (/\d/.test(w)) break;
-      // Not a flavour: the markers themselves, and the pack and purity words a phrase drags along (11.10, from
-      // the receipts: "תמצית וניל טהורה" vs "תמצית וניל טהור" read as two flavours, "במבה במילוי קרם נוגט מארז
-      // 5*30" read מארז as one).
-      if (w && !kept.has(w) && !/^(בטעמ|בניחוח|בריח|במילוי|בציפוי|בתוספת|תמצית|מצופה|קרמ|טהור|טהורה|טהורימ|טבעי|טבעית|מארז|מארזי|מארזימ|חבילת|שקית|קופסת)$/.test(w)) found.add(w);
+      // A marker the stripper removed opens a flavour ("קרם" that IS the product - קרם ידיים - stays in the core
+      // and opens nothing). The word after it is the flavour even when the name also carries it elsewhere
+      // ("חטיף סלמון בטעם סלמון").
+      if (VARIANT_MARKER.test(w)) { expecting = !kept.has(w); marker = w; continue; }
+      if (!w || !expecting) continue;
+      expecting = false;
+      if (VARIANT_NOT_A_FLAVOUR.test(w)) continue;
+      if (w.length < 2) {
+        // One letter at the end of a name is a flavour the till cut off ("בייגלה שטוחים בטעם ת", "רוגלך בטעם ק"):
+        // the name SAYS there is a flavour and does not say which. It is no flavour word, and it is not "no
+        // flavour" either - dropped (the first cut of 20.11), a Thai-flavour pretzel read as the plain one and
+        // stood in for salted pretzels: unknown passing on the candidate's side. Kept as `cut`; sameVariant settles
+        // it against the product's other names, and what stays open is unknown.
+        // (not after the bare "קרם": "כפיות קרם ב" is a cream-coloured spoon, and the letter is no flavour's.)
+        if (i === tokens.length - 1 && marker !== 'קרמ' && /^[א-תa-z]$/.test(w)) out.cut.add(w);
+        continue;
+      }
+      // A vocabulary word is left to the scan below (which also knows phrases and attached prefix letters).
+      if (conceptWords.includes(w) || vocabulary.includes(w)) continue;
+      // The last word of a name may have been cut by the till ("בטעם ענבי", "בטעם שוקול", "בטעם גבי"). When exactly
+      // one flavour of the vocabulary starts with it, it is that flavour; otherwise compatible() gets to match it
+      // against the fuller name of the same product (`loose`).
+      if (i === tokens.length - 1) {
+        // (single words only: a cut word is taken for the plain flavour, never for the start of a two-word one)
+        const completions = w.length >= 3 ? new Set([...conceptWords, ...vocabulary].filter((v) => !v.includes(' ') && v.startsWith(w)).map(canonical)) : new Set();
+        if (completions.size === 1) {
+          const [flavour] = completions;
+          if (conceptWords.some((v) => canonical(v) === flavour)) out.identity.add(flavour);
+          else if (!exempt?.has(flavour)) out.flavours.add(flavour);
+          continue;
+        }
+        out.loose.add(w);
+      }
+      if (!exempt?.has(canonical(w))) { out.flavours.add(canonical(w)); out.free.add(canonical(w)); }
+      else out.loose.delete(w);
     }
   }
-  let scan = ` ${text} `;
   // The concept's own kind-words (the filling of a boureka, oil vs brine in a tuna can) come before the
-  // global flavours, so a longer concept phrase is taken whole.
-  const words = conceptId && r.variantByConcept.has(conceptId) ? [...r.variantByConcept.get(conceptId), ...r.variantWords] : r.variantWords;
-  for (const w of words) {
-    // Whole word, optionally behind an attached prefix letter ("ושזיפ" carries שזיפ, "בשמנ" carries שמנ).
-    const re = new RegExp(`(?<![א-תa-z])${PREFIX}${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![א-תa-z])`, 'u');
-    if (re.test(scan)) { found.add(w); scan = scan.replace(re, ' '); }
+  // global flavours, so a longer concept phrase is taken whole. Like the kind they are read from the whole
+  // name: the species of a sausage is "עוף" also when the brand is "עוף טוב".
+  let scan = ` ${full} `;
+  const take = (w) => { const re = wordRe(w); if (!re.test(scan)) return false; scan = scan.replace(re, ' '); return true; };
+  for (const w of conceptWords) if (take(w)) out.identity.add(canonical(w));
+  for (const phrase of r.variantNeutral ?? []) scan = scan.replace(phraseRe(phrase), ' ');
+  // (spaces collapsed: with the brand gone, "שוקולד פרה לבן" is the phrase "שוקולד לבן")
+  scan = ` ${unbranded(scan).replace(/\s+/g, ' ').trim()} `;
+  for (const w of vocabulary) {
+    if (!take(w)) continue;
+    if (!exempt?.has(canonical(w))) out.flavours.add(canonical(w));
   }
-  return [...found].sort();
+  return out;
+}
+
+/**
+ * The words that make this product a particular variant of its concept: its kind, the concept's kind-words
+ * ("בורקס גבינה", "טונה בשמן") and its flavours - a vocabulary word ("דנונה אפרסק") or the word right after
+ * "בטעם / במילוי / בניחוח" - each under its canonical spelling. Returned as a sorted, de-duplicated list of
+ * normalized words. `strip` (optional) is the product's brand and manufacturer, removed before reading.
+ */
+export function variantSignature(name, r = rules(), conceptId = null, strip = null) {
+  const v = readVariant(name, r, conceptId, strip);
+  return [...new Set([...(v.kind ? [v.kind] : []), ...v.identity, ...v.flavours])].sort();
+}
+
+/** "A*B" or "A*B*C" in a name (a tray's "5*26*32 ס\"מ", "32*26", "21X27"): the two largest numbers, smaller first, as
+ * "26x32" - the footprint, whatever the order the chain writes and with the depth dropped. Null when the name states none. */
+const DIMENSIONS_RE = /(?<![\d.])(\d+(?:\.\d+)?)\s*[*xX×]\s*(\d+(?:\.\d+)?)(?:\s*[*xX×]\s*(\d+(?:\.\d+)?))?(?![\d.])/u;
+function dimensionsOf(name) {
+  const m = DIMENSIONS_RE.exec(String(name ?? ''));
+  if (!m) return null;
+  const [a, b] = [m[1], m[2], m[3]].filter(Boolean).map(Number).sort((x, y) => y - x);
+  return a > 0 && b > 0 ? `${b}x${a}` : null;
+}
+/** The value one name states on an order axis (rules.json `variant.orderAxes`), or null. */
+const orderValue = (axis, name) => (axis.reader === 'dimensions'
+  ? dimensionsOf(name)
+  : (axis.values.find((v) => v.res.some((re) => re.test(normalizeText(name))))?.id ?? null));
+/** The values a side's names state on an order axis, one per name that states one. */
+const orderValues = (axis, names) => new Set(names.filter(Boolean).map((n) => orderValue(axis, n)).filter(Boolean));
+
+/**
+ * Does the candidate state, on every order axis of the shopper's concept (rules.json `variant.orderAxes`, 27.11.2026,
+ * receipt audit 192), the value the shopper's product states - its catalogue name, or the chains' names
+ * (`product.names`) when that one states none and they agree? Ordering only (substitutes.js standInOrder): a 26x32 tray
+ * before a 19x31 one for a 26x32 line. False when the concept has no order axis, the shopper states no value, or the
+ * candidate's names (its catalogue name and `candidateName`, the chain's) state none, another, or two.
+ */
+export function orderAxisMatch(product, candidate, candidateName = null, r = rules()) {
+  const axes = (product?.conceptId && r.orderAxesByConcept?.get(product.conceptId)) || null;
+  if (!axes) return false;
+  return axes.every((axis) => {
+    const own = orderValue(axis, product.name);
+    const fromChains = orderValues(axis, product.names ?? []);
+    const wanted = own ?? (fromChains.size === 1 ? [...fromChains][0] : null);
+    if (!wanted) return false;
+    const stated = orderValues(axis, [candidate?.name, candidateName]);
+    return stated.size === 1 && stated.has(wanted);
+  });
 }
 
 /**
  * The measure a name states for its concept's `nearest` rule (rules.json): a cup's volume in millilitres from
- * "9oz", "10 אונז" or '236 סמ"ק'. Null when the concept has no such rule or the name states nothing.
+ * "9oz", "10 אונז" or '236 סמ"ק'. Null when the concept has no such rule or the name states nothing (or only a
+ * number above an entry's `max`).
  */
 export function statedMeasure(name, conceptId, r = rules()) {
   const patterns = conceptId && r.nearestByConcept?.get(conceptId);
   if (!patterns) return null;
   const text = normalizeText(name);
-  for (const { re, factor } of patterns) {
+  for (const { re, factor, max = Infinity } of patterns) {
     const value = Number(re.exec(text)?.[1]);
-    if (value > 0) return value * factor;
+    // 27.11.2026 (review of r2-en-kind-leftovers): "כוסות קרטון 506 OZ" is fifty 6 oz cups, not one of 14,962 ml -
+    // a number above the entry's `max` is not read, and the next entry (or the size) answers
+    if (value > 0 && value <= max) return value * factor;
   }
   return null;
 }
@@ -252,24 +886,269 @@ export function measureGap(productName, candidateNames, conceptId, r = rules()) 
   return null;
 }
 
+/**
+ * The measure of one piece of `owner` in a concept with a `nearest` rule (a cup's volume, in the rule's unit): the
+ * first a name states (statedMeasure), else its own size when that is a volume - in such a concept a millilitre
+ * size is the size of one cup, not of the pack (see compatible). Null when neither says.
+ */
+function pieceMeasure(owner, names, r, conceptId = owner.conceptId) {
+  for (const name of names) {
+    const m = name ? statedMeasure(name, conceptId ?? null, r) : null;
+    if (m !== null) return m;
+  }
+  return owner.size?.unit === 'ml' && owner.size.value > 0 ? owner.size.value : null;
+}
+
 /** Orders two measureGap results: the nearer first, a candidate that states no measure after one that does. */
 export function compareMeasureGap(ga, gb) {
   if ((ga === null) !== (gb === null)) return ga === null ? 1 : -1;
   return ga === null || Math.abs(ga - gb) < 1e-9 ? 0 : ga - gb;
 }
 
-/** A multipack (count > 1) is a different purchase from a single pack of the same total weight: 10×25g lunchbox
- * bags are not a 200g family bag. Both sizes known and only one a multipack -> not a substitute. */
-const isMultipack = (size) => (size?.count ?? 1) > 1;
+/**
+ * How big one piece of the candidate is against one of the shopper's, in a concept with a `nearest` rule: the
+ * candidate's piece measure over the shopper's (pieceMeasure: the first a name states, else a millilitre size,
+ * which in such a concept is the volume of one cup). Null when the concept has no such rule or either side states
+ * none. `product` is { name, size }, `candidateNames` the catalogue name then the chain's own.
+ *
+ * 27.11.2026 (receipt audit 1051, r2-en-kind-leftovers): the callers rank a missing line's cups whose piece is
+ * outside the size tolerance of the shopper's (pieceOutside) after every cup inside it, before price - a 118 ml
+ * cup at 5.00 is not the cheaper 10 oz cup, it is another cup. Inside the tolerance the order is price, and
+ * measureGap stays the last tie-break (ruling 539). It never admits or refuses a candidate: compatible() does.
+ */
+export function pieceMeasureRatio(product, candidateNames, candidateSize, conceptId, r = rules()) {
+  if (!conceptId || !r.nearestByConcept?.has(conceptId)) return null;
+  const mine = pieceMeasure({ size: product?.size ?? null }, [product?.name], r, conceptId);
+  const theirs = pieceMeasure({ size: candidateSize ?? null }, candidateNames ?? [], r, conceptId);
+  return mine && theirs ? theirs / mine : null;
+}
 
-export const formSignature = (name, r = rules()) => matchedGroups(normalizeText(name), r.form);
-export const dietSignature = (name, r = rules()) => matchedGroups(normalizeText(name), r.diet);
+/** A piece measure ratio (pieceMeasureRatio) outside the size tolerance (rules.json sizeTolerance, ±25%): false when
+ * either side states none. */
+export function pieceOutside(ratio, tolerance = 0.25) {
+  if (!(ratio > 0)) return false;
+  return ratio < 1 - tolerance - 1e-9 || ratio > 1 + tolerance + 1e-9;
+}
+
+/**
+ * One brand written in two alphabets? 27.11.2026 (receipt audit 749-753, r2-en-kind-leftovers): one chain files a
+ * Sprite Zero under "Sprite" and the next under "ספרייט", a Coca-Cola under "Coca-Cola" and "קוקה קולה", so
+ * sameBrand said two makers and ruling 6 ranked the same maker's bottle with every other brand's (a cheaper
+ * lemon-lime Zero of another maker led). True when the two brands are stated, one is written in Latin letters and
+ * the other in Hebrew, and one side's names state the other side's brand as a whole phrase (normalizeText; a
+ * filler or a brand under three letters names nothing). Two Hebrew brands are never joined this way: a brand
+ * field that is a product word ("אל סבון", "חמה") is in every name of its shelf. Only ever an order (the
+ * shopper's brand first), never an admission.
+ *
+ * 27.11.2026 (review of r2-en-kind-leftovers): the same failure crossed alphabets - a Hebrew brand field that is
+ * a product word is in the Latin side's names too ("דאו" in AXE's and Nivea's deodorants, "פתי בר" in Oylum's
+ * biscuits, "גלי" in ROSHEN's jellies, "דובונים" in Haribo's, "אסקימו", "שמיר", "קראנצ'", "טאצ"), and 319
+ * brand pairs of the 19.11 catalogue were joined, the false ones ranking another maker in ruling 6's same-brand
+ * tier. So the two brands must also be one word in two alphabets (soundAlike: the same consonants, read the
+ * way Hebrew writes a Latin brand - Sprite / ספרייט, Haribo / הריבו, Coca-Cola / קוקה קולה). A maker's name
+ * against its product line's (BEIERSDORF / ניוואה, P&G / ג'ילט) is not joined either: it stays an order between
+ * two brands, which is the conservative side.
+ */
+export function sameBrandOtherScript(a, aNames, b, bNames) {
+  const [x, y] = [normalizeText(String(a ?? '')), normalizeText(String(b ?? ''))];
+  const latin = (t) => /[a-z]/.test(t) && !/[א-ת]/.test(t);
+  const hebrew = (t) => /[א-ת]/.test(t) && !/[a-z]/.test(t);
+  if (!((latin(x) && hebrew(y)) || (hebrew(x) && latin(y)))) return false;
+  if (!(latin(x) ? soundAlike(x, y) : soundAlike(y, x))) return false;
+  return brandNamed(x, bNames) || brandNamed(y, aNames);
+}
+
+const collapseRuns = (s) => s.replace(/(.)\1+/g, '$1');
+/** The consonants of a Latin word as Hebrew writes them (vowels, h and y unwritten; v/w either unwritten or ב;
+ * ch either צ' or ש): every reading, one letter per sound - b g d z k t l m n s p r and C for צ. */
+function latinSkeletons(word) {
+  const s = word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '')
+    .replace(/sch/g, 's').replace(/ch|t[sz]/g, 'C').replace(/ph/g, 'p').replace(/th/g, 't').replace(/sh/g, 's').replace(/ck/g, 'k')
+    .replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/x/g, 'ks').replace(/q/g, 'k').replace(/f/g, 'p').replace(/j/g, 'g')
+    .replace(/[aeiouyh]/g, '');
+  return [s.replace(/[vw]/g, ''), s.replace(/[vw]/g, 'b')].flatMap((t) => [t, t.replace(/C/g, 's')]).map(collapseRuns);
+}
+const HEBREW_SOUND = { ב: 'b', ג: 'g', ד: 'd', ז: 'z', ח: 'k', ט: 't', ת: 't', כ: 'k', ך: 'k', ק: 'k', ל: 'l', מ: 'm', ם: 'm', נ: 'n', ן: 'n', ס: 's', ש: 's', פ: 'p', ף: 'p', צ: 'C', ץ: 'C', ר: 'r' };
+/** The consonants of a Hebrew word in the same letters (א ה ו י ע unwritten, a double ו either unwritten or ב;
+ * צ' ג' ז' as their sounds). */
+function hebrewSkeletons(word) {
+  const s = word.replace(/[׳`"״]/g, "'").replace(/[^א-ת']/g, '').replace(/[צץ]'/g, 'C').replace(/[גז]'/g, 'g').replace(/'/g, '');
+  const read = (t) => collapseRuns([...t].map((c) => (c === 'C' || c === 'g' ? c : HEBREW_SOUND[c] ?? '')).join(''));
+  return [read(s), read(s.replace(/וו/g, 'ב'))];
+}
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+/**
+ * Is the Latin brand the Hebrew one written in Latin letters (sameBrandOtherScript)? The two consonant readings
+ * (latinSkeletons, hebrewSkeletons) agree, exactly or, from three consonants up, but for one. One side may be
+ * read whole and the other by one of its words ("Lindt Lindor" / "לינדור", "Solo Soft" / "סופט"), never both by
+ * a word, so two brands that only share a word ("Premium X" / "פרמיום Y") stay two.
+ */
+export function soundAlike(latinBrand, hebrewBrand) {
+  const parts = (t, re) => String(t ?? '').split(/[\s\-–]+/).filter((w) => re.test(w));
+  const lw = parts(latinBrand, /[a-z]{2,}/i), hw = parts(hebrewBrand, /[א-ת]{2,}/);
+  const sk = (list, f) => [...new Set(list.flatMap(f))].filter(Boolean);
+  const [lWhole, hWhole] = [sk([lw.join('')], latinSkeletons), sk([hw.join(' ')], hebrewSkeletons)];
+  const [lWord, hWord] = [sk(lw, latinSkeletons), sk(hw, hebrewSkeletons)];
+  const agree = (as, bs) => as.some((p) => bs.some((q) => p === q || (Math.min(p.length, q.length) >= 3 && editDistance(p, q) <= 1)));
+  return agree(lWhole, hWhole) || agree(lWhole, hWord) || agree(lWord, hWhole);
+}
+
+function brandNamed(brand, names) {
+  const b = normalizeText(String(brand ?? ''));
+  if (b.length < 3 || BRAND_FILLER.test(b)) return false;
+  const re = new RegExp(`(?<![א-תa-z0-9])${escapeRe(b)}(?![א-תa-z0-9])`, 'u');
+  return (names ?? []).some((n) => !!n && re.test(normalizeText(n)));
+}
+
+/** A multipack (count > 1) is a different purchase from a single pack of the same total weight: 10×25g lunchbox
+ * bags are not a 200g family bag. Both sizes known and only one a multipack -> not a substitute.
+ *
+ * One exception, in a concept counted in pieces (`sizeUnit: 'unit'`; 22.11, receipt audit): a count that is the
+ * inner units of one retail pack is the size itself, already compared by the size rule, and no multipack. That
+ * is a count beside a weight or a volume ("20 × 2.25 גרם" tea bags against a box the catalogue sizes "40 גרם",
+ * six 75 g rolls against a 450 g bag, cups sized by their volume against "50 יח'"). Two piece counts keep the
+ * rule: one toothbrush against a pack of two, one sponge against a pack of three, one box against "2 × 100",
+ * are a single against a multipack and refused on 'pack' as they always were - what a pack of two costs for a
+ * line of one, or for a quantity of two, is the price ruling's to say. */
+const isMultipack = (size) => (size?.count ?? 1) > 1;
+function packMismatch(a, b, sizeUnit) {
+  if (!a || !b || isMultipack(a) === isMultipack(b)) return false;
+  return sizeUnit !== 'unit' || (a.unit === 'unit' && b.unit === 'unit');
+}
+
+/**
+ * The piece count the shopper's own names state ("כוס שתיה חמה 400 מ"ל (36 יח')", "כוסות קרטון 50 יח"), or null.
+ * Read only where the catalogue sized a piece-counted product by a weight or a volume, so the count is not in
+ * `size`: before calling the count unknown, compatible() takes the one the name gives - for a missing line only,
+ * a cheaper-offer claim is never built on a count read from a name. Only a number followed by the word for
+ * pieces counts - "1X12", "2*150" and the like are left to the size parser.
+ */
+const PIECES_RE = /(?<![0-9.,x*])([0-9]{1,4}) ?(?:יחידות|יחידה|יח)(?![א-ת])/;
+function statedPieces(product) {
+  for (const name of [product.name, ...(product.names ?? [])]) {
+    const m = name ? normalizeText(name).match(PIECES_RE) : null;
+    const n = m ? Number(m[1]) : 0;
+    if (n >= 1) return n;
+  }
+  return null;
+}
+
+/**
+ * The pack count a piece-measured product's names state (rules.json `nearest`, today disposable cups), or null.
+ * 27.11.2026 (receipt audit 896, 1053, 1055, 1223; r3-en-cups-per-piece): the catalogue sized "כוסות קרטון 50
+ * 10O" by the volume one chain's name gives ("כוסות נייר 300 מ"ל"), so its size is one cup and its count was
+ * unknown - and a 300 ml size against the shopper's 50 cups was refused on 'size'. The count is read, in order:
+ *   - a number beside the word for pieces in any of the names ("50 יח", statedPieces' pattern);
+ *   - else a bare number - digits alone, no letter, unit, "x" or "*" touching them - once every stated measure
+ *     (the `nearest` patterns: "10 OZ", "300 מ"ל") is taken out of the name, that is not itself the piece
+ *     measure in any of the rule's units (within the size tolerance): "50" in "כוסות קרטון 50 10O" against a 300 ml
+ *     cup. Read only when the piece measure is known (a bare number is then told from it), and only when a name
+ *     has exactly one such number (two are ambiguous, and nothing is invented).
+ * 27.11.2026 (review of r3-en-cups-per-piece): a number glued to the concept's piece word (rules.json
+ * `nearestPieces`: "100כוסות", "50כוס") is a stated count too; a bare number is never read as a count of 1 (a
+ * chain name cut short, "כוס 180 ספלאש ארוז 1" for the 100-pack); and every name is read, in no order - two
+ * names that state different counts give no count, so the result never hangs on which name comes first.
+ */
+const BARE_NUMBER_RE = /(?<![\p{L}\d.,*/])(\d{1,4})(?![\p{L}\d.,*/%])/gu;
+function statedCount(names, measure, conceptId, r, tolerance) {
+  const patterns = conceptId ? r.nearestByConcept?.get(conceptId) : null;
+  const glued = conceptId ? r.pieceWordsByConcept?.get(conceptId) : null;
+  const factors = patterns ? [...new Set([1, ...patterns.map((p) => p.factor)])] : [1];
+  const isMeasure = (n) => factors.some((f) => Math.abs((n * f) / measure - 1) <= tolerance + 1e-9);
+  // what one name states: beside יח, else glued to the piece word, else its one bare number (never a bare 1)
+  const fromName = (name) => {
+    const text = normalizeText(name);
+    const m = text.match(PIECES_RE);
+    if (m && Number(m[1]) >= 1) return Number(m[1]);
+    const g = glued ? text.match(glued) : null;
+    if (g && Number(g[1]) >= 1) return Number(g[1]);
+    if (!patterns || !(measure > 0)) return null;
+    let rest = text;
+    for (const { re } of patterns) rest = rest.replace(new RegExp(re.source, 'giu'), ' ');
+    const found = [...rest.matchAll(BARE_NUMBER_RE)].map((x) => Number(x[1])).filter((n) => n >= 1 && !isMeasure(n));
+    return found.length === 1 && found[0] > 1 ? found[0] : null;
+  };
+  // every name is read, in no order: two names that state different counts state none (a chain name cut short,
+  // "כוסות נייר 240 מ"ל 5" for 50, is never taken over the whole one, nor the whole one over it)
+  const counts = new Set(names.filter(Boolean).map(fromName).filter((n) => n !== null));
+  return counts.size === 1 ? [...counts][0] : null;
+}
+
+/**
+ * Both sides of a piece-measured line as counts (statedCount), or null: only when each side's count is known - its
+ * size when that is a count, else what its names state - and at least one was read from the names (otherwise the
+ * sizes already say it). The candidate's names are its catalogue name, the chain's and (`candidate.names`, the
+ * callers add them in such a concept) every chain's name of its barcode. A candidate whose count stays unknown is
+ * left to its own size, so against a known count it is refused as before (X534: unknown passes on the shopper's
+ * side only).
+ */
+function pieceCounts(product, candidate, candidateName, r) {
+  const conceptId = product.conceptId ?? candidate.conceptId ?? null;
+  const asCount = (n) => ({ value: 1, unit: 'unit', count: n });
+  const side = (owner, names, measureNames) => {
+    // a count beside the weight ("2 × 150") is compared as counts and the names are not read over it (Naor 2.10)
+    if (owner.size?.unit === 'unit' || owner.size?.count > 1) return { size: owner.size, read: false };
+    const n = statedCount(names, pieceMeasure(owner, measureNames, r, conceptId), conceptId, r, r.sizeTolerance);
+    return n ? { size: asCount(n), read: true } : null;
+  };
+  const shopperNames = [product.name, ...(product.names ?? [])];
+  const mine = side(product, shopperNames, shopperNames);
+  const theirs = mine && side(candidate, [candidate.name, candidateName, ...(candidate.names ?? [])], [candidate.name, candidateName]);
+  return mine && theirs && (mine.read || theirs.read) ? { shopper: mine.size, candidate: theirs.size } : null;
+}
+
+/** "1 יח'": one piece, the least a size can say. */
+const isSinglePiece = (size) => !!size && size.unit === 'unit' && size.value === 1 && (size.count ?? 1) === 1 && !(size.perPack > 1);
+
+/**
+ * The physical-form groups a name carries. `strip` (optional) is the product's brand and manufacturer: neither is
+ * ever a product word, so they leave the name first - whole phrase only ("גוש חלב" is Tnuva's brand, not a block
+ * of cheese: read as one, the sliced pack was [block, sliced] and refused every other sliced pack; 22.11). A
+ * brand that is one word and itself a form word ("טרי") stays: the two cannot be told apart.
+ */
+export function formSignature(name, r = rules(), strip = null) {
+  let text = normalizeText(name);
+  for (const raw of strip ?? []) {
+    const b = normalizeText(raw);
+    if (b.length < 2 || BRAND_FILLER.test(b) || !text.includes(b)) continue;
+    if (!b.includes(' ') && matchedGroups(b, r.form).length) continue;
+    text = text.replace(phraseRe(b), ' ').replace(/\s+/g, ' ').trim();
+  }
+  return matchedGroups(text, r.form);
+}
+/**
+ * The diets a name states. With a `conceptId`, without the labels that are no variant in that concept
+ * (diet._notADiet); without one, everything the name says (the catalogue's attrs.diet reads it that way).
+ */
+export function dietSignature(name, r = rules(), conceptId = null) {
+  const all = matchedGroups(normalizeText(name), r.diet);
+  const skip = conceptId ? r.dietNotADiet?.get(conceptId) : null;
+  return skip ? all.filter((id) => !skip.has(id)) : all;
+}
 export const requiredSignature = (name, r = rules()) => matchedGroups(normalizeText(name), r.required);
 
 /** The first percentage a name states ("3%", "5 %", "0.5%"), or null. Fat and alcohol are identity. */
 export function percentOf(name) {
   const m = normalizeText(name).match(/(\d+(?:[.,]\d+)?) ?%/);
   return m ? Number(m[1].replace(',', '.')) : null;
+}
+
+/** The percent a product states: its first name that states one, else the percent its concept stands for
+ * (rules.json `percent.concepts`, a concept split by fat - ruling 10), else null (unknown). */
+export function statedPercent(names, conceptId, r = rules()) {
+  for (const n of names) {
+    const v = n ? percentOf(n) : null;
+    if (v !== null) return v;
+  }
+  return (conceptId && r.percentConcepts?.get(conceptId)) ?? null;
 }
 
 const sameSet = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -290,24 +1169,64 @@ export function sizeWithin(a, b, pct) {
   return ratio >= 1 - pct - eps && ratio <= 1 + pct + eps;
 }
 
+/** The pieces of a pack of packs ("5 × 100 יח'": `{ value: 1, unit: 'unit', count: 5, perPack: 100 }`, the shape
+ * src/catalog/size.js gives a count of packs since 22.11), or null for any other size. */
+const piecesOf = (size) => {
+  const pieces = size?.unit === 'unit' && size.perPack > 1 ? (size.count ?? 1) * size.perPack : null;
+  return Number.isFinite(pieces) && pieces > 0 ? pieces : null;
+};
+
 /**
  * How much of `a` one `b` is: total(b) / total(a) under the same comparison sizeWithin makes (same unit, or a
  * count against a measured pack of more than one). `null` when the two cannot be compared at all - a missing
  * side, different units, a single unit against a measured pack - which is a different answer from "far off".
+ *
+ * A pack of packs counted in pieces (22.11, `perPack`): two of them compare their pieces, so "5 × 100" against
+ * "5 × 70" is 0.7 and not 1. Against a bare count the bare number is either packs ("חמישייה") or pieces
+ * ("500 יח'") - the names do not say which - so it is read the way that brings the two nearer: 5 against
+ * "5 × 100" is the same five packs, 500 against it the same 500 pieces, and 72 wipes against "4 × 64" is 256
+ * against 72, not 4 against 72.
  */
 export function sizeRatio(a, b) {
   if (!a || !b) return null;
   if (a.unit !== b.unit) {
     if (a.unit !== 'unit' && b.unit !== 'unit') return null;
+    // A pack of packs counted in pieces against a measured pack (27.11.2026, receipt audit 424): the measured pack's
+    // count is packs ("4 × 250 גרם" wipes) or pieces ("20 × 2.25 גרם" tea bags) and the sizes do not say which - 8 x 60
+    // wipes against four 250 g packs is not 4 against 480. Two measure kinds: no ratio, so the candidate is
+    // 'size-unconfirmed' and ranked by line price (compatible, packRatio), never refused as far off nor credited a size.
+    if (piecesOf(a) || piecesOf(b)) return null;
     const [ca, cb] = [a.count ?? 1, b.count ?? 1];
     if (!(ca > 1 && cb > 1)) return null;
     return cb / ca;
   }
   if (typeof a.value !== 'number' || typeof b.value !== 'number') return null;
+  const [piecesA, piecesB] = [piecesOf(a), piecesOf(b)];
+  if (piecesA && piecesB) return piecesB / piecesA;
+  if (piecesA || piecesB) {
+    const [packs, bare] = piecesA ? [a, b] : [b, a];
+    const count = bare.value * (bare.count ?? 1);
+    if (!Number.isFinite(count) || count <= 0) return null;
+    // packs-of-packs / bare count, under each reading of the bare number; the one nearer 1 is taken.
+    const [asPacks, asPieces] = [(packs.count ?? 1) / count, piecesOf(packs) / count];
+    const nearer = Math.abs(Math.log(asPacks)) <= Math.abs(Math.log(asPieces)) ? asPacks : asPieces;
+    return piecesA ? 1 / nearer : nearer;
+  }
   const totalA = a.value * (a.count ?? 1);
   const totalB = b.value * (b.count ?? 1);
   if (!Number.isFinite(totalA) || !Number.isFinite(totalB) || totalA <= 0 || totalB <= 0) return null;
   return totalB / totalA;
+}
+
+/**
+ * A candidate whose size is a bare count ("2 יח'", no pieces per pack) against a shopper's pack of a measure ("2 × 7.5
+ * מטר", "2 × 150 גרם") that sizeRatio compares by the counts (28.11.2026, receipt audit 127): the count may match, the
+ * measure is unknown on the candidate's side. compatible() gives it 'size-unconfirmed' in a concept measured in grams,
+ * millilitres or metres; the callers rank such an entry after every measured one (no per-unit price).
+ */
+export function countOnlyMeasure(shopperSize, candidateSize) {
+  return !!shopperSize && !!candidateSize && shopperSize.unit !== 'unit' && candidateSize.unit === 'unit'
+    && piecesOf(candidateSize) === null && sizeRatio(shopperSize, candidateSize) !== null;
 }
 
 /**
@@ -316,13 +1235,568 @@ export function sizeRatio(a, b) {
  * a 16-pack against 8 or 6 rolls is the same shelf, a 2-litre tub against 100 ml is not.
  */
 export const OTHER_SIZE_SPAN = 3;
+/** The concept size units that measure (countOnlyMeasure): a count is no measure there. */
+const MEASURED_UNITS = new Set(['g', 'ml', 'm']);
 
-/** A brand two products can be said to share: a filler ("," "לא ידוע" "כללי") is no brand at all. */
-const BRAND_FILLER = /^(לא ידוע|כללי|unknown|ללא|אחר|שונות|ישראל)$/i;
+/**
+ * How many of the shopper's own packs one accepted candidate is - what a missing line's ranking divides the
+ * candidate's line price by (Naor, 14.10: price per gram / millilitre / piece; the two engines'
+ * `packEquivalentPrice`). Not for two weighed products (both are priced by the kilo; the callers take the line
+ * price as it is). Null when there is no measure to rank by:
+ *   - the shopper's own size is unknown: there is no pack of theirs to measure against (see ownMeasurePrices);
+ *   - both sizes are known and cannot be compared (a head of lettuce against a 250 g box).
+ * A candidate with NO size that the rules accepted counts as one pack for one (22.11, receipt audit). The rules
+ * accept one only where a pack is taken as it comes - a concept with no size unit (a bunch of coriander, a
+ * head of lettuce), or a single piece in a concept counted in pieces - and there it is offered one for one, so
+ * that is what it costs per pack. Ranked after every measured candidate, as it was, a 3.90 head of lettuce sat
+ * behind a 7.90 one whose chain happened to publish "1 יח'".
+ */
+export function packRatio(productSize, candidateSize) {
+  if (!productSize) return null;
+  if (!candidateSize) return 1;
+  const ratio = sizeRatio(productSize, candidateSize);
+  return ratio && ratio > 0 ? ratio : null;
+}
+
+/**
+ * The form of sale of one side of a comparison (ruling 8, Naor 22.11.2026, "כן, כולן"), in a department of rules.json
+ * `formOfSale` (produce): 'pack' - sold by the unit (a 460 g box of cherry tomatoes); 'packed' - weighed, but a
+ * packed bag or tray sold by the kilo (its names say ארוז / מארז / ברשת ...); 'loose' - weighed and loose. A weighed
+ * name that states no packing is loose: that is how a chain names its loose row ("תפוז"). Null outside those
+ * departments, or with no `formOfSale` block: there the form of sale is `isWeighted` alone, as before.
+ *
+ * @param {{ category?: string, isWeighted?: boolean }} side
+ * @param {string[]} names  every name of that side (normalized here)
+ */
+export function saleForm(side, names, r = rules()) {
+  if (!r.formOfSale?.departments.has(side?.category)) return null;
+  if (!side.isWeighted) return 'pack';
+  const texts = names.filter(Boolean).map((n) => normalizeText(n));
+  if (texts.some((t) => r.formOfSale.loose.some((re) => re.test(t)))) return 'loose';
+  return texts.some((t) => r.formOfSale.packed.some((re) => re.test(t))) ? 'packed' : 'loose';
+}
+
+/** Does any of these names state a packed word of rules.json `formOfSale.packed` (a loose word wins: 'תפזורת')? */
+function statesPacked(names, r) {
+  const texts = names.filter(Boolean).map((n) => normalizeText(n));
+  if (texts.some((t) => r.formOfSale.loose.some((re) => re.test(t)))) return false;
+  return texts.some((t) => r.formOfSale.packed.some((re) => re.test(t)));
+}
+
+/** Grams in one pack of a size, or null when it is no weight (a count, a volume, unknown). */
+export function gramsOf(size) {
+  if (!size || size.unit !== 'g' || !(size.value > 0)) return null;
+  const grams = size.value * (size.count ?? 1);
+  return Number.isFinite(grams) && grams > 0 ? grams : null;
+}
+
+/**
+ * A stand-in of the other form of sale (ruling 8), weighed against packed, measured per kilo: what its line would
+ * cost for exactly the shopper's quantity - `total` scaled by the grams the shopper needs over the grams the line
+ * buys. A weighed side is 1000 g per unit of its quantity (kilos), a packed side its pack's grams. `packs` is the
+ * candidate's quantity the line is priced for (whole packs, or kilos of a weighed row); null means `qty`. Null when
+ * both sides are sold the same way, or a packed side states no weight - nothing to convert.
+ */
+export function weightEquivalent(product, candidate, total, packs, qty) {
+  if (!!product?.isWeighted === !!candidate?.isWeighted || !(qty > 0) || !Number.isFinite(total)) return null;
+  const mine = product.isWeighted ? 1000 : gramsOf(product.size);
+  const theirs = candidate.isWeighted ? 1000 : gramsOf(candidate.size);
+  if (!mine || !theirs) return null;
+  const bought = (packs ?? qty) * theirs;
+  return bought > 0 ? (total * qty * mine) / bought : null;
+}
+
+/**
+ * How many packs of an other-size stand-in the shopper's quantity takes (ruling 2, Naor 22.11.2026, "כן, כולן"):
+ * one product times whole packs, never a fraction of a pack, and never one pack priced against a need of
+ * several. `ratio` is sizeRatio(shopper, candidate) - how many of the shopper's packs one candidate pack is.
+ *
+ * Whole packs cover the need: the smallest n with n x ratio >= qty (strict ceil; 26.11 review of the step - the
+ * earlier reading "within sizeTolerance below the need" under-covered the shopper by up to 25%, e.g. two 1 L
+ * shampoos answered by three 500 ml bottles). So 100 tealights take two 50-packs, two 18-egg packs take three
+ * 12-packs, two 510 g pizzas take two 960 g pizzas (one would be 960 of 1,020 g), and 100 tealights in 40-packs
+ * take three. The epsilon only absorbs float noise (3 x 1/3). Null qty or no ratio: the quantity as it is.
+ */
+export function wholePacks(ratio, qty) {
+  if (!(Number.isFinite(qty) && qty > 0) || !(Number.isFinite(ratio) && ratio > 0)) return qty;
+  return Math.max(1, Math.ceil(qty / ratio - 1e-9));
+}
+
+/**
+ * The single-against-multipack exception of ruling 2 (22.11.2026): in a concept counted in pieces, a line the
+ * chain cannot fill takes a pack of another piece count when whole packs of it give the shopper's pieces
+ * EXACTLY (two single toothbrushes and one twin pack; one twin pack and two singles). The number of packs, or
+ * null when they do not divide (one toothbrush against a twin pack, one sponge against three: still 'pack').
+ */
+function exactPacks(shopperSize, candidateSize, qty) {
+  if (!(Number.isInteger(qty) && qty > 0)) return null;
+  const pieces = (size) => piecesOf(size) ?? (size.value ?? 1) * (size.count ?? 1);
+  const [mine, theirs] = [pieces(shopperSize) * qty, pieces(candidateSize)];
+  if (!(Number.isInteger(mine) && Number.isInteger(theirs) && theirs > 0) || mine % theirs !== 0) return null;
+  return mine / theirs;
+}
+
+/**
+ * Ruling 2 (22.11.2026) in a measured concept (27.11.2026, receipt audit 559): whole packs of the candidate that give
+ * the shopper's pieces exactly, when one piece of each is the same measure (2 x 125 ml against 125 ml, 125 ml against
+ * 2 x 125 ml) - the number of packs, or null when the measure per piece differs, a count is unknown, or the packs do
+ * not divide the shopper's pieces (one tube against a twin pack).
+ */
+function samePiecePacks(shopperSize, candidateSize, qty) {
+  if (!(Number.isInteger(qty) && qty > 0) || !shopperSize || !candidateSize) return null;
+  if (shopperSize.unit !== candidateSize.unit || shopperSize.unit === 'unit') return null;
+  if (!(shopperSize.value > 0) || Math.abs(shopperSize.value - candidateSize.value) > 1e-9) return null;
+  const [mine, theirs] = [(shopperSize.count ?? 1) * qty, candidateSize.count ?? 1];
+  if (!(Number.isInteger(mine) && Number.isInteger(theirs) && theirs > 0) || mine % theirs !== 0) return null;
+  return mine / theirs;
+}
+
+/**
+ * The ranking measure when the SHOPPER's size is unknown (every candidate is 'size-unconfirmed', or the concept
+ * has no size unit) and every candidate's is known (22.11, receipt audit): each candidate's line price per pack
+ * of the cheapest line among them, i.e. the candidates' own price per gram / millilitre / piece - whatever the
+ * shopper's pack was, 500 g at 6.90 is more pasta for the money than 400 g at 6.90. Before, such a list was
+ * ordered by line price alone.
+ *
+ * Only among packs of one shelf: the cheapest line is the reference, and a candidate more than OTHER_SIZE_SPAN
+ * times bigger or smaller than it gets no measure (null) - the callers rank it after the measured ones, by line
+ * price. With no size of the shopper's own there is no size rule to hold a list together, and per measure alone
+ * a 2.5 kg catering bag of chips at 35.50 led a 700 g bag at 14.90, and a bottle the data sizes at 16 litres
+ * led everything. The span is the same one a known shopper size allows as 'other-size'.
+ *
+ * `entries` is `[{ size, total }]` (`size` null for a weighed or unsized candidate); returns the prices in the
+ * same order (null for a candidate outside the span), or null - the callers then rank by line price as before -
+ * when a candidate has no size or two of the sizes cannot be compared.
+ */
+export function ownMeasurePrices(entries) {
+  if (entries.length < 2 || entries.some((e) => !e.size || !(e.total > 0))) return null;
+  const reference = entries.reduce((best, e) => (e.total < best.total ? e : best));
+  const prices = [];
+  for (const e of entries) {
+    const ratio = sizeRatio(reference.size, e.size);
+    if (!(ratio > 0)) return null;
+    prices.push(ratio > OTHER_SIZE_SPAN + 1e-9 || ratio < 1 / OTHER_SIZE_SPAN - 1e-9 ? null : e.total / ratio);
+  }
+  return prices;
+}
+
+/**
+ * One key for the rows of a list that the shopper could not tell apart: the chain's own name, the size and the
+ * line price. A chain often carries one bottle under two barcodes (an old and a new code of Coca-Cola Zero
+ * 2 L, both "קוקה קולה זירו 2 ליט" at 9.20): two such rows took two of a list's five places and pushed the
+ * shopper's own size out of it (22.11, receipt audit). Only ever used to keep one row of a list - the two
+ * barcodes stay two products everywhere else. Null when the chain gives the row no name.
+ *
+ * Known limit: a chain that cuts its names short ("... 20 characters") can give two different products one
+ * name; at the same size and the same line price they take one row here. The shopper reading the chain's own
+ * names could not tell the two apart either, and a brand would not separate them (they are nearly always two
+ * flavours of one brand), so nothing more is required of a twin.
+ */
+export function twinKey(storeName, size, lineTotal) {
+  const name = normalizeText(storeName ?? '');
+  if (!name) return null;
+  const pack = size ? `${size.value}${size.unit}x${size.count ?? 1}x${size.perPack ?? 1}` : '-';
+  return `${name}|${pack}|${Number(lineTotal).toFixed(2)}`;
+}
+
+/**
+ * How many taste words a candidate's names share with the shopper's product's names (27.11.2026, receipt audit
+ * 325): the flavours each side states (the vocabulary's words and the concept's own kind-words, canonical, the
+ * brand and manufacturer stripped first), counted once. Used only to order the last-resort 'other-flavour'
+ * stand-ins of a missing line - mint-lime soda before berry soda for a lemon-lime one - never to admit or
+ * refuse anything. The shopper's tastes are its catalogue name's, or the chains' names' (`product.names`) when
+ * that one states none.
+ */
+export function sharedTastes(product, candidate, candidateName = null, r = rules()) {
+  const conceptId = product.conceptId ?? null;
+  const tastes = (names, owner) => {
+    const strip = [owner.brand, owner.manufacturer].filter(Boolean);
+    const out = new Set();
+    for (const n of names) {
+      const v = readVariant(n, r, conceptId, strip);
+      for (const w of [...v.flavours, ...v.identity]) out.add(w);
+    }
+    return out;
+  };
+  // The shopper's catalogue name speaks first; the chains' names only when it states no taste. One chain's long
+  // name can state a base every candidate shares ("חטיף ביסקויט שוקולד חלב" for a Click bag: the chocolate of
+  // every Click), and a base is no sign of the shopper's taste.
+  let mine = tastes([product.name].filter(Boolean), product);
+  if (!mine.size) mine = tastes(product.names ?? [], product);
+  if (!mine.size) return 0;
+  const theirs = tastes([candidate.name, candidateName].filter(Boolean), candidate);
+  return [...theirs].filter((w) => mine.has(w)).length;
+}
+
 export function sameBrand(a, b) {
-  const norm = (s) => String(s ?? '').replace(/["'״׳`.,\-]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  // (a geresh or quote INSIDE a word is a spelling, not a word break, 27.11.2026 - receipt audit 1160: one chain files
+  // Energy as "אנרג'י" and the next as "אנרגי", "בע\"מ" and "בעמ", "ד\"ר" and "דר"; read as a space the same maker
+  // was "another brand" and its other flavour was refused)
+  const norm = (s) => String(s ?? '').replace(/(?<=\p{L})["'״׳`](?=\p{L})/gu, '').replace(/["'״׳`.,\-]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   const [x, y] = [norm(a), norm(b)];
   return x.length >= 2 && !BRAND_FILLER.test(x) && x === y;
+}
+
+/**
+ * Do the two products carry the same variant - kind, kind-words and flavours (docs/CONCEPTS.md §4)? Returns
+ * 'same', 'assumed' (let through on the shopper's unknown scent, below), 'kind' (another kind of the concept, or
+ * another value on one of its axes - a difference no softening may cross), 'kindword' (another of the concept's
+ * own kind-words, variant.concepts), 'open' (the candidate's flavour was cut off and no name of it settles it -
+ * unknown on the candidate's side) or false (another flavour of the vocabulary's words).
+ *
+ * The candidate is read strictly, from its catalogue name and the chain's own (`cNames`) together. The shopper's
+ * product is read from its catalogue name and from every name the chains give it (`product.names`, 20.11): the
+ * catalogue name of "ממרח השחר 500 גרם" names no flavour and a chain's "השחר ממרח שוקולד חלבי" does, and a
+ * processed-cheese pack is "משולשים" only at the chain that says so.
+ *
+ * Unknown passes on the shopper's side only (20.11). For a line the chain cannot fill, a shopper's product whose
+ * names state no scent at all accepts a candidate's ("אל סבון 1 ליטר" against "אל סבון בניחוח לבנדר") - only in
+ * the departments where an unstated scent is unknown (`variant.unstated`: toiletries, cleaning, household; in food
+ * a name with no flavour word is the plain product, 14.10), never a kind or a concept's kind-word, never a taste
+ * a name always states (`variant.stated`: not saying "חריף" means not hot, ruling 2.10), never across a family,
+ * and never for a cheaper offer on a line the chain sells. A candidate that states less than the shopper's
+ * product is still refused.
+ */
+function sameVariant({ product, candidate, cNames, missing, family }, r, out = null) {
+  const conceptId = product.conceptId ?? null;
+  const localFold = (conceptId && r.variantConceptFold?.get(conceptId)) || null;
+  const canonical = (w) => localFold?.get(w) ?? r.variantFold?.get(w) ?? w;
+  const exempt = (conceptId && r.variantExempt?.get(conceptId)) || null;
+  const conceptWords = (conceptId && r.variantByConcept.get(conceptId)) || [];
+  const vocabulary = r.variantVocabulary ?? r.variantWords;
+  // Ruling 6 (Naor 22.11.2026: the brand alone never refuses), 27.11.2026, receipt audit 224/232: both products'
+  // brands and manufacturers leave BOTH sides' names. Stripped from its own side only, a brand that one maker writes
+  // inside the other's name split a flavour phrase there - Elite's "שוקולד פרה מריר" (brand עלית) kept "פרה" between
+  // "שוקולד" and "מריר" and read plain chocolate, against the dark of "פרה"'s own bar: refused on `variant` for the
+  // brand alone. A brand that is itself a word of the vocabulary or of the concept is never stripped (readVariant);
+  // and the OTHER side's brand only when none of its words is one: "קפה עלית" leaves Elite's own names, but taken out
+  // of another maker's "אלדין קפה טורקי" it would cut the coffee word from one side only (measured 27.11 over every
+  // pair of every concept: 2 such pairs closed).
+  const plain = (b) => !normalizeText(b).split(' ').some((w) => vocabulary.includes(w) || conceptWords.includes(w));
+  const makers = (owner) => [owner.brand, owner.manufacturer].filter(Boolean);
+  const stripFor = (owner, other) => [...makers(owner), ...makers(other).filter(plain)];
+  const read = (names, owner, other) => names.map((n) => readVariant(n, r, conceptId, stripFor(owner, other)));
+  const merge = (list) => {
+    const out = { kinds: new Set(), identity: new Set(), flavours: new Set(), loose: new Set(), free: new Set(), texts: [], open: new Set() };
+    for (const v of list) {
+      if (v.kind) out.kinds.add(v.kind);
+      for (const key of ['identity', 'flavours', 'loose', 'free']) for (const w of v[key]) out[key].add(w);
+      if (v.text) out.texts.push(` ${v.text} `);
+    }
+    // A flavour cut to one letter ("בטעם ק") is settled by another name of the SAME product, never by the other
+    // product: a word there that starts with the letter and is a flavour of the vocabulary (already read), a
+    // word that names no flavour ("קלאסי": the product is the plain one), or the word a name writes after a bare
+    // "טעם / ניחוח / מילוי" ("טעם תאילנדי": that is the flavour). What no name settles stays `open`.
+    list.forEach((v, i) => {
+      for (const letter of v.cut) {
+        let settled = false;
+        for (const [j, other] of list.entries()) {
+          if (j === i || settled) continue;
+          const tokens = other.text.split(' ');
+          for (const [k, t] of tokens.entries()) {
+            if (t.length < 2 || /\d/.test(t)) continue;
+            // (a flavour may sit behind an attached letter: "יסמין ולבנדר" settles "בניחוח ל")
+            const bare = ATTACHED.test(t) && t.slice(1).startsWith(letter) ? t.slice(1) : null;
+            if (bare && (vocabulary.includes(bare) || conceptWords.includes(bare))) { settled = true; break; }
+            if (!t.startsWith(letter)) continue;
+            if (PLAIN_WORD.test(t) || vocabulary.includes(t) || conceptWords.includes(t)) { settled = true; break; }
+            if (k > 0 && (VARIANT_MARKER.test(tokens[k - 1]) || BARE_MARKER.test(tokens[k - 1]))) {
+              if (!exempt?.has(canonical(t))) { out.flavours.add(canonical(t)); out.free.add(canonical(t)); }
+              settled = true;
+              break;
+            }
+          }
+        }
+        if (!settled) out.open.add(letter);
+      }
+    });
+    return out;
+  };
+  // The chains' names speak for a line the chain cannot fill only. A cheaper offer on a line the chain sells
+  // is judged as before, catalogue name against candidate: what it claims is "the same thing for less".
+  const [own, ...others] = read([product.name, ...(missing ? product.names ?? [] : [])].filter(Boolean), product, candidate);
+  const mine = merge([own ?? readVariant('', r, conceptId), ...others]);
+  // The shopper's kind is its catalogue name's. Only when that names none do the chains' names speak, and only
+  // when they agree: two chains reading two kinds off their own spellings is no knowledge at all.
+  const chainKinds = new Set(others.map((v) => v.kind).filter(Boolean));
+  mine.kinds = new Set(own?.kind ? [own.kind] : chainKinds.size === 1 ? [...chainKinds] : []);
+  const theirs = merge(read(cNames, candidate, product));
+  // The candidate's kind is also what its catalogue attribute states (rules.json variant.groups.<concept>._attr,
+  // 28.11.2026, receipt audit 422), read with its names as one set: attrs.js reads every chain name of the barcode, the
+  // engine only two. A Huggies pack the names here call aloe (a scented word) is "ללא בישום" at a third chain: with a
+  // scented shopper it is two kinds and refused, as a candidate whose names state two kinds always was. Only for a
+  // shopper whose product states a kind: a stated other kind refuses, a candidate that states none is judged as before,
+  // and the shopper's own side is never read from the attribute (unknown passes on the shopper's side only).
+  const attrKey = mine.kinds.size && conceptId ? r.variantGroupAttr?.get(conceptId) : null;
+  const attrKind = attrKey ? candidate.attrs?.[attrKey] : null;
+  if (typeof attrKind === 'string' && (r.variantGroupsByConcept?.get(conceptId) ?? []).some((g) => g.id === attrKind)) theirs.kinds.add(`kind:${attrKind}`);
+  // A kind the pack's weight states where no name does (`variant.sizeKinds`: a kilo bag of popcorn is kernels).
+  const bySize = (owner) => {
+    const grams = gramsOf(owner.size);
+    return grams ? ((conceptId && r.sizeKinds?.get(conceptId)) || []).find((k) => grams >= k.atLeastGrams)?.kind ?? null : null;
+  };
+  if (!mine.kinds.size && !chainKinds.size) { const k = bySize(product); if (k) mine.kinds.add(k); }
+  if (!theirs.kinds.size) { const k = bySize(candidate); if (k) theirs.kinds.add(k); }
+
+  // A word the till may have cut ("בטעם חמ", "בטעם גבי") is the fuller word that starts with it, wherever that
+  // one is written: the other name of the same product first, then the other product.
+  const settle = (side, other) => {
+    for (const w of side.loose) {
+      if (!side.flavours.has(w)) continue;
+      const fuller = [...side.flavours, ...side.identity, ...other.flavours, ...other.identity].find((x) => x !== w && x.startsWith(w));
+      if (!fuller) continue;
+      side.flavours.delete(w);
+      if (!side.identity.has(fuller)) side.flavours.add(fuller);
+    }
+  };
+  settle(mine, theirs);
+  settle(theirs, mine);
+  // A word that is a flavour only because it follows a marker ("מרק בטעם עוף") is carried just the same by a
+  // name that writes it without one ("מרק עוף"): the marker is how one chain spells, not a difference.
+  const carried = (side, other) => {
+    for (const w of side.free) {
+      if (!side.flavours.has(w) || other.flavours.has(w) || other.identity.has(w)) continue;
+      const re = wordRe(w);
+      if (other.texts.some((t) => re.test(t))) other.flavours.add(w);
+    }
+  };
+  carried(mine, theirs);
+  carried(theirs, mine);
+
+  // A compound taste (`variant.compounds`, 27.11.2026): the shopper's lemon-lime holds the lemon of a candidate
+  // that says lemon ("סודה לימון ליים" for "סודה לימון"). One way only (review of r3-en-kind-taste-brand, the
+  // conservative reading of "lemon-lime ⊇ lemon"): a lemon shopper's lemon-lime candidate stays 'other-flavour'.
+  // Lime alone, or lemon-mint, is not it.
+  for (const { all, covers } of r.variantCompounds ?? []) {
+    const whole = (side) => all.every((w) => side.flavours.has(w));
+    const part = (side) => covers.every((w) => side.flavours.has(w)) && all.every((w) => covers.includes(w) || !side.flavours.has(w));
+    if (whole(mine) && part(theirs)) for (const w of all) theirs.flavours.add(w);
+  }
+  const equal = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
+  // Kinds are exclusive per concept (11.10): another kind is another product, and so is "no kind" - the plain
+  // product of the concept - against one that names a kind. Told apart from a flavour mismatch so that
+  // compatible() never softens it into 'other-flavour' (20.11: frozen peas were offered for frozen white beans).
+  // Where the kinds are tastes (`variant.kindIsFlavour`: mango against strawberry-banana soda) the mismatch is a
+  // flavour mismatch and keeps the flavour softening (22.11; ruling 5, decided 22.11.2026) - as long as every kind
+  // either side names is one of the listed tastes.
+  // Where a name that states no kind is an unknown one (`variant.kindUnstated`, 27.11.2026, receipt audit 1182: an
+  // olive oil "קלאסי" is extra virgin or refined), a shopper's product none of whose names states a kind accepts a
+  // candidate of one listed kind for a line the chain cannot fill - `assumed`, never the lead, never "the same for
+  // less". Unknown passes on the shopper's side only: the reverse (the shopper's kind, a candidate stating none) is
+  // still 'kind', and so is a candidate whose names state two kinds or one the list leaves out (spray oil).
+  // Owner ruling 12 (Naor 27.11.2026, approved): an axis marked `_asKind` (rules.json variant.axes.olives.cut) is the
+  // kind for a line whose names state its value - a cracked olive. A candidate that states the same cut, of one of the
+  // listed kinds or none, is the same kind ('זית שבור' for 'זית סורי שבור'); one that states no cut keeps the kind rule,
+  // except that, for a line the chain cannot fill only, a candidate whose names state no kind at all ('זיתים' - with
+  // `unknownKind: weighed` a weighed counter row against a weighed line only) is
+  // `assumed` (unknown on the candidate's side: never the lead, never applied on its own - `out.confirm`), and a whole
+  // olive stated as such (`lastResort`) is the last-resort 'other-kind' (`out.otherKind`). A candidate stating the
+  // other cut (the Moroccan whole) falls to the axis below and is refused; a whole line is untouched.
+  // With `unknownCut: other-kind` (28.11.2026, the ruling's follow-through, receipt audit 138): a candidate that states
+  // no cut may be the other kind - unknown passes on the shopper's side only - so one that passed on its kind (the
+  // same Syrian kind, 'זית סורי במשקל' for 'זית סורי שבור', or no kind at all) is the last-resort 'other-kind' of a
+  // missing line (refused as a cheaper offer and across a family), ranked after every candidate that states the cut;
+  // and a candidate that states the cut beside a `mixWords` word (pitted, halves, rings, stuffed: a tray or another
+  // product - 'זית מבוקע/חרוזית/יוו') is not the line's kind.
+  const candidateReads = read(cNames, candidate, product);
+  let cutKind = null;
+  for (const { id, asKind } of ((conceptId && r.variantAxesByConcept?.get(conceptId)) || []).filter((a) => a.asKind)) {
+    const fromChains = new Set(others.map((v) => v.axes[id]).filter(Boolean));
+    const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : null);
+    const within = (kinds) => kinds.size <= 1 && [...kinds].every((k) => asKind.kinds.has(k));
+    if (wanted !== asKind.value || !within(mine.kinds)) continue;
+    const stated = new Set(candidateReads.map((v) => v.axes[id]).filter(Boolean));
+    const says = (res) => theirs.texts.some((t) => res.some((re) => re.test(t)));
+    if (stated.size === 1 && stated.has(asKind.value)) {
+      if (within(theirs.kinds)) cutKind = asKind.mix.length && says(asKind.mix) ? 'refuse' : 'same';
+      continue;
+    }
+    if (stated.size) continue;
+    const late = asKind.unknownCutOtherKind;
+    if (equal(mine.kinds, theirs.kinds)) { if (late) cutKind = missing && !family ? 'other-kind' : 'refuse'; continue; }
+    if (!missing || family) continue;
+    const [k] = theirs.kinds;
+    const last = asKind.lastResort;
+    if (!theirs.kinds.size) { if (!asKind.unknownWeighedOnly || (product.isWeighted && candidate.isWeighted)) cutKind = late ? 'other-kind' : 'unknown'; }
+    else if (theirs.kinds.size === 1 && last && (last.kinds.has(k) || (last.wholeKinds.has(k) && says(last.whole))) && !says(last.not)) cutKind = 'other-kind';
+  }
+  if (cutKind === 'refuse') return 'kind';
+  if (cutKind && cutKind !== 'same' && out) { out.confirm = true; if (cutKind === 'other-kind') out.otherKind = true; }
+  let kindAssumed = cutKind === 'unknown' || cutKind === 'other-kind';
+  if (!cutKind && !equal(mine.kinds, theirs.kinds)) {
+    const unstated = (conceptId && r.kindUnstated?.get(conceptId)) || null;
+    if (unstated && missing && !family && !mine.kinds.size && !chainKinds.size && theirs.kinds.size === 1 && unstated.has([...theirs.kinds][0])) kindAssumed = true;
+    else {
+      const tastes = (conceptId && r.kindIsFlavour?.get(conceptId)) || null;
+      return tastes && [...mine.kinds, ...theirs.kinds].every((k) => tastes.has(k)) ? false : 'kind';
+    }
+  }
+  // An axis (`variant.axes`): what the shopper's product states - its catalogue name, or the chains' names when
+  // that one states nothing and they agree - the candidate must state too. A candidate that states nothing, or
+  // whose names state two values, is unknown and refused (let through only on an axis marked `_unknown: pass`);
+  // a shopper's product that states nothing accepts any.
+  // (an axis marked `_shopperUnknown: refuse` accepts nothing for a shopper's product that states none: ruling 7)
+  // (an axis marked `_more: other-size` - a double roll - notes in `out.more` a candidate that states a value the
+  // shopper's product does not: compatible() offers it as another size)
+  // (a taste axis, `_mismatch: other-flavour`: the candidate's names together state the set of tastes - a chain's
+  // short name states fewer than the catalogue's, never another product; a stated conflict is a flavour difference,
+  // noted here and returned after the kind-words, so a kind difference still wins)
+  let tasteDiffers = false;
+  for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
+    const fromChains = new Set(others.map((v) => v.axes[id]).filter(Boolean));
+    const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : null);
+    const stated = taste
+      ? new Set([[...new Set(candidateReads.flatMap((v) => (v.axes[id] ? v.axes[id].split('+') : [])))].sort().join('+')].filter(Boolean))
+      : new Set(candidateReads.map((v) => v.axes[id]).filter(Boolean));
+    if (!wanted) {
+      if (shopperUnknownRefused) return 'kind';
+      // (the shopper's names state no value: the plain product of a `_more` axis, which a stated value is more of;
+      // a candidate whose names state two values is unknown and refused)
+      if (more && stated.size > 1) return 'kind';
+      if (more && stated.size === 1 && out) out.more = true;
+      continue;
+    }
+    // (`_candidateUnknown: assumed`, 28.11.2026: a silent candidate is unknown on its own side - `assumed` for a line
+    // the chain cannot fill, never the same for less, never across a family)
+    if (stated.size === 0 && unknownAssumed) {
+      if (!missing || family) return 'kind';
+      kindAssumed = true;
+      continue;
+    }
+    if (stated.size === 0 && unknownPasses) continue;
+    if (stated.size !== 1 || !stated.has(wanted)) {
+      if (taste) { tasteDiffers = true; continue; }
+      return 'kind';
+    }
+  }
+  // ('kindword': the two differ on a concept's own kind-words - variant.concepts, oil against whole walnuts, a
+  // Click filling, the vegetable of a salad. compatible() refuses it from every brand (ruling 5: never a kind),
+  // except in the concepts whose kind-words are tastes (`variant.kindwordIsFlavour`: a Click filling), where the
+  // same brand's is offered as 'other-flavour'. Only the vocabulary's true flavours soften across brands.)
+  if (!equal(mine.identity, theirs.identity)) return kindAssumed ? 'kind' : 'kindword';
+  // A candidate whose flavour was cut off and that none of its names settles is refused: the candidate's side
+  // stays strict, whatever the shopper's product is. ('open': compatible() softens it for the same brand only -
+  // another brand's flavour must be KNOWN to differ, rulings 5 and 6.)
+  if (theirs.open.size) return kindAssumed ? 'kind' : 'open';
+  if (tasteDiffers) return kindAssumed ? 'kind' : false;
+  const stated = [...theirs.flavours].some((w) => !mine.flavours.has(w) && r.variantStated?.has(w));
+  // (a kind only assumed takes no second unknown with it, nor a flavour softening: the flavours and kind-words must
+  // match outright; another size is still offered as 'other-size', receipt audit 1182)
+  if (kindAssumed && mine.open.size) return 'kind';
+  if (mine.open.size) {
+    // The shopper's own flavour is the cut one: unknown, on the shopper's side. For a line the chain cannot fill
+    // a candidate that states nothing more, or one more flavour that starts with the cut letter, may be it - let
+    // through as `assumed` (it never leads). It can never be claimed as "the same for less".
+    if (!missing || family || stated) return false;
+    const extra = [...theirs.flavours].filter((w) => !mine.flavours.has(w));
+    if ([...mine.flavours].some((w) => !theirs.flavours.has(w)) || extra.length > mine.open.size) return false;
+    return extra.every((w) => [...mine.open].some((letter) => w.startsWith(letter))) ? 'assumed' : false;
+  }
+  if (equal(mine.flavours, theirs.flavours)) return kindAssumed ? 'assumed' : 'same';
+  const unknown = missing && !family && !!r.variantUnstated?.has(product.category) && !unstatedExcept(conceptId, r) && mine.flavours.size === 0 && !stated;
+  return unknown ? 'assumed' : kindAssumed ? 'kind' : false;
+}
+
+/** A concept whose id says its members are frozen: "-frozen" twins, frozen-vegetables, herbs-frozen-basil. */
+const FROZEN_CONCEPT = /(?:^|-)frozen(?:-|$)/;
+
+/** The value the catalogue's `attrs` give on each axis of `form._axes` (state -> attrs.state, shape -> attrs.form).
+ * Not a value the brand itself spells ("גוש חלב" reads block: src/catalog/attrs.js does not strip the brand), and
+ * not one rules.json has no group for (thawed, pickled, cubes, strips, fillet: a name cannot answer those). */
+function formAttrs(owner, strip, r) {
+  const out = new Map();
+  for (const axis of r.formAttrAxes ?? []) {
+    const value = owner.attrs?.[FORM_AXIS_ATTR[axis] ?? axis];
+    if (typeof value !== 'string' || r.formAxisOf.get(value) !== axis) continue;
+    if (strip.some((b) => formSignature(b, r).includes(value))) continue;
+    out.set(axis, value);
+  }
+  return out;
+}
+
+/**
+ * Do the two products have the same physical form? true, false, or 'assumed' (22.11, receipt audit).
+ *
+ * Names are read with the brand and the manufacturer stripped. The candidate is also read from the catalogue's
+ * `attrs.state` / `attrs.form` - what every chain's name of the barcode says, so it knows what one chain's short
+ * name hides (a resealable pack of sliced gouda with no slice word in its name stood in, caveat-free, for a
+ * wedge; frozen peas whose name omits the word were refused for frozen peas). Where the candidate's names state
+ * the axis differently and do not include the attribute's value, the attribute wins (one chain's "חתוך" against
+ * four chains' "פרוסות").
+ *
+ * Per axis (`form._axes`; a group on no axis is its own) the two sides must state the same groups:
+ *   - a candidate that states nothing where the shopper's name states something is unknown and refused, as
+ *     before (X105 / X177: an unmarked fillet is never a fresh one);
+ *   - a shopper's name that states nothing is unknown. It agrees with a candidate that states what the
+ *     catalogue's attribute says of the shopper's product; its attribute alone never refuses a candidate that
+ *     is silent (one chain's "חלב טרי" does not make every other milk a different product), but a candidate that
+ *     states another value on that axis is refused (known frozen never meets a stated fresh); and for a line the
+ *     chain cannot fill (`lenient`) it accepts, as 'assumed', a candidate that states only groups a name may
+ *     leave out in this department or concept (`form._unstated`). Every other group is one a name always writes - not
+ *     saying grated, smoked or organic means it is not - and is refused as before.
+ */
+function sameForm({ product, candidate, cNames, frozenByDefinition, lenient }, r) {
+  const ignored = new Set(r.formNotAForm?.get(product.conceptId) ?? []);
+  if (frozenByDefinition) ignored.add('frozen');
+  // A department key of `_notAForm` (27.11.2026, r4-en-produce-unit-offers): a word no name there needs to say. In
+  // produce every concept that is not frozen by definition holds fresh products only (the frozen ones are their own
+  // twin concepts, frozen-vegetables, herbs-frozen-*), so 'טרי' says nothing: 'בצל ירוק בשקית חסלט כפרי טרי' refused
+  // every green onion at yochananof, its own Hasalat bag ('בצל ירוק חסלט') among them. Only the word is dropped - a
+  // candidate that says frozen is still another form. In a frozen-by-definition concept the department's 'fresh' is
+  // kept: there it names the other twin.
+  // Review fix (27.11.2026): the department's words are dropped from what the NAMES say only. A value that comes
+  // from the catalogue's attribute (formAttrs, either side) keeps its axis conflict: a shiitake whose attribute is
+  // dried and whose name is silent is never offered a fresh one ('פטריות שטאקי מיובשות85גר' took 'פטריות שיטאקי
+  // מארז' as a cheaper offer when the department's 'fresh' was dropped after the candidate's attribute was read).
+  // The department is the shopper's product's own (product.category), like every other department read of
+  // compatible() (FOOD_CATEGORIES, `_unstated`, `formOfSale`): compatible() refuses a candidate of another
+  // department outright, so the product's department is the one both sides share. (substitutes.js reads the
+  // concept's department for the `unbranded` policy, a question about the concept the line was matched to.)
+  const nameOnly = new Set([...(r.formNotAForm?.get(product.category) ?? [])].filter((f) => !ignored.has(f) && !(frozenByDefinition && f === 'fresh')));
+  const axisOf = (f) => r.formAxisOf?.get(f) ?? f;
+  const stripOf = (owner) => [owner.brand, owner.manufacturer].filter(Boolean);
+
+  const mine = new Set(formSignature(product.name, r, stripOf(product)));
+  const mineAttrs = formAttrs(product, stripOf(product), r);
+  const theirs = new Set(cNames.flatMap((n) => formSignature(n, r, stripOf(candidate))));
+  // what the shopper's name said of a department word: agrees with the same value the candidate's attribute states
+  const mineNamed = new Set([...mine].filter((f) => nameOnly.has(f)));
+  for (const f of nameOnly) { mine.delete(f); theirs.delete(f); }
+  for (const [axis, value] of formAttrs(candidate, stripOf(candidate), r)) {
+    if (theirs.has(value)) continue;
+    for (const f of [...theirs]) if (axisOf(f) === axis) theirs.delete(f);
+    theirs.add(value);
+  }
+  for (const f of ignored) { mine.delete(f); theirs.delete(f); }
+  // The department's word is its default: a candidate there that states nothing on that axis is that value (a silent
+  // 'פטריות שיטאקי' in produce is the fresh one). So a shopper's product the catalogue knows is another value on it
+  // (attrs dried, frozen) is not offered a silent candidate - the conflict the dropped word would have carried.
+  for (const f of nameOnly) {
+    const axis = axisOf(f);
+    const known = mineAttrs.get(axis);
+    if (known && known !== f && !ignored.has(known) && ![...mine, ...theirs].some((g) => axisOf(g) === axis)) return false;
+  }
+
+  const unstated = new Set([...(r.formUnstated?.get(product.category) ?? []), ...(r.formUnstated?.get(product.conceptId) ?? [])]);
+  let assumed = false;
+  for (const axis of new Set([...mine, ...theirs].map(axisOf))) {
+    const a = [...mine].filter((f) => axisOf(f) === axis);
+    const b = [...theirs].filter((f) => axisOf(f) === axis);
+    if (a.length === b.length && a.every((f) => theirs.has(f))) continue;
+    if (a.length) return false;
+    if (b.length && b.every((f) => mineNamed.has(f))) continue;
+    const known = mineAttrs.get(axis);
+    if (known && !ignored.has(known)) {
+      if (b.length === 1 && b[0] === known) continue;
+      // The name is silent but the catalogue knows the value, and the candidate states another one: a conflict,
+      // not silence. Never softened by `_unstated` (a drumstick the barcode's other names call frozen is not
+      // offered a fresh one - fresh and frozen are separate).
+      return false;
+    }
+    if (lenient && b.every((f) => unstated.has(f))) { assumed = true; continue; }
+    return false;
+  }
+  return assumed ? 'assumed' : true;
 }
 
 /**
@@ -332,100 +1806,494 @@ export function sameBrand(a, b) {
  * For a line the chain cannot fill (`purpose: 'missing'`) two refusals soften into caveats the shopper sees
  * (Naor, 2.10) - an offer they are asked about, never a cheaper-offer claim:
  *   'size-unconfirmed'  the customer's product has no known size (the chain did not publish it, or cut it off
- *                       the name) - a candidate with no size against a known one is still refused;
- *   'other-flavour'     the flavour differs, but the brand is the same ("אין עוגיות, יש וניל מאותו מותג").
+ *                       the name) - a candidate with no size against a known one is still refused. From 22.11
+ *                       (receipt audit), in a concept counted in pieces (`sizeUnit: 'unit'`): a shopper's size
+ *                       that is a weight or a volume has no known count (a cup pack sized "240 מ"ל" against
+ *                       "50 יח'") unless its own name states one, and a shopper's single piece ("1 יח'") lets an unsized candidate through -
+ *                       one piece is all an unsized shelf item claims to be. An unsized candidate against any
+ *                       larger known count is still refused (the 3.10 guard). From 28.11.2026 (receipt audit 127),
+ *                       in a concept measured in grams, millilitres or metres: a candidate whose size is a bare
+ *                       count ("2 יח'") against a shopper's pack of a measure ("2 × 7.5 מטר"), compared by the
+ *                       counts, has an unknown measure - offered with this caveat and ranked after every measured
+ *                       candidate (countOnlyMeasure); a cheaper offer or a family stand-in so sized is refused;
+ *   'percent-unconfirmed' (28.11.2026, receipt audit 224) in a concept of rules.json `percent.unconfirmed` (the
+ *                       cocoa share of a chocolate) the shopper's product states a percent and the candidate's
+ *                       names state none: offered with `confirmOnly: true`, ranked after every candidate that
+ *                       states the shopper's percent, never with 'other-flavour', never a cheaper offer;
+ *   'other-flavour'     the flavour differs ("אין עוגיות, יש וניל"), never the kind (ruling 5, Naor 22.11.2026).
+ *                       Until 22.11.2026 the brand had to be the same; rulings 5 and 6 lift that in the concepts of
+ *                       `variant.crossBrandFlavour` only, and from another brand only as the one difference. No
+ *                       other size goes with it, from any brand (11.10, kept). The callers offer it only when the
+ *                       chain has no same product, the shopper's brand first.
+ *   'other-percent'     (ruling 10, 22.11.2026) in a department of rules.json `percent` (dairy), the fat percent
+ *                       differs: offered as the nearest percent of the same product (the callers keep the
+ *                       nearest, `percentGap`); across a family only from the same brand. Never with
+ *                       'other-flavour'.
  *   'other-size'        both sizes are known and the candidate's is outside the tolerance but within
  *                       OTHER_SIZE_SPAN either way (Naor, 11.10: a 16-roll pack when the chain sells 8).
+ *   'other-kind'        (owner ruling 12, Naor 27.11.2026) a whole olive stated as such for a cracked one
+ *                       (rules.json variant.axes `_asKind.lastResort`): the last resort of a line the chain cannot
+ *                       fill, the one difference, with `confirmOnly: true` - never applied on its own. A candidate
+ *                       whose names state no kind for such a line is `assumed` and `confirmOnly` too (no caveat).
  *   'other-family'      the candidate answers another concept of the product's family (Naor, 12.10: "מאותה
  *                       משפחה"). It is the one difference allowed: none of the three softenings above stacks on it,
  *                       the flavour must match, and two leaves whose concepts measure in different units
  *                       (`sameSizeUnit: false`) or sit on opposite sides of a fresh/frozen twin are refused.
  * A cheaper offer on a line the chain does sell stays strict on all of them (and never crosses concepts).
  *
+ * The lower side of the price band (owner ruling 15, Naor 27.11.2026): a candidate under it - its pack price below
+ * the reference over priceBand, and, where both sizes measure, its price per unit of measure too (ruling 4) - is no
+ * longer refused. The verdict is ok with `muchCheaper: true` and `confirmOnly: true`: the callers offer it with the
+ * caveat 'much-cheaper' ("much cheaper - check it is the same product"), on a missing line and as a cheaper offer
+ * alike, and never apply it on their own or in a take-all. `muchCheaper` is not in `caveats`: the callers rank it in
+ * the normal stand-in order (it is not another product) and add the caveat to what they emit. Every kind, flavour,
+ * size and form rule above still refuses first. The upper side of the band is still a refusal ('price-band').
+ *
  * @param {object} args
  * @param {object} args.product         the customer's product (unified catalog)
  * @param {object} args.candidate       another unified product
  * @param {boolean} args.requireSize    the concept has a size unit (sizeUnit !== null)
+ * @param {'g'|'ml'|'m'|'unit'|null} [args.sizeUnit] the candidate's concept's unit, when the caller knows it (22.11).
+ *                                      Left out, the size and pack rules read the two sizes alone, as before
  * @param {boolean} [args.sameSizeUnit] the two concepts measure in the same unit - always true within one concept;
  *                                      for a family stand-in false refuses on 'size' (12.10)
  * @param {number|null} args.referencePrice  what the customer pays per unit/kg today (this chain, or basePrice)
  * @param {number|null} args.candidatePrice  the candidate's unit/kg price at the chain
  * @param {string} [args.candidateName] the chain's own name for the candidate (a fuller name than the unified one is common)
  * @param {'cheaper'|'missing'} [args.purpose]
+ * @param {number|null} [args.qty]    the shopper's quantity (22.11.2026, ruling 2). Given, the verdict carries `packs`:
+ *                                      how many packs of the candidate that quantity takes (wholePacks) - the
+ *                                      quantity itself unless the candidate is 'other-size'. Left out, no `packs`
+ *                                      and a single against a multipack is refused on 'pack' as before
  */
-export function compatible({ product, candidate, requireSize, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper' }, r = rules()) {
+/** One piece of produce: no size, or a size of exactly one unit ("1 יח'"). */
+const onePiece = (size) => !size || (size.unit === 'unit' && (Number(size.value) || 1) * (Number(size.count) || 1) === 1);
+
+/**
+ * The one case where compatible() lets a candidate under the LOWER side of the price band through (27.11.2026,
+ * receipt-audit phase 2 repair of round 4; findings 22, 43, 76, 94): a cheaper offer of the same produce sold by the
+ * piece. R1 line 13: osherad prices the Hasalat lettuce bag at 7.90 and sells the Tkuma head 'חסה ערבית תקומה' at 3.90
+ * - the same concept and kind, one head against one bag, both by the unit - and the band (7.9 / 3.9 = 2.03 > 2)
+ * removed the head from the cell altogether, leaving a 5.90 head as the offer. The lower side guards against a
+ * candidate so cheap it is likely another product or a misread price (Naor's 23.9 band); between two single pieces of
+ * one produce concept, with nothing else different, the price is the only difference and it is the shopper's gain.
+ * Asymmetric (let it pass on the shopper's side only): flagged `offerOnly` - until 27.11.2026 an offer the shopper
+ * confirmed. Owner ruling 13 (Naor 27.11.2026) has the callers apply it into the chain's total by themselves
+ * (compare.js applyCheaperPiece, the backend's basket.ts, with `autoSwap`) only where pieceAppliesItself finds positive
+ * evidence of one piece of the same product (`cheaperPiece`, review fix 28.11.2026); every other one stays the offer.
+ * Never a missing line's stand-in, never a family leaf, never with a caveat (another form of sale,
+ * size, flavour), never weighed or sized by measure on either side, and only in a department with no consumer brand
+ * (rules.json `unbranded`: produce). The upper side, and the lower side everywhere else (the refuted findings 7, 55,
+ * 161, 162, 197, 254, 289, 319, 540 - scrubbers, trays, sponges, plates, cookies, cups - none of them produce), stay.
+ */
+function pieceOfferBelowBand({ product, candidate, family, crossWeight, missing, requireSize, sizeUnit, caveats, referencePrice, candidatePrice }, r) {
+  return !missing && !family && !crossWeight && !product.isWeighted && !candidate.isWeighted && !caveats.length
+    && (!requireSize || sizeUnit === 'unit')
+    && candidatePrice < referencePrice
+    && onePiece(product.size) && onePiece(candidate.size)
+    && noConsumerBrand(product.category, r);
+}
+
+/** One normalized word and, when it starts with a Hebrew prefix letter and three letters are left, the word without it. */
+const PIECE_PREFIX = new Set(['ו', 'ה', 'ל', 'ב', 'מ', 'ש']);
+const pieceVariants = (w) => (w.length >= 4 && PIECE_PREFIX.has(w[0]) ? [w, w.slice(1)] : [w]);
+/** The same word, or one a chain's file cut short ("מהד" for "מהדרינ"), three letters at least. */
+const pieceSameWord = (x, y) => pieceVariants(x).some((a) => pieceVariants(y).some((b) => a === b || (Math.min(a.length, b.length) >= 3 && (a.startsWith(b) || b.startsWith(a)))));
+
+/**
+ * Owner ruling 13 (Naor 27.11.2026, decided; review fix 28.11.2026): is a produce piece pieceOfferBelowBand let through
+ * also one the callers apply into the chain's total by themselves? Only on positive evidence that both sides are one
+ * piece of the same product (rules.json `unbranded.pieces`): the concept is one sold by the head, the bunch or the
+ * stalk (where a product with no size, not weighed, is one piece - a pack of mushrooms of unknown weight is not, and
+ * no size means no size there); the shopper's unit price is at most `maxRatio` times the piece's (a 34.90 pineapple
+ * for a 2.90 pineapple ice pop is another product or a misread price); no name of either side states a digit (a
+ * count, a weight, a size class: "שום 12 ראשים") or a pack form (`refuse`: "מארז", "אריזה מוגדלת", "פרנה"); and every
+ * word of the shopper's catalogue name, less its brand and manufacturer (a manufacturer's name is never a product
+ * word), digits, one-letter words and `ignore` (the bag, the kashrut, the unit), is in the candidate's names - "חסה
+ * ג'ורג'יה" is not "חסה ערבית". Anything weaker stays the offer the shopper confirms (`offerOnly`), as before.
+ */
+function pieceAppliesItself({ product, candidate, candidateName, referencePrice, candidatePrice }, r) {
+  const p = r.unbrandedPieces;
+  if (!p || !product.conceptId || !p.concepts.has(product.conceptId)) return false;
+  if (candidate.conceptId && candidate.conceptId !== product.conceptId) return false;
+  if (!(referencePrice <= candidatePrice * p.maxRatio + 1e-9)) return false;
+  const mine = [product.name, ...(product.names ?? [])].filter(Boolean).map((n) => normalizeText(n));
+  const theirs = [candidate.name, ...(candidate.names ?? []), candidateName].filter(Boolean).map((n) => normalizeText(n));
+  if ([...mine, ...theirs].some((n) => /\d/.test(n) || p.refuse.some((re) => re.test(n)))) return false;
+  const phrases = [product.brand, product.manufacturer, candidate.brand, candidate.manufacturer]
+    .filter((b) => typeof b === 'string').map((b) => normalizeText(b)).filter((b) => b.length >= 2);
+  const words = (name) => {
+    let text = ` ${name} `;
+    for (const b of phrases) text = text.split(` ${b} `).join(' ');
+    return text.split(' ').filter((w) => w.length > 1 && !p.ignore.some((x) => pieceSameWord(w, x)));
+  };
+  const own = words(normalizeText(product.name ?? ''));
+  const offered = theirs.flatMap(words);
+  return own.length > 0 && own.every((w) => offered.some((t) => pieceSameWord(w, t)));
+}
+
+/**
+ * Owner ruling 12 (27.11.2026): does the candidate differ from the shopper's product in form only by the whole form a
+ * last-resort kind states (rules.json variant.axes `_asKind.lastResort.form`: "ירוקים שלמים" for "זית סורי שבור")? The
+ * shopper's names state no form, the candidate's names together state exactly that one. compatible() then waives the
+ * form rule only if sameVariant finds the 'other-kind' last resort.
+ */
+function lastResortForm(product, cNames, r) {
+  const form = ((product.conceptId && r.variantAxesByConcept?.get(product.conceptId)) || []).find((a) => a.asKind?.lastResort?.form)?.asKind.lastResort.form;
+  if (!form) return false;
+  if ([product.name, ...(product.names ?? [])].filter(Boolean).some((n) => formSignature(n, r).length)) return false;
+  const theirs = [...new Set(cNames.flatMap((n) => formSignature(n, r)))];
+  return theirs.length === 1 && theirs[0] === form;
+}
+
+export function compatible({ product, candidate, requireSize, sizeUnit = null, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper', qty = null }, r = rules()) {
   const missing = purpose === 'missing';
   const caveats = [];
+  // Set when the lower side of the price band was let pass for a produce piece (pieceOfferBelowBand): an offer, never
+  // applied on its own - unless `cheaperPiece` below (owner ruling 13, Naor 27.11.2026).
+  let offerOnly = false;
+  // Owner ruling 13 (review fix 28.11.2026): set on such a piece only on positive evidence that both sides are one piece
+  // of the same product (pieceAppliesItself) - the callers apply only that one; any other `offerOnly` stays an offer.
+  let cheaperPiece = false;
+  // Owner ruling 15 (Naor 27.11.2026): set when the candidate is under the LOWER side of the price band (and not a
+  // produce piece above): offered with the caveat 'much-cheaper', confirmed by the shopper, never applied unasked.
+  let muchCheaper = false;
+  // Ruling 2 (22.11.2026): how many packs of the candidate the shopper's quantity takes - the quantity itself
+  // unless the candidate is another size (below). Returned as `packs` when the caller passed `qty`.
+  let packs = qty;
+  // (a pack of N of the shopper's own piece, whole packs for the quantity: ruling 2, samePiecePacks)
+  let exactPieces = false;
+  // (more of the product at the shopper's own size: a `_more` axis value the shopper's product does not state - the
+  // callers rank it in the shopper's size class, the caveat 'other-size' says so)
+  let moreOf = false;
   // A stand-in from another concept of the family (12.10): only ever looked for on a missing line, after the
   // product's own concept found nothing (the callers' tier order). It is offered with 'other-family' and is
   // otherwise held to every rule below; the softenings that let a same-concept product through with a caveat
   // (another size, an unknown size, another flavour) do not stack on it - one difference at a time.
   const family = !!(product.conceptId && candidate.conceptId && product.conceptId !== candidate.conceptId);
-  if (!!candidate.isWeighted !== !!product.isWeighted) return { ok: false, reason: 'form-of-sale' };
+  // The form of sale (rule 4, 28.9: weighed only against weighed). Ruling 8 (Naor 22.11.2026, "כן, כולן"): in
+  // produce (rules.json `formOfSale`) loose and packed forms of the same product stand in for each other - a
+  // weighed row and a packed bag sold by the kilo, or a weighed line and a box of known weight - with the price
+  // compared per kilo and the caveat 'other-form-of-sale'. Only for a line the chain cannot fill, and only inside
+  // the concept (one difference at a time: no family leaf of the other form); a cheaper offer stays the same form.
+  // A packed box that states no weight cannot be compared per kilo and is refused, as before. Outside produce
+  // (nuts, spices, cheese) the form of sale is isWeighted alone.
+  const formP = saleForm(product, [product.name, ...(product.names ?? [])], r);
+  const formC = formP === null ? null : saleForm(candidate, [candidate.name, candidateName], r);
+  const otherForm = formP !== null && formC !== null && formP !== formC;
+  // weighed against a box: the box's weight is what converts
+  const crossWeight = !!candidate.isWeighted !== !!product.isWeighted;
+  if (crossWeight && !otherForm) return { ok: false, reason: 'form-of-sale' };
+  if (otherForm && (!missing || family || (crossWeight && !gramsOf(product.isWeighted ? candidate.size : product.size)))) return { ok: false, reason: 'form-of-sale' };
   if (candidate.category !== product.category) return { ok: false, reason: 'category' };
+  if (otherForm) caveats.push('other-form-of-sale');
+  // Ruling 8 by the piece (review fix, 27.11.2026, r4-en-produce-unit-offers): two rows sold by the unit are one form
+  // of sale ('pack'), but when only one side's names state a packed word (a bag of green onion 'בצל ירוק בשקית' against
+  // the bunch 'בצל ירוק יח') they are the loose and the packed form of the same produce. For a line the chain cannot
+  // fill it is a stand-in priced per piece with the visible caveat 'other-form-of-sale' (and so never applied on its
+  // own). A cheaper offer on a line the chain sells is not touched: a head for a bag stays the same form of sale there
+  // (the per-piece price is what the shopper pays either way), and a family leaf never takes it.
+  else if (missing && !family && formP === 'pack' && formC === 'pack'
+    && statesPacked([product.name, ...(product.names ?? [])], r) !== statesPacked([candidate.name, ...(candidate.names ?? []), candidateName], r)) caveats.push('other-form-of-sale');
   // Two weighed products have no package to compare - both are priced by the kilo - so the size check does not
   // apply to them. Before 1.10 it refused them on a null size: 690 weighed products (entrecote, fish by the kilo)
-  // in sized concepts could neither get a stand-in nor be one.
-  const bothWeighed = !!product.isWeighted && !!candidate.isWeighted;
+  // in sized concepts could neither get a stand-in nor be one. Nor does it between a weighed line and a box
+  // (ruling 8): the box's weight converts, and the shopper's quantity is the kilos.
+  const bothWeighed = (!!product.isWeighted && !!candidate.isWeighted) || crossWeight;
+  if (crossWeight && qty !== null && Number.isFinite(qty) && qty > 0) {
+    // Ruling 2 (22.11.2026) with ruling 8: whole boxes covering the shopper's kilos (1.272 kg of cherry tomatoes
+    // takes three 460 g boxes), or the kilos of the weighed row the shopper's boxes weigh (never a fraction of a box).
+    packs = product.isWeighted
+      ? Math.max(1, Math.ceil((qty * 1000) / gramsOf(candidate.size) - 1e-9))
+      : Math.round(qty * gramsOf(product.size)) / 1000;
+  }
   // Two leaves of a family whose concepts measure in different units (or one measures and the other has no size)
   // cannot be compared at all: a 1-litre cream against 250 g of cream cheese is not "the same size" or "another
   // size", it is another purchase. The callers pass `sameSizeUnit` from the two concepts' sizeUnit.
   if (family && !sameSizeUnit) return { ok: false, reason: 'size' };
-  if (requireSize && !bothWeighed && !sizeWithin(product.size, candidate.size, r.sizeTolerance)) {
+  const counted = sizeUnit === 'unit';
+  // Rulings 2 and 4 (22.11.2026) measure a pack by its size. Not where a concept's names state a measure of ONE
+  // piece (rules.json `nearest`: the volume of a disposable cup) - there "240 מ"ל" on a cup pack is how big a cup
+  // is, not how much the pack holds, and 210 ml cups are not two packs' worth of 300 ml ones. In such a concept a
+  // size that is no count converts nothing and the band reads pack prices. (A pizza's weight in a concept counted
+  // in pieces is still its measure: 960 g is 960 g of pizza.)
+  const perPiece = counted && !!r.nearestByConcept?.has(candidate.conceptId ?? product.conceptId);
+  const measures = (a, b) => !perPiece || (a?.unit === 'unit' && b?.unit === 'unit');
+  // Only where the two sizes give no count to compare at all (a count beside the weight - "2 × 150" - is compared
+  // as counts, Naor 2.10, and stays so).
+  const named = counted && missing && !family && product.size && product.size.unit !== 'unit' && candidate.size?.unit === 'unit' && sizeRatio(product.size, candidate.size) === null ? statedPieces(product) : null;
+  // A piece-measured concept (cups) reads the pack count from the names on both sides (pieceCounts, 27.11.2026,
+  // r3-en-cups-per-piece): the count is compared with the size tolerance, the cup's volume stays the piece measure
+  // (refused below only when the candidate states none; otherwise an order, pieceMeasureRatio). For a missing line
+  // only, as `named`: a cheaper-offer claim is never built on a count read from a name.
+  const counts = perPiece && missing && !family && !bothWeighed ? pieceCounts(product, candidate, candidateName, r) : null;
+  // A length in a concept counted in pieces (27.11.2026, r5-en-size-measures; receipt audit 127/129/173): "7.5 מטר" on a
+  // roll of foil in a concept that counts rolls is the measure of one roll, as a cup's volume is of one cup, so the
+  // size rule compares the rolls ("2 × 30 מטר" is two). Before the tree read lengths such a roll had no size at all.
+  // A concept measured in metres (`sizeUnit: 'm'`) compares the metres like grams or millilitres. The roll count is
+  // read only when the OTHER side states no length (a bare count, or no size): two stated lengths are compared as
+  // lengths in either concept unit, so a 7.5 m roll is never "the same size" as a 60 m one (review fix, 27.11.2026).
+  const shopperRaw = counts ? counts.shopper : named ? { value: 1, unit: 'unit', count: named } : product.size;
+  const candidateRaw = counts ? counts.candidate : candidate.size;
+  const bothLengths = shopperRaw?.unit === 'm' && candidateRaw?.unit === 'm';
+  const rolls = (size) => (counted && !bothLengths && size?.unit === 'm' ? { value: 1, unit: 'unit', count: size.count ?? 1 } : size);
+  const shopperSize = rolls(shopperRaw);
+  const candidateSize = rolls(candidateRaw);
+  // Two stated lengths are packs of a measure whatever the concept counts: the pack rule below reads them as a
+  // concept measured in metres would (one 7.5 m roll against "2 × 7.5 מטר" is a single against a multipack).
+  const packUnit = bothLengths ? 'm' : sizeUnit;
+  if (requireSize && !bothWeighed && !sizeWithin(shopperSize, candidateSize, r.sizeTolerance)) {
     // Only the shopper's own size may be unknown (Naor, 2.10: "מוצר חסר שהגודל שלו לא ידוע"). An unsized
     // CANDIDATE against a known size matched anything: in production on 3.10 a 2-litre tub of five flavours was
     // offered a 475 ml ricotta ice cream, and a protein ice cream an ice-cream scoop.
-    if (missing && !product.size && !family) caveats.push('size-unconfirmed');
+    //
+    //
+    // 22.11 (receipt audit), in a concept counted in pieces (`sizeUnit: 'unit'`): the shopper's count is just as
+    // unknown when the size is a weight or a volume that cannot be compared with a candidate's count ("כוסות
+    // 240 מ"ל" against "50 יח'": the volume of a cup says nothing of how many there are) - unknown on the
+    // shopper's side only; the mirror case, a candidate with a weight against a known count, stays refused. And
+    // a shopper's single piece ("1 יח'") accepts an unsized candidate as unconfirmed: a shelf item with no stated
+    // count is one piece until a name says otherwise. Against any larger known count the unsized candidate is
+    // refused as before (a 6-pack of tablecloths never gets an unsized one). Grams against millilitres in a
+    // weighed or poured concept are left as they were (refused).
+    //
+    // Before the count is called unknown the shopper's own names are read (statedPieces, above): "כוס שתיה חמה
+    // 400 מ"ל (36 יח')" is 36 cups, and is then held to the size rule like any known count.
+    const ratio = sizeRatio(shopperSize, candidateSize);
+    const noCount = counted && !!shopperSize && shopperSize.unit !== 'unit' && candidateSize?.unit === 'unit' && ratio === null;
+    const onePiece = counted && isSinglePiece(shopperSize) && !candidateSize;
+    // Two measure kinds (27.11.2026, receipt audit 424): a pack of packs counted in pieces against a measured pack,
+    // both stating how many packs they are ("8 × 60" wipes and "4 × 250 גרם"), have no ratio (sizeRatio): the
+    // candidate is a known pack of another measure, not a far-off size - unconfirmed, ranked by line price. A measured
+    // single pack against a known count stays refused (its count is unknown on the candidate's side, 22.11).
+    const kinds = !!shopperSize && !!candidateSize && ratio === null && shopperSize.unit !== candidateSize.unit
+      && (shopperSize.unit === 'unit' || candidateSize.unit === 'unit')
+      && (piecesOf(shopperSize) !== null || piecesOf(candidateSize) !== null)
+      && (shopperSize.count ?? 1) > 1 && (candidateSize.count ?? 1) > 1;
+    // In a concept measured in metres a shopper's roll that states no length (a count) is unknown on the shopper's
+    // side: any length passes, unconfirmed. The mirror - a candidate with no length - stays refused.
+    const noLength = sizeUnit === 'm' && !!shopperSize && shopperSize.unit === 'unit' && candidateSize?.unit === 'm' && ratio === null;
+    if (missing && !family && (!shopperSize || noCount || onePiece || kinds || noLength)) caveats.push('size-unconfirmed');
     else {
       // Both sizes known and apart (11.10): for a missing line a pack up to OTHER_SIZE_SPAN times bigger or
       // smaller is offered as 'other-size'; a cheaper offer, a family stand-in, or anything further off, is
       // still refused.
-      const ratio = missing && !family ? sizeRatio(product.size, candidate.size) : null;
-      if (ratio === null || ratio > OTHER_SIZE_SPAN + 1e-9 || ratio < 1 / OTHER_SIZE_SPAN - 1e-9) return { ok: false, reason: 'size' };
+      if (!(missing && !family) || ratio === null || ratio > OTHER_SIZE_SPAN + 1e-9 || ratio < 1 / OTHER_SIZE_SPAN - 1e-9) return { ok: false, reason: 'size' };
       caveats.push('other-size');
+      if (measures(shopperSize, candidateSize)) packs = wholePacks(ratio, qty);
     }
   }
-  if (product.size && candidate.size && isMultipack(product.size) !== isMultipack(candidate.size)) return { ok: false, reason: 'pack' };
+  // A bare count against the shopper's pack of a measure (28.11.2026, receipt audit 127; the asymmetric rule of 20.11):
+  // in a concept measured in grams, millilitres or metres "2 יח'" of foil is compared with "2 × 7.5 מטר" by the counts
+  // (sizeRatio; Naor 2.10: a count beside the measure is compared as counts) and passed as the same size with no
+  // caveat - but how many metres the two rolls are is unknown on the CANDIDATE's side. For a line the chain cannot
+  // fill it is 'size-unconfirmed' (ranked after every measured candidate: countOnlyMeasure); a cheaper offer or a
+  // family stand-in claims the size and is refused. The mirror - the shopper's bare count against a measured
+  // candidate - is unknown on the shopper's side and passes as before.
+  if (requireSize && !bothWeighed && MEASURED_UNITS.has(sizeUnit) && countOnlyMeasure(shopperSize, candidateSize)) {
+    if (!missing || family) return { ok: false, reason: 'size' };
+    if (!caveats.includes('size-unconfirmed')) caveats.push('size-unconfirmed');
+  }
+  // Compared as counts, the two cups' volumes are still compared as the two millilitre sizes were (r3-en-cups-per-piece):
+  // outside the size tolerance another size ('other-size'; pieceMeasureRatio then ranks it after the cups inside),
+  // beyond OTHER_SIZE_SPAN refused. 210 ml cups for 300 ml ones are 50 cups for 50, and another size of cup.
+  if (counts) {
+    const mine = pieceMeasure(product, [product.name, ...(product.names ?? [])], r);
+    const theirs = pieceMeasure(candidate, [candidate.name, candidateName], r, product.conceptId);
+    const volume = mine && theirs ? theirs / mine : null;
+    if (volume !== null && (volume > OTHER_SIZE_SPAN + 1e-9 || volume < 1 / OTHER_SIZE_SPAN - 1e-9)) return { ok: false, reason: 'size' };
+    if (volume !== null && pieceOutside(volume, r.sizeTolerance) && !caveats.includes('other-size')) caveats.push('other-size');
+  }
+  // The measure of one piece (rules.json `nearest`: a cup's volume) is the cup itself, and the count beside it is
+  // only how many (26.11.2026, receipt audit X537): when the shopper's cup states its volume - its names, or its
+  // own size, which in such a concept is the volume of one cup - a candidate whose names and size state none is
+  // unknown on the CANDIDATE's side and is refused, as an unsized candidate is against a known size (3.10). Unknown
+  // passes on the shopper's side only: a shopper's cup that states no volume accepts any. A stated volume far
+  // from the shopper's is not refused here: that is only an order (measureGap, ruling 539).
+  if (perPiece && pieceMeasure(product, [product.name, ...(product.names ?? [])], r) !== null && pieceMeasure(candidate, [candidate.name, candidateName], r, product.conceptId) === null) {
+    return { ok: false, reason: 'size' };
+  }
+  if (!crossWeight && packMismatch(shopperSize, candidateSize, packUnit)) {
+    // Ruling 2 (22.11.2026): what a pack of two costs for a quantity of two is now the price ruling's answer -
+    // one twin pack. Only on a line the chain cannot fill, only another size already accepted above, and only
+    // where whole packs give the shopper's pieces exactly; everything else is refused on 'pack' as before.
+    const exact = missing && !family && caveats.includes('other-size') && packUnit === 'unit' ? exactPacks(shopperSize, candidateSize, qty) : null;
+    // Ruling 2 in a measured concept (27.11.2026, receipt audit 559): a pack of N of the shopper's own piece - the
+    // same measure per piece, 2 x 125 ml against 125 ml - for a quantity whose pieces N divides is the shopper's
+    // exact size in whole packs (two tubes, one twin pack), with no caveat; the mirror too (a twin pack's line, two
+    // single tubes). Anything else stays refused on 'pack' (one tube against a twin pack; 2 x 100 ml for 125 ml).
+    const samePiece = exact === null && missing && !family && caveats.includes('other-size') && packUnit !== 'unit' ? samePiecePacks(shopperSize, candidateSize, qty) : null;
+    if (exact === null && samePiece === null) return { ok: false, reason: 'pack' };
+    if (samePiece !== null) {
+      caveats.splice(caveats.indexOf('other-size'), 1);
+      exactPieces = true;
+    }
+    packs = exact ?? samePiece;
+  }
 
   // Two names may describe the candidate; the fuller one knows more. Markers are read from both.
   const cNames = [candidate.name, candidateName].filter(Boolean);
   const union = (fn) => [...new Set(cNames.flatMap((n) => fn(n, r)))].sort();
 
-  // A concept that is frozen by definition (its id ends in -frozen: kebab-frozen, the meat-fish-frozen twins)
+  // A concept that is frozen by definition (its id says so: kebab-frozen, the meat-fish-frozen twins, and from
+  // 22.11 frozen-vegetables, frozen-fruit, herbs-frozen-*, frozen-pizza-ready)
   // holds only frozen products, so a chain's name that omits the word קפוא says nothing - before 11.10 most
   // of kebab-frozen's 93 members refused one another on 'form' for exactly that silence. The marker is
   // dropped on both sides there; fresh-vs-frozen is still decided by which twin concept the product is in.
-  const frozenByDefinition = /-frozen$/.test(product.conceptId ?? '');
-  const formOf = (n, rules) => formSignature(n, rules).filter((f) => !(frozenByDefinition && f === 'frozen'));
+  const frozenByDefinition = FROZEN_CONCEPT.test(product.conceptId ?? '');
   // Fresh and frozen are two products (Naor 28.9), and their twin concepts share a family (beef-entrecote and
   // beef-entrecote-frozen are both "בקר"). With the marker dropped inside a frozen-by-definition concept, the
   // names alone could not tell them apart - so across a family the twin boundary is read from the concept ids.
-  if (family && /-frozen$/.test(candidate.conceptId) !== frozenByDefinition) return { ok: false, reason: 'form' };
-  if (FOOD_CATEGORIES.has(product.category) && !sameSet(formOf(product.name, r), union(formOf))) return { ok: false, reason: 'form' };
-  if (!sameSet(dietSignature(product.name, r), union(dietSignature))) return { ok: false, reason: 'diet' };
+  if (family && FROZEN_CONCEPT.test(candidate.conceptId) !== frozenByDefinition) return { ok: false, reason: 'form' };
+  let formAssumed = false;
+  // (owner ruling 12: the whole form a last-resort whole olive states is the other kind itself - waived here, and
+  // refused below on 'variant' unless sameVariant does find the last resort 'other-kind')
+  let formWaived = false;
+  if (FOOD_CATEGORIES.has(product.category)) {
+    const verdict = sameForm({ product, candidate, cNames, frozenByDefinition, lenient: missing && !family }, r);
+    if (!verdict && !(missing && !family && lastResortForm(product, cNames, r))) return { ok: false, reason: 'form' };
+    formWaived = !verdict;
+    formAssumed = verdict === 'assumed';
+  }
+  // each side is read in its own concept: a label that is no variant there (diet._notADiet) is not compared
+  const candidateDiet = [...new Set(cNames.flatMap((n) => dietSignature(n, r, candidate.conceptId ?? product.conceptId)))].sort();
+  if (!sameSet(dietSignature(product.name, r, product.conceptId), candidateDiet)) return { ok: false, reason: 'diet' };
   if (!superset(union(requiredSignature), requiredSignature(product.name, r))) return { ok: false, reason: 'required' };
 
-  const pctP = percentOf(product.name);
-  const pctC = cNames.map(percentOf).find((v) => v !== null) ?? null;
-  if (pctP !== null && pctC !== null && Math.abs(pctP - pctC) > 1e-9) return { ok: false, reason: 'percent' };
+  // A percentage is identity (fat, alcohol). Ruling 10 (Naor 22.11.2026, "כן, כולן"), in the departments of
+  // rules.json `percent` (dairy): the percent of a concept split by fat counts as stated (cottage-5 is 5%); a
+  // candidate that states none is unknown and refused when the shopper's product states one - unknown passes on
+  // the shopper's side only (a weighed Bulgarian card of unknown fat, priced well under the 24% one, was offered for
+  // it; a yellow-cheese row cut at "קלאסית 2" for a 28% Emek; a Henri Willig gouda that names no fat, at 30.5, for
+  // a 30% Gad wedge while a 28.5% one at 19.9 was refused). Measured 26.11: of the receipts' dairy cells this
+  // drops two more - a processed-cheese triangle pack and a cream cheese that name no fat (C367, X10-alt).
+  // Another percent is offered only for a line the chain cannot fill, as the nearest percent of the same product,
+  // with the caveat 'other-percent': inside the concept any brand (ruling 6 ranks the same brand first), across a
+  // family the same brand's line only (another fat-percent leaf is not a substitute source of its own). Which one
+  // is the nearest is the callers' (the smallest `percentGap` at the chain). Everywhere else a different percent is
+  // refused and an unknown one passes, as before.
+  const pctP = statedPercent([product.name], product.conceptId, r);
+  const pctC = statedPercent(cNames, candidate.conceptId ?? product.conceptId, r);
+  const fatPercent = !!r.percentDepartments?.has(product.category);
+  let percentGap = null;
+  if (pctP !== null && pctC === null && fatPercent) return { ok: false, reason: 'percent' };
+  if (pctP !== null && pctC !== null && Math.abs(pctP - pctC) > 1e-9) {
+    if (!(missing && fatPercent) || (family && !sameBrand(product.brand, candidate.brand))) return { ok: false, reason: 'percent' };
+    percentGap = Math.abs(pctP - pctC);
+  }
+  // 28.11.2026 (receipt audit 224; the asymmetric rule of 20.11): in a concept of rules.json `percent.unconfirmed` (the
+  // cocoa share of a chocolate) a percent the shopper's product states and the candidate's names do not is unknown on
+  // the candidate's side and never passes silently - a 60% Pe'er dark bar was offered Elite's "פרה מריר", whose names
+  // state no cocoa share, with no caveat. For a line the chain cannot fill it is offered with the caveat
+  // 'percent-unconfirmed', `confirmOnly` (shown, entered only when the shopper picks it) and ranked after every
+  // candidate that states the percent (the callers); never a cheaper offer, never across a family, and the one
+  // difference: no other softening with it (below). Another stated percent is refused above, as before.
+  const percentUnknown = pctP !== null && pctC === null && !fatPercent && !!r.percentUnconfirmed?.has(product.conceptId);
+  if (percentUnknown) {
+    if (!missing || family) return { ok: false, reason: 'percent' };
+    caveats.push('percent-unconfirmed');
+  }
 
-  const conceptId = product.conceptId ?? null;
-  const variantOf = (n) => variantSignature(n, r, conceptId);
-  if (!sameSet(variantOf(product.name), union(variantOf))) {
+  const axisNote = {};
+  const variant = sameVariant({ product, candidate, cNames, missing, family }, r, axisNote);
+  // A `_more` axis (rules.json variant.axes, 27.11.2026, receipt audit X41): a double roll for a regular one is the same
+  // product, more of it - another size, offered only for a line the chain cannot fill and never across a family, like
+  // any other size (11.10). Its price is the pack's (one pack is never less than the shopper's). Refused on 'variant':
+  // the axis is read with the variant, and a refusal keeps the engine's order (backend REFUSAL_DEPTH).
+  if (axisNote.more && (variant === 'same' || variant === 'assumed')) {
+    if (!missing || family) return { ok: false, reason: 'variant' };
+    if (!caveats.includes('other-size')) { caveats.push('other-size'); moreOf = true; }
+  }
+  // Owner ruling 12 (27.11.2026): a whole olive for a cracked one (sameVariant `otherKind`, rules.json variant.axes
+  // `_asKind`) is the last resort of a line the chain cannot fill, with the visible caveat 'other-kind' - the ONE
+  // difference: with another size, form of sale or an unconfirmed size it is refused. It and a candidate whose names
+  // state no kind (`confirm`) are offered only, never applied on their own (`confirmOnly`).
+  const confirmOnly = !!axisNote.confirm && variant === 'assumed';
+  // (refused on 'variant', not 'form': the refusal keeps the engine's order, backend REFUSAL_DEPTH)
+  if (formWaived && !(axisNote.otherKind && variant === 'assumed')) return { ok: false, reason: 'variant' };
+  if (axisNote.otherKind && variant === 'assumed') {
+    if (caveats.length) return { ok: false, reason: 'variant' };
+    caveats.push('other-kind');
+  }
+  if (variant !== 'same' && variant !== 'assumed') {
+    // Another kind of the concept is never softened (20.11, receipt audit): the same brand's frozen peas are not
+    // "another flavour" of its frozen white beans, nor its cauliflower of its peas. Kinds are exclusive (11.10),
+    // and ruling 5 (Naor 22.11.2026) keeps it so: the last-resort softening is for a FLAVOUR difference only.
     // Across a family the flavour must match outright (12.10): the other leaf is already the one difference the
     // shopper is asked about. Measured on the 100-basket run, letting the flavour go too tripled the family
     // offers and filled them with tahini cookies for Oreo, guava nectar for orange juice, cinnamon for paprika.
-    if (family || !(missing && sameBrand(product.brand, candidate.brand))) return { ok: false, reason: 'variant' };
+    // Another percent is the one difference of a nearest-percent offer: no other flavour on top of it.
+    // In a concept whose flavours are kinds (`variant.flavourIsKind`, ruling 5) another flavour is another kind.
+    if (variant === 'kind' || family || !missing || percentGap !== null || r.flavourIsKind?.has(product.conceptId)) return { ok: false, reason: 'variant' };
     // One softening at a time (11.10, from the 100-basket run): a different flavour AND a different pack is no
     // longer the shopper's product - a 4x90 g cucumber Dove was offered a 6-pack of cucumber-and-green-tea, a
     // 500 g peach Yoplait a 6-pack of strawberry tubes. The flavour is what the shopper would notice first.
-    if (caveats.includes('other-size')) return { ok: false, reason: 'variant' };
+    // (28.11.2026: nor an unconfirmed percent with it - a flavour the names state differs AND a cocoa share they do not)
+    if (caveats.includes('other-size') || caveats.includes('other-form-of-sale') || percentUnknown) return { ok: false, reason: 'variant' };
+    // A difference on the concept's own kind-words is a kind in all but name (ruling 5: never a kind, from the same
+    // brand too - walnut oil, a walnut pie or mixed nuts are not another flavour of the same brand's walnuts), unless
+    // the concept declares its kind-words tastes (`variant.kindwordIsFlavour`: the filling of a Click bag).
+    if (variant === 'kindword' && !r.kindwordIsFlavour?.has(product.conceptId)) return { ok: false, reason: 'variant' };
+    // Rulings 5 and 6 (Naor 22.11.2026): the brand alone never refuses, so another brand's other flavour is a
+    // last-resort stand-in too (the callers rank the shopper's brand first) - but only as the ONE difference, and
+    // only a difference the names state:
+    //   - no other softening with it: of another brand, a candidate whose size is unconfirmed is refused too
+    //     (measured 26.11 on the receipts: a 360 g microwave butter popcorn for an unsized salted one, X139 / X140);
+    //   - a flavour cut off the candidate's name is unknown on the candidate's side, never "another flavour";
+    //   - a difference on the concept's own kind-words (variant.concepts: walnut oil, mixed nuts or a walnut pie
+    //     against walnuts) is a kind in all but name: only the vocabulary's true flavours (variant.words) and the
+    //     kinds that are tastes (kindIsFlavour) soften across brands;
+    //   - where the vocabulary's words are the product itself (variant.unstatedExcept: a shade of hair dye,
+    //     lipstick or nail polish, the scent of a perfume) another brand's word is another product.
+    //   - and only in a concept where the flavour is the free dimension of one product (`variant.crossBrandFlavour`,
+    //     review of 27.11.2026): in a shelf of named products another brand's "other flavour" is another product
+    //     (Cheetos peanut balls for Reese's Nutrageous, Kinder fingers for a Snickers bar). A product with no brand
+    //     (produce, an unbranded weighed row) is "another brand" too, so a produce variety is not softened either.
+    // The same brand keeps the softening it had before 22.11.2026 (minus the kind-words above).
+    if (!sameBrand(product.brand, candidate.brand) && (caveats.length || variant === 'open' || variant === 'kindword' || unstatedExcept(product.conceptId, r) || !r.crossBrandFlavour?.has(product.conceptId))) return { ok: false, reason: 'variant' };
     caveats.push('other-flavour');
   }
+  if (percentGap !== null) caveats.push('other-percent');
 
   if (Number.isFinite(referencePrice) && referencePrice > 0 && Number.isFinite(candidatePrice) && candidatePrice > 0) {
-    if (candidatePrice * r.priceBand < referencePrice || candidatePrice > referencePrice * r.priceBand) return { ok: false, reason: 'price-band' };
+    // Ruling 4 (Naor 22.11.2026, "כן, כולן"): the band is checked on the price per unit of measure - the
+    // candidate's price per one of the shopper's packs - so a pack up to OTHER_SIZE_SPAN times the size at the
+    // same price per gram is not refused on price (a 1.4 L bottle at 2.8 times a 500 ml one's price). priceBand
+    // itself (2) is unchanged. A candidate is refused only when its pack price is outside the band too: per unit
+    // alone, a bulk pack that is much cheaper per litre (six 1.5 L sodas against six 500 ml) would now be refused,
+    // where ruling 3 wants it shown as the alternative - so the ruling only ever lets more through. Where either
+    // size is unknown, or the two cannot be compared, that is the pack-price band as before (conservative).
+    const below = (price) => Number.isFinite(price) && price * r.priceBand < referencePrice;
+    const outside = (price) => !Number.isFinite(price) || below(price) || price > referencePrice * r.priceBand;
+    // Ruling 8: weighed against a box, the band reads the price per kilo on both sides, and only that.
+    const perKilo = crossWeight ? weightEquivalent(product, candidate, candidatePrice, 1, 1) : null;
+    const measured = bothWeighed || !measures(shopperSize, candidateSize) ? null : sizeRatio(shopperSize, candidateSize);
+    const perUnit = measured > 0 ? candidatePrice / measured : null;
+    if (crossWeight ? outside(perKilo) : outside(candidatePrice) && (perUnit === null || outside(perUnit))) {
+      // Owner ruling 15 (Naor 27.11.2026): the lower side alone is no refusal - the pack price under the band and,
+      // where the sizes measure, the price per unit of measure under it too (ruling 4 reads both). A pack under the
+      // band whose price per unit is ABOVE it (a tiny pack dear per gram), or the other way round, is outside on the
+      // upper side and stays refused, as is everything above the band.
+      const lower = crossWeight ? below(perKilo) : below(candidatePrice) && (perUnit === null || below(perUnit));
+      if (pieceOfferBelowBand({ product, candidate, family, crossWeight, missing, requireSize, sizeUnit, caveats, referencePrice, candidatePrice }, r)) {
+        offerOnly = true;
+        cheaperPiece = pieceAppliesItself({ product, candidate, candidateName, referencePrice, candidatePrice }, r);
+      }
+      else if (lower) muchCheaper = true;
+      else return { ok: false, reason: 'price-band' };
+    }
   }
   if (family) caveats.unshift('other-family');
-  return caveats.length ? { ok: true, caveats } : { ok: true };
+  // `assumed`: the candidate's scent was let through because the shopper's product states none (sameVariant).
+  // Not a caveat the shopper reads - the callers only rank such a candidate after every one that matches outright.
+  const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
+  if (offerOnly) verdict.offerOnly = true;
+  if (cheaperPiece) verdict.cheaperPiece = true;
+  if (confirmOnly || muchCheaper || percentUnknown) verdict.confirmOnly = true;
+  if (muchCheaper) verdict.muchCheaper = true;
+  if (qty !== null) verdict.packs = packs;
+  if (exactPieces) verdict.exactPieces = true;
+  if (moreOf) verdict.moreOf = true;
+  if (percentGap !== null) verdict.percentGap = percentGap;
+  return variant === 'assumed' || formAssumed ? { ...verdict, assumed: true } : verdict;
 }

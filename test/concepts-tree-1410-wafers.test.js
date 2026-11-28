@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import { loadConcepts, assignConcept } from '../src/catalog/concepts.js';
 
 /** Shelf-to-tree round 14.10.2026, shelf "wafers" (Sonnet built, Opus reviewed, Naor: "תפצל את המדפים").
- * Each case is a chain name and the concept it must land on after the split; null = no concept. */
+ * Each case is a chain name and the concept it must land on after the split; null = no concept.
+ * 22.11.2026 (receipt audit round 2, concept leftovers): two cases follow the new rules - a רבע לשבע name is a wafer
+ * roll (wafers-rolls, was wafers-chocolate-coated through the word אצבעות), and the one-vav spelling "ופל" is read as
+ * a wafer (was null: the rule read only "וופל"). */
 const CASES = [
   {
     "name": "קוביות וופל קואדרטיני Quadratini שוקולד",
@@ -99,7 +102,7 @@ const CASES = [
   },
   {
     "name": "אצבעות וופל רבע לשבע  160 גר",
-    "concept": "wafers-chocolate-coated"
+    "concept": "wafers-rolls"
   },
   {
     "name": "וופל במילוי קרם אגוזי לוז",
@@ -139,7 +142,7 @@ const CASES = [
   },
   {
     "name": "ופל בטעם וניל ללא תוספת סוכר גולון 180 גרם",
-    "concept": null
+    "concept": "wafers"
   },
   {
     "name": "בונבוניירה המיטב של לואקר 176 גרם",

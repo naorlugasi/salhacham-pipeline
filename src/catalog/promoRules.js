@@ -22,7 +22,7 @@
  * Every rule may carry maxQty (units the promo applies to): from an explicit "מוגבל N" / MaxQty field
  * when present, else derived from <RedemptionLimit> (Carrefour national-basket prices: no maxQty text,
  * RedemptionLimit redemptions × the rule's unit quantity - 1 unit for unit/percent/discount, minQty for
- * multi/bundleFree/second/qtyPrice). Flags added when attached to a catalog item: club, validTo,
+ * multi/bundleFree/second/qtyPrice/kgPrice and for a weighed rule from a whole number of kg). Flags added when attached to a catalog item: club, validTo,
  * promotionId, description.
  */
 
@@ -132,7 +132,10 @@ export function deriveRule({ rewardType = null, minQty = null, maxQty = null, di
   const withCap = (rule) => {
     if (cap) return { ...rule, maxQty: cap };
     if (limit) {
-      const perRedemption = ['multi', 'bundleFree', 'second', 'qtyPrice'].includes(rule.type) ? rule.minQty : 1;
+      // A weighed "N kg for X" is redeemed N kg at a time (Victory "2ב50 דג אמנון טרי שלם מוגבל מימוש", MinQty 2,
+      // RedemptionLimit 1): one unit per redemption would cap the rule below its own threshold and it would never apply.
+      const perBundle = ['multi', 'bundleFree', 'second', 'qtyPrice', 'kgPrice'].includes(rule.type) || (rule.perKg && rule.minQty >= 1);
+      const perRedemption = perBundle ? rule.minQty : 1;
       return { ...rule, maxQty: limit * perRedemption };
     }
     return rule;
@@ -159,6 +162,15 @@ export function deriveRule({ rewardType = null, minQty = null, maxQty = null, di
     // Shuk City prices the marker itself (MinQty 0.01, DiscountedPrice 0.10, PerMida 9.9): PerMida is still the price.
     const agrees = perMida && minQty > 0 && price && Math.abs(perMida * minQty - price) < (minQty >= 1 ? 0.05 : 0.01);
     if (agrees) return withCap({ type: 'unit', minQty: fromKg, unitPrice: perMida, perKg: true });
+    // "3 ב120" on a weighed item is 3 kg for 120, like "3 ק"ג ב-120": every chain that writes it publishes MinQty 2 /
+    // 1.5 / 1.85 with the total, except Shuk City, which keeps its 0.1 marker and repeats the total in PerMida
+    // ("שניצל עוף טרי 3 ב120": MinQty 0.1000, 120.00, PerMida 120.00 on a 54.90/kg item). The text is trusted only
+    // when its total is the row's DiscountedPrice and the row's MinQty is a marker or the same number of kg.
+    const bundle = text.match(RE.multi);
+    if (bundle && price) {
+      const n = parseInt(bundle[1], 10), total = parseFloat(bundle[2].replace(',', '.'));
+      if (n >= 2 && Math.abs(total - price) < 0.005 && (minQty == null || minQty < 1 || Math.abs(minQty - n) < 0.01)) return withCap({ type: 'unit', minQty: n, unitPrice: Math.round((total / n) * 100) / 100, perKg: true });
+    }
     // No PerMida to settle it (Victory repeats DiscountedPrice there: MinQty 0.25, 12, PerMida 12 on a 55/kg salami;
     // Shuk City writes MinQty 0.1 next to a true per-kg price): the shelf price decides, in attachRule.
     if (price && fromKg > 0 && fromKg !== 1) return withCap({ type: 'kgPrice', minQty: fromKg, price, perKg: true });

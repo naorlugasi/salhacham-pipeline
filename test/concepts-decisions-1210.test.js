@@ -82,7 +82,9 @@ test('5. cocktail-rtd merged into alcoholic-mixed-drink - no dangling id, one le
 
 test('6. juice-grape widens to the fruit word itself; juice-mixed steps back for grape', () => {
   is('מיץ ענבים אדום 1 ליטר', 'juice-grape');
-  is("ויטמינצ'יק ענבים 1 ליטר", 'juice-grape');
+  // Receipt audit 20.11: Vitaminchik is a syrup line (the chains shelve it under תרכיזים and three of them write
+  // סירופ), so it left every juice rule; the grape bottle is a grape syrup, not grape juice.
+  is("ויטמינצ'יק ענבים 1 ליטר", 'flavored-syrup');
   is('פריגת ענבים 1.5 ליטר', 'juice-grape');
   isNot('מיץ ענבים אדום 1 ליטר', 'juice-mixed');
   is('מיץ ענבים תירוש רוזה יקבי כרמל 1 ליטר', 'juice-grape'); // rosé grape JUICE, not wine - keeps matching

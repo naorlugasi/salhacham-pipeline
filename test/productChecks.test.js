@@ -162,3 +162,17 @@ test('department-contradiction: a name that contradicts its department is flagge
   const decided = productChecks([product('g21', 'תבלין לעוף', { category: 'בשר ועוף' })], names({}), { ...deps, departmentGuards, verifiedOf: () => ({ category: 'בשר ועוף', verifiedBy: 'review' }) });
   assert.equal(decided.items.length, 0);
 });
+
+test('productChecks: the size check reads a unit-less "4*140" with the hint the build voted with (20.11)', () => {
+  // A bare multiplication has no unit of its own; without the concept's hint it is no size and the check is blind.
+  const p = product('g30', 'טונה במים 4*140', { conceptId: 'tuna', size: { value: 140, unit: 'g', count: 4 } });
+  const lists = names({ 30: [['a', 'טונה במים 4*140'], ['b', 'טונה במים 140 גרם']] });
+  const rulesOf = (r) => (r.items[0]?.checks ?? []).map((c) => c.rule);
+  assert.ok(!rulesOf(productChecks([p], lists, deps)).includes('size-disagreement'), 'no hint: "4*140" is not a size');
+  const hinted = productChecks([p], lists, { ...deps, sizeHint: () => ({ unitHint: 'g', bareUnit: 'g', cuts: false }) });
+  assert.ok(rulesOf(hinted).includes('size-disagreement'), '560 g against 140 g');
+  // A pack of packs counted in pieces agrees with the chain that wrote the pieces outright.
+  const bags = product('g31', 'שקיות אוכל 300 יח', { size: { value: 1, unit: 'unit', count: 2, perPack: 150 } });
+  const same = productChecks([bags], names({ 31: [['a', 'שקיות אוכל 300 יח'], ['b', 'שקיות אוכל 2*150 יחידות']] }), deps);
+  assert.ok(!rulesOf(same).includes('size-disagreement'));
+});

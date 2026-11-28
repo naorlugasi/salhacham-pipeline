@@ -4,7 +4,10 @@ import { loadConcepts, assignConcept } from "../src/catalog/concepts.js";
 
 /** Naor 14.10 evening, approving the Opus review recommendations: a frozen Belgian waffle is a bakery leaf, not a snack
  * wafer (a Tusso 200 g "וופל בלגי" snack stays on wafers); KitKat is its own leaf keyed on the brand name alone (14 names in the corpus, 10 of them cereal; the bar is barely sold here) (Kinder Bueno
- * already lives in chocolate-filled-snack); animal-shaped biscuits accept names written "עוגיות". */
+ * already lives in chocolate-filled-snack); animal-shaped biscuits accept names written "עוגיות".
+ * 22.11.2026 (receipt audit round 2): the case "רבע לשבע טורטית 120 גרם" moved from chocolate-filled-snack to
+ * wafers-rolls. It was not one of the three decisions above; the audit (findings 238, 239, 246, 485, 486, 495) showed
+ * the roll being offered a Click bag, and its same-kind neighbours are the other filled wafer rolls. */
 const CASES = [
   {
     "name": "וופל בלגי קפוא 280 גרם",
@@ -72,7 +75,7 @@ const CASES = [
   },
   {
     "name": "רבע לשבע טורטית 120 גרם",
-    "concept": "chocolate-filled-snack"
+    "concept": "wafers-rolls"
   },
   {
     "name": "טורטית לבנה 40 גרם",

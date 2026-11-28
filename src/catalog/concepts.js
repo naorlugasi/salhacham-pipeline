@@ -340,11 +340,23 @@ function resolveSpecificity(hits) {
   return hits;
 }
 
-/** Every concept whose rules the (normalized) name satisfies - after the specificity tie-break above,
- * so two hits that collapse to one specific winner are never reported as a conflict. */
-export function matchingConcepts(name, list = concepts()) {
+/**
+ * One name read against every concept: `hits` are the concepts whose rules the (normalized) name satisfies -
+ * after the specificity tie-break above, so two hits that collapse to one specific winner are never reported
+ * as a conflict - and `refused` are the concepts the name would have been, had it not said the word that rules
+ * them out: their positive rules (`all` + `any`) accept the name and an exclusion rejects it (the concept's own
+ * `none`, the fresh/processed kind guard, the pet scope, the vegan scope).
+ *
+ * `refused` exists for the barcode vote (scripts/build-products.mjs conceptVote, receipt audit 20.11): a name
+ * that says "אספרגוס מוחמץ" is not silent about fresh asparagus, it says the product is NOT fresh asparagus,
+ * and one terse "אספרגוס" from another chain must not outvote it. A name whose positive rules a concept does
+ * not accept says nothing about that concept either way. `scoped` is the part of `refused` that a product-wide
+ * scope ruled out (the name is for an animal, or vegan): that is a statement about the whole product, whatever
+ * the name itself reads as.
+ */
+export function readConcepts(name, list = concepts()) {
   const text = normalizeText(name);
-  if (!text) return [];
+  if (!text) return { hits: [], refused: [], scoped: [] };
   const core = withoutFlavourPhrases(text);
   // A product for an animal belongs to no concept outside בעלי חיים (config/concepts/type-words.json `pet`).
   // Tested once here; per concept it is then a boolean, which is why this replaced 3,685 per-concept copies.
@@ -354,16 +366,36 @@ export function matchingConcepts(name, list = concepts()) {
   const isVegan = !!_vegan && _vegan.test(text);
   // For a few concepts the flavour IS the identity - a peach-flavoured water is flavoured water, a
   // strawberry yogurt is fruit yogurt. Those declare `flavourIsIdentity` and read the whole name.
-  const hits = list.filter((c) => {
+  const hits = [];
+  const refused = [];
+  const scoped = [];
+  for (const c of list) {
     const positive = c.flavourIsIdentity ? text : core;
     // Order matters for cost, not for meaning: all four are ANDed, but `_all` rejects over 99% of
     // concepts on the first pattern, while passesKindGuard walks the whole processed vocabulary with a
     // regex each. Running the guard first made the build spend 68 seconds per pass over the catalog's
     // names, which is what pushed products:build from 15 seconds in September to nine minutes as the
     // concept count went from 369 to 724 (found 27.9 after the runner lost a day to a 14-hour build).
-    return c._all.every((re) => re.test(positive)) && (!c._any.length || c._any.some((re) => re.test(positive))) && passesKindGuard(c, positive) && !(forAnimal && c.category !== 'בעלי חיים') && !(isVegan && _inVeganScope(c)) && !c._none.some((re) => re.test(text));
-  });
-  return resolveSpecificity(hits);
+    if (!c._all.every((re) => re.test(positive)) || (c._any.length && !c._any.some((re) => re.test(positive)))) continue;
+    const outOfScope = (forAnimal && c.category !== 'בעלי חיים') || (isVegan && _inVeganScope(c));
+    if (!outOfScope && passesKindGuard(c, positive) && !c._none.some((re) => re.test(text))) { hits.push(c); continue; }
+    refused.push(c);
+    if (outOfScope) scoped.push(c);
+  }
+  return { hits: resolveSpecificity(hits), refused, scoped };
+}
+
+/** Every concept whose rules the (normalized) name satisfies (readConcepts' `hits`). */
+export function matchingConcepts(name, list = concepts()) {
+  return readConcepts(name, list).hits;
+}
+
+/** True when concept `a`'s positive rules provably accept only names `b`'s accept too (the specificity rule
+ * above, by id). Used by the barcode vote to settle a tie between two concepts on the narrower one. */
+export function conceptRefines(a, b, list = concepts()) {
+  const ca = conceptById(a, list);
+  const cb = conceptById(b, list);
+  return Boolean(ca && cb && ca !== cb && refines(ca, cb));
 }
 
 /** conceptId for a product name, or null (also null on a conflict - the report surfaces those). */

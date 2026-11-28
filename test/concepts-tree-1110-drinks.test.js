@@ -164,12 +164,27 @@ test('iced-tea: Snapple is iced tea even without the word "קר"', () => {
   isNot('תה אריסטוקרט 300 גרם', 'iced-tea');
 });
 
-test('juice brand routing: Vitaminchik and Britvic are brands, not products - their juices are juices of their fruit (same standard as Spring/Prigat)', () => {
-  is("ויטמינצ'יק אננס 1 ליטר אסם", 'juice-pineapple');
-  is("ויטמינצ'יק ענבים 1 ליטר", 'juice-grape'); // Naor 12.10
-  is("ויטמינצ'יק פטל 1 ליטר", 'juice-mixed');
+test('juice brand routing: Britvic is a brand, not a product - its juices are juices of their fruit (same standard as Spring/Prigat)', () => {
   is('בריטוויק מיץ עגבניות מתובל 200מ"ל', 'juice-tomato');
-  isNot("ויטמינצ'יק אננס 1 ליטר אסם", 'juice-mixed');
+});
+
+// Receipt audit 20.11 (twin concepts): this test used to route Vitaminchik like a juice brand, so the 1 L bottles
+// were split - pineapple, lemon, grape and apple voted flavored-syrup through the chains that write סירופ, while
+// raspberry, tropical, peach and the two "secret flavour" bottles sat in juice-mixed with ready nectars. Every
+// Vitaminchik barcode is a 1 L concentrate (chain shelves: תרכיזים), so the name is a syrup at every chain.
+test('Vitaminchik is a syrup line: every flavour reads as flavored-syrup, with or without the word סירופ', () => {
+  is("ויטמינצ'יק אננס 1 ליטר אסם", 'flavored-syrup');
+  is("ויטמינצ'יק ענבים 1 ליטר", 'flavored-syrup');
+  is("ויטמינצ'יק פטל 1 ליטר", 'flavored-syrup');
+  is("ויטמינצ'יק טרופי בטעם מנגו, אפרסק ואננס", 'flavored-syrup');
+  is("ויטמינצי'ק בטעם סודי", 'flavored-syrup'); // the misplaced geresh three chains print
+  is('ויטמינציק שקוף אפרסק 1 ליטר', 'flavored-syrup');
+  is("סירופ ויטמינצ'יק פטל", 'flavored-syrup');
+  isNot("ויטמינצ'יק פטל 1 ליטר", 'juice-mixed');
+  isNot("ויטמינצ'יק אננס 1 ליטר אסם", 'juice-pineapple');
+  // The juice rules are untouched for real juices and for the brands that do sell ready drinks.
+  is('פריגת ענבים 1.5 ליטר', 'juice-grape');
+  is('מיץ אפרסקים 1 ליטר', 'juice-mixed');
 });
 
 test('juice-grape: "תירוש" alone is grape juice, but "תירוש" inside a wine name (sparkling, rosé, or plain "יין") is wine, not juice', () => {

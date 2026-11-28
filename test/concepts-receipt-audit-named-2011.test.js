@@ -155,3 +155,22 @@ test('hummus-prepared: the dip - with whole chickpeas on top too - and none of t
     for (const id of ['chickpeas-canned', 'chickpeas-dry', 'chickpeas-frozen', 'hummus-prepared']) isNot(name, id);
   }
 });
+
+// Round 9 (tree, membership): the whole hummus-prepared concept swept for members that are not the dip.
+test('hummus-prepared sweep: the big dry chickpea (Maya / Selected / Indira line), the arbes jar, the chickpea tortilla and the dishes that merely name hummus are not the dip', () => {
+  // Maya "חומוס גדול" in a vacuum bag is the raw dry bean (soak overnight), not a cooked or deli product.
+  for (const name of ['חומוס גדול באריזת וואקום Selected', 'חומוס גדול מיה 500 גרם', 'חומוס גדול סלקטד 900', 'חומוס גדול אינדירה 1']) {
+    is(name, 'chickpeas-dry');
+    isNot(name, 'hummus-prepared');
+  }
+  is('פרי מבורך ארבעס חומוס 281 גרם', 'chickpeas-canned');
+  isNot('פרי מבורך ארבעס חומוס 281 גרם', 'hummus-prepared');
+  for (const name of ['טורטיה מחומוס מונבט טבעוני 4 יח', 'טורטייה מחומוס מונבט185ג']) {
+    is(name, 'tortilla-wrap');
+    isNot(name, 'hummus-prepared');
+  }
+  for (const name of ['חריימה מקרל עם חומוס', 'תבשיל הודי צאנה מסאלה עם חומוס 300 גרם', 'מיקס שעועית וחומוס הילפילד 400 גרם', 'נבטוטי חומוס אורגני', 'זרעי חומוס'])
+    isNot(name, 'hummus-prepared');
+  // near-misses that stay the dip: a "big" hummus tub named by its maker is not the dry bean's phrase
+  for (const name of ['חומוס אבו גוש 400 גרם', 'חומוס עם רוטב חריף מהמטבח של אמא 600 גרם', 'חומוס גרגירים "מהמטבח של אמא"']) is(name, 'hummus-prepared');
+});

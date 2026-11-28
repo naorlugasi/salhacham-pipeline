@@ -150,7 +150,7 @@ test('familiesForCategory returns the expected groups for ירקות ופירו�
   assert.deepEqual(new Set(byId.cabbage.conceptIds), new Set(['cabbage-white', 'cabbage-red']));
   // 27.9 produce round: pepper-mini-sweet joined as a fifth pepper sibling (config/concepts/produce-deli-frozen.json).
   assert.deepEqual(new Set(byId.pepper.conceptIds), new Set(['pepper-red', 'pepper-yellow', 'pepper-green', 'pepper-orange', 'pepper-mini-sweet']));
-  assert.deepEqual(new Set(byId.tomato.conceptIds), new Set(['tomato', 'tomato-cherry', 'tomato-magi']));
+  assert.deepEqual(new Set(byId.tomato.conceptIds), new Set(['tomato', 'tomato-cherry', 'tomato-magi', 'tomato-tamar']));
   assert.deepEqual(new Set(byId.zucchini.conceptIds), new Set(['zucchini', 'zucchini-dark']));
   assert.deepEqual(new Set(byId.pear.conceptIds), new Set(['pear', 'pear-nashi', 'pear-red']));
   assert.deepEqual(new Set(byId.plum.conceptIds), new Set(['plum-red', 'plum-black', 'plum-green']));

@@ -4,7 +4,7 @@
  *
  *   node scripts/private-label-report.mjs [chain ...] [--samples 12] [--json out.json]
  *
- * Per chain: how many items each signal marks (prefix / name), how many of those are sold by another chain too
+ * Per chain: how many items each signal marks (prefix / name / cut name / cut short; the catalogue-brand signal needs the build's one-family test and is not counted here), how many of those are sold by another chain too
  * (a private label should be exclusive), random samples for a manual check, and candidate barcode prefixes
  * that are exclusive to the chain but not in config/private-label.json yet.
  */
@@ -43,12 +43,12 @@ for (const c of (targets.length ? targets : chains)) {
     (byPrefix[p] ??= []).push(i);
   }
   const candidates = Object.entries(byPrefix).filter(([, a]) => a.length >= 40).sort((a, b) => b[1].length - a[1].length).slice(0, 5);
-  const r = { chainId: c, items: items.length, privateLabel: marked.length, byPrefix: marked.filter((x) => x.s === 'prefix').length, byName: marked.filter((x) => x.s === 'name').length, sharedWithOtherChains: shared.length,
+  const r = { chainId: c, items: items.length, privateLabel: marked.length, byPrefix: marked.filter((x) => x.s === 'prefix').length, byName: marked.filter((x) => x.s === 'name').length, byCut: marked.filter((x) => x.s === 'cut').length, byCutShort: marked.filter((x) => x.s === 'cut-short').length, sharedWithOtherChains: shared.length,
     samples: pick(marked, SAMPLES).map(({ i, s }) => `${s[0]} ${i.gtin ?? i.code} ${i.name}`),
     sharedSamples: pick(shared, 5).map(({ i }) => `${i.gtin} ${i.name} (${[...sellers.get(i.gtin)].join(',')})`),
     candidatePrefixes: candidates.map(([p, a]) => ({ prefix: p, items: a.length, samples: pick(a, 3).map((i) => i.name) })) };
   report.push(r);
-  console.log(`\n${c}: ${r.items} items, private label ${r.privateLabel} (prefix ${r.byPrefix}, name ${r.byName}); ${r.sharedWithOtherChains} of them also sold elsewhere`);
+  console.log(`\n${c}: ${r.items} items, private label ${r.privateLabel} (prefix ${r.byPrefix}, name ${r.byName}, cut name ${r.byCut}, cut short ${r.byCutShort}); ${r.sharedWithOtherChains} of them also sold elsewhere`);
   for (const s of r.samples) console.log(`   ${s}`);
   if (r.sharedSamples.length) { console.log('   shared with other chains (suspicious):'); for (const s of r.sharedSamples) console.log(`     ${s}`); }
   if (candidates.length) { console.log('   exclusive prefixes not in config (review):'); for (const cnd of r.candidatePrefixes) console.log(`     ${cnd.prefix} ×${cnd.items}: ${cnd.samples.join(' | ')}`); }

@@ -367,13 +367,21 @@ test('loadSizeUnitsConfig reads the real config/size-units.json: normalizes buck
 
 // 11.10, Naor's receipt: a unit-less "4*140" is a four-pack of 140 g portions, not nothing - nine tuna multipacks had
 // fallen through to the chain's quantity field, which carries the pack TOTAL, and were stored as one 560 g can.
-test('parseSize: a bare "N*M" with no unit is a pack of M-gram portions when N is small and M much larger', () => {
-  assert.deepEqual(parseSize('טונה במים טעמן 4*140'), { value: 140, unit: 'g', count: 4 });
-  assert.deepEqual(parseSize('טונה מי מלח4*140 SURINIA'), { value: 140, unit: 'g', count: 4 });
-  assert.equal(parseSize('נייר אפייה רמי לוי 37*42'), null, 'dimensions are not a pack');
-  assert.equal(parseSize('במבה 10*25'), null, 'too close to be count x portion');
+// 20.11 (receipt audit): the grams were a guess, and it published tissues and wipes by the gram. What a portion is
+// measured in now comes from the caller (the concept's sizeUnit); with no hint a bare multiplication is no size.
+test('parseSize: a bare "N*M" with no unit is a pack of M portions, in the unit the caller knows', () => {
+  const g = { unitHint: 'g' };
+  assert.deepEqual(parseSize('טונה במים טעמן 4*140', g), { value: 140, unit: 'g', count: 4 });
+  assert.deepEqual(parseSize('טונה מי מלח4*140 SURINIA', g), { value: 140, unit: 'g', count: 4 });
+  assert.equal(parseSize('נייר אפייה רמי לוי 37*42', g), null, 'dimensions are not a pack');
+  assert.equal(parseSize('במבה 10*25', g), null, 'too close to be count x portion');
   assert.deepEqual(parseSize('שישיית קולה 6*1.5 ליטר'), { value: 1500, unit: 'ml', count: 6 }, 'a unit still wins');
   assert.deepEqual(parseSize('קפה טורקי 4*100ג עלית'), { value: 100, unit: 'g', count: 4 });
+  assert.equal(parseSize('טונה במים טעמן 4*140'), null, 'no hint: never invented grams');
+  assert.deepEqual(parseSize('רביעיית מים מינרלים פרייה 330 *4', { unitHint: 'ml' }), { value: 330, unit: 'ml', count: 4 });
+  assert.deepEqual(parseSize('ממחטות אף פרחיםXPO 5*100', { unitHint: 'unit' }), { value: 1, unit: 'unit', count: 5, perPack: 100 });
+  // A pack of rolls is counted in pieces and its bare "2*80" is still grams: bareUnit says so apart from the hint.
+  assert.deepEqual(parseSize('לחמניות המבורגר 2*80', { unitHint: 'unit', bareUnit: 'g' }), { value: 80, unit: 'g', count: 2 });
 });
 
 test('bare L after a number: egg size and sock sizes are not litres (3.11.2026)', () => {

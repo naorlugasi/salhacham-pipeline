@@ -148,12 +148,23 @@ test('yogurt-plain/fruit/flavored-other widened: יופלה alone anchors these 
   is('יופלה בד"צ 1.5% מעודן 8*150מל', 'yogurt-plain');
 });
 
-// --- fixed conflict: a cream sold explicitly "להקצפה" is whipping-cream's even when also labelled "מתוקה" ---
+// --- sweet cream and whipping cream are one concept (receipt audit 20.11, twin concepts) ---------------------
+// cream-sweet held one product (Tara 32% 250 ml): four chains name it "שמנת מתוקה 32%" and three "שמנת מתוקה
+// להקצפה 32", while every other 32% sweet cream sat in whipping-cream. A chain that did not sell Tara found no
+// concept mate and left the line unpriced. The id is retired; 32% and 38% stay apart through the percent rule.
 
-test('cream-sweet vs whipping-cream conflict fixed: a cream labelled both "מתוקה" and "להקצפה" is whipping cream, not a cream-sweet/whipping-cream conflict that the build would drop', () => {
+test('cream-sweet is retired: a sweet cream is whipping cream with or without the word להקצפה', () => {
+  assert.equal(conceptById('cream-sweet', concepts), null);
   is('שמנת מתוקה להקצפה בטעם וניל', 'whipping-cream');
-  isNot('שמנת מתוקה להקצפה בטעם וניל', 'cream-sweet');
-  is('שמנת מתוקה 250 מל', 'cream-sweet'); // sweet with no whipping instruction is still cream-sweet's
+  is('שמנת מתוקה 250 מל', 'whipping-cream');
+  is('שמנת מתוקה 32% עמידה בבקבוק טרה  250 מ"ל', 'whipping-cream');
+  is('שמנת עמידה לקצפת 38% 250 מ"ל', 'whipping-cream'); // the spelling Tnuva's chains print
+  is('שמנת להקפצה 24% הגול', 'whipping-cream'); // a chain's typo of להקצפה
+  // What the retired concept's none-list kept out stays out.
+  is('מסקרפונה שמנת מתוקה 40% 250 מל', 'mascarpone-cheese');
+  isNot('בוראטה - גבינת מוצרלה במילוי שמנת מתוקה 28% שומן', 'whipping-cream');
+  isNot('שמנת לבישול 15% 250 מל', 'whipping-cream');
+  isNot('שמנת חמוצה 15%', 'whipping-cream');
 });
 
 // --- cross-file collisions, resolved in pantry.json by its own owner (live, uncommitted when this was written:

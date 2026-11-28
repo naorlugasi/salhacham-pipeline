@@ -27,6 +27,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadConcepts, matchingConcepts } from '../src/catalog/concepts.js';
 import { parseSize } from '../src/catalog/size.js';
+import { sizeHint } from './build-products.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -227,14 +228,18 @@ join chains ch on ch.id = ci.chain
 group by ci.gtin;
 `;
 
-function buildNameConcepts(chains, conceptList) {
+/** `productByGtin` gives each raw name the hint the build read it with (its product's concept and department,
+ * scripts/build-products.mjs sizeHint): a bare "טונה 4*140" has no unit of its own and parses to nothing without it
+ * (20.11). A name whose barcode is in no product falls back to the one concept the name itself matches. */
+function buildNameConcepts(chains, conceptList, productByGtin = new Map()) {
   const rows = [];
   for (const chain of chains) {
     for (const item of loadChainItems(chain)) {
       if (!item.gtin || !item.name) continue;
       const hits = matchingConcepts(item.name, conceptList);
       const assigned = hits.length === 1 ? hits[0].id : null;
-      const size = parseSize(item.name);
+      const product = productByGtin.get(item.gtin);
+      const size = parseSize(item.name, sizeHint(product?.conceptId ?? assigned, product?.category ?? null, conceptList));
       rows.push({
         chain, gtin: item.gtin, name: item.name,
         assigned_concept: assigned,
@@ -313,7 +318,7 @@ export async function build({ log = console.log } = {}) {
     // name_concepts - the expensive part: resolve every raw name on its own, once
     const conceptList = loadConcepts();
     const ncT0 = Date.now();
-    const nameConceptRows = buildNameConcepts(chains, conceptList);
+    const nameConceptRows = buildNameConcepts(chains, conceptList, new Map(products.filter((p) => p.gtin).map((p) => [p.gtin, p])));
     const ncMs = Date.now() - ncT0;
     writeFileSync(path.join(tmp, 'name_concepts.ndjson'), jsonl(nameConceptRows));
     duck(`insert into name_concepts select chain, gtin, name, assigned_concept, matching_concepts,

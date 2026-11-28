@@ -313,3 +313,9 @@ node scripts/alias-candidates.mjs
 ### שער ההצעות לבדיקה (3.11.2026)
 
 `scripts/identity-merge.mjs` כותב `verdict: "review"` רק לאשכול עם `conceptId` אמיתי (לא מוצר בלי מושג שחולק רק גודל) ועד 6 ברקודים. כל אשכול אחר שהיה "review" נשמר עם `verdict: "unreviewable"` ושדה תוספתי `why: "no-concept" | "too-large"` - לא נמחק, אבל `scripts/same-product-review-export.mjs` מדלג עליו ולכן הוא לא מגיע לעמוד הבדיקה. הסיבה: ב-3.11 מתוך 193 אשכולות עם השפעה ≥3, 51 היו מוצרים בלי מושג (אשכול אחד של 234 ברקודים של "500 גרם") ו-92 היו מושג אחד עם 7-100+ ברקודים של יצרנים שונים - הצעה שאי אפשר לבדוק היא רעש. שורת הלוג מציינת auto / review / unreviewable (no-concept, too-large).
+
+---
+
+**22.11.2026 (ביקורת הקבלות, החלטה 9, נאור אישר):** הבנייה מקפלת בעצמה כינוי אחד רק על ראיה חזקה - אותו יצרן, אותו שם מנורמל, אותו גודל, ואף רשת לא מוכרת את שני הקודים; כל השאר נשאר לסקירה. ראו `docs/CONCEPTS.md` סעיף 18 ו-`src/catalog/strongAliases.js`.
+
+**קודים קצרים של שקיל (22.11.2026, החלטה 9; יושם 27.11):** שורה ברשת בקוד קצר (5-7 ספרות) שעוברת את כל בדיקות `linkShortWeighedCodes` חוץ משם המוצר אינה מקושרת אלא נכנסת ל-`shortCodeQueue` ב-`data/local/strong-alias-queue.json` (שמות, מחירי קילו, מושג ומשפחות). אישור אדם = רשומה `{ chain, code, gtin, why, since }` ב-`shortCodeLinks` שב-`config/products/aliases.json` (`gtin` = 729 + הקוד, 13 ספרות, ספרת ביקורת תקינה); הבנייה הבאה מקשרת את השורה ומשאירה לה את `code` ו-`storeItemId`. אין כינוי ברקוד-לברקוד. ראו `docs/CONCEPTS.md`.

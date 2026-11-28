@@ -4,6 +4,17 @@
  * millilitres; `count` is the pack size (default 1). Fat/alcohol percentages are
  * never a size. Returns null when the name has no discernible size (e.g. weighted
  * produce/meat sold loose).
+ *
+ * A count size ('unit') always has value 1: "12 יח'" is { value: 1, unit: 'unit', count: 12 }. A pack of packs that
+ * states how many pieces each inner pack holds (20.11.2026) is counted in PACKS, the way "חמישייה" is, and carries
+ * the pieces of one pack in the additive field `perPack`: "ממחטות אף 5*100 יח" is
+ * { value: 1, unit: 'unit', count: 5, perPack: 100 }, described as "5 × 100 יח'". `value` stays 1 on purpose: the
+ * substitute engine compares two 'unit' sizes by value * count and a count against a measured pack by the pack
+ * counts (Naor, 2.10), so a five-pack of 100 stands beside a bare "חמישייה" as the same five packs; a value of
+ * 100 made the two 100 times apart. Dimensions (ס"מ, אינץ', oz) are never a size. A LENGTH is a size only for a
+ * product whose concept is measured in metres (`unitHint: 'm'`, 27.11.2026: foil, cling wrap, baking paper): "30סמ*7.5מ"
+ * is { value: 7.5, unit: 'm', count: 1 } - the 30 cm is the width, the roll's length is the size - and "2 × 30 מטר" is
+ * { value: 30, unit: 'm', count: 2 }. Elsewhere a length is dropped as before.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -21,7 +32,26 @@ const QUOTE = '(?:\'\'|"|״|”|“|\'|׳)';
 const UNIT_ALT = String.raw`קילו|ק${QUOTE}ג|קג|kg|גרם|גר|ג${QUOTE}|ג|g|ליטר|לי|ל${QUOTE}|ל|L|מ${QUOTE}ל|מל|ml`;
 // Plural "count nouns" that stand in for a bare pack size: "60 טבליות", "20 שקיות", "9 גלילים".
 // "יחיד" and "שק" are the chains' cuts of יחידות and שקיקים ("תה ירוק נענע 50 יחיד", "25 שק*1.5גר", 1.10).
-const UNIT_COUNT_ALT = String.raw`יחידות|יחיד|יח${QUOTE}|יח|שקיות|שקיקים|שקיק|שק|גלילים|טבליות|קפסולות|כמוסות|מגבונים|מנות`;
+const UNIT_COUNT_ALT = String.raw`יחידות|יחיד|יח${QUOTE}|יח|שקיות|שקיקים|שקיק|שק|גלילים|טבליות|קפסולות|כמוסות|מגבונים|מנות`
+  // 20.11 (receipt audit): the things household packs are counted in - trays, cloths, pads, plates, candles
+  // ("7תבניות אלומיניום", "9 מטליות", "44 נרות חנוכה"). Each is a thing a pack holds several of and never a property
+  // of one item: "5 סכינים" (a razor's blades), "3 שכבות" and "6 שעות" are deliberately absent.
+  + String.raw`|תבניות|תבנית|מטליות|כריות|צלחות|קערות|קעריות|לפתניות|מפיות|נרות|סוללות|אטבים|קשיות|בלונים|גפרורים|פדים`
+  // 22.11: "סנו סופט 500 ממחטות" - the one name that writes the whole total of a 5x100 tissue pack.
+  + String.raw`|ממחטות`
+  // 27.11: "מארז 10 פיתות תימניות עבודת יד" - bread sold by the piece (pitas, rolls, tortillas, lafas) writes the count before the noun and no "יח" ("6 לחמניות רכות", "8 טורטיות חיטה מלאה").
+  + String.raw`|פיתות|לחמניות|טורטיות|לאפות`;
+// A count only on a product counted in pieces (`unitHint: 'unit'`): "50כוסות נייר" - elsewhere "מיחם 40 כוסות" is
+// an urn's capacity. "חבילות" is deliberately not a count noun at all: "מארז 5 חבילות ממחטות" counts packs, and a
+// concept counted in pieces counts the tissues.
+// 27.11: "גלי" is the till's cut of גלילים ("מגבות נייר קשת 8 גלי"), a roll count only on a product counted in pieces.
+const HINTED_COUNT_ALT = String.raw`כוסות|כוס|גלי`;
+// The chains' cuts of יחידות and the singular ("100 יחי", "4 יחידו", "8 יחידה", "24 י"). Read apart from the plain
+// forms because a cut "יחי" is also the cut of a singular "יחידה" behind a shade number ("שפתון עמיד858 יחי",
+// "אפר003 יחי", "פודרה 130 יחידה", "מטאטא דגם 6 יחידה"): never glued to a letter before it, never a number with a
+// leading zero, a singular only behind the number 1, and not at all where the caller says so (`cuts: false` - by
+// default a product that is weighed or poured; the build adds make-up, whose names end in shade numbers).
+const CUT_COUNT_ALT = String.raw`יחידו|יחידה|יחי${QUOTE}|יחי`;
 
 const KG_RE = new RegExp(`^(?:קילו|ק${QUOTE}ג|קג|kg)$`, 'i');
 const GRAM_RE = new RegExp(`^(?:גרם|גר|ג${QUOTE}|ג|g)$`, 'i');
@@ -42,8 +72,9 @@ const MULT_MID_RE = new RegExp(String.raw`(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\
 /** "6*330 מ"ל" / "108x4 גר" - unit sits after both numbers; magnitude decides which is the count. */
 const MULT_END_RE = new RegExp(String.raw`(\d+(?:[.,]\d+)?)\s*[*x×X]\s*(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\p{L}])`, 'gu');
 
-/** Bare unit count: "12 יח'", "40 יחידות" (also matches inside "מארז 4 יח"). */
-const UNIT_COUNT_RE = new RegExp(String.raw`(?<!\d)(?<!\d[.,])(\d+)\s*(${UNIT_COUNT_ALT})(?![\p{L}])`, 'gu');
+/** Bare unit count: "12 יח'", "40 יחידות" (also matches inside "מארז 4 יח"). Only a Hebrew letter continues the
+ * word: the chains glue a Latin brand to it ("מטליות רב שימושיות9יחXPO", 20.11). */
+const UNIT_COUNT_RE = new RegExp(String.raw`(?<!\d)(?<!\d[.,])(\d+)\s*(${UNIT_COUNT_ALT})(?![\u05d0-\u05ea])`, 'gu');
 
 /** "25 שקיקים * 1.5 גרם" / "25 שק*1.5גר" / "25 שקיקים 1.5 גרם": a count of bags, then what ONE bag weighs. Read
  * this way only with an explicit "*", or when the weight is too small to be the whole box (3 g or less for ten
@@ -51,6 +82,57 @@ const UNIT_COUNT_RE = new RegExp(String.raw`(?<!\d)(?<!\d[.,])(\d+)\s*(${UNIT_CO
  * tea weighed 1.5 g. */
 /** "4*140" with no unit on either side (2c in parseSize). Both sides integers, no unit letter after the second. */
 const BARE_MULT_RE = /(?<![\d.,])(\d+)\s*[*x×X]\s*(\d+)(?![.,]?\d)(?!\s*%)/gu;
+/** "5*100 יח" / "80X3 יחידות" / "3*40י": a pack of packs counted in pieces. The lone "י" is the chains' cut of יח,
+ * read only glued to the number of a multiplication ("נייר טואלט לח 3*40י LU"). */
+const COUNT_MULT_RE = new RegExp(String.raw`(?<![\d.,])(\d+)\s*[*x×X]\s*(\d+)\s*(?:(?:${UNIT_COUNT_ALT}|${CUT_COUNT_ALT}|${HINTED_COUNT_ALT})(?![\u05d0-\u05ea])|י(?![\p{L}'"״׳]))`, 'gu');
+const CUT_COUNT_RE = new RegExp(String.raw`(?<![\p{L}\d.,*x×X])(\d+)\s*(?:(${CUT_COUNT_ALT})(?![\p{L}])|י(?![\p{L}'"״׳]))`, 'u');
+const HINTED_COUNT_RE = new RegExp(String.raw`(?<!\d)(?<!\d[.,])(\d+)\s*(?:${HINTED_COUNT_ALT})(?![\p{L}])`, 'u');
+
+// Lengths and dimensions are not a package size (20.11): "5*26*32 ס"מ" on a tray pack was read as five 26 g
+// units, "ניילון נצמד 3*30 מטר" as three 30 g units. A dimension is removed before anything else is read; a
+// multiplication by a length keeps its count ("3*30 מטר", "60 מ X 2" -> 3 and 2 rolls).
+const DIM_UNIT = String.raw`(?:ס${QUOTE}מ|סמ|cm|מ${QUOTE}מ|ממ|mm|אינץ${QUOTE}?|אינצ${QUOTE}?|אינ${QUOTE}|inch)(?![\p{L}"״”“])`;
+const NUM = String.raw`\d+(?:[.,]\d+)?`;
+const DIMENSION_RE = new RegExp(String.raw`(?<![\d.,])${NUM}(?:\s*[*x×X/]\s*${NUM})*\s*${DIM_UNIT}(?:\s*[*x×X]\s*(?=\d))?`, 'giu');
+/** Three or more numbers multiplied with no unit ("10*20*5", "38*7*52") are a box's sides. */
+const SIDES_RE = new RegExp(String.raw`(?<![\d.,])${NUM}(?:\s*[*x×X]\s*${NUM}){2,}(?![.,]?\d)(?!\s*(?:${UNIT_ALT}|${UNIT_COUNT_ALT})(?![\p{L}]))`, 'giu');
+// "מטר", "מ'" always; a bare "מ" is a metre only where the caller says a bare number on the product counts pieces
+// (`bareUnit: 'unit'` - a piece-counted concept outside the food departments: foil, cling film, baking paper).
+// Elsewhere it is the chains' cut of מ"ל ("בירה הייניקן פחיות500*4מ"), also on food its concept counts in pieces:
+// "מאגדת קוקי מיקס 4*100מ" is four 100 ml ice creams, not four of a hundred metres.
+const METRE_WORD = String.raw`(?:מטרים|מטר|מ['׳](?!['׳ל]))(?![\p{L}])`;
+const METRE_BARE = String.raw`מ(?![\p{L}"״”“'׳])`;
+const lengthRes = (metre) => ({
+  countFirst: new RegExp(String.raw`(?<![\d.,])(\d+)\s*[*x×X]\s*(${NUM})\s*${metre}`, 'gu'),
+  countLast: new RegExp(String.raw`(?<![\d.,])(${NUM})\s*${metre}\s*[*x×X]\s*(\d+)(?![.,]?\d)`, 'gu'),
+  single: new RegExp(String.raw`(?<![\d.,])${NUM}\s*${metre}`, 'gu'),
+});
+const LENGTH_WORD_RES = lengthRes(METRE_WORD);
+const LENGTH_ANY_RES = lengthRes(`(?:${METRE_WORD}|${METRE_BARE})`);
+/** The chains' cut of מ"ל after a pack ("4*250מ", "6* 200 מ"): read as millilitres where the product is a liquid
+ * (`unitHint: 'ml'`) or the number is too large to be anything else in a pack. */
+const CUT_ML_RE = new RegExp(String.raw`(\d+\s*[*x×X]\s*\d+)\s*${METRE_BARE}`, 'gu');
+
+/** A count the name states without a count noun (step 5 of parseSize): "4 במארז", "50 בשקית". */
+const IN_PACK_RE = /(?<![\d.,*x×X])(\d{1,4})\s*(?:במארז|בחבילה|באריזה|בשקית|בקופסה|בקופסא)(?![\p{L}])/u;
+const PAREN_COUNT_RE = /\(\s*(\d{2,4})\s*\)/u;
+/** Read only for a product counted in pieces (`unitHint: 'unit'`): "מארז 4", "סט 6", a count glued to the head
+ * of the name ("7תב.אלומיניום", "18ת.אלומיניום"), and a count of ten or more alone in brackets ("כוסות 10 OZ
+ * פאלאס (50)"; "(9)" on a plate is inches, "(3)" on anything a case quantity or a model). */
+const PACK_OF_RE = /(?<![\p{L}])(?:מארז|סט)\s+(\d{1,3})(?![\d.,]|\s*(?:[*x×X%+\-/]|ב\s*-?\s*\d|\p{L}))/u;
+/** A name led by a plural noun that ends in a lone round number and has no other digit ("נרות חימום הנרות 100",
+ * "צלחות ענק צבעוני 25"). Read last of all, and only a multiple of five from 20 up that no word before it claims:
+ * "קפסולות קפה עוצמה 12", "נרות שבת מספר 20", "מפיות דגם 1454" and a 16 oz cup are not counts. */
+const TRAILING_COUNT_RE = /^\s*[א-ת]+(?:ות|ים)\s(?:[^\d]*\s)?(?<!(?:עוצמה|חוזק|מספר|מס['׳]?|מ"ס|דגם|גודל|מידה|קוטר|[A-Za-z]+)\s)(\d{2,4})\s*$/u;
+const trailingCount = (text) => { const m = TRAILING_COUNT_RE.exec(text); return m && Number(m[1]) >= 20 && Number(m[1]) <= 1000 && Number(m[1]) % 5 === 0 ? m : null; };
+const LEADING_COUNT_RE = /^\s*(\d{1,3})(?=[\u05d0-\u05ea])(?!ב\s*-?\d|שכבות|שכבתי|שעות|ימים|דקות|חלקים|צבעים|מצבים|ב1)/u;
+/** "יחידה" / "בודד" with no number anywhere in the name: one piece. Not a size parseSize returns - the build reads it
+ * as its last resort, and only for a concept whose products are single pieces (scripts/build-products.mjs). */
+const SINGLE_RE = /(?<![\p{L}])(?:יחידה|בודדת|בודד)(?![\p{L}])/u;
+export const statesSinglePiece = (name) => { const t = String(name ?? ''); return SINGLE_RE.test(t) && !/\d/.test(t); };
+// "25ש*2ג" (a chain's glued tea-bag form, 27.11.2026): the abbreviation ש for שקיק between the count and the weight of one
+// bag. Read only where the concept counts pieces (unitHint 'unit'): in a weight-sold concept a lone ש is no count word.
+const GLUED_BAG_EACH_RE = new RegExp(String.raw`(?<![\d.,])(\d+)\s*ש\s*[*x×X]\s*(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\p{L}])`, 'gu');
 const COUNT_THEN_EACH_RE = new RegExp(String.raw`(?<!\d)(?<!\d[.,])(\d+)\s*(?:${UNIT_COUNT_ALT})(?![\p{L}])\s*([*x×X])?\s*(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\p{L}])`, 'gu');
 
 /** Hebrew "N-pack" nouns. Construct-state forms ("שישיית") are included alongside the plain ones. */
@@ -85,6 +167,30 @@ function isIntToken(token) {
   return !/[.,]/.test(String(token));
 }
 
+// A capacity is not the content (27.11.2026, receipt audit #19): a soda-machine gas cylinder is sold as "מילוי גז עד 60 ליטר" -
+// the 60 litres are what it carbonates, and the cylinder holds no volume at all. A litre or millilitre figure in a name that is a
+// gas cylinder (a gas word - "גז", never "נטול גז" - beside a container or refill word: "מילוי מיכל גז", "בלון גז", "מכל"), or
+// that says what it produces ("לייצור 60 ליטר"), or an "up to N litres" beside a container word, is a capacity and states no
+// size. A weight beside it ("גז בישול 12 ק"ג") is still read. The chains' cut "בלון 60 באריזה" (the litre word cut off) names a
+// cylinder and its capacity as well: a number straight after the singular "בלון" is never a count.
+const GAS_WORD_RE = /(?<![\p{L}])(?<!נטול\s)גז(?![\p{L}])/u;
+const PRODUCES_RE = /(?<![\p{L}])לי?יצור\s*(?:עד\s*)?\d/u;
+const CONTAINER_WORD_RE = /(?<![\p{L}])(?:מכל|מיכל|בלון|סיליינדר|סילינדר|סיילינדר|מילוי)(?![\p{L}])/u;
+const UP_TO_VOLUME_RE = new RegExp(String.raw`עד\s*\d+(?:[.,]\d+)?\s*(?:ליטר|לי|ל${QUOTE}|ל|L|מ${QUOTE}ל|מל|ml)(?![\p{L}])`, 'giu');
+const CYLINDER_NUMBER_RE = /((?<![\p{L}])בלון\s+(?:[A-Za-z]{2,}\s+)?)\d+(?:[.,]\d+)?(?![\d.,]|\s*(?:%|גרם|ג'|מ"ל|מל|ק"ג))/u;
+function dropCapacity(text) {
+  let out = text;
+  const container = CONTAINER_WORD_RE.test(out);
+  if (container) out = out.replace(UP_TO_VOLUME_RE, ' ');
+  if ((container && GAS_WORD_RE.test(out)) || PRODUCES_RE.test(out)) {
+    out = out.replace(SIZE_TOKEN_RE, (all, n1, n2, unit) => (classifyUnit(unit)?.unit === 'ml' ? ' ' : all));
+  }
+  return out.replace(CYLINDER_NUMBER_RE, '$1');
+}
+// A digit fused to a size-class word is no weight: "מגבות נייר 3 שכבות ענק3ג" is a jumbo pack with a roll count in the till's cut
+// ("3ג" = 3 גלילים), not 3 grams (27.11.2026, receipt audit #60). Only a small number (up to 24: a roll count) - "גדול70ג" is 70 g.
+const SIZE_CLASS_FUSED_RE = new RegExp(String.raw`(ענקי|ענק|גדולה|גדול|קטנה|קטן|בינוני|מיני|מקסי|ג${QUOTE}מבו|XXL|XL)(?:[1-9]|1\d|2[0-4])(?![\d.,])\s*(?:גר|ג)(?![\p{L}])`, 'giu');
+
 const EGGS_RE = /ביצים/;
 const EGG_BARE_LITRE_RE = new RegExp(String.raw`\d+(?:[.,]\d+)?\s*(?:L|l|ל${QUOTE}?)(?![\p{L}])`, 'gu');
 // A bare litre letter (English L, Hebrew ל / ל') set off from its number by whitespace is a litre only as a standalone
@@ -110,16 +216,95 @@ function classifyUnit(token) {
   return null;
 }
 
+/** Removes what is a dimension or a length, keeping the count of a multiplication by a length as "N יח'". */
+function dropDimensions(text, unitHint, bareUnit) {
+  let out = text.replace(DIMENSION_RE, ' ').replace(SIDES_RE, ' ');
+  const metres = bareUnit === 'unit' || bareUnit === 'm';
+  if (!metres) {
+    // The chains' cut of מ"ל behind a pack: millilitres for a liquid, or when no pack of anything else is that large.
+    out = out.replace(CUT_ML_RE, (all, mult) => {
+      const big = Math.max(...mult.split(/[*x×X]/).map((n) => toNum(n)));
+      return unitHint === 'ml' || (unitHint !== 'g' && big >= 100) ? `${mult} מ"ל ` : all;
+    });
+  }
+  const res = metres ? LENGTH_ANY_RES : LENGTH_WORD_RES;
+  const asCount = (count) => (isIntToken(count) && toNum(count) >= 1 && toNum(count) <= 48 ? ` ${count} יח' ` : ' ');
+  return out
+    .replace(res.countFirst, (all, count) => asCount(count))
+    .replace(res.countLast, (all, length, count) => asCount(count))
+    .replace(res.single, ' ');
+}
+
+// A roll's length, for a concept measured in metres (`unitHint: 'm'`, 27.11.2026). The width ("30סמ*7.5מ", "30 ס"מ") is removed
+// as a dimension first; what is left is the length, with its count: "2*30 מטר", "30 מ X 2", "3 גלילים 7.5 מ", "7.5מ".
+// A count the name has no multiplication for is read from a count noun ("3 גלילים"), a pair word ("זוגי"), or a number
+// stuck to the private-label brand at the head of the name ("2 XPOרדיד אלומיניום 7.5מ", "XPO 2ניילון נצמד30סמ*30מ"); else one roll.
+const LENGTH_TOKEN = String.raw`(?:${METRE_WORD}|${METRE_BARE})`;
+const LENGTH_COUNT_FIRST_RE = new RegExp(String.raw`(?<![\d.,])(\d+)\s*[*x×X]\s*(${NUM})\s*${LENGTH_TOKEN}`, 'u');
+const LENGTH_COUNT_LAST_RE = new RegExp(String.raw`(?<![\d.,])(${NUM})\s*${LENGTH_TOKEN}\s*[*x×X]\s*(\d+)(?![.,]?\d)`, 'u');
+const LENGTH_SIDES_RE = new RegExp(String.raw`(?<![\d.,])(${NUM})\s*[*x×X]\s*(${NUM})\s*${METRE_WORD}`, 'u');
+const LENGTH_SINGLE_RE = new RegExp(String.raw`(?<![\d.,])(${NUM})\s*${LENGTH_TOKEN}`, 'u');
+const BRAND_COUNT_RE = /^\s*(?:(\d{1,2})\s*[A-Za-z]{2,}|[A-Za-z]{2,}\s*(\d{1,2})(?=[\u05d0-\u05ea\s]))/u;
+const PAIR_WORD_RE = /(?<![\p{L}])(?:זוגי|זוגות|זוג|צמד)(?![\p{L}])/u;
+function readLength(text) {
+  const t = text.replace(DIMENSION_RE, ' ').replace(SIDES_RE, ' ');
+  const roll = (length, count) => {
+    const value = toNum(length);
+    return value > 0 && value <= 2000 && Number.isInteger(count) && count >= 1 && count <= 48 ? { value, unit: 'm', count } : null;
+  };
+  // "7.5*0.45 מטר" / "0.30*7.5 מטר": a width in metres beside the length - the longer side is the roll. "91 +30 מטר" is a sum that
+  // no single figure states.
+  if (/\d\s*\+\s*\d+(?:[.,]\d+)?\s*(?:מטר|מ(?![\p{L}]))/u.test(t)) return null;
+  const sides = LENGTH_SIDES_RE.exec(t);
+  if (sides && Math.min(toNum(sides[1]), toNum(sides[2])) < 1) {
+    const rest = t.replace(LENGTH_SIDES_RE, ' ');
+    const counted = UNIT_COUNT_RE.exec(rest);
+    return roll(Math.max(toNum(sides[1]), toNum(sides[2])), counted ? Number(counted[1]) : PAIR_WORD_RE.test(rest) ? 2 : 1);
+  }
+  let m = LENGTH_COUNT_FIRST_RE.exec(t);
+  if (m && roll(m[2], Number(m[1]))) return roll(m[2], Number(m[1]));
+  m = LENGTH_COUNT_LAST_RE.exec(t);
+  if (m && roll(m[1], Number(m[2]))) return roll(m[1], Number(m[2]));
+  m = LENGTH_SINGLE_RE.exec(t);
+  if (!m) return null;
+  const rest = t.replace(LENGTH_SINGLE_RE, ' ');
+  UNIT_COUNT_RE.lastIndex = 0;
+  const counted = UNIT_COUNT_RE.exec(rest);
+  const brand = BRAND_COUNT_RE.exec(rest);
+  const count = counted ? Number(counted[1]) : PAIR_WORD_RE.test(rest) ? 2 : brand ? Number(brand[1] ?? brand[2]) : 1;
+  return roll(m[1], count);
+}
+
+/** `count` packs of `perPack` pieces each. Counted in packs (value 1), like the bare "חמישייה" beside it - see the
+ * file doc for why the pieces of one pack are not the `value`. */
+const packOfPacks = (count, perPack) => ({ value: 1, unit: 'unit', count, perPack });
+
 /**
- * `parseSize(name) -> { value, unit, count } | null`
+ * `parseSize(name, { unitHint }) -> { value, unit, count, perPack? } | null`
  * `unit` is 'g' | 'ml' | 'unit'. `value` is per single unit (already ×1000 for kg/liter).
  * `count` is the pack size, 1 by default.
+ *
+ * `unitHint` (20.11.2026) is what the caller knows about how the product is measured - its concept's sizeUnit
+ * ('g' | 'ml' | 'unit') - and is only ever used to read a number the name gives WITHOUT a unit: a bare "4*140"
+ * is four 140 g cans of tuna, four 140 ml cans of a drink and four packs of 140 wipes. With no hint such a
+ * multiplication is not a size at all (before 20.11 it was always grams, and a 5x100 pack of tissues was
+ * published as "5 × 100 גרם"). `bareUnit` is the unit of that multiplication's portion when it differs from the
+ * hint (a pack of rolls is counted in pieces and "2*80" on it is still grams). `cuts: false` stops the chains'
+ * cut count words ("100 יחי", "24 י") from being read. A name that states its unit in full reads the same with
+ * any option.
  */
-export function parseSize(name) {
+export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = unitHint !== 'g' && unitHint !== 'ml' } = {}) {
   let text = narrowLitreReading(String(name ?? ''));
   if (!text.trim()) return null;
   // Eggs are never sold by volume: "12 ביצים חופש L" is egg size L, not 12 litres (3.11.2026).
   if (EGGS_RE.test(text)) text = text.replace(EGG_BARE_LITRE_RE, ' ');
+  text = dropCapacity(text).replace(SIZE_CLASS_FUSED_RE, '$1 ');
+  // A product measured in metres (foil, cling wrap, baking paper) states its length: that is its size (27.11.2026).
+  if (unitHint === 'm') {
+    const length = readLength(text);
+    if (length) return length;
+  }
+  text = dropDimensions(text, unitHint, bareUnit);
 
   const isDiaper = DIAPER_RE.test(text);
   const diaperGuarded = (cls) => isDiaper && cls.unit === 'g' && cls.factor === 1000;
@@ -159,17 +344,45 @@ export function parseSize(name) {
     if (count > 1 && (m[2] || (cls.unit === 'g' && each <= 3 && count >= 10))) return { value: each, unit: cls.unit, count };
   }
 
-  // 2c. A unit-less "4*140" / "4x140" (11.10, Naor's receipt: nine tuna four-packs were stored as one 560 g can
-  // because the chain's quantity field carries the pack TOTAL and the name's own "4*140" had no unit). A small
-  // integer times a much larger one is a pack of that many portions; the unit is taken as grams, the common case
-  // for a bare food pack - a guess that only ever REFUSES a millilitre candidate, never matches one wrongly.
-  // Dimensions ("37*42" baking paper) fail the small-side bound; "10*25" fails the 5x spread.
-  BARE_MULT_RE.lastIndex = 0;
-  for (let m; (m = BARE_MULT_RE.exec(text)); ) {
+  // 2b'. "25ש*2ג": the same bag count and bag weight with the bag noun abbreviated to ש; the count is the number, the weight
+  // the measure of one piece. Only in a concept counted in pieces.
+  if (unitHint === 'unit' || unitHint === 'm') {
+    GLUED_BAG_EACH_RE.lastIndex = 0;
+    for (let m; (m = GLUED_BAG_EACH_RE.exec(text)); ) {
+      const cls = classifyUnit(m[3]);
+      if (!cls || diaperGuarded(cls)) continue;
+      const count = Math.round(toNum(m[1]));
+      if (count > 1) return { value: toNum(m[2]) * cls.factor, unit: cls.unit, count };
+    }
+  }
+
+  // 2c. "5*100 יח" / "80X3 יחידות": a pack of packs counted in pieces - the smaller number is the pack count, the
+  // larger what one pack holds (20.11; read as "100 יח'" or as five 100 g units until then). See packOfPacks.
+  COUNT_MULT_RE.lastIndex = 0;
+  for (let m; (m = COUNT_MULT_RE.exec(text)); ) {
     const [a, b] = [toNum(m[1]), toNum(m[2])];
     const [small, big] = a <= b ? [a, b] : [b, a];
-    if (Number.isInteger(small) && small >= 2 && small <= 12 && big >= 20 && big <= 2000 && big >= 5 * small && Number.isInteger(big)) {
-      return { value: big, unit: 'g', count: small };
+    if (small >= 1 && small <= 24) return small === 1 ? { value: 1, unit: 'unit', count: big } : packOfPacks(small, big);
+  }
+
+  // 2d. A unit-less "4*140" / "4x140" (11.10, Naor's receipt: nine tuna four-packs were stored as one 560 g can
+  // because the chain's quantity field carries the pack TOTAL and the name's own "4*140" had no unit). A small
+  // integer times a much larger one is a pack of that many portions. What a portion is measured in is not in
+  // the name, so it is read only with the caller's `unitHint` (20.11): grams were assumed until then, which
+  // published tissues, wipes and food bags by the gram. Dimensions ("37*42" baking paper) fail the small-side
+  // bound; "10*25" fails the 5x spread.
+  // A name that also counts its pieces outright ("נייר אפיה 50 יח 37*4") has said its size: the multiplication there
+  // is the sheet's sides.
+  UNIT_COUNT_RE.lastIndex = 0;
+  const statesCount = (bareUnit === 'unit' || bareUnit === 'm') && UNIT_COUNT_RE.test(text);
+  if ((bareUnit === 'g' || bareUnit === 'ml' || bareUnit === 'unit' || bareUnit === 'm') && !statesCount) {
+    BARE_MULT_RE.lastIndex = 0;
+    for (let m; (m = BARE_MULT_RE.exec(text)); ) {
+      const [a, b] = [toNum(m[1]), toNum(m[2])];
+      const [small, big] = a <= b ? [a, b] : [b, a];
+      if (Number.isInteger(small) && small >= 2 && small <= 12 && big >= 20 && big <= 2000 && big >= 5 * small && Number.isInteger(big)) {
+        return bareUnit === 'unit' ? packOfPacks(small, big) : { value: big, unit: bareUnit, count: small };
+      }
     }
   }
 
@@ -194,10 +407,21 @@ export function parseSize(name) {
     return { value: rangeValue(m) * cls.factor, unit: cls.unit, count: 1 };
   }
 
-  // 5. A bare unit count with no weight/volume ("12 יח'", "מארז 4 יח", "42 יחידות").
+  // 5. A bare unit count with no weight/volume ("12 יח'", "מארז 4 יח", "42 יחידות"), then the weaker ways a name
+  // counts its pieces, each read only where its doc comment above says it is safe.
+  const counted = (raw) => { const n = Math.round(toNum(raw)); return n >= 1 ? { value: 1, unit: 'unit', count: n } : null; };
   UNIT_COUNT_RE.lastIndex = 0;
   const um = UNIT_COUNT_RE.exec(text);
   if (um) return { value: 1, unit: 'unit', count: Math.max(1, Math.round(toNum(um[1]))) };
+  const pieces = unitHint === 'unit' || unitHint === 'm';
+  if (cuts) {
+    const cut = CUT_COUNT_RE.exec(text);
+    if (cut && !/^0\d/.test(cut[1]) && !(cut[2] === 'יחידה' && toNum(cut[1]) !== 1) && counted(cut[1])) return counted(cut[1]);
+  }
+  const weaker = pieces ? [HINTED_COUNT_RE, IN_PACK_RE, PACK_OF_RE, LEADING_COUNT_RE, PAREN_COUNT_RE] : [IN_PACK_RE];
+  for (const re of weaker) { const m = re.exec(text); if (m && counted(m[1])) return counted(m[1]); }
+  const trailing = pieces ? trailingCount(text) : null;
+  if (trailing) return counted(trailing[1]);
 
   return null;
 }
@@ -225,13 +449,16 @@ export function describeSize(size) {
   let num;
   let label;
   if (unit === 'unit') {
-    return `${Math.round(count)} יח'`;
+    // A pack of packs ("5*100 יח") shows both numbers; a plain count has no `perPack`.
+    return size.perPack > 1 && count > 1 ? `${Math.round(count)} × ${formatNum(size.perPack)} יח'` : `${Math.round(count)} יח'`;
   } else if (unit === 'g') {
     if (value >= 1000) { num = value / 1000; label = 'ק"ג'; }
     else { num = value; label = 'גרם'; }
   } else if (unit === 'ml') {
     if (value >= 1000) { num = value / 1000; label = 'ליטר'; }
     else { num = value; label = 'מ"ל'; }
+  } else if (unit === 'm') {
+    num = value; label = 'מטר';
   } else {
     return '';
   }

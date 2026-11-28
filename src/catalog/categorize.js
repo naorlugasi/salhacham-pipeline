@@ -219,7 +219,9 @@ export const CATEGORY_RULES = [
     // bath-gel/floor-polish product mentioning one of this rule's new words as an ingredient must still lose
     // to ניקיון וטואלטיקה (or stay housewares for floor polish): "שמפו רימונים ושמן ארגן", "תחליב רחצה שמן
     // ארגן", "פוליויקס פרקט בתוספת שמן ארגן" (floor polish - beauty.md's own "not a misroute" example).
-    (name) => /שמפו|מרכך|תחליב רחצה|ג'?ל רחצה|רחצה|פוליויקס|פרקט|מנקה/.test(name)),
+    (name) => /שמפו|מרכך|תחליב רחצה|ג'?ל רחצה|רחצה|פוליויקס|פרקט|מנקה/.test(name) ||
+      // 27.11: a plate set called "גלוס" (glaze) is tableware, not make-up: the gloss word needs no help from a plate name.
+      /צלחות|צלחת(?![א-ת])/.test(name)),
   // 2. Not food at all otherwise. First among the "not food" rules that are still toiletries, because a
   //    cleaning or cosmetic product carries food words freely ("סבון בניחוח לימון", "מרכך כביסה שיבולת
   //    שועל") while food never carries cleaning words.
@@ -381,7 +383,7 @@ export const CATEGORY_RULES = [
     }),
   // 7. Bread and pastry, fresh or frozen.
   wordRule('מאפים ולחם',
-    `לחם|פיתה|פיתות|חלה${NOT_HEB_AHEAD}|לחמני|לחמית|בגט|טורטי|לאפה|קרואסון|עוגה|עוגת|עוגות|מאפה|מאפין|בורקס|ג'חנון|מלאווח|פיצה|בצק|טוסט|מצה${NOT_HEB_AHEAD}|מצות|קרקר|פריכיות|רוגלך|שטרודל|דונאט|סופגני|באגט`,
+    `לחם|פיתה|פיתות|חלה${NOT_HEB_AHEAD}|לחמני|לחמית|בגט|טורטי|לאפה|קרואסון|עוגה|עוגת|עוגות|מאפה|מאפין|בורקס|ג'חנון|מלאווח|פיצה|בצק(?!ני)|טוסט|מצה${NOT_HEB_AHEAD}|מצות|קרקר|פריכיות|רוגלך|שטרודל|דונאט|סופגני|באגט`,
     (name) => SNACK_SELF_DECLARE.test(name) || /פירור/.test(name)), // "פירורי לחם" is a pantry item
   // 8. Snacks, sweets and ice cream.
   // 30.9 (Naor: "תפתח מחלקה לפיצוחים ופירות יבשים כמו ברשתות"): every chain keeps nuts, seeds and dried fruit in a
@@ -431,7 +433,8 @@ export const CATEGORY_RULES = [
     // Lamp/candle oil ("שמן זית למאור", "שמן פראפין למאור") - the oil word alone reads as cooking oil to
     // rule 10/שימורים; "למאור" (for lighting) is the unambiguous marker, so it needs to sit before that rule
     // the same way the vessel words above need to sit before rule 3 (25.9, ops/taxonomy/pantry.md #3).
-    `למאור|` +
+    // 27.11 (r5-tr-nonfood-membership review): the Hanukkah oil kit (wick + olive oil) is a lighting kit, same marker family.
+    `למאור|ערכת חנוכה|` +
     `עפרונ|עיפרונ|טוש(?:ים|י)?${NOT_HEB_AHEAD}|מחברת|מחברות|מחק${NOT_HEB_AHEAD}|מספריים|עטים${NOT_HEB_AHEAD}|` +
     // "מגש" and "כוס" are the two words here with real food false positives: a tray or a cup is often just how
     // a food product is packaged or served, not what the product IS ("וייסבראטן עגלה מרעה גולן במגש" is veal;
@@ -506,7 +509,7 @@ export const CATEGORY_RULES = [
 /** Things shaped, scented or coloured like a fruit that are not food at all - kept to the produce check, because the
  * shared NON_FOOD_SIGNAL also steers the baby rule, and a pacifier IS a baby product (29.9: adding "מוצצ" there moved 65). */
 const NOT_FRESH_PRODUCE_OBJECT = /מוצצ|(^| )נר( |$)|נשכן|מברשת|ראנר|קונפטי|ברכות/;
-const PROCESSED = /מוחמצ|במי מלח|יבש|מתבל|חומץ|משומר|מיץ|נקטר(?!ינ)|בטעם|טעם |סירופ|מחית|קפוא|מוקפא|כבוש|בסירופ|ריב[הת]|חטיפ|טוגנ|מצופ|גומי|מ"ל|ליטר|בקבוק|פחית|קופס|קלוי|מטוגן|רצועות|שלישיית|רביעיית|מארז|רכז|תרכיז|צנצנת|שפופרת|במילוי|קצוצ|חתוכ|מיובש|ממתק|כיסונ|קוביות|ממרח|רוטב|פרוט ?(&|אנד) ?ווג|גלידה|סרבט|פסטה|פסטו|תיבולית|עוג[הת]|מאפין|מרק|נמס בכוס|מנה חמה|שימור|לפתן|פריפלצת|מיונז|סלט|ברוסקט|חטיף|קאיין|טחון|מעדן|לחם|בריזר|צ'?יפס|שמן|איולי|משקה|\d\s*%|אסקימו|מרציפן|נטורטינט|פרוטיבר|חמצוצ|תמצית|כמוסות|תבלין|טחונ|אבקת|גרוס|גבישי|במטחנה|שבבי בצל|שבבים|במלח|ליפתן|חצאי|(^| )רסק|פשטיד|לביבות|רביולי|ציפוי ל/;
+const PROCESSED = /אורז|ארוחת|מוחמצ|במי מלח|יבש|מתבל|חומץ|משומר|מיץ|נקטר(?!ינ)|בטעם|טעם |סירופ|מחית|קפוא|מוקפא|כבוש|בסירופ|ריב[הת]|חטיפ|טוגנ|מצופ|גומי|מ"ל|ליטר|בקבוק|פחית|קופס|קלוי|מטוגן|רצועות|שלישיית|רביעיית|מארז|רכז|תרכיז|צנצנת|שפופרת|במילוי|קצוצ|חתוכ|מיובש|ממתק|כיסונ|קוביות|ממרח|רוטב|פרוט ?(&|אנד) ?ווג|גלידה|סרבט|פסטה|פסטו|תיבולית|עוג[הת]|מאפין|מרק|נמס בכוס|מנה חמה|שימור|לפתן|פריפלצת|מיונז|סלט|ברוסקט|חטיף|קאיין|טחון|מעדן|לחם|בריזר|צ'?יפס|שמן|איולי|משקה|\d\s*%|אסקימו|מרציפן|נטורטינט|פרוטיבר|חמצוצ|תמצית|כמוסות|תבלין|טחונ|אבקת|גרוס|גבישי|במטחנה|שבבי בצל|שבבים|במלח|ליפתן|חצאי|(^| )רסק|פשטיד|לביבות|רביולי|ציפוי ל/;
 
 /** 24.9 mushroom family review: a sliced or dried mushroom is still that mushroom, not a different product -
  * the same idea as בשר ועוף's MEAT_FORM_EXEMPT (src/catalog/concepts.js) for a sliced/frozen meat cut, and
@@ -566,6 +569,13 @@ const DRY_BULB = /(?<=(?:שום|בצל|שאלוט)(?: [^ ]+)? )יבש/g;
 const PRODUCE_PACK = /מארז|במארז/g;
 const freshProduceForm = (name) => name.replace(DRY_BULB, '');
 
+/** True when every `all` pattern of the concept is satisfied by `word` alone: the word is what the concept is. */
+function conceptNamesWord(conceptId, word) {
+  const concept = conceptById(conceptId);
+  const text = normalizeText(word);
+  return Boolean(concept?._all?.length) && concept._all.every((re) => re.test(text));
+}
+
 function conceptRejected(name, conceptCategory, conceptId) {
   if (conceptId === 'disposable-plates' && DISPOSABLE_PLATES_MATERIAL.test(name)) return true;
   // A genuine טיפוח ויופי concept (hand cream, body lotion, a hair mask...) legitimately carries the same
@@ -586,7 +596,11 @@ function conceptRejected(name, conceptCategory, conceptId) {
   // name then fell through to rule 3, whose own dairy exception knows "משקה חלב" and שוקו but not שקדים,
   // סויה or שיבולת שועל - so the product reached משקאות through both doors at once.
   if (conceptCategory !== 'משקאות' && conceptCategory !== 'חלב וביצים' && /משקה/.test(name)) return true;
-  if (conceptCategory !== 'חטיפים וממתקים' && SNACK_SELF_DECLARE.test(name)) return true;
+  // The snack word throws out a concept from another department - unless that word is the concept's own
+  // identity. fries-frozen is `all: ["צ.?יפס"]`: on "ציפס זיגזג אינדירה 2 ק"ג" the word צ'יפס is not a snack
+  // riding a meat name, it is the frozen fries the concept is about, and the product sat in חטיפים וממתקים with a
+  // מעדנייה concept, where no other frozen fries could stand in for it (receipt audit 20.11, finding 332).
+  if (conceptCategory !== 'חטיפים וממתקים' && SNACK_SELF_DECLARE.test(name) && !conceptNamesWord(conceptId, name.match(SNACK_SELF_DECLARE)[0])) return true;
   if (conceptCategory === 'ירקות ופירות') {
     const processed = MUSHROOM_CONCEPT_IDS.has(conceptId) ? PROCESSED_MINUS_MUSHROOM_FORM : PROCESSED;
     if (processed.test(freshProduceForm(name).replace(PRODUCE_PACK, ''))) return true;
