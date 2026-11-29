@@ -124,7 +124,9 @@ test('pet shelf: a pet word in ANY chain\'s name puts the barcode in בעלי ח
   // a pet manufacturer in the brand field is no word of the name: "שיפוד סלמון ודג בקלה" says nothing about an animal
   const skewer = gOf(['שיפוד סלמון ודג בקלה', 'שיפוד סלמון ודג בקלה 80 גר'], ['QINGDAO SHINEYEA PET', 'לא ידוע']);
   assert.equal(namesForAnimal(skewer.named), false);
-  assert.notEqual(projectProduct('7290113302389', skewer, concepts).category, 'בעלי חיים');
+  // (the rule is tested on a synthetic barcode: the real 7290113302389 is pinned to בעלי חיים in verified.json since 29.11,
+  // finding 1241, with the published brand quoted as evidence - a pin, not a reading of the brand field by the rule)
+  assert.notEqual(projectProduct('7290000000002', skewer, concepts).category, 'בעלי חיים');
 });
 
 test('the pet vocabulary names the Gourmet Revelations line', () => {

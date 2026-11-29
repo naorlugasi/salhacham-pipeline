@@ -110,6 +110,7 @@ test('a single piece against a pack of two or three pieces is still "single agai
   assert.deepEqual(judge(brush('מברשות שיניים זוג', units(2)), brush('מברשות שיניים רביעייה', units(4))), { ok: true, caveats: ['other-size'] });
 });
 
+const counted = (mine, theirs) => ({ shopper: { value: 1, unit: 'unit', count: mine }, candidate: { value: 1, unit: 'unit', count: theirs } });
 test('a weight or a volume in a concept counted in pieces is no known count - on the shopper\'s side only', () => {
   const cups = (name, size, more = {}) => ({ name, conceptId: 'disposable-cups', category: 'בית וכלים', isWeighted: false, size, ...more });
   const byVolume = cups('כוסות קרטון הנמל 50 יח', ml(210));
@@ -117,10 +118,11 @@ test('a weight or a volume in a concept counted in pieces is no known count - on
   // these state 8 oz (236 ml); one that states none is unknown on the candidate's side (the test below)
   const byCount = cups("כוסות שתיה חמה 8 oz 40 יח'", units(40));
   // "50 יח" is in the shopper's own name: the count is known after all, and 40 against 50 is within the tolerance
-  assert.deepEqual(judge(byVolume, byCount), { ok: true }, 'the count the name states is read first');
-  assert.deepEqual(judge(byVolume, cups("כוסות שתיה חמה 8 oz 20 יח'", units(20))), { ok: true, caveats: ['other-size'] }, '20 against the 50 the name states');
+  // (29.11.2026: counts read from a name with the cup inside the tolerance are the exact class, `exactPieces`)
+  assert.deepEqual(judge(byVolume, byCount), { ok: true, exactPieces: true, pieceSizes: counted(50, 40) }, 'the count the name states is read first');
+  assert.deepEqual(judge(byVolume, cups("כוסות שתיה חמה 8 oz 20 יח'", units(20))), { ok: true, caveats: ['other-size'], pieceSizes: counted(50, 20) }, '20 against the 50 the name states');
   assert.equal(judge(byVolume, cups("כוסות שתיה חמה 8 oz 10 יח'", units(10))).reason, 'size', 'a fifth of the stated count');
-  assert.deepEqual(judge(cups('כוס שתיה חמה 400 מ"ל', ml(400), { names: ["כוס שתיה חמה 400 מ\"ל (36 יח')"] }), cups("כוסות שתיה חמה 400 מ\"ל 40 יח'", units(40))), { ok: true }, 'a chain\'s name for the shopper\'s product counts too');
+  assert.deepEqual(judge(cups('כוס שתיה חמה 400 מ"ל', ml(400), { names: ["כוס שתיה חמה 400 מ\"ל (36 יח')"] }), cups("כוסות שתיה חמה 400 מ\"ל 40 יח'", units(40))), { ok: true, exactPieces: true, pieceSizes: counted(36, 40) }, 'a chain\'s name for the shopper\'s product counts too');
   assert.equal(judge(cups('כוס זכוכית 400 מ"ל 1 יח', ml(400)), byCount).reason, 'size', 'one stated piece is one piece');
   // a count beside the weight is compared as counts (Naor 2.10), the name is not read over it
   assert.equal(judge(cups("זוג כוסות 150 יחידות", g(150, 2)), cups("כוסות 200 יח'", units(200))).reason, 'size');
@@ -130,7 +132,7 @@ test('a weight or a volume in a concept counted in pieces is no known count - on
   assert.equal(judge(byCount, noCount).reason, 'size', 'a candidate with no count against a known count stays refused');
   // 27.11.2026 (r3-en-cups-per-piece): in a piece-measured concept the candidate's names are read for its count too -
   // "50 יח" is fifty cups against forty; a candidate whose names state no count stays refused (the line above)
-  assert.deepEqual(judge(cups("כוסות שתיה חמה 40 יח'", units(40)), byVolume), { ok: true }, 'the candidate\'s stated count is read');
+  assert.deepEqual(judge(cups("כוסות שתיה חמה 40 יח'", units(40)), byVolume), { ok: true, pieceSizes: counted(40, 50) }, 'the candidate\'s stated count is read');
   assert.deepEqual(judge(byVolume, cups('כוסות נייר 240 מ"ל', ml(240))), { ok: true }, 'two volumes compare as before');
   assert.equal(judge(byVolume, byCount, { purpose: 'cheaper' }).reason, 'size');
   // grams against millilitres in a poured concept: untouched
@@ -145,9 +147,12 @@ test('26.11.2026 (receipt R5 line 46, X537): a cup that states its volume accept
   assert.equal(judge(carton, cups("כוסות שתיה חמה 40 יח'", units(40))).reason, 'size');
   assert.equal(judge(carton, cups('כוסות חד פעמי לשתייה חמה 40 יח', units(40)), { candidateName: "כוסות חד פעמי לשתייה חמה 40 יח'" }).reason, 'size');
   // the 8 oz 40-pack states 236 ml: within the count tolerance, and the volume is only an order (ruling 539)
-  assert.deepEqual(judge(carton, cups("כוס חם 8OZ חברים (40 יח') רמי לוי", units(40))), { ok: true });
+  assert.deepEqual(judge(carton, cups("כוס חם 8OZ חברים (40 יח') רמי לוי", units(40))), { ok: true, exactPieces: true, pieceSizes: counted(50, 40) });
   // the chain's own name may state it
-  assert.deepEqual(judge(carton, cups("כוסות שתיה חמה 40 יח'", units(40)), { candidateName: 'כוס חם 7 אונז 40 יח' }), { ok: true });
+  assert.deepEqual(judge(carton, cups("כוסות שתיה חמה 40 יח'", units(40)), { candidateName: 'כוס חם 7 אונז 40 יח' }), { ok: true, exactPieces: true, pieceSizes: counted(50, 40) });
+  // and so may another chain's name of the barcode (29.11.2026, receipt audit 891/897: carrefour's 'כוסות 8BOZ לשתייה חמ'
+  // states none, hazihinam's 'כוסות נייר 240 מ"ל' does)
+  assert.deepEqual(judge(carton, cups('כוסות 8BOZ לשתייה חמ', units(50), { names: ['כוסות נייר 240 מ"ל'] })), { ok: true, exactPieces: true, pieceSizes: counted(50, 50) });
   // a candidate sized by volume states it
   assert.deepEqual(judge(carton, cups('כוסות נייר', ml(240))), { ok: true });
   // unknown on the shopper's side passes: a cup with no volume anywhere accepts a candidate with none

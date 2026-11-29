@@ -186,12 +186,26 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
         // (owner ruling 12, 27.11.2026: a last-resort other kind, or a candidate whose names state no kind for a cracked
         // olive - offered, never applied on its own)
         if (verdict.confirmOnly) entry.confirmOnly = true;
+        // (29.11.2026, receipt audit 741/894/901: a cup whose pack count is unknown - ranked after every known count)
+        if (verdict.countUnknown) entry.countUnknown = true;
         // (owner ruling 15, 27.11.2026: under the price band's lower side - offered with 'much-cheaper', confirmed by the
         // shopper; kept out of `caveats` here so the ranking treats it as the product it is, toSubstituteResult adds it)
         if (verdict.muchCheaper) entry.muchCheaper = true;
         if (verdict.packs !== undefined && verdict.packs !== qty) entry.packs = verdict.packs;
         // (ruling 2, 27.11.2026: a pack of N of the shopper's own piece - the exact size, in whole packs)
         if (verdict.exactPieces) entry.exactPieces = true;
+        // (29.11.2026, receipt audit 891/892/897: a cup compared as counts - the counts compared, and whether its
+        // volume is outside the size tolerance of the shopper's, read from every chain's name of its barcode)
+        if (verdict.pieceOutside) entry.pieceOutside = true;
+        // (receipt audit 247, 29.11.2026: inside OTHER_SIZE_SPAN of the whole line only - a last resort, statesLess)
+        if (verdict.lineSpan) entry.lineSpan = true;
+        if (verdict.pieceSizes) entry.pieceSizes = verdict.pieceSizes;
+        // (29.11.2026, audit ruling 539 with receipt audit 733/891/892/897: the cup's volume over the shopper's, read from
+        // every name on both sides - standInOrder's cup order, cupArrange)
+        if (r.nearestByConcept?.has(conceptId)) {
+          const ratio = pieceMeasureRatio(shopper, [judged.name, item.name, ...(judged.names ?? [])], candidate.size, conceptId, r);
+          if (ratio > 0) entry.pieceRatio = ratio;
+        }
         // (ruling 3, 27.11.2026: more of the product on a `_more` axis - a double roll - at the shopper's own count)
         if (verdict.moreOf) entry.moreOf = true;
         if (verdict.percentGap !== undefined) entry.percentGap = verdict.percentGap;
@@ -267,7 +281,10 @@ function packEquivalentPrice(entry, product, qty = null) {
   // A bare count accepted for a pack of a measure (28.11.2026, receipt audit 127: "2 יח'" of foil for "2 × 7.5 מטר",
   // 'size-unconfirmed'): its measure is unknown, so it has no price per metre - after every measured candidate.
   if (entry.caveats?.includes('size-unconfirmed') && countOnlyMeasure(product.size, entry.candidate.size)) return null;
-  const ratio = packRatio(product.size, entry.candidate.size);
+  // A cup whose pack count is unknown (compatible() `countUnknown`, 29.11.2026): no price per cup either.
+  if (entry.countUnknown) return null;
+  // (a cup compared as counts read from the names, compatible() `pieceSizes`: per cup, 29.11.2026)
+  const ratio = entry.pieceSizes ? packRatio(entry.pieceSizes.shopper, entry.pieceSizes.candidate) : packRatio(product.size, entry.candidate.size);
   if (!ratio) return null;
   // Ruling 2 (22.11.2026): a line of whole packs (`packs`) is measured per what it buys - packs x ratio of the
   // shopper's packs - and scaled to the shopper's quantity, so the order stays price per gram / ml / piece.
@@ -309,6 +326,9 @@ function compareByUnitPrice(a, b, key, gap = () => null, outside = () => false, 
   // 'percent-unconfirmed', confirmOnly): after every candidate that states it, whatever the price.
   const ua = !!a.caveats?.includes('percent-unconfirmed'), ub = !!b.caveats?.includes('percent-unconfirmed');
   if (ua !== ub) return ua ? 1 : -1;
+  // A cup whose pack count is unknown (29.11.2026, receipt audit 741/894/901; compatible() `countUnknown`, confirmOnly):
+  // after every cup whose count is known, whatever the price.
+  if (!!a.countUnknown !== !!b.countUnknown) return a.countUnknown ? 1 : -1;
   // A cup whose piece is outside the size tolerance of the shopper's (27.11.2026, rules.json `nearest`,
   // pieceOutside) is another cup, not a cheaper one: after every cup inside it, whatever the price.
   const oa = outside(a), ob = outside(b);
@@ -421,7 +441,7 @@ function sortByUnitPrice(entries, product, qty = null, shopper = null) {
   const gap = (e) => { if (!gaps.has(e)) gaps.set(e, measureGap(product.name, [e.candidate.name, e.resolved?.storeItem?.name], product.conceptId, r)); return gaps.get(e); };
   const outsides = new Map();
   const outside = (e) => {
-    if (!outsides.has(e)) outsides.set(e, pieceOutside(pieceMeasureRatio(product, [e.candidate.name, e.resolved?.storeItem?.name], e.candidate.size, product.conceptId, r), r.sizeTolerance));
+    if (!outsides.has(e)) outsides.set(e, !!e.pieceOutside || pieceOutside(pieceMeasureRatio(product, [e.candidate.name, e.resolved?.storeItem?.name], e.candidate.size, product.conceptId, r), r.sizeTolerance));
     return outsides.get(e);
   };
   // The stated size's distance from the shopper's, |ln ratio| (r4 review fix): only on the same-product list (with `near`),
@@ -752,6 +772,70 @@ function isExactSize(entry, product) {
 }
 
 /**
+ * The order of the cups inside one size class of a missing line's stand-ins, in a piece-measured concept (rules.json
+ * `nearest`: disposable cups) - 29.11.2026, receipt audit 733/891/892/897 with audit ruling 539, once the chains'
+ * quantity fields gave the cups their true counts and most of them came level on the count. `pieceRatio` is the cup's
+ * volume over the shopper's (pieceMeasureRatio over every name of both barcodes, evaluateSubstitutes); an entry with
+ * none keeps its place (byPlace), and a class with none is untouched.
+ *  - A cup outside the size tolerance of the shopper's (`pieceOutside`) goes after every cup inside it, whatever its
+ *    brand or price: a candidate whose count is known never loses to one whose cup is far off.
+ *  - Inside each brand tier and order-axis tier (`groupOf`, standInOrder's byPlace; ruling 6 - review 29.11.2026, receipt
+ *    audit 733: the shopper's brand at 236 ml for a 300 ml line before a nearer other brand), a cup no bigger than the
+ *    shopper's comes nearest first (ruling 539: a 9 oz cup for a 10 oz line before a cheaper
+ *    8 oz one - a smaller cup is cheaper because it holds less, as a pack cheaper only because it is smaller does not
+ *    lead, 14.10), then by place.
+ *  - A bigger cup goes in front of the first smaller cup it is cheaper than at the till (ruling 3: more for less), and
+ *    after every smaller cup otherwise (the true 10 oz cup at 11.90 after the 9 oz one at 9.90, ruling 539); bigger
+ *    cups keep their own order (per unit, by place).
+ * `may(o, e)`: whether the cup order lets `o` stand before `e` - standInOrder's other-size entries pass an exact one only so.
+ */
+function cupOrder(r, groupOf = () => 0) {
+  const tolerance = r?.sizeTolerance ?? SIZE_TOLERANCE;
+  const ratioOf = (e) => (e.pieceRatio > 0 ? e.pieceRatio : null);
+  const gap = (e) => (ratioOf(e) ? Math.abs(Math.log(ratioOf(e))) : 0);
+  const bigger = (e) => ratioOf(e) !== null && ratioOf(e) > 1 + 1e-9;
+  const off = (e) => !!e.pieceOutside || pieceOutside(ratioOf(e), tolerance);
+  const cheaperAtTill = (o, e) => o.lineTotal < e.lineTotal - TIE_EPSILON || (Math.abs(o.lineTotal - e.lineTotal) <= TIE_EPSILON && gap(o) < gap(e) - 1e-9);
+  const may = (o, e) => {
+    if (ratioOf(o) === null || ratioOf(e) === null) return true;
+    if (off(o) !== off(e)) return off(e);
+    // another brand or order-axis tier: the cup order does not cross it (ruling 6; ruling 3 settles, review 29.11)
+    if (groupOf(o) !== groupOf(e)) return true;
+    if (bigger(o) && !bigger(e)) return cheaperAtTill(o, e);
+    if (!bigger(o) && !bigger(e)) return gap(o) <= gap(e) + 1e-9;
+    return true;
+  };
+  const arrangeRun = (inside) => {
+    const smaller = inside.filter((e) => !bigger(e)).map((e, i) => [e, i])
+      .sort(([a, i], [b, j]) => (Math.abs(gap(a) - gap(b)) > 1e-9 ? gap(a) - gap(b) : i - j)).map(([e]) => e);
+    const out = [...smaller];
+    let floor = 0;
+    for (const o of inside.filter(bigger)) {
+      let k = out.findIndex((e, i) => i >= floor && !bigger(e) && cheaperAtTill(o, e));
+      if (k < 0) k = out.length;
+      out.splice(k, 0, o);
+      floor = k + 1;
+    }
+    return out;
+  };
+  // inside each brand / order-axis tier of the list (byPlace: groupOf runs are consecutive) - ruling 6 keeps the
+  // shopper's brand first in its size class whatever the cup's nearness (review 29.11.2026, receipt audit 733); a cup
+  // outside the tolerance goes after every cup inside it across the tiers
+  const arrange = (list) => {
+    if (!list.some((e) => ratioOf(e) !== null)) return list;
+    const out = [];
+    let run = [];
+    for (const e of list.filter((x) => !off(x))) {
+      if (run.length && groupOf(run[0]) !== groupOf(e)) { out.push(...arrangeRun(run)); run = []; }
+      run.push(e);
+    }
+    out.push(...arrangeRun(run));
+    return [...out, ...list.filter(off)];
+  };
+  return { arrange, may };
+}
+
+/**
  * The order of a missing line's stand-ins, rulings 3 and 6 (Naor 22.11.2026, "כן, כולן"). `sorted` is
  * the same product only (same kind and flavour; the size may differ), ranked per unit of measure (14.10).
  *  - Ruling 6: another brand with the same kind, flavour and size class is a valid stand-in, ranked after the
@@ -791,10 +875,12 @@ function standInOrder(sorted, product, chainId = null, shopper = product) {
   const axisMatches = new Map(sorted.map((e) => [e, orderAxisMatch(shopper ?? product, e.candidate, e.resolved?.storeItem?.name, r)]));
   const axis = (e) => (axisMatches.get(e) ? 0 : 1);
   const byPlace = (a, b) => tier(a) - tier(b) || axis(a) - axis(b) || rank.get(a) - rank.get(b);
-  const exact = sorted.filter((e) => isExactSize(e, product)).sort(byPlace);
-  const other = sorted.filter((e) => !isExactSize(e, product)).sort(byPlace);
-  // cheaper at the till AND per unit than exact entry `e` (a tie at the till goes to the exact size)
-  const beats = (o, e) => o.lineTotal < e.lineTotal - TIE_EPSILON && rank.get(o) < rank.get(e);
+  const cups = cupOrder(r, (e) => tier(e) * 2 + axis(e));
+  const exact = cups.arrange(sorted.filter((e) => isExactSize(e, product)).sort(byPlace));
+  const other = cups.arrange(sorted.filter((e) => !isExactSize(e, product)).sort(byPlace));
+  // cheaper at the till AND per unit than exact entry `e` (a tie at the till goes to the exact size); a cup only where the
+  // cup order lets it stand before `e` (cupOrder.may)
+  const beats = (o, e) => o.lineTotal < e.lineTotal - TIE_EPSILON && rank.get(o) < rank.get(e) && cups.may(o, e);
   // an exact size smaller than the shopper's (inside the tolerance) and dearer per unit than \`o\` is cheaper at the
   // till only because it is smaller (three pads for four): it does not hold a bigger pack back, it stays listed -
   // as long as \`o\` costs no more at the till than the shopper's own size would in \`e\` (e's line scaled up to the
@@ -803,7 +889,7 @@ function standInOrder(sorted, product, chainId = null, shopper = product) {
   // 7.80 for a 120 g line (9.36 at 120 g)
   const smallerOnly = (o, e) => {
     const ratio = sizeRatio(product.size, e.candidate.size) ?? 1;
-    return ratio < 1 - 1e-9 && rank.get(o) < rank.get(e) && o.lineTotal <= e.lineTotal / ratio + TIE_EPSILON;
+    return ratio < 1 - 1e-9 && rank.get(o) < rank.get(e) && o.lineTotal <= e.lineTotal / ratio + TIE_EPSILON && cups.may(o, e);
   };
   const passes = (o, e) => beats(o, e) || smallerOnly(o, e);
   // the gap an other-size entry goes in: in front of an exact entry it beats, when it also passes every exact entry
@@ -833,8 +919,9 @@ function standInOrder(sorted, product, chainId = null, shopper = product) {
 }
 
 /** An entry that states less than the shopper's product on a property the shopper's names state (28.11.2026): an
- * unconfirmed percent, or a bare count accepted for a pack of a measure (standInOrder). */
-const statesLess = (e, product) => !!e.caveats?.includes('percent-unconfirmed')
+ * unconfirmed percent, a bare count accepted for a pack of a measure, or a cup whose pack count is unknown
+ * (`countUnknown`, 29.11.2026) (standInOrder). */
+const statesLess = (e, product) => !!e.caveats?.includes('percent-unconfirmed') || !!e.countUnknown || !!e.lineSpan
   || (!!e.caveats?.includes('size-unconfirmed') && countOnlyMeasure(product.size, e.candidate.size));
 
 /** leadWithAMatch among the entries `within` holds only: the first of them that is not only assumed leads. */

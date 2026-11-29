@@ -122,7 +122,9 @@ test('a cup\'s volume is not a pack size: 210 ml cups are one pack of 50 against
   const shopper = product('835811008996', 'כוסות קרטון 50 10O', 'disposable-cups', HOME, ml(300));
   const small = product('7290001670255', 'כוסות קרטון הנמל 50 יח', 'disposable-cups', HOME, ml(210));
   // the size rule still calls 210 ml another size; the pack is not two packs' worth of 300 ml cups
-  assert.deepEqual(judge(shopper, small, { qty: 1, referencePrice: 9, candidatePrice: 4.9 }), { ok: true, caveats: ['other-size'], packs: 1 });
+  // (29.11.2026: the cup outside the tolerance is flagged for the ranking, `pieceOutside`; the counts compared go back)
+  const fifty = { value: 1, unit: 'unit', count: 50 };
+  assert.deepEqual(judge(shopper, small, { qty: 1, referencePrice: 9, candidatePrice: 4.9 }), { ok: true, caveats: ['other-size'], packs: 1, pieceOutside: true, pieceSizes: { shopper: fifty, candidate: fifty } });
   // and the band reads the pack prices: 4.4 x 2 < 9 is under it, whatever 4.4 per "210 ml" would make per 300 ml -
   // refused until owner ruling 15 (27.11.2026), now a 'much-cheaper' offer
   assert.equal(judge(shopper, small, { qty: 1, referencePrice: 9, candidatePrice: 4.4 }).muchCheaper, true);

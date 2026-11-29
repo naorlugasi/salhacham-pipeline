@@ -83,10 +83,13 @@ const COLD = (names) => cup('7290014731264', names[0], { value: 180, unit: 'ml',
 const PLASTIC100 = cup('835811008194', 'כוסות פלסטיק 180 מ"ל 100', { value: 180, unit: 'ml', count: 1 }, 10);
 const verdict = (product, candidate, candidateName) => compatible({ product, candidate, requireSize: true, sizeUnit: 'unit', referencePrice: 10, candidatePrice: 10, candidateName, purpose: 'missing', qty: 1 }, r);
 
+const counted = (mine, theirs) => ({ shopper: { value: 1, unit: 'unit', count: mine }, candidate: { value: 1, unit: 'unit', count: theirs } });
+// 29.11.2026 (receipt audit 733/891/892/897): counts read from the names with the cup inside the tolerance are the
+// shopper's exact size (`exactPieces`), and the compared counts go back (`pieceSizes`)
 test('cups per piece: a number glued to the piece word is the count; a cut trailing 1 is never read', () => {
   const shopper = { ...COLD(['100כוסות לשתיה קרה 180מל']), names: ['כוס 180 ספלאש ארוז 1'] };
-  assert.deepEqual(verdict(shopper, PLASTIC100, PLASTIC100.name), { ok: true, packs: 1 }, 'the 100-pack as the missing line');
-  assert.deepEqual(verdict(PLASTIC100, shopper, 'כוס 180 ספלאש ארוז 1'), { ok: true, packs: 1 }, 'and as the candidate, under the cut name');
+  assert.deepEqual(verdict(shopper, PLASTIC100, PLASTIC100.name), { ok: true, packs: 1, exactPieces: true, pieceSizes: counted(100, 100) }, 'the 100-pack as the missing line');
+  assert.deepEqual(verdict(PLASTIC100, shopper, 'כוס 180 ספלאש ארוז 1'), { ok: true, packs: 1, exactPieces: true, pieceSizes: counted(100, 100) }, 'and as the candidate, under the cut name');
   // the cut name alone states nothing: a bare 1 is no count. Read as one cup it was refused 1 against 100; unread,
   // it is judged exactly as the same name without the 1 (the two volumes, as before)
   const cutOnly = cup('7290000000181', 'כוסות פלסטיק 180 מ"ל 1', { value: 180, unit: 'ml', count: 1 }, 10);
@@ -97,13 +100,26 @@ test('cups per piece: a number glued to the piece word is the count; a cut trail
 });
 
 test('cups per piece: two names that state different counts state none, whatever their order', () => {
-  const whole = 'כוסות נייר 240 מ"ל 50', cut = 'כוסות נייר 240 מ"ל 5';
+  const whole = 'כוסות נייר 240 מ"ל 50', other40 = 'כוסות נייר 240 מ"ל 40';
   const shopper = cup('7290011431021', 'כוסות נייר 240 מ"ל 50 יח', { value: 1, unit: 'unit', count: 50 }, 10);
-  for (const [name, other] of [[whole, cut], [cut, whole]]) {
+  for (const [name, other] of [[whole, other40], [other40, whole]]) {
     const candidate = { ...cup('7290000000240', name, { value: 240, unit: 'ml', count: 1 }, 10), names: [other] };
     assert.equal(verdict(shopper, candidate, name).reason, 'size', `${name} / ${other}: no count, unknown on the candidate's side`);
     assert.equal(verdict(shopper, candidate, other).reason, 'size', 'the chain name in either place');
   }
+  // 29.11.2026 (receipt audit 892 / X322): a count that ends a name is a name cut short when another name's count
+  // starts with its digits - osherad's 'כוסות נייר 240 מ"ל 5' (20 characters) for victory's '(50)' - and is left out
+  const cut = 'כוסות נייר 240 מ"ל 5';
+  for (const [name, other] of [[whole, cut], [cut, whole], [cut, 'כוסות נייר b8 פאלאס (50)']]) {
+    const candidate = { ...cup('7290000000240', name, { value: 240, unit: 'ml', count: 1 }, 10), names: [other] };
+    assert.deepEqual(verdict(shopper, candidate, name), { ok: true, packs: 1, exactPieces: true, pieceSizes: counted(50, 50) }, `${name} / ${other}: fifty cups`);
+  }
+  // the cut name alone is no count of 5 against 50 either way: with no other name it is still read as 5
+  const alone = cup('7290000000240', cut, { value: 240, unit: 'ml', count: 1 }, 10);
+  assert.equal(verdict(shopper, alone, cut).reason, 'size', 'a 5 no other name explains stays a count of 5');
+  // a count in the middle of a name is not a cut one: '5 כוסות נייר 240' against '50' still gives none
+  const mid = { ...cup('7290000000240', '5 כוסות נייר 240 מ"ל', { value: 240, unit: 'ml', count: 1 }, 10), names: [whole] };
+  assert.equal(verdict(shopper, mid, mid.name).reason, 'size');
   // the same count in both names is read once
   const agreed = { ...cup('7290000000240', whole, { value: 240, unit: 'ml', count: 1 }, 10), names: ['כוסות נייר 50 יח 240 מל'] };
   assert.equal(verdict(shopper, agreed, whole).ok, true);

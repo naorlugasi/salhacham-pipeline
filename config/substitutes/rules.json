@@ -6022,6 +6022,26 @@
      "קשקבל"
     ]
    },
+   "seeds-sunflower": {
+    "shelled": [
+     "קלופ",
+     "מקולפ"
+    ]
+   },
+   "seeds-pumpkin": {
+    "shelled": [
+     "קלופ",
+     "מקולפ"
+    ]
+   },
+   "chicken-nuggets": {
+    "sesame": [
+     "שומש"
+    ],
+    "corn": [
+     "תירס"
+    ]
+   },
    "paper-towel": {
     "industrial": [
      "תעשייתי",
@@ -7112,6 +7132,7 @@
    "candy-filled": true,
    "candy-chewy-fruit": true
   },
+  "_groups_2911": "29.11.2026 (receipt audit 389 and 317, fin-engine): seeds-sunflower and seeds-pumpkin - shelled kernels ('קלופ', 'מקולפ': קלוף, קלופים, קלופות, מקולף, מקולפת) are another kind than the seeds in their shell; a name that states neither is the in-shell product (the default, no kindUnstated). Measured over frozen-2026-11-19-r11, every chain name of each barcode: sunflower 68 members, 12 state shelled, 0 state in-shell, 56 state neither and carry the in-shell snack words (שחורים, קלויים, פסים, כורדי, ענק, במלח); pumpkin 32 members, 14 shelled, 1 'בקליפה', 17 neither - of those 15 are the white roasted snack (גרעין לבן, קלוי) or an unworded import, 2 are organic 300 g packs ('גרעיני דלעת אורגניים300ג', 'גרעיני דלעת אורגנית 300 גר') that state no form and stay unstated (nothing invented). No in-shell group: 'בקליפה' is the default, and a group would split it from the 56 + 17 that do not say it. chicken-nuggets - a sesame ('שומש' - chosen shorter than the judge's 'שומשומ' so it also matches the cut chain name 'ציפוי שומש') and a corn ('תירס') coating are kinds against the plain one, as cookies-savory's sesame: 16 members, 3 sesame, 1 corn (7290000536743, whose zoglowek name 'קריספי סטיקס טבעי זו' is read with its catalogue name).",
   "_concepts_2011": "20.11 review: the fold of one flavour's spellings (תמר / תמרים, שוקו / שוקולד / קקאו) and the base-word exemptions make names agree that used to differ by accident, and the accident was hiding a missing kind-word. Added with them, from the newly compatible pairs read by name: walnuts (oil, ground, mixed nuts, tiger nuts, and the other products the tree files there: spread, sauce, pie, eclair, hair dye - to be removed when the tree is fixed), silan (a sesame spread), pretzels (a pretzel spread), bamba (בומבה), seasoning-mix-chicken (mustard, fish), wafers (truffles, brownies, tiramisu, cappuccino, halva, dulce de leche), dates (paste, crushed, pressed, sugared, frozen, date fingers, tamarind and amba sauces), the three chocolate bars (sea salt, peel, pecan, marzipan, Oreo, lentils and the like). Not a full kind list for those shelves: that is r1-en-kind-groups."
  },
  "nearest": {
@@ -7143,6 +7164,10 @@
    "כוסות",
    "כוס"
   ]
+ },
+ "nearestUnknownCount": {
+  "_doc": "29.11.2026 (receipt audit 741/894/901, close-en-unknown-count): the `nearest` concepts where a candidate whose pack COUNT no field or name states (shufersal's 'כוס שתיה חמה 10OZ', size null), its stated cup inside sizeTolerance of the shopper's, is offered for a missing line with 'size-unconfirmed' and confirmOnly - after every candidate whose count is known, never applied, never a cheaper offer - instead of refused on 'size'. A cup that states no volume stays refused (X537), and so do cold or plastic cups (variant). EMPTY as shipped: it relaxes the candidate side of the 2.10 rule (unknown passes on the shopper's side only) and contradicts refuted 538 (\"unsized 7296073748342 stays out\"), so listing 'disposable-cups' here waits on Naor. Read by compatible() / unknownCountCup in src/pricing/substituteRules.js; an older engine ignores the key.",
+  "concepts": []
  },
  "formOfSale": {
   "_doc_2711_piece": "27.11.2026 (r4-en-produce-unit-offers, review fix; ruling 8, Naor approved 22.11.2026): two rows sold by the unit are one form of sale for a cheaper offer, but for a line the chain cannot fill, when only one side's names state a packed word (a bag 'בצל ירוק בשקית' against a bunch 'בצל ירוק יח'), they are the loose and the packed form: a stand-in priced per piece with the caveat 'other-form-of-sale', never applied on its own, never a family leaf. The caveat says nothing of the size (ranking keeps the exact-size class).",

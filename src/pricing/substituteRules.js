@@ -381,6 +381,18 @@ export function compileRules(raw) {
     const alt = [...words].sort((a, b) => b.length - a.length).map(escapeRe).join('|');
     pieceWordsByConcept.set(conceptId, new RegExp(`(?<![\\p{L}\\d.,*/])(\\d{1,4})(?:${alt})(?![א-ת])`, 'u'));
   }
+  // `nearestUnknownCount` (29.11.2026, receipt audit 741/894/901, close-en-unknown-count): the `nearest` concepts where a
+  // candidate whose pack COUNT no field or name states, its stated piece inside the size tolerance of the shopper's, is
+  // offered for a missing line as 'size-unconfirmed' + confirmOnly instead of refused on 'size' (unknownCountCup). It
+  // relaxes the candidate side of the 2.10 rule (unknown passes on the shopper's side only) and contradicts refuted 538
+  // ("unsized 7296073748342 stays out"), so it ships EMPTY - an owner decision turns it on. Compiles to nothing in an
+  // older engine.
+  const unknownCountConcepts = new Set();
+  for (const conceptId of raw.nearestUnknownCount?.concepts ?? []) {
+    if (typeof conceptId !== 'string' || !conceptId) throw new Error('substitute rules: nearestUnknownCount.concepts needs concept ids');
+    if (!nearestByConcept.has(conceptId)) throw new Error(`substitute rules: nearestUnknownCount.${conceptId} has no \`nearest\` rule`);
+    unknownCountConcepts.add(conceptId);
+  }
   // `percent` (ruling 10, Naor 22.11.2026, "כן, כולן"): where a stated percentage is the fat of a dairy product.
   //   departments: [department]      a candidate there whose names state no percent is unknown and refused when the
   //                                  shopper's product states one (unknown passes on the shopper's side only); a
@@ -491,6 +503,7 @@ export function compileRules(raw) {
     percentConcepts,
     nearestByConcept,
     pieceWordsByConcept,
+    unknownCountConcepts,
     groupsOnly,
     kindIsFlavour,
     sizeKinds,
@@ -931,7 +944,8 @@ export function compareMeasureGap(ga, gb) {
  */
 export function pieceMeasureRatio(product, candidateNames, candidateSize, conceptId, r = rules()) {
   if (!conceptId || !r.nearestByConcept?.has(conceptId)) return null;
-  const mine = pieceMeasure({ size: product?.size ?? null }, [product?.name], r, conceptId);
+  // (the shopper's chain names too, when the caller passes them: withChainNames / shopperArgs, 29.11.2026)
+  const mine = pieceMeasure({ size: product?.size ?? null }, [product?.name, ...(product?.names ?? [])], r, conceptId);
   const theirs = pieceMeasure({ size: candidateSize ?? null }, candidateNames ?? [], r, conceptId);
   return mine && theirs ? theirs / mine : null;
 }
@@ -1089,9 +1103,17 @@ function statedCount(names, measure, conceptId, r, tolerance) {
     const found = [...rest.matchAll(BARE_NUMBER_RE)].map((x) => Number(x[1])).filter((n) => n >= 1 && !isMeasure(n));
     return found.length === 1 && found[0] > 1 ? found[0] : null;
   };
-  // every name is read, in no order: two names that state different counts state none (a chain name cut short,
-  // "כוסות נייר 240 מ"ל 5" for 50, is never taken over the whole one, nor the whole one over it)
-  const counts = new Set(names.filter(Boolean).map(fromName).filter((n) => n !== null));
+  // every name is read, in no order: two names that state different counts state none - but a count that ENDS a
+  // name is a name cut short when another name's count starts with its digits and is longer (29.11.2026, receipt
+  // audit 892 / X322: osherad cuts its names at 20 characters, "כוסות נייר 240 מ"ל 5" for victory's "(50)"), so it is
+  // left out; any other two counts still give none
+  const read = names.filter(Boolean).map((name) => ({ name, n: fromName(name) })).filter((x) => x.n !== null);
+  const cut = (x) => {
+    const digits = String(x.n);
+    if (!new RegExp(`(?<![\\d])${digits}\\s*$`, 'u').test(normalizeText(x.name))) return false;
+    return read.some((y) => y !== x && String(y.n).length > digits.length && String(y.n).startsWith(digits));
+  };
+  const counts = new Set(read.filter((x) => !cut(x)).map((x) => x.n));
   return counts.size === 1 ? [...counts][0] : null;
 }
 
@@ -1114,8 +1136,30 @@ function pieceCounts(product, candidate, candidateName, r) {
   };
   const shopperNames = [product.name, ...(product.names ?? [])];
   const mine = side(product, shopperNames, shopperNames);
-  const theirs = mine && side(candidate, [candidate.name, candidateName, ...(candidate.names ?? [])], [candidate.name, candidateName]);
+  // (29.11.2026, receipt audit 891/897: the cup's volume is read from every name of the barcode too - carrefour's
+  // 'כוסות 8BOZ לשתייה חמ' states none, hazihinam's 'כוסות נייר 240 מ"ל' does)
+  const candidateNames = [candidate.name, candidateName, ...(candidate.names ?? [])];
+  const theirs = mine && side(candidate, candidateNames, candidateNames);
   return mine && theirs && (mine.read || theirs.read) ? { shopper: mine.size, candidate: theirs.size } : null;
+}
+
+/**
+ * A piece-measured candidate (rules.json `nearest`: a disposable cup) whose pack count is unknown - its size is no
+ * count (null, or the volume of one cup) and its names state none (statedCount over the catalogue name, the chain's and
+ * every chain's name of its barcode) - while one cup of it is a stated measure inside the size tolerance of the
+ * shopper's (pieceMeasure on both sides; neither may be unknown). 29.11.2026 (receipt audit 741/894/901): compatible()
+ * offers such a cup for a missing line as 'size-unconfirmed' + `confirmOnly` instead of refusing it on 'size' - only in
+ * a concept rules.json `nearestUnknownCount.concepts` lists (empty as shipped: refuted 538 keeps the 2.10 refusal until
+ * the owner decides).
+ */
+function unknownCountCup(product, candidate, candidateName, r) {
+  const conceptId = product.conceptId ?? candidate.conceptId ?? null;
+  if (!conceptId || !r.nearestByConcept?.has(conceptId) || !r.unknownCountConcepts?.has(conceptId)) return false;
+  if (candidate.isWeighted || candidate.size?.unit === 'unit' || candidate.size?.count > 1) return false;
+  const mine = pieceMeasure(product, [product.name, ...(product.names ?? [])], r, conceptId);
+  const theirs = pieceMeasure(candidate, [candidate.name, candidateName, ...(candidate.names ?? [])], r, conceptId);
+  if (!mine || !theirs || pieceOutside(theirs / mine, r.sizeTolerance)) return false;
+  return statedCount([candidate.name, candidateName, ...(candidate.names ?? [])], theirs, conceptId, r, r.sizeTolerance) === null;
 }
 
 /** "1 יח'": one piece, the least a size can say. */
@@ -1991,6 +2035,10 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   let moreOf = false;
   // (a bigger pack offered as a cheaper offer on a line the chain sells, receipt audit 403: offer only, confirmed)
   let biggerPack = false;
+  // (a cup whose pack count is unknown, offered for a missing line only: unknownCountCup, 29.11.2026)
+  let countUnknown = false;
+  // (a pack inside OTHER_SIZE_SPAN of the shopper's whole line only, not of one pack: receipt audit 247, 29.11.2026)
+  let lineSpan = false;
   // A stand-in from another concept of the family (12.10): only ever looked for on a missing line, after the
   // product's own concept found nothing (the callers' tier order). It is offered with 'other-family' and is
   // otherwise held to every rule below; the softenings that let a same-concept product through with a caveat
@@ -2099,6 +2147,18 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // side: any length passes, unconfirmed. The mirror - a candidate with no length - stays refused.
     const noLength = sizeUnit === 'm' && !!shopperSize && shopperSize.unit === 'unit' && candidateSize?.unit === 'm' && ratio === null;
     if (missing && !family && (!shopperSize || noCount || onePiece || kinds || noLength)) caveats.push('size-unconfirmed');
+    // A piece-measured candidate whose pack COUNT no field or name states (29.11.2026, receipt audit 741/894/901:
+    // shufersal's 'כוס שתיה חמה 10OZ', size null, no count in any published record) against the shopper's known count
+    // or cup: when its stated cup is inside the size tolerance of the shopper's (unknownCountCup), it is the same cup
+    // in a pack of unknown count - offered for a line the chain cannot fill with 'size-unconfirmed' and `confirmOnly`
+    // (owner ruling 18: such an offer always needs the shopper's confirm), ranked after every candidate whose count is
+    // known (`countUnknown`, statesLess), never applied, never a cheaper offer. A cup that states no volume, or one
+    // outside the tolerance, stays refused (X537), and the kind and material rules below still judge it. Only where
+    // rules.json `nearestUnknownCount` lists the concept (empty as shipped: an owner decision, see compileRules).
+    else if (perPiece && missing && !family && !counts && unknownCountCup(product, candidate, candidateName, r)) {
+      caveats.push('size-unconfirmed');
+      countUnknown = true;
+    }
     else {
       // Both sizes known and apart (11.10): for a missing line a pack up to OTHER_SIZE_SPAN times bigger or
       // smaller is offered as 'other-size'; a family stand-in, or anything further off, is still refused.
@@ -2112,7 +2172,20 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
       // is a multipack against a single (or the reverse) - the pack rule below is for a missing line's whole packs.
       const bigger = !missing && !family && ratio !== null && ratio > 1 && ratio <= OTHER_SIZE_SPAN + 1e-9 && measures(shopperSize, candidateSize)
         && !packMismatch(shopperSize, candidateSize, packUnit);
-      if ((!(missing && !family) && !bigger) || ratio === null || ratio > OTHER_SIZE_SPAN + 1e-9 || ratio < 1 / OTHER_SIZE_SPAN - 1e-9) return { ok: false, reason: 'size' };
+      // The span on a missing line of several packs (29.11.2026, receipt audit 247; ruling 2 - whole packs covering the
+      // quantity): a pack beyond OTHER_SIZE_SPAN of ONE of the shopper's packs is still inside it against the whole line
+      // the shopper bought - four 80 g bags are 320 g, and one 400 g bag of the same pretzels covers them (1.25 of the
+      // line). Only in a concept measured in grams, millilitres or metres (a count of trays or cups is no measure to
+      // add up: refuted 65), only where the two sizes are one measure, single packs both, and the candidate the bigger;
+      // it stays 'other-size', priced as the whole packs the quantity takes (wholePacks: one bag), and `lineSpan` -
+      // the callers rank it after every candidate inside the span of one pack (a last resort: refuted 271, the 80 g
+      // crispbread for four 30 g ones before a 135 g pack).
+      const within = (x) => x !== null && x <= OTHER_SIZE_SPAN + 1e-9 && x >= 1 / OTHER_SIZE_SPAN - 1e-9;
+      const line = missing && !family && MEASURED_UNITS.has(sizeUnit) && !perPiece && ratio !== null && ratio > OTHER_SIZE_SPAN + 1e-9
+        && Number.isFinite(qty) && qty > 1 && !product.isWeighted && !candidate.isWeighted
+        && !isMultipack(shopperSize) && !isMultipack(candidateSize) ? ratio / qty : null;
+      if ((!(missing && !family) && !bigger) || ratio === null || (!within(ratio) && !within(line))) return { ok: false, reason: 'size' };
+      if (!within(ratio)) lineSpan = true;
       caveats.push('other-size');
       if (measures(shopperSize, candidateSize)) packs = wholePacks(ratio, qty);
       if (bigger) biggerPack = true;
@@ -2130,22 +2203,46 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     if (!caveats.includes('size-unconfirmed')) caveats.push('size-unconfirmed');
   }
   // Compared as counts, the two cups' volumes are still compared as the two millilitre sizes were (r3-en-cups-per-piece):
-  // outside the size tolerance another size ('other-size'; pieceMeasureRatio then ranks it after the cups inside),
+  // outside the size tolerance another size ('other-size'; the callers then rank it after the cups inside, `pieceOutside`),
   // beyond OTHER_SIZE_SPAN refused. 210 ml cups for 300 ml ones are 50 cups for 50, and another size of cup.
-  if (counts) {
-    const mine = pieceMeasure(product, [product.name, ...(product.names ?? [])], r);
-    const theirs = pieceMeasure(candidate, [candidate.name, candidateName], r, product.conceptId);
-    const volume = mine && theirs ? theirs / mine : null;
+  // 29.11.2026 (receipt audit 733/891/892/897, after the chains' quantity fields gave the cups their true counts): one
+  // comparison whenever both sides are compared as counts - read from the names (pieceCounts) or both sizes counts
+  // ("50 יח'" against "50 יח'", which compared no cup at all before) - and the cup's volume is read from every name of
+  // the candidate's barcode (carrefour's 'כוסות 8BOZ לשתייה חמ' states none, hazihinam's 'כוסות נייר 240 מ"ל' does).
+  // The order is the kind and material (the variant rules below), then the cup's volume inside the tolerance, then the
+  // count: another count is 'other-size' priced as whole packs (ruling 2, above). The callers rank by the cup's volume
+  // nearest the shopper's (pieceMeasureRatio over every name, audit ruling 539: a 9 oz cup answers a 10 oz line before a cheaper 8 oz one)
+  // before brand and price, and a cup outside the tolerance (`pieceOutside`) after every cup inside it. The compared
+  // counts go back as `pieceSizes` (when a name stated one) so the callers price per cup from them. A cheaper offer (the
+  // line is sold) is never another cup: outside the tolerance it is refused.
+  const cupNames = [candidate.name, candidateName, ...(candidate.names ?? [])];
+  const myPiece = perPiece ? pieceMeasure(product, [product.name, ...(product.names ?? [])], r) : null;
+  const theirPiece = perPiece ? pieceMeasure(candidate, cupNames, r, product.conceptId) : null;
+  let pieceOff = false;
+  let pieceSizes = null;
+  const asCounts = perPiece && !bothWeighed && shopperSize?.unit === 'unit' && candidateSize?.unit === 'unit';
+  if (asCounts) {
+    const volume = myPiece && theirPiece ? theirPiece / myPiece : null;
     if (volume !== null && (volume > OTHER_SIZE_SPAN + 1e-9 || volume < 1 / OTHER_SIZE_SPAN - 1e-9)) return { ok: false, reason: 'size' };
-    if (volume !== null && pieceOutside(volume, r.sizeTolerance) && !caveats.includes('other-size')) caveats.push('other-size');
+    if (volume !== null && pieceOutside(volume, r.sizeTolerance)) {
+      if (!missing || family) return { ok: false, reason: 'size' };
+      pieceOff = true;
+      if (!caveats.includes('other-size')) caveats.push('other-size');
+    }
+    // the same count with the cup inside the tolerance is the shopper's exact size whatever unit the two sizes are
+    // published in (`exactPieces`, isExactSize) - only where a count was read from a name: two sizes that are both
+    // counts are already compared as such
+    else if (counts && volume !== null && missing && !family && !caveats.length && sizeWithin(shopperSize, candidateSize, r.sizeTolerance)) exactPieces = true;
+    if (counts) pieceSizes = { shopper: shopperSize, candidate: candidateSize };
   }
   // The measure of one piece (rules.json `nearest`: a cup's volume) is the cup itself, and the count beside it is
   // only how many (26.11.2026, receipt audit X537): when the shopper's cup states its volume - its names, or its
   // own size, which in such a concept is the volume of one cup - a candidate whose names and size state none is
   // unknown on the CANDIDATE's side and is refused, as an unsized candidate is against a known size (3.10). Unknown
   // passes on the shopper's side only: a shopper's cup that states no volume accepts any. A stated volume far
-  // from the shopper's is not refused here: that is only an order (measureGap, ruling 539).
-  if (perPiece && pieceMeasure(product, [product.name, ...(product.names ?? [])], r) !== null && pieceMeasure(candidate, [candidate.name, candidateName], r, product.conceptId) === null) {
+  // from the shopper's is not refused here: that is only an order (measureGap, ruling 539). Every chain's name of the
+  // candidate's barcode is read (29.11.2026, receipt audit 891/897).
+  if (perPiece && myPiece !== null && theirPiece === null) {
     return { ok: false, reason: 'size' };
   }
   if (!crossWeight && packMismatch(shopperSize, candidateSize, packUnit)) {
@@ -2324,10 +2421,14 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
   if (offerOnly || biggerPack) verdict.offerOnly = true;
   if (cheaperPiece) verdict.cheaperPiece = true;
-  if (confirmOnly || muchCheaper || percentUnknown || biggerPack) verdict.confirmOnly = true;
+  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown) verdict.confirmOnly = true;
+  if (countUnknown) verdict.countUnknown = true;
   if (muchCheaper) verdict.muchCheaper = true;
   if (qty !== null) verdict.packs = packs;
   if (exactPieces) verdict.exactPieces = true;
+  if (pieceOff) verdict.pieceOutside = true;
+  if (lineSpan) verdict.lineSpan = true;
+  if (pieceSizes) verdict.pieceSizes = pieceSizes;
   if (moreOf) verdict.moreOf = true;
   if (percentGap !== null) verdict.percentGap = percentGap;
   return variant === 'assumed' || formAssumed ? { ...verdict, assumed: true } : verdict;

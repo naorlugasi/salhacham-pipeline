@@ -82,9 +82,17 @@ test('ruling 539: for a 10 oz hot cup, the 9 oz cup is offered before the 8 oz o
   }
 });
 
-test('ruling 539: the volume is only a tie-break - a cheaper 8 oz cup still comes first', () => {
+// 29.11.2026 (receipt audit 733/891/892/897, once the chains' quantity fields gave the cups their counts and most came
+// level on the count; refuted 539 / X539: "the 9 oz cup is closer to 10 oz than the 8 oz one, the 25% volume tolerance is
+// not an engine rule"): the volume is no longer only a tie-break. A cup no bigger than the shopper's is cheaper because it
+// holds less - the nearest leads (substitutes.js cupOrder); a bigger cup leads only when it is cheaper at the till.
+test('ruling 539: a smaller cup does not lead over a nearer one because it is cheaper; a bigger cup leads when cheaper at the till', () => {
   const list = findSubstitutes(ask(mappingOf(item(NINE, 9.9), item(EIGHT, 8.9))));
-  assert.deepEqual(list.map((e) => e.product.id), [EIGHT.id, NINE.id]);
+  assert.deepEqual(list.map((e) => e.product.id), [NINE.id, EIGHT.id], 'the 9 oz cup before the cheaper 8 oz one');
+  const bigger = findSubstitutes(ask(mappingOf(item(NINE, 9.9), item(EIGHT, 8.9), item(TWELVE, 8.5))));
+  assert.deepEqual(bigger.map((e) => e.product.id), [TWELVE.id, NINE.id, EIGHT.id], 'the 12 oz cup cheaper at the till than both');
+  const dearer = findSubstitutes(ask(mappingOf(item(NINE, 9.9), item(EIGHT, 8.9), item(TWELVE, 10.5))));
+  assert.deepEqual(dearer.map((e) => e.product.id), [NINE.id, EIGHT.id, TWELVE.id], 'dearer at the till than every smaller cup: after them');
 });
 
 /**
@@ -122,7 +130,10 @@ test('finding 1051: a cup outside ±25% of the shopper\'s volume ranks after eve
   const mapping = new MappingEngine({ products: [TEN, C118, C236, C295, C354, C473], catalogs: { hazihinam: { items: [item(C118, 5), item(C236, 8), item(C295, 9), item(C354, 9.5), item(C473, 4)] } }, strictGtin: true });
   const args = { product: TEN, qty: 1, chainId: 'hazihinam', mapping, policy: 'cheapest', purpose: 'missing', referencePrice: 9.9 };
   const list = findSubstitutes(args).map((e) => e.product.id);
-  assert.deepEqual(list.slice(0, 3), [C236.id, C295.id, C354.id], 'inside the tolerance, by price');
+  // inside the tolerance (29.11.2026, cupOrder): the 295 ml cup nearest the 10 oz one, then the smaller 236 ml one; the
+  // bigger 354 ml cup is dearer at the till than both and follows
+  assert.deepEqual(list.slice(0, 3), [C295.id, C236.id, C354.id], 'inside the tolerance, nearest first');
   assert.ok(list.indexOf(C118.id) > 2, 'the 118 ml cup is listed, after them');
-  assert.equal(findSubstitute(args).product.id, C236.id);
+  assert.ok(list.indexOf(C473.id) > 2, 'and the 473 ml one at 4.00, whatever its price');
+  assert.equal(findSubstitute(args).product.id, C295.id);
 });

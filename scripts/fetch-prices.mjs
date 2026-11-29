@@ -49,7 +49,12 @@ export const SOURCES = {
   // Yochananof is split into pickup sub-chains, one per published price list (DATA-SERVICE-PLAN §4.1.1):
   // A = 18 pickup points priced like branch 050 (view s116), B = בת ים / נס ציונה priced like branch 015
   // (view s84). C (צומת חולון, רמלה, יד אליהו) has no published file and is therefore not built.
-  yochananof: { portal: 'publishedprices', user: 'yohananof', chain: '7290803800003', sub: '001', store: '050', storeName: 'יוחננוף פיקאפ A - נתניה הדרים (view s116)', storeView: 's116' },
+  // 29.11 (receipt audit 846): the pickup store 050 lacks the counter/weighed items the physical stores sell
+  // (ItemCode 93642 'תערובת בריאות במשקל', 88.00/kg, is in 20 of the 47 store files and not in 050). Measured on the
+  // 29.11 files: 017 (Yochananof's largest range) holds 1,939 barcodes 050 lacks, 007 another 618 beyond those
+  // (2,557 in all; 401 of 017's are weighed), and both price 93642 at 88.00, the receipt's price. Same mechanism as
+  // hazihinam 203/204: 050 wins a shared code, then 017, then 007; a filled row is marked `sourceStore`.
+  yochananof: { portal: 'publishedprices', user: 'yohananof', chain: '7290803800003', sub: '001', store: '050', storeName: 'יוחננוף פיקאפ A - נתניה הדרים (view s116)', storeView: 's116', fill: [{ store: '017', storeName: 'יוחננוף - סניף 017 (השלמה)' }, { store: '007', storeName: 'יוחננוף - סניף 007 (השלמה)' }] },
   yochananof_b: { portal: 'publishedprices', user: 'yohananof', chain: '7290803800003', sub: '001', store: '015', storeName: 'יוחננוף פיקאפ B - אור יהודה (בת ים / נס ציונה, view s84)', storeView: 's84' },
   tivtaam: { portal: 'publishedprices', user: 'TivTaam', chain: '7290873255550', sub: '001', store: '502', storeName: 'ליקוט נתניה (online picking)' },
   // Keshet's online warehouses (116, 120; StoreType 2) publish "PriceFull<chain>-120-<ts>.gz" without a sub-chain segment.
@@ -66,7 +71,9 @@ export const SOURCES = {
   // The "כל בו" branch files do carry them, and the largest, 203 רחובות (14,970 rows to 103's 9,760 on 18.9), has
   // 5,783 barcodes 103 lacks and the identical price on 99.8% of the 9,187 they share. 203 fills in: a barcode 103
   // lists keeps 103's row, and 203 contributes only what 103 lacks, each such row marked `sourceStore: "203"`.
-  hazihinam: { portal: 'hazihinam', chain: '7290700100008', sub: '000', store: '103', storeName: 'חצי חינם - סניף 103 (מחירון האתר; 219 הוא מחסן חלקי)', fill: [{ store: '203', storeName: 'כל בו חצי חינם - רחובות (השלמה)' }] },
+  // 29.11 (receipt audit): the audited receipt's branch is 204 מרכבה, which sells barcodes neither 103 nor 203 list
+  // (7290000238173 and others). 204 is a second fill store, merged after 203, so 103 wins, then 203, then 204.
+  hazihinam: { portal: 'hazihinam', chain: '7290700100008', sub: '000', store: '103', storeName: 'חצי חינם - סניף 103 (מחירון האתר; 219 הוא מחסן חלקי)', fill: [{ store: '203', storeName: 'כל בו חצי חינם - רחובות (השלמה)' }, { store: '204', storeName: 'כל בו חצי חינם - מרכבה (השלמה)' }] },
   // Shuk City (Self Point site, retailer 1254) publishes seven online stores (StoreType 2, one per delivery
   // area: 304 רמות, 305 אשקלון צפוני, 309 קרית גת, 311 כפר סבא, 312 בני ברק, 313 רמלה, 319 אור ים) with
   // small, area-specific files. Verified 18.9.2026 against the website's default branch (Self Point 1636):

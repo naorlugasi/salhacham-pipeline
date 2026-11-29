@@ -176,10 +176,15 @@ test('the texture or colour of a coating is not a flavour: "בציפוי פרי�
   assert.deepEqual(sig('חטיפי כרובית בציפוי פריך', 'cauliflower-snack'), []);
   const mini = pack('chicken-nuggets', 'מיני שניצלונים בציפוי פריך מאמא עוף 500 גרם', g(500), { brand: 'מאמא עוף' });
   assert.deepEqual(missing(mini, pack('chicken-nuggets', 'שניצלונים עוף טוב 600 גרם', g(600), { brand: 'עוף טוב' })), { ok: true });
-  // what a coating is MADE of is still read: sesame is another flavour, from the same brand and (rulings 5 and 6,
-  // 22.11.2026) from another brand
-  assert.deepEqual(sig('שניצלונים בציפוי שומשום מיני מיני דק מאמא עוף 500 גרם', 'chicken-nuggets'), ['שומשומ']);
-  assert.deepEqual(missing(mini, pack('chicken-nuggets', 'שניצלונים בציפוי שומשום מיני מיני דק מאמא עוף 500 גרם', g(500), { brand: 'מאמא עוף' })), { ok: true, caveats: ['other-flavour'] });
+  // what a coating is MADE of is still read. 29.11.2026 (receipt audit 317, fin-engine; rules.json variant.groups
+  // chicken-nuggets, as cookies-savory): a sesame or a corn coating is another KIND against the plain one, so not even
+  // the same brand's sesame pack softens it (ruling 5: flavour softening never softens a kind difference)
+  assert.deepEqual(sig('שניצלונים בציפוי שומשום מיני מיני דק מאמא עוף 500 גרם', 'chicken-nuggets'), ['kind:sesame', 'שומשומ']);
+  assert.equal(missing(mini, pack('chicken-nuggets', 'שניצלונים בציפוי שומשום מיני מיני דק מאמא עוף 500 גרם', g(500), { brand: 'מאמא עוף' })).reason, 'variant');
+  const corn = pack('chicken-nuggets', 'קריספי סטיקס תירס 500 גרם זוגלובק', g(500), { brand: 'זוגלובק' });
+  assert.equal(missing(corn, pack('chicken-nuggets', 'שניצלונים עוף טוב 600 גרם', g(600), { brand: 'עוף טוב' })).reason, 'variant', 'a corn stick is not a plain nugget');
+  assert.equal(missing(corn, pack('chicken-nuggets', 'קריספי סטיקס שומשום 600 גרם', g(600), { brand: 'עוף טוב' })).reason, 'variant', 'nor a sesame one');
+  assert.ok(sig('שניצלונים ציפוי שומש', 'chicken-nuggets').includes('kind:sesame'), 'a chain name cut inside the word is still the sesame kind');
   // review 27.11.2026 (rulings 5 and 6): another brand's other flavour is offered only in a variant.crossBrandFlavour concept
   assert.equal(missing(mini, pack('chicken-nuggets', 'שניצלונים בציפוי שומשום 500 גרם', g(500), { brand: 'עוף טוב' })).reason, 'variant');
   assert.equal(cheaper(mini, pack('chicken-nuggets', 'שניצלונים בציפוי שומשום 500 גרם', g(500), { brand: 'עוף טוב' })).reason, 'variant');
