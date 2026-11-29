@@ -89,9 +89,12 @@ test('403: compareCart shows the bigger pack as the cheaper offer, confirmOnly w
     assert.equal(line.usedProductId ?? line.productId, sano.id, apply);
     assert.deepEqual({ id: line.alternative?.productId, caveats: line.alternative?.caveats, confirmOnly: line.alternative?.confirmOnly, packs: line.alternative?.packs, total: line.alternative?.lineTotal }, { id: quick.id, caveats: ['other-size'], confirmOnly: true, packs: 1, total: 8.9 }, apply);
   }
-  // the default policy is the chain's own brand: another brand's bigger pack is no offer there, as before
-  const result = compareCart({ cart: { lines: [{ productId: sano.id, qty: 1 }] }, chains, mapping });
-  assert.equal(result.rows[0].lines[0].alternative, null);
+  // owner ruling 22 (Naor 30.11.2026): the default policy offers every brand - another brand's bigger pack is the offer
+  // there too, confirmOnly, never applied; an explicit 'privateLabel' still offers the chain's own brand only
+  const deflt = compareCart({ cart: { lines: [{ productId: sano.id, qty: 1 }] }, chains, mapping }).rows[0].lines[0];
+  assert.deepEqual([deflt.status, deflt.alternative?.productId, deflt.alternative?.confirmOnly], ['ok', quick.id, true]);
+  const own = compareCart({ cart: { lines: [{ productId: sano.id, qty: 1 }] }, chains, mapping, substitutes: { policy: 'privateLabel', apply: 'ask' } });
+  assert.equal(own.rows[0].lines[0].alternative, null);
 });
 
 // --- 404: the candidate is priced at its promotion, its limit and the quantity --------------------------------------

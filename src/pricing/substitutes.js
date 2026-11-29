@@ -230,10 +230,13 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
  * this is line price - see rankedSameConcept), a `scope: 'family'` pick, and a missing line's
  * 'other-flavour' last-resort pick. Negative when `a` should rank before `b`.
  */
-function compareCandidates(a, b, product) {
+function compareCandidates(a, b, product, tier = null) {
   const caveatCount = (e) => e.caveats?.length ?? 0;
   const ca = caveatCount(a), cb = caveatCount(b);
   if (ca !== cb) return ca - cb;
+  // (owner ruling 22 with ruling 6, Naor 30.11.2026: a cheaper offer of the shopper's own brand before one of another
+  // brand - `makerTier`, rankedSameConcept's cheaper branch only)
+  if (tier) { const t = tier(a) - tier(b); if (t) return t; }
   const sizeDistance = (e) => {
     if (!e.caveats?.includes('other-size')) return 0;
     const ratio = sizeRatio(product.size, e.candidate.size);
@@ -948,7 +951,15 @@ function leadWithAMatchAmong(sorted, within) {
  */
 function rankedSameConcept(entries, args) {
   if (args.purpose === 'missing') return standInOrder(sortByUnitPrice(entries.filter(isSameProduct), args.product, args.qty, shopperOf(args)), args.product, args.chainId, namedShopper(args));
-  return [...entries].filter((e) => cheaperForTheQuantity(e, args)).sort((a, b) => compareCandidates(a, b, args.product));
+  // Owner ruling 22 (Naor 30.11.2026): the cheaper offer may be of any brand (compare.js DEFAULT_SUBSTITUTES); ruling 6's
+  // order holds - the shopper's own maker first (sameMakerEntry), then every other brand by line price.
+  // The tier orders what is OFFERED only: `byMaker: false` (compare.js offerCheaperAlternative's auto pick, review
+  // 30.11.2026) keeps the pre-30.11 order by line price, so what `apply: 'auto'` applies does not change (ruling 22).
+  // It comes after the caveat count on purpose: ruling 6 ranks another brand of the same kind, flavour and size class
+  // after the same brand, so a same-brand candidate with a caveat (another size) does not lead an exact one.
+  const maker = args.byMaker === false ? null : statesMaker(args.product);
+  const makerTier = maker ? (e) => (sameMakerEntry(args.product, e) ? 0 : 1) : null;
+  return [...entries].filter((e) => cheaperForTheQuantity(e, args)).sort((a, b) => compareCandidates(a, b, args.product, makerTier));
 }
 
 /**

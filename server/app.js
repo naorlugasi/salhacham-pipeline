@@ -43,6 +43,25 @@ export function escapeHtml(value) {
 }
 
 /** One-shot load from disk (scripts / tests). The app itself goes through `createCatalogStore`. */
+const SUBSTITUTES_POLICIES = new Set(['none', 'privateLabel', 'cheapest']);
+const SUBSTITUTES_APPLY = new Set(['ask', 'auto']);
+
+/**
+ * Validates an optional `{ policy, apply }` body field (docs/CONCEPTS.md §4); 400 on an unknown value.
+ * `policy` is validated only when it is sent (owner ruling 22, review 30.11.2026, r14c): an absent policy stays
+ * absent, which compare.js reads as "not chosen" (offerPolicyOf / applyPolicyOf) - every brand offered, `apply:
+ * 'auto'` applies the own label only. Filling it with DEFAULT_SUBSTITUTES.policy ('cheapest') made `{apply:'auto'}`
+ * auto-apply other brands. No `substitutes` at all is DEFAULT_SUBSTITUTES (`apply: 'ask'`: nothing applied).
+ */
+export function sanitizeSubstitutes(input) {
+  if (input == null) return DEFAULT_SUBSTITUTES;
+  if (typeof input !== 'object' || Array.isArray(input)) throw new HttpError(400, 'substitutes must be an object');
+  const apply = input.apply ?? DEFAULT_SUBSTITUTES.apply;
+  if (input.policy != null && !SUBSTITUTES_POLICIES.has(input.policy)) throw new HttpError(400, `invalid substitutes.policy: ${input.policy}`);
+  if (!SUBSTITUTES_APPLY.has(apply)) throw new HttpError(400, `invalid substitutes.apply: ${apply}`);
+  return input.policy != null ? { policy: input.policy, apply } : { apply };
+}
+
 export function loadData(dataDir) {
   return createDiskSource({ dataDir }).load();
 }
@@ -361,20 +380,6 @@ export function createApp({
     if (input == null) return 'total';
     if (!RANKINGS.has(input)) throw new HttpError(400, `invalid ranking: ${input}`);
     return input;
-  }
-
-  const SUBSTITUTES_POLICIES = new Set(['none', 'privateLabel', 'cheapest']);
-  const SUBSTITUTES_APPLY = new Set(['ask', 'auto']);
-
-  /** Validates an optional `{ policy, apply }` body field (docs/CONCEPTS.md §4); 400 on an unknown value. */
-  function sanitizeSubstitutes(input) {
-    if (input == null) return DEFAULT_SUBSTITUTES;
-    if (typeof input !== 'object') throw new HttpError(400, 'substitutes must be an object');
-    const policy = input.policy ?? DEFAULT_SUBSTITUTES.policy;
-    const apply = input.apply ?? DEFAULT_SUBSTITUTES.apply;
-    if (!SUBSTITUTES_POLICIES.has(policy)) throw new HttpError(400, `invalid substitutes.policy: ${policy}`);
-    if (!SUBSTITUTES_APPLY.has(apply)) throw new HttpError(400, `invalid substitutes.apply: ${apply}`);
-    return { policy, apply };
   }
 
   function publicHandoff(handoff, origin) {

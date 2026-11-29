@@ -7166,8 +7166,10 @@
   ]
  },
  "nearestUnknownCount": {
-  "_doc": "29.11.2026 (receipt audit 741/894/901, close-en-unknown-count): the `nearest` concepts where a candidate whose pack COUNT no field or name states (shufersal's 'כוס שתיה חמה 10OZ', size null), its stated cup inside sizeTolerance of the shopper's, is offered for a missing line with 'size-unconfirmed' and confirmOnly - after every candidate whose count is known, never applied, never a cheaper offer - instead of refused on 'size'. A cup that states no volume stays refused (X537), and so do cold or plastic cups (variant). EMPTY as shipped: it relaxes the candidate side of the 2.10 rule (unknown passes on the shopper's side only) and contradicts refuted 538 (\"unsized 7296073748342 stays out\"), so listing 'disposable-cups' here waits on Naor. Read by compatible() / unknownCountCup in src/pricing/substituteRules.js; an older engine ignores the key.",
-  "concepts": []
+  "_doc": "29.11.2026 (receipt audit 741/894/901, close-en-unknown-count): the `nearest` concepts where a candidate whose pack COUNT no field or name states (shufersal's 'כוס שתיה חמה 10OZ', size null), its stated cup inside sizeTolerance of the shopper's, is offered for a missing line with 'size-unconfirmed' and confirmOnly - after every candidate whose count is known, never applied, never a cheaper offer - instead of refused on 'size'. A cup that states no volume stays refused (X537), and so do cold or plastic cups (variant). Shipped empty on 29.11 (it relaxes the candidate side of the 2.10 rule and contradicted refuted 538); owner ruling 21 (Naor 30.11.2026, decided) turns it on for 'disposable-cups': such a cup is OFFERED with 'size-unconfirmed' and confirmOnly, after every candidate with a known count, never auto-applied (it overrides the audit's refuted 538). Read by compatible() / unknownCountCup in src/pricing/substituteRules.js; an older engine ignores the key.",
+  "concepts": [
+   "disposable-cups"
+  ]
  },
  "formOfSale": {
   "_doc_2711_piece": "27.11.2026 (r4-en-produce-unit-offers, review fix; ruling 8, Naor approved 22.11.2026): two rows sold by the unit are one form of sale for a cheaper offer, but for a line the chain cannot fill, when only one side's names state a packed word (a bag 'בצל ירוק בשקית' against a bunch 'בצל ירוק יח'), they are the loose and the packed form: a stand-in priced per piece with the caveat 'other-form-of-sale', never applied on its own, never a family leaf. The caveat says nothing of the size (ranking keeps the exact-size class).",
@@ -7189,7 +7191,26 @@
   "loose": [
    "תפזורת",
    "(?<![א-ת])שקיל"
-  ]
+  ],
+  "trays": {
+   "_doc": "Owner ruling 20 (Naor 30.11.2026, decided): a counter-weighed MEAT or POULTRY line (e.g. 'שיפודי פרגית' by weight) at a chain that sells only a packed tray of the same product is offered the tray, compared per kilo, with the visible caveat 'other-form-of-sale', and the tray enters the total only when the shopper confirms it (`confirmOnly`). Only for a line the chain cannot fill, only inside the concept (no family leaf), only a tray sold by the unit whose weight is known (an unsized tray stays refused, as under ruling 8); every kind and cut rule still applies first (a thigh skewer is not a breast tray). One direction only: the shopper's line is the weighed one. departments: where it holds. concepts: the concept ids, or id prefixes ('chicken' covers 'chicken-thigh-fillet'), of meat and poultry in that department - an inclusion list, so a fish concept (group meat-fish in families.json, a new one included) is never covered. Produce keeps ruling 8 (departments above, no confirmOnly); nuts and seeds stay refused (ruling 16: not listed). Read by traysStandIn() in src/pricing/substituteRules.js; an older engine ignores the key.",
+   "departments": [
+    "בשר ועוף"
+   ],
+   "concepts": [
+    "chicken",
+    "turkey",
+    "beef",
+    "lamb",
+    "ribs",
+    "schnitzel-chicken",
+    "shawarma",
+    "kebab",
+    "burger",
+    "kishke",
+    "filet-mignon"
+   ]
+  }
  },
  "unbranded": {
   "_doc": "27.11.2026 (r4-en-produce-unit-offers), under ruling 8 (Naor approved 22.11.2026, \"כן, כולן\"): departments whose products carry no consumer brand. The name of the grower or packer on a head of lettuce or a bunch of green onion ('מרינה', 'תקומה', 'חסלט') is no brand a shopper chose (manufacturer name is never a product word), so the shopper's brand policy 'privateLabel' - the chain's own label only - does not hold a cheaper offer back there: on a line the chain sells, any same-concept candidate compatible() accepts may be offered (the same form of sale, the price band, the kinds, everything else as for any cheaper offer). It is offered, never applied on its own (apply 'auto' leaves it an offer) - with one exception, `pieces` below (owner ruling 13). Missing lines are unchanged (they never read the policy).",

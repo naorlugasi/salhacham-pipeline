@@ -434,6 +434,15 @@ export function compileRules(raw) {
   const formOfSale = raw.formOfSale
     ? { departments: new Set((raw.formOfSale.departments ?? []).filter((d) => typeof d === 'string')), packed: saleWords(raw.formOfSale.packed, 'packed'), loose: saleWords(raw.formOfSale.loose, 'loose') }
     : null;
+  // `formOfSale.trays` (owner ruling 20, Naor 30.11.2026): departments where a counter-weighed line (meat, poultry) may
+  // be answered, for a line the chain cannot fill, by a packed tray sold by the unit whose weight is known - compared per
+  // kilo, caveat 'other-form-of-sale', `confirmOnly`. `concepts`: the concept ids (or id prefixes, "chicken" covers
+  // "chicken-thigh-fillet") of meat and poultry - an inclusion list, so no fish concept is covered. Read by traysStandIn() below; compiles to
+  // nothing (weighed only against weighed there, as before) in an engine or a config without it.
+  const rawTrays = raw.formOfSale?.trays;
+  const trays = rawTrays && Array.isArray(rawTrays.departments)
+    ? { departments: new Set(rawTrays.departments.filter((d) => typeof d === 'string')), concepts: (rawTrays.concepts ?? []).filter((c) => typeof c === 'string' && c) }
+    : null;
   const percentDepartments = new Set((raw.percent?.departments ?? []).filter((d) => typeof d === 'string'));
   // `unbranded` (ruling 8 follow-through, Naor 22.11.2026, "כן, כולן"; 27.11.2026, r4-en-produce-unit-offers): the
   // departments whose products have no consumer brand - the grower's or packer's name on a head of lettuce is no
@@ -494,6 +503,7 @@ export function compileRules(raw) {
     variantGroupAttr,
     variantGroupCandidateUnknown,
     formOfSale,
+    trays,
     flavourIsKind,
     crossBrandFlavour,
     kindwordIsFlavour,
@@ -1333,6 +1343,21 @@ export function saleForm(side, names, r = rules()) {
   return texts.some((t) => r.formOfSale.packed.some((re) => re.test(t))) ? 'packed' : 'loose';
 }
 
+/**
+ * Owner ruling 20 (Naor 30.11.2026): may this packed tray answer this counter-weighed line? The shopper's product is
+ * weighed, the candidate is sold by the unit, both of one department of rules.json `formOfSale.trays` (meat and poultry),
+ * and the shopper's concept is one of its `concepts` (meat and poultry, never fish). The caller holds it to a line the chain cannot
+ * fill, inside the concept, and a tray of known weight. Produce keeps ruling 8 (`formOfSale.departments`); nuts and
+ * seeds are in no such department (ruling 16).
+ */
+export function traysStandIn(product, candidate, r = rules()) {
+  const t = r.trays;
+  if (!t || !product?.isWeighted || candidate?.isWeighted) return false;
+  if (!t.departments.has(product.category) || candidate.category !== product.category) return false;
+  const id = product.conceptId ?? candidate.conceptId ?? '';
+  return !!id && t.concepts.some((c) => id === c || id.startsWith(`${c}-`));
+}
+
 /** Does any of these names state a packed word of rules.json `formOfSale.packed` (a loose word wins: 'תפזורת')? */
 function statesPacked(names, r) {
   const texts = names.filter(Boolean).map((n) => normalizeText(n));
@@ -2053,9 +2078,14 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // (nuts, spices, cheese) the form of sale is isWeighted alone.
   const formP = saleForm(product, [product.name, ...(product.names ?? [])], r);
   const formC = formP === null ? null : saleForm(candidate, [candidate.name, candidateName], r);
-  const otherForm = formP !== null && formC !== null && formP !== formC;
   // weighed against a box: the box's weight is what converts
   const crossWeight = !!candidate.isWeighted !== !!product.isWeighted;
+  // Owner ruling 20 (Naor 30.11.2026): a counter-weighed meat or poultry line against a packed tray (rules.json
+  // `formOfSale.trays`) is the other form of sale too - for a line the chain cannot fill, inside the concept, a tray of
+  // known weight, compared per kilo, and only on the shopper's confirm (`confirmOnly`, below). Every kind and cut rule
+  // after this still applies (a thigh skewer is no breast tray).
+  const trayForm = formP === null && crossWeight && traysStandIn(product, candidate, r);
+  const otherForm = (formP !== null && formC !== null && formP !== formC) || trayForm;
   if (crossWeight && !otherForm) return { ok: false, reason: 'form-of-sale' };
   if (otherForm && (!missing || family || (crossWeight && !gramsOf(product.isWeighted ? candidate.size : product.size)))) return { ok: false, reason: 'form-of-sale' };
   if (candidate.category !== product.category) return { ok: false, reason: 'category' };
@@ -2421,7 +2451,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
   if (offerOnly || biggerPack) verdict.offerOnly = true;
   if (cheaperPiece) verdict.cheaperPiece = true;
-  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown) verdict.confirmOnly = true;
+  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm) verdict.confirmOnly = true;
   if (countUnknown) verdict.countUnknown = true;
   if (muchCheaper) verdict.muchCheaper = true;
   if (qty !== null) verdict.packs = packs;

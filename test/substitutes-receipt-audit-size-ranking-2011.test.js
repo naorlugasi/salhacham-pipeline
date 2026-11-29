@@ -129,7 +129,9 @@ test('a weight or a volume in a concept counted in pieces is no known count - on
   // no count anywhere on the shopper's side: unknown, and unconfirmed
   const noCount = cups('כוסות קרטון לשתיה חמה 210 מ"ל', ml(210));
   assert.deepEqual(judge(noCount, byCount), { ok: true, caveats: ['size-unconfirmed'] }, 'the shopper\'s count is unknown');
-  assert.equal(judge(byCount, noCount).reason, 'size', 'a candidate with no count against a known count stays refused');
+  // owner ruling 21 (Naor 30.11.2026, rules.json nearestUnknownCount: disposable-cups): a cup of unknown count whose volume
+  // is inside the tolerance is offered, size-unconfirmed and confirmOnly, never as a known count (it was refused on 'size')
+  assert.deepEqual(judge(byCount, noCount), { ok: true, caveats: ['size-unconfirmed'], confirmOnly: true, countUnknown: true }, 'a candidate with no count against a known count: offered unconfirmed, ruling 21');
   // 27.11.2026 (r3-en-cups-per-piece): in a piece-measured concept the candidate's names are read for its count too -
   // "50 יח" is fifty cups against forty; a candidate whose names state no count stays refused (the line above)
   assert.deepEqual(judge(cups("כוסות שתיה חמה 40 יח'", units(40)), byVolume), { ok: true, pieceSizes: counted(40, 50) }, 'the candidate\'s stated count is read');

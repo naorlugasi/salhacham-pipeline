@@ -1183,8 +1183,20 @@ const withinConceptBand = (price, base) =>
  * (Naor, 28.9: 30 separate "חזה עוף" cards). Fresh and frozen are separate concepts there
  * (scripts/frozen-twins.mjs), so each card is one form. */
 const WEIGHED_CARD_CATEGORIES = new Set(['בשר ועוף', 'חלב וביצים', 'שימורים', 'חטיפים וממתקים', 'מעדנייה']);
+/* Owner ruling 23 (Naor, 30.11.2026): a weighed counter item that only one chain family sells by the kilo, with no
+ * barcode (yochananof 93642 'תערובת בריאות במשקל', 502113 'בר ים טרי'), is SHOWN at that chain's price. Such a row has
+ * no product of its own (no gtin) and no card (fewer than 3 families), so slimCatalog dropped it and a receipt line
+ * could neither resolve to it nor be priced. A concept the author flags `counterItem: true` (config/concepts) is a
+ * single product sold at a counter, not a shelf, so its card needs only ONE agreeing family instead of three. Nothing
+ * else changes: the card is still built only from the families' own weighed rows (`chains` says how many, `sources`
+ * names each row), its basePrice is the median of those families alone, and a chain that has no such row has no
+ * price for it (the consumer shows it missing). No row is invented for another chain and the card does not claim a
+ * cross-chain median it does not have. The same band and agreement passes apply once two or more families sell it. */
+const COUNTER_ITEM_MIN_FAMILIES = 1;
+const CARD_MIN_FAMILIES = 3;
+export const cardMinFamilies = (concept) => (concept?.counterItem === true ? COUNTER_ITEM_MIN_FAMILIES : CARD_MIN_FAMILIES);
 function buildConceptProducts(chains, list, productConcepts = null) {
-  const weightConcepts = new Set(list.filter((c) => c.sizeUnit === null || WEIGHED_CARD_CATEGORIES.has(c.category)).map((c) => c.id));
+  const weightConcepts = new Set(list.filter((c) => c.sizeUnit === null || c.counterItem === true || WEIGHED_CARD_CATEGORIES.has(c.category)).map((c) => c.id));
   if (!weightConcepts.size) return { products: [], disagreed: [], band: [] };
   const perConcept = new Map(); // conceptId -> Map(familyHead -> {price, name, chain} of the cheapest row)
   const perChain = new Map(); // conceptId -> Map(chainId -> the chain's OWN cheapest row), for `sources`
@@ -1209,14 +1221,15 @@ function buildConceptProducts(chains, list, productConcepts = null) {
   const disagreed = [];
   const band = [];
   for (const [conceptId, byHead] of perConcept) {
-    if (byHead.size < 3) continue;
+    const concept = conceptById(conceptId, list);
+    const minFamilies = cardMinFamilies(concept);
+    if (byHead.size < minFamilies) continue;
     const provisional = median([...byHead.values()].map((b) => b.price));
     const agreeing = [...byHead.entries()].filter(([, b]) => withinConceptBand(b.price, provisional));
     for (const [head, b] of byHead) {
       if (!agreeing.some(([h]) => h === head)) disagreed.push({ conceptId, head, price: b.price, provisional });
     }
-    if (agreeing.length < 3) continue;
-    const concept = conceptById(conceptId, list);
+    if (agreeing.length < minFamilies) continue;
     if (!concept) continue;
     const id = `c-${conceptId}`;
     // A concept product IS its concept, so the department the concept's author declared wins over guessing

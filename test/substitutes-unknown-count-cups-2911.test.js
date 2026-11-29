@@ -60,9 +60,11 @@ test('741/894/901: a 10 oz paper hot cup with no count is offered for a missing 
   assert.deepEqual(judge(SHAMAI, AT50), { ok: true, packs: 1 });
 });
 
-test('741/894/901: as shipped (nearestUnknownCount empty) the cup of unknown count is still refused - refuted 538', () => {
-  assert.deepEqual(RAW.nearestUnknownCount?.concepts, []);
-  for (const shopper of [SHAMAI, HANAMAL]) assert.equal(judge(shopper, TEN_OZ, {}, SHIPPED).reason, 'size');
+test('741/894/901: owner ruling 21 (Naor 30.11.2026) ships the switch on for disposable-cups; switched off, the cup is refused', () => {
+  assert.deepEqual(RAW.nearestUnknownCount?.concepts, ['disposable-cups']);
+  for (const shopper of [SHAMAI, HANAMAL]) assert.deepEqual(judge(shopper, TEN_OZ, {}, SHIPPED), UNKNOWN_COUNT);
+  const OFF = compileRules({ ...RAW, nearestUnknownCount: { concepts: [] } });
+  for (const shopper of [SHAMAI, HANAMAL]) assert.equal(judge(shopper, TEN_OZ, {}, OFF).reason, 'size', 'the 2.10 rule without the switch');
   assert.throws(() => compileRules({ ...RAW, nearestUnknownCount: { concepts: ['popcorn'] } }), /no `nearest` rule/);
 });
 

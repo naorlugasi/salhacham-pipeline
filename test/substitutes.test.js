@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MappingEngine } from '../src/catalog/mapping.js';
-import { compareCart, LINE_STATUS } from '../src/pricing/compare.js';
+import { compareCart, LINE_STATUS, DEFAULT_SUBSTITUTES } from '../src/pricing/compare.js';
 import { findSubstitute, findSubstitutes, sizeWithin, _setConceptLookup } from '../src/pricing/substitutes.js';
 import { HandoffService } from '../src/handoff/handoffService.js';
 import { createApp } from '../server/app.js';
@@ -331,7 +331,7 @@ test('compareCart: an explicit substituteProductId not sold at the chain falls b
 
 test('compareCart: substituteProductId: null behaves exactly like an absent field', () => {
   const cart = { lines: [{ productId: 'milk-orig', qty: 1, substituteProductId: null }] };
-  const result = compareCart({ cart, chains, mapping }); // default substitutes: policy privateLabel, apply ask
+  const result = compareCart({ cart, chains, mapping, substitutes: { policy: 'privateLabel', apply: 'ask' } });
   const line = result.rows.find((r) => r.chainId === 'chainA').lines[0];
   assert.equal(line.status, LINE_STATUS.OK);
   assert.equal(line.lineTotal, 7.0);
@@ -349,9 +349,9 @@ test('compareCart: substituteProductId: null behaves exactly like an absent fiel
   });
 });
 
-test('compareCart: apply "ask" (policy privateLabel, the default) attaches `alternative` without touching the line', () => {
+test('compareCart: apply "ask" (policy privateLabel, chosen) attaches `alternative` without touching the line', () => {
   const cart = { lines: [{ productId: 'milk-orig', qty: 1 }] };
-  const result = compareCart({ cart, chains, mapping }); // default substitutes: { policy: 'privateLabel', apply: 'ask' }
+  const result = compareCart({ cart, chains, mapping, substitutes: { policy: 'privateLabel', apply: 'ask' } });
   const row = result.rows.find((r) => r.chainId === 'chainA');
   const line = row.lines[0];
   assert.equal(line.status, LINE_STATUS.OK);
@@ -371,6 +371,15 @@ test('compareCart: apply "ask" (policy privateLabel, the default) attaches `alte
   assert.deepEqual(line.alternatives, [], 'a cheaper offer on an available line stays single (§4)');
 });
 
+test('owner ruling 22 (30.11.2026): the default substitutes are { policy: cheapest, apply: ask } - any brand offered, nothing applied', () => {
+  assert.deepEqual(DEFAULT_SUBSTITUTES, { policy: 'cheapest', apply: 'ask' });
+  const line = compareCart({ cart: { lines: [{ productId: 'milk-orig', qty: 1 }] }, chains, mapping }).rows.find((r) => r.chainId === 'chainA').lines[0];
+  assert.equal(line.status, LINE_STATUS.OK);
+  assert.equal(line.lineTotal, 7.0, 'the other brand is an offer, never applied under the default');
+  assert.equal(line.alternative.productId, 'milk-cheap');
+  assert.equal(line.alternative.privateLabel, false);
+});
+
 test('compareCart: policy "cheapest" offers any cheaper product, not just private label', () => {
   const cart = { lines: [{ productId: 'milk-orig', qty: 1 }] };
   const result = compareCart({ cart, chains, mapping, substitutes: { policy: 'cheapest', apply: 'ask' } });
@@ -378,7 +387,10 @@ test('compareCart: policy "cheapest" offers any cheaper product, not just privat
   assert.equal(line.alternative.productId, 'milk-cheap');
   assert.equal(line.alternative.savings, 1.0);
   assert.equal(line.alternative.privateLabel, false);
-  assert.deepEqual(line.alternatives, [], 'a cheaper offer on an available line stays single (§4)');
+  // owner ruling 22 (30.11.2026): an other-brand leader keeps the chain's own label, cheaper too, listed behind it -
+  // alternative = alternatives[0]; nothing else is listed (one offer of each)
+  assert.deepEqual(line.alternatives.map((a) => [a.productId, a.privateLabel]), [['milk-cheap', false], ['milk-pl', true]]);
+  assert.deepEqual(line.alternatives[0], line.alternative);
 });
 
 test('compareCart: policy "none" never offers a cheaper alternative for an available line', () => {

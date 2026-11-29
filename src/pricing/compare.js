@@ -12,7 +12,14 @@ export const LINE_STATUS = {
   OUT_OF_STOCK: 'out_of_stock',
 };
 
-export const DEFAULT_SUBSTITUTES = { policy: 'privateLabel', apply: 'ask' };
+// Owner ruling 22 (Naor 30.11.2026): the cheaper offer on a line the chain sells shows ALL brands, not only the chain's
+// own - the default for a shopper who never chose is 'cheapest' (was 'privateLabel'). A shopper's explicit 'privateLabel'
+// is honoured (own label only). With the default `apply: 'ask'` nothing is applied: an other-brand cheaper offer is an
+// offer. What `apply: 'auto'` applies does not change (review 30.11.2026): a `substitutes` with NO `policy` - the
+// backend's default, a shopper who never chose - offers every brand and applies the own label only (offerPolicyOf /
+// applyPolicyOf); an explicit 'cheapest' applies any brand by line price, as before. This object keeps `policy` because
+// the legacy server (server/app.js sanitizeSubstitutes) validates against it; under `apply: 'ask'` the two agree.
+export const DEFAULT_SUBSTITUTES = { policy: 'cheapest', apply: 'ask' };
 const CHEAPER_EPSILON = 0.005; // avoid flagging an "alternative" that is cheaper only by rounding noise
 
 function buildPricedLine({ product, usedProduct, resolved, qty, status, substituteReason }) {
@@ -95,17 +102,26 @@ function ruleDetail(rule, lineTotal, qty, club, label) {
  */
 function offerCheaperAlternative(built, { product, qty, chainId, mapping, substitutes, keptOwn = false }) {
   if (substitutes.policy === 'none') return built;
+  // Owner ruling 22 (Naor 30.11.2026), review 30.11: what is OFFERED widens, what is APPLIED does not change. Two
+  // searches: `offerArgs` (offerPolicyOf: every brand unless the shopper chose 'privateLabel'; ruling 6's maker tier
+  // orders it) builds the line's offers; `applyArgs` (applyPolicyOf: the own label when no policy was chosen, as the
+  // pre-30.11 default; the pre-30.11 order by line price, `byMaker: false`) is what `apply: 'auto'` and ruling 13 apply.
   // A cheaper offer is same-concept only, and the customer's current price at this chain is the reference
   // the rules' price band is measured from (docs/CONCEPTS.md §4).
   // referenceLine (ruling 2, 22.11.2026): the offer must be cheaper for the shopper's quantity, not only smaller.
-  const args = { product, qty, chainId, mapping, policy: substitutes.policy, purpose: 'cheaper', referencePrice: built.unitPrice, referenceLine: built.lineTotal };
-  const candidate = findSubstitute(args);
-  if (!candidate || candidate.lineTotal >= built.lineTotal - CHEAPER_EPSILON) return built;
+  const base = { product, qty, chainId, mapping, purpose: 'cheaper', referencePrice: built.unitPrice, referenceLine: built.lineTotal };
+  const offerArgs = { ...base, policy: offerPolicyOf(substitutes) };
+  const applyArgs = { ...base, policy: applyPolicyOf(substitutes), byMaker: false };
+  const cheaper = (c) => (c && c.lineTotal < built.lineTotal - CHEAPER_EPSILON ? c : null);
+  const candidate = cheaper(findSubstitute(offerArgs));
+  if (!candidate) return built;
   // Owner ruling 15 (27.11.2026) only asks that a 'much-cheaper' candidate be confirmed; it never takes away the
   // in-band offer behind it (review 28.11.2026). That one - what this line was offered or given before ruling 15 -
   // is the one `apply: 'auto'` applies and a take-all may take; the much-cheaper leader stays shown beside it.
-  const inBand = isMuchCheaper(candidate) ? findSubstitute({ ...args, inBandOnly: true }) : candidate;
-  const inBandCheaper = inBand && inBand.lineTotal < built.lineTotal - CHEAPER_EPSILON ? inBand : null;
+  const inBandCheaper = isMuchCheaper(candidate) ? cheaper(findSubstitute({ ...offerArgs, inBandOnly: true })) : candidate;
+  // The same two picks of the apply search.
+  const applyLead = cheaper(findSubstitute(applyArgs));
+  const applyInBand = applyLead && isMuchCheaper(applyLead) ? cheaper(findSubstitute({ ...applyArgs, inBandOnly: true })) : applyLead;
 
   // (a `confirmOnly` concept has no cheaper offer at all; should one ever reach here it is offered, never applied)
   // Nor is a candidate the 'privateLabel' policy let through only because its department has no consumer brand
@@ -114,33 +130,80 @@ function offerCheaperAlternative(built, { product, qty, chainId, mapping, substi
   // `auto`'s own branch: owner ruling 13 applies such a piece before it, under every `apply` (below).
   // (compatible() `confirmOnly`, owner ruling 12, is a missing line's only; never applied should one reach here)
   // Nor one under the price band's lower side (owner ruling 15, Naor 27.11.2026: caveat 'much-cheaper', `confirmOnly`).
-  const offerOnly = (c) => (substitutes.policy === 'privateLabel' && !c.privateLabel) || c.offerOnly === true || c.confirmOnly === true;
+  const offerOnly = (c) => (applyArgs.policy === 'privateLabel' && !c.privateLabel) || c.offerOnly === true || c.confirmOnly === true;
   // Owner ruling 13 (Naor 27.11.2026): a much cheaper single piece of the same produce (a lettuce head at 3.90 for a
   // bag at 7.90, let under the price band's lower side by compatible() `offerOnly`) is applied into the chain's total
   // by itself, under every `apply` and every policy but 'none' - the one stand-in the server applies unasked.
   // `keptOwn`: the shopper switched back to their own product (priceCartLine) - the piece stays the line's offer.
-  const piece = !keptOwn && autoApplies(product.conceptId) ? [candidate, inBandCheaper].find(isCheaperPiece) ?? null : null;
-  if (piece) return applyCheaperPiece(built, piece, candidate, { product, qty });
-  if (substitutes.apply === 'auto' && autoApplies(product.conceptId) && inBandCheaper && !offerOnly(inBandCheaper)) {
+  const piece = !keptOwn && autoApplies(product.conceptId) ? [applyLead, applyInBand].find(isCheaperPiece) ?? null : null;
+  if (piece) return applyCheaperPiece(built, piece, cheaperOfferThan(offerArgs, applyArgs, piece, { leader: candidate, applyLead }) ?? piece, { product, qty });
+  if (substitutes.apply === 'auto' && autoApplies(product.conceptId) && applyInBand && !offerOnly(applyInBand)) {
     const replaced = buildPricedLine({
       product,
-      usedProduct: inBandCheaper.product,
-      resolved: inBandCheaper.resolved,
+      usedProduct: applyInBand.product,
+      resolved: applyInBand.resolved,
       qty,
       status: LINE_STATUS.SUBSTITUTED,
       substituteReason: 'cheaper',
     });
     if (built.substituteTried) replaced.substituteTried = built.substituteTried;
-    // The much-cheaper leader, when cheaper still, stays an offer on the applied line (confirmOnly, never applied).
-    if (inBandCheaper !== candidate && candidate.lineTotal < replaced.lineTotal - CHEAPER_EPSILON) replaced.alternative = toCheaperAlternative(candidate, replaced.lineTotal);
+    // Any offer cheaper still than what was applied (the much-cheaper leader, confirmOnly; under the default policy
+    // another brand, ruling 22) stays an offer on the applied line, never applied (review 30.11.2026).
+    const still = cheaperOfferThan(offerArgs, applyArgs, { product: applyInBand.product, lineTotal: replaced.lineTotal }, { leader: candidate, applyLead });
+    if (still) replaced.alternative = toCheaperAlternative(still, replaced.lineTotal);
     return replaced;
   }
 
   built.alternative = toCheaperAlternative(candidate, built.lineTotal);
   // A much-cheaper `alternative` (confirmOnly) is followed by the in-band offer the take-all may take instead
   // (additive, 28.11.2026; `alternative` = alternatives[0] as on a missing line). [] otherwise, as before.
-  if (inBandCheaper && inBandCheaper !== candidate) built.alternatives = [built.alternative, toCheaperAlternative(inBandCheaper, built.lineTotal)];
+  // Owner ruling 22 (30.11.2026): the chain's own label, cheaper too but not the leader, comes last (`ownLabelBeside`).
+  // Review 30.11.2026: ruling 6's maker tier may lead with the shopper's own brand; the cheapest offer by line price
+  // (the pre-30.11 leader) is then not lost - it is listed right behind the leader, before the own label.
+  const byPrice = offerArgs.policy === applyArgs.policy ? applyLead : cheaper(findSubstitute({ ...offerArgs, byMaker: false }));
+  const priceLeader = byPrice && byPrice.lineTotal < candidate.lineTotal - CHEAPER_EPSILON ? byPrice : null;
+  const ownLabel = ownLabelBeside(offerArgs, built, [candidate, inBandCheaper, priceLeader]);
+  const seen = new Set([candidate.product.id]);
+  const behind = [inBandCheaper, priceLeader, ownLabel].filter((c) => c && !seen.has(c.product.id) && seen.add(c.product.id));
+  if (behind.length) built.alternatives = [built.alternative, ...behind.map((c) => toCheaperAlternative(c, built.lineTotal))];
   return built;
+}
+
+/**
+ * Owner ruling 22 (Naor 30.11.2026, review 30.11): a shopper who never chose a brand policy (`policy` absent - the
+ * default, DEFAULT_SUBSTITUTES) is OFFERED every brand and has applied, under `apply: 'auto'`, the own label only, as
+ * before 30.11. An explicit choice is honoured as it always was: 'privateLabel' offers and applies the own label,
+ * 'cheapest' offers and applies any brand by line price.
+ */
+export const offerPolicyOf = (substitutes) => substitutes?.policy ?? 'cheapest';
+export const applyPolicyOf = (substitutes) => substitutes?.policy ?? 'privateLabel';
+
+/**
+ * What stays the line's `alternative` once the engine applied something (review 30.11.2026): the first of the offer
+ * leader, the cheapest offer by line price (offer policy, `byMaker: false`) and the apply search's own leader (a
+ * much-cheaper one, as before 30.11) that is cheaper than the applied line and is not the applied product. So an other
+ * brand the default policy offers but does not apply is never lost behind the own label it applied; under an explicit
+ * policy the two searches agree and this is the pre-30.11 rule (the much-cheaper leader only).
+ */
+function cheaperOfferThan(offerArgs, applyArgs, applied, picks) {
+  const usedId = applied.product.id;
+  const fits = (c) => c && c.lineTotal < applied.lineTotal - CHEAPER_EPSILON && c.product.id !== usedId;
+  const byPrice = () => (offerArgs.policy === applyArgs.policy ? null : findSubstitute({ ...offerArgs, byMaker: false }));
+  return [picks.leader, byPrice, picks.applyLead].map((c) => (typeof c === 'function' ? c() : c)).find(fits) ?? null;
+}
+
+/**
+ * Owner ruling 22 (Naor 30.11.2026): the cheaper offer shows every brand (the default, and policy 'cheapest'). When its
+ * leader is another brand, the chain's own label - what the 'privateLabel' policy offered on this line until 30.11 - is
+ * not lost: its cheapest line, when also cheaper than the shopper's, is listed after the leader (and after the in-band
+ * offer behind a much-cheaper leader) in the line's `alternatives`. Null when the offer search is the own label only,
+ * when the leader is the own label, or when the own label is already in `shown`.
+ */
+function ownLabelBeside(offerArgs, built, shown) {
+  if (offerArgs.policy !== 'cheapest' || shown[0]?.privateLabel) return null;
+  const own = findSubstitute({ ...offerArgs, policy: 'privateLabel' });
+  if (!own || !own.privateLabel || own.lineTotal >= built.lineTotal - CHEAPER_EPSILON) return null;
+  return shown.some((c) => c && c.product.id === own.product.id) ? null : own;
 }
 
 /** Owner ruling 15 (27.11.2026): a candidate under the price band's lower side. */

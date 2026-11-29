@@ -183,13 +183,18 @@ test('ruling 6: the brand is never a refusal - another brand of the same kind pa
   assert.deepEqual(compatible({ product: shopper, candidate: pepsi, requireSize: true, sizeUnit: 'ml', purpose: 'missing' }), { ok: true });
 });
 
-test('rulings 3 and 6 order only a missing line: a cheaper offer on a line the chain sells is still by line price, any brand', () => {
+// Owner ruling 22 (Naor 30.11.2026): the cheaper offer may be of any brand, and ruling 6's order holds there too - the
+// shopper's own brand first (it led the cheaper offer by line price alone before 30.11), then the other brands by line price.
+test('ruling 22 with ruling 6: a cheaper offer on a line the chain sells is the shopper\'s brand first, then any brand by line price', () => {
   const shopper = product('7290000000004', "ויטמינצ'יק ענבים 1 ליטר", 'syrup', DRINKS, ml(1000), { brand: "ויטמינצ'יק" });
   const yachin = product('7290018989128', 'סירופ בטעם ענבים יכין 1 ליטר', 'syrup', DRINKS, ml(1000), { brand: 'יכין' });
   const own = product('7290118428220', "סירופ בטעם ענבים 1 ליטר ויטמינצ'יק", 'syrup', DRINKS, ml(1000), { brand: "ויטמינצ'יק" });
   const mapping = new MappingEngine({ products: [shopper, yachin, own], catalogs: { chain: { items: [row(shopper, 14.9), row(yachin, 10.9), row(own, 12.9)] } }, strictGtin: true });
   const offer = findSubstitute({ product: shopper, qty: 1, chainId: 'chain', mapping, policy: 'cheapest', purpose: 'cheaper', referencePrice: 14.9, referenceLine: 14.9 });
-  assert.equal(offer.product.id, yachin.id);
+  assert.equal(offer.product.id, own.id, 'the same brand at 12.90 before the other brand at 10.90');
+  // without a cheaper line of the shopper's brand, the cheapest other brand
+  const others = new MappingEngine({ products: [shopper, yachin, own], catalogs: { chain: { items: [row(shopper, 14.9), row(yachin, 10.9), row(own, 14.9)] } }, strictGtin: true });
+  assert.equal(findSubstitute({ product: shopper, qty: 1, chainId: 'chain', mapping: others, policy: 'cheapest', purpose: 'cheaper', referencePrice: 14.9, referenceLine: 14.9 }).product.id, yachin.id);
 });
 
 // --- the two guards round 1 had let through -------------------------------------------------------------------

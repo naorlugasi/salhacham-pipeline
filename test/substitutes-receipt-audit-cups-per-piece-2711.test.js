@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MappingEngine } from '../src/catalog/mapping.js';
 import { findSubstitute, findSubstitutes } from '../src/pricing/substitutes.js';
-import { compatible, rules } from '../src/pricing/substituteRules.js';
+import { readFileSync } from 'node:fs';
+import { compatible, compileRules, rules, _setRules, RULES_FILE } from '../src/pricing/substituteRules.js';
 
 /**
  * 27.11.2026 - receipt audit 896, 1053, 1055, 1223 (R5 line 49, "כוסות קרטון OZ 10 אי", fifty 10 oz hot cups),
@@ -13,7 +14,15 @@ import { compatible, rules } from '../src/pricing/substituteRules.js';
  * from any name of the barcode - beside "יח", or a bare number that is not the cup's volume - and compared with
  * the size tolerance; the volume stays the piece measure. Real chain names throughout.
  */
+// These tests pin how a pack COUNT is read from the names. Owner ruling 21 (Naor 30.11.2026) turned on rules.json
+// `nearestUnknownCount` for disposable-cups, which offers a cup whose count no name states (size-unconfirmed, confirmOnly)
+// instead of refusing it on 'size'; the reading itself is pinned here with that switch off, and the shipped answer for
+// the same cups is pinned in the last test of this file.
+const RAW = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+_setRules({ ...RAW, nearestUnknownCount: { concepts: [] } });
+test.after(() => _setRules(null));
 const r = rules();
+const SHIPPED = compileRules(RAW);
 const CAT = 'ניקיון וטואלטיקה';
 const cup = (id, name, size, basePrice = 13.9, brand = null) => ({ id, gtin: id, name, brand, conceptId: 'disposable-cups', category: CAT, isWeighted: false, size, basePrice, aliases: [] });
 const COUNT50 = { value: 1, unit: 'unit', count: 50 };
@@ -123,4 +132,12 @@ test('cups per piece: two names that state different counts state none, whatever
   // the same count in both names is read once
   const agreed = { ...cup('7290000000240', whole, { value: 240, unit: 'ml', count: 1 }, 10), names: ['כוסות נייר 50 יח 240 מל'] };
   assert.equal(verdict(shopper, agreed, whole).ok, true);
+});
+
+test('owner ruling 21 (30.11.2026): with the shipped rules a cup whose names state no count is offered, size-unconfirmed and confirmOnly', () => {
+  const silent = { ...HANAMAL, name: 'כוסות קרטון 10O' };
+  const shipped = compatible({ product: TEN, candidate: silent, requireSize: true, sizeUnit: 'unit', referencePrice: 13.9, candidatePrice: 9.9, candidateName: 'כוסות נייר 300 מ"ל ה', purpose: 'missing', qty: 1 }, SHIPPED);
+  assert.deepEqual(shipped, { ok: true, caveats: ['size-unconfirmed'], confirmOnly: true, countUnknown: true, packs: 1 }, 'no count is invented: countUnknown');
+  // a cheaper offer is still never built on it
+  assert.equal(compatible({ product: TEN, candidate: silent, requireSize: true, sizeUnit: 'unit', referencePrice: 13.9, candidatePrice: 9.9, candidateName: 'כוסות נייר 300 מ"ל ה', purpose: 'cheaper', qty: 1 }, SHIPPED).reason, 'size');
 });
