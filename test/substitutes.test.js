@@ -185,7 +185,11 @@ test('findSubstitutes: a cheaper offer by line price, a missing line per ml; [0]
   const orig = products.find((p) => p.id === 'milk-orig');
   const args = { product: orig, qty: 1, chainId: 'chainA', mapping, policy: 'cheapest' };
   const list = findSubstitutes(args);
-  assert.deepEqual(list.map((e) => e.product.id), ['milk-cheap', 'milk-pl', 'milk-club'], 'a cheaper offer: cheapest line first');
+  // (29.11.2026, receipt audit 403: milk-far, a bigger bottle outside the tolerance, is now a cheaper offer too - with
+  // 'other-size', confirm-only, after every candidate inside the tolerance whatever its price; with no referenceLine
+  // nothing filters it on the till and per-unit price, which the callers always pass)
+  assert.deepEqual(list.map((e) => e.product.id), ['milk-cheap', 'milk-pl', 'milk-club', 'milk-far'], 'a cheaper offer: cheapest line first, other-size last');
+  assert.deepEqual([list[3].caveats, list[3].confirmOnly, list[3].offerOnly], [['other-size'], true, true]);
   assert.deepEqual(list[0], findSubstitute(args), 'findSubstitutes(args)[0] is always findSubstitute(args)');
   assert.ok(list.every((e) => e.tier === 'concept'), 'a cheaper offer never reaches the family tier');
 
@@ -567,7 +571,10 @@ test('compatible: each rule refuses with its own reason, and a plain same-concep
     assert.equal(ok({ name: 'גאודה מגורדת 200 גרם' }).reason, 'form');
     assert.equal(ok({ name: 'גאודה פרוסה 200 גרם', isWeighted: true }).reason, 'form-of-sale');
     assert.equal(ok({ name: 'גאודה פרוסה 200 גרם', category: 'מעדנייה' }).reason, 'category');
-    assert.equal(ok({ name: 'גאודה פרוסה 400 גרם', size: { value: 400, unit: 'g', count: 1 } }).reason, 'size');
+    assert.equal(ok({ name: 'גאודה פרוסה 100 גרם', size: { value: 100, unit: 'g', count: 1 } }).reason, 'size');
+    // (29.11.2026, receipt audit 403; rulings 3 and 6: a bigger pack is a cheaper offer's alternative - other-size, offer only)
+    assert.deepEqual(ok({ name: 'גאודה פרוסה 400 גרם', size: { value: 400, unit: 'g', count: 1 } }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true });
+    assert.equal(ok({ name: 'גאודה פרוסה 800 גרם', size: { value: 800, unit: 'g', count: 1 } }).reason, 'size', 'beyond OTHER_SIZE_SPAN');
     assert.equal(ok({ name: 'גאודה פרוסה ללא לקטוז 200 גרם' }).reason, 'diet');
     assert.deepEqual(ok({ name: 'גאודה פרוסה 28% 200 גרם' }), { ok: true }, 'a percentage on one side only is unknown, not different');
     const pct = compatible({ product: { ...base, name: 'קוטג 5% 250 גרם' }, candidate: { ...base, name: 'קוטג 9% 250 גרם' }, requireSize: false });

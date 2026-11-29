@@ -405,3 +405,13 @@ test('a spaced bare L above 10 loses its volume (water-dispenser 18.9 L: none in
   assert.equal(parseSize('בקבוק מים 18.9 L'), null);
   assert.deepEqual(parseSize('בקבוק מים 18.9 ליטר'), { value: 18900, unit: 'ml', count: 1 });
 });
+
+test('hazihinam UQ:גרם bucket (measured 29.11: 1,014 of 1,040 name-comparable rows agree within 5%)', () => {
+  const config = loadSizeUnitsConfig();
+  const table = sizeUnitsTableForChain('hazihinam', config);
+  assert.deepEqual(sizeFromChainFields({ quantity: 240, unitOfMeasure: '', unitQty: 'גרם' }, table), { value: 240, unit: 'g', count: 1 });
+  assert.equal(sizeFromChainFields({ quantity: 240, unitOfMeasure: '', unitQty: 'גרם', isWeighted: true }, table), null);
+  // Other hazihinam families stay unmapped: kg / litre rows carry pack counts, not amounts.
+  assert.equal(sizeFromChainFields({ quantity: 2, unitOfMeasure: '', unitQty: 'קילוגרם' }, table), null);
+  assert.equal(sizeFromChainFields({ quantity: 6, unitOfMeasure: '', unitQty: 'ליטר' }, table), null);
+});

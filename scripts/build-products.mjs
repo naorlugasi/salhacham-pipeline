@@ -894,6 +894,16 @@ export function packsOfPieces(size) {
   if (!Number.isInteger(count) || count < 1) return size;
   return count > 1 ? { value: 1, unit: 'unit', count, perPack: size.value } : { value: 1, unit: 'unit', count: size.value };
 }
+/** Concepts of rules.json `nearest` (a measure the names state that is not the pack size: a cup's volume). */
+let nearestIds = null;
+export function nearestConceptIds() {
+  if (nearestIds) return nearestIds;
+  try {
+    const j = JSON.parse(readFileSync(path.join(ROOT, 'config', 'substitutes', 'rules.json'), 'utf8'));
+    nearestIds = new Set(Object.keys(j.nearest ?? {}).filter((k) => !k.startsWith('_')));
+  } catch { nearestIds = new Set(); }
+  return nearestIds;
+}
 const reviewedOverrides = (gtin) => { const e = reviewedSizeEntry(gtin); return !!(e && e.override === true); };
 /**
  * Reviewed (web-tier) sizes that the product's own price says are wrong (20.11.2026, receipt audit: "שום גבישי
@@ -1339,6 +1349,13 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     const chainSize = pickSizeFromChainFields(g.chainFields);
     if (chainSize) { size = chainSize; sizeSource = 'chain'; }
   }
+  // A concept whose pack size is a COUNT (rules.json `nearest`: a disposable cup) names a volume that is the
+  // piece's measure, not the pack's ('כוסות נייר 240 מ"ל' is fifty 240 ml cups). When the name states only that
+  // volume and the chains' own fields state a pack count, the count is the size (receipt audit 897, 29.11).
+  if (size && sizeSource === 'name' && (size.unit === 'g' || size.unit === 'ml') && !isWeighted && picked && nearestConceptIds().has(picked)) {
+    const countSize = pickSizeFromChainFields(g.chainFields);
+    if (countSize?.unit === 'unit') { size = countSize; sizeSource = 'chain'; }
+  }
   if (!size && !isWeighted) {
     const webSize = reviewedSize(gtin);
     if (webSize) { size = webSize; sizeSource = 'web'; }
@@ -1503,6 +1520,14 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
   });
   const lostDecimals = dropLostDecimalSizes(products, sizeInfo);
   if (report && lostDecimals.length) report.lostDecimalSizes = lostDecimals;
+  // A web-tier size its own price contradicts is dropped, not only reported (29.11, receipt audit 744: a 1 kg lookup
+  // on an 80 g bag of garlic crystals): no size is refused on size, a wrong one is offered. The caller prints the warn line.
+  const oddWebSizes = implausibleWebSizes(products);
+  if (oddWebSizes.length) {
+    const odd = new Set(oddWebSizes.map((r) => r.id));
+    for (const p of products) if (odd.has(p.id)) { p.size = null; p.sizeSource = null; }
+    if (report) report.oddWebSizes = oddWebSizes;
+  }
   // Concept products (weighted goods with no GTIN) are added on top, like private-label extras: they
   // never compete for the --max cap since they aren't in `entries`/`shared` at all.
   // The cards are priced from rows, and a barcoded row takes its fresh/frozen side from its product (rowConcept):
@@ -2326,9 +2351,9 @@ if (isMain) {
   if (sizeConflicts.length) console.error(`warn: ${sizeConflicts.length} product(s) have a name that states another size than the one chosen - check the names: ${sizeConflicts.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.size)} <- ${r.sizeSource}; "${r.conflicts[0].text}" = ${describeSize(r.conflicts[0].size)})`).join('; ')}${sizeConflicts.length > 6 ? ' ...' : ''}`);
   const lostDecimalSizes = report.lostDecimalSizes ?? [];
   if (lostDecimalSizes.length) console.error(`warn: ${lostDecimalSizes.length} product(s) had a size with a lost decimal point (one chain's name, ten times the concept's other brands) - the size is dropped or read from another name: ${lostDecimalSizes.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.before)} -> ${r.after ? describeSize(r.after) : 'no size'})`).join('; ')}${lostDecimalSizes.length > 6 ? ' ...' : ''}`);
-  // A web-tier size its own price contradicts (implausibleWebSizes). A warn line, never an abort.
-  const oddWebSizes = implausibleWebSizes(products);
-  if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure - check the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);
+  // A web-tier size its own price contradicts (implausibleWebSizes): buildProducts already dropped it; this is the warn line, never an abort.
+  const oddWebSizes = report.oddWebSizes ?? [];
+  if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure and were DROPPED (the product has no size) - fix or remove the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);
   // How much room the weighed band still has. A warn line, never an abort: one bad product must not cancel
   // a day's publish (docs/RUNNER-MAC.md). It is here because the margin is shrinking as concepts multiply -
   // the widest concept sat 2.38x from its median when 3x was chosen, 2.50x after the 24.9 split and 2.76x

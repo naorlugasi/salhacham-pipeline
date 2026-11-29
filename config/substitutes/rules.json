@@ -1854,6 +1854,8 @@
    "baby-wipes": {
     "_doc": "28.11.2026 (receipt audit 422, step r9-en-stated-unknown; the asymmetric rule of 20.11): `_attr` names the catalogue attribute (src/catalog/attrs.js, read from every chain name of the barcode, explicit scent words only) that states the same kinds as these groups. For a shopper whose product states a kind, a candidate is read from its two names AND from that attribute, as one set: a candidate any of whose readings states another kind is refused (one chain calls a Huggies pack 'ללא בישום' while the names the engine sees name only its aloe). A candidate whose names and attribute state nothing is judged as before, and the shopper's own side is not read from the attribute.",
     "_attr": "scent",
+    "_candidateUnknownDoc": "29.11.2026 (receipt audit 422; the asymmetric rule of 20.11, as the axes' `_candidateUnknown` of r9-en-stated-unknown and owner ruling 12's unknown cut): a candidate whose names and `attrs.scent` state no scent at all (an unbranded 'מגבונים לחים 6*72'), against a shopper whose product states one, is unknown on the candidate's side - for a line the chain cannot fill it is listed as `assumed` with `confirmOnly` (never the lead while a pack stating the shopper's scent exists, entered only when the shopper picks it); never a cheaper offer, never across a family. A candidate stating the other scent is still refused.",
+    "_candidateUnknown": "assumed",
     "unscented": [
      "ללא (בישומ|ריח|ניחוח)",
      "לא מבושמ",

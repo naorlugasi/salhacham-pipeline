@@ -112,3 +112,39 @@ test('a reviewed web size "3 packs of 50 pieces" is published in the names\' sha
     assert.equal(p.sizeSource, 'web');
   } finally { resetReviewedSizes(null); }
 });
+
+// Receipt audit last round (29.11.2026): hazihinam's own gram field, a cup's count, a web size its price contradicts.
+test('hazihinam UnitQty גרם + Quantity is the package weight when no name states one (Tutti pasta 500 g, popcorn 240 g)', () => {
+  const hz = (gtin, name, price, qty, uq) => buildProducts({ hazihinam: { catalog: { chainId: 'hazihinam', storeId: '103', items: [item(gtin, name, price, { quantity: qty, unitQty: uq, unitOfMeasure: '' })] }, online: null } }, { minChains: 1, max: 10 }).find((p) => p.gtin === gtin);
+  const pasta = hz('7290109064192', 'פסטה פרפלה טוטי', 4.9, 500, 'גרם');
+  assert.deepEqual(pasta.size, { value: 500, unit: 'g', count: 1 });
+  assert.equal(pasta.sizeSource, 'chain');
+  // A name that states a size still wins over the field.
+  assert.equal(hz('7290109064193', 'פסטה פרפלה טוטי 400 גרם', 4.9, 500, 'גרם').sizeSource, 'name');
+  // A weighed row never takes it.
+  const w = buildProducts({ hazihinam: { catalog: { chainId: 'hazihinam', storeId: '103', items: [item('7290109064194', 'פסטה טוטי', 4.9, { quantity: 500, unitQty: 'גרם', unitOfMeasure: '', isWeighted: true })] }, online: null } }, { minChains: 1, max: 10 }).find((p) => p.gtin === '7290109064194');
+  assert.equal(w.size, null);
+});
+
+test('a cup whose name states only its volume takes the pack COUNT the chain fields state (audit 897)', () => {
+  const p = buildProducts({ hazihinam: { catalog: { chainId: 'hazihinam', storeId: '103', items: [item('7290013310576', 'כוסות נייר 240 מ"ל', 7, { quantity: 50, unitQty: 'יחידות', unitOfMeasure: '' })] }, online: null } }, { minChains: 1, max: 10 }).find((p) => p.gtin === '7290013310576');
+  assert.equal(p.conceptId, 'disposable-cups');
+  assert.deepEqual(p.size, { value: 1, unit: 'unit', count: 50 });
+  assert.equal(p.sizeSource, 'chain');
+  // No chain count: the name's volume stays (ruling X537 test above).
+});
+
+test('buildProducts drops a web size its own price contradicts and reports it', () => {
+  const peers = Array.from({ length: 6 }, (_, i) => item(`72900000091${i}0`, 'שום גבישי בשקית 80 גרם', 8));
+  const chains = { shufersal: { catalog: { chainId: 'shufersal', storeId: '1', items: [...peers, item('7290000009199', 'שום גבישי בשקית', 4.9)] }, online: null } };
+  resetReviewedSizes(new Map([['7290000009199', { value: 1000, unit: 'g', count: 1 }]]));
+  try {
+    const report = {};
+    const out = buildProducts(chains, { minChains: 1, max: 20, report });
+    const bag = out.find((p) => p.gtin === '7290000009199');
+    assert.equal(bag.conceptId, 'garlic-powder');
+    assert.equal(report.oddWebSizes.length, 1);
+    assert.equal(bag.size, null);
+    assert.equal(bag.sizeSource, null);
+  } finally { resetReviewedSizes(null); }
+});

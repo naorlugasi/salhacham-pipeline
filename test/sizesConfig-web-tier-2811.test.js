@@ -35,7 +35,11 @@ test('the 28.11 web-tier entries carry the page they were read from; a lookup th
   }
   assert.deepEqual(sizes['7290109062105'].size, { value: 2000, unit: 'ml', count: 1 });
   // pages that print a unit but no number ("נפח: גרם"): no size means no size
-  for (const g of ['7290109064208', '7290109064222', '7290109064192', '7290003485222']) assert.equal(sizes[g], undefined, g);
+  // (the three Tutti / popcorn barcodes are sized from hazihinam's own fields since 29.11 - size-units.json UQ:גרם - not from this file)
+  for (const g of ['7290109064208', '7290109064222', '7290109064192']) assert.equal(sizes[g], undefined, g);
+  // sugar: cheapersal prints no number, chp's page title states 1 ק"ג (read 29.11, receipt audit 204/209)
+  assert.deepEqual(sizes['7290003485222'].size, { value: 1000, unit: 'g', count: 1 });
+  assert.match(sizes['7290003485222'].source, /chp\.co\.il/);
   // garlic stays out (chp's 1 kg was wrong, r1)
   assert.equal(sizes['7290008101806'], undefined);
 });

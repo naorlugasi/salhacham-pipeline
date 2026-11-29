@@ -189,10 +189,17 @@ function toCheaperAlternative(candidate, against, allCaveats = false) {
     // caveat 'much-cheaper' and `confirmOnly: true` - shown, entered only when the shopper confirms it, never by a
     // take-all. Absent on every other cheaper offer (whose caveats, if any, were never emitted here). `allCaveats`: a
     // much-cheaper missing-line stand-in kept as the offer on an auto-applied line keeps every caveat it has.
-    ...(isMuchCheaper(candidate) ? { caveats: allCaveats ? [...candidate.caveats] : ['much-cheaper'] } : {}),
+    // And 'other-size' (29.11.2026, receipt audit 403; rulings 3 and 6): a bigger pack of the same kind, cheaper at the
+    // till and per unit of measure (compatible() `biggerPack`: `confirmOnly`, never applied), with the whole `packs`
+    // the shopper's quantity takes.
+    ...(isMuchCheaper(candidate) ? { caveats: allCaveats ? [...candidate.caveats] : [...otherSize(candidate), 'much-cheaper'] } : otherSize(candidate).length ? { caveats: otherSize(candidate) } : {}),
     ...(candidate.confirmOnly ? { confirmOnly: true } : {}),
+    ...(otherSize(candidate).length && candidate.packs ? { packs: candidate.packs } : {}),
   };
 }
+
+/** The 'other-size' caveat of a bigger-pack cheaper offer (receipt audit 403), as a list: [] on every other offer. */
+const otherSize = (c) => (c?.caveats?.includes('other-size') ? ['other-size'] : []);
 
 /**
  * The ranked SAME-PRODUCT candidates a line the chain cannot fill may choose from - same leaf only, never

@@ -465,9 +465,22 @@ export function compileRules(raw) {
     if (typeof groups._attr !== 'string' || !groups._attr) throw new Error(`substitute rules: variant.groups.${conceptId}._attr needs an attribute key`);
     variantGroupAttr.set(conceptId, groups._attr);
   }
+  // `variant.groups.<conceptId>._candidateUnknown: "assumed"` (29.11.2026, receipt audit 422): the groups' counterpart of
+  // the axes' `_candidateUnknown` (r9-en-stated-unknown, 28.11.2026) and of owner ruling 12's unknown cut - a candidate
+  // whose names and attribute state no kind of the concept, against a shopper whose product states one, is unknown on
+  // the candidate's side: for a line the chain cannot fill `assumed` and `confirmOnly` (listed, never the lead while a
+  // candidate stating the shopper's kind exists, entered only when the shopper picks it); never a cheaper offer, never
+  // across a family. Absent: refused on 'kind', as before. An engine that predates it keeps refusing.
+  const variantGroupCandidateUnknown = new Set();
+  for (const [conceptId, groups] of Object.entries(raw.variant?.groups ?? {})) {
+    if (conceptId.startsWith('_') || groups?._candidateUnknown === undefined) continue;
+    if (groups._candidateUnknown !== 'assumed') throw new Error(`substitute rules: variant.groups.${conceptId}._candidateUnknown = "${groups._candidateUnknown}" (assumed)`);
+    variantGroupCandidateUnknown.add(conceptId);
+  }
   return {
     percentUnconfirmed,
     variantGroupAttr,
+    variantGroupCandidateUnknown,
     formOfSale,
     flavourIsKind,
     crossBrandFlavour,
@@ -1623,7 +1636,17 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   if (cutKind === 'refuse') return 'kind';
   if (cutKind && cutKind !== 'same' && out) { out.confirm = true; if (cutKind === 'other-kind') out.otherKind = true; }
   let kindAssumed = cutKind === 'unknown' || cutKind === 'other-kind';
-  if (!cutKind && !equal(mine.kinds, theirs.kinds)) {
+  // A candidate that states no kind at all - no name, no attribute (`_attr`), no size kind - against a shopper whose
+  // product states one, in a concept whose groups say `_candidateUnknown: assumed` (29.11.2026, receipt audit 422: an
+  // unbranded 6 x 72 pack of baby wipes, scent unstated, for a scented Babysitter pack): unknown on the candidate's
+  // side - `assumed` and confirmed by the shopper (`out.confirm`) for a line the chain cannot fill; 'kind' otherwise.
+  const groupUnknown = !cutKind && !!conceptId && !!r.variantGroupCandidateUnknown?.has(conceptId) && mine.kinds.size === 1 && !theirs.kinds.size;
+  if (groupUnknown) {
+    if (!missing || family) return 'kind';
+    kindAssumed = true;
+    if (out) out.confirm = true;
+  }
+  if (!cutKind && !groupUnknown && !equal(mine.kinds, theirs.kinds)) {
     const unstated = (conceptId && r.kindUnstated?.get(conceptId)) || null;
     if (unstated && missing && !family && !mine.kinds.size && !chainKinds.size && theirs.kinds.size === 1 && unstated.has([...theirs.kinds][0])) kindAssumed = true;
     else {
@@ -1966,6 +1989,8 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // (more of the product at the shopper's own size: a `_more` axis value the shopper's product does not state - the
   // callers rank it in the shopper's size class, the caveat 'other-size' says so)
   let moreOf = false;
+  // (a bigger pack offered as a cheaper offer on a line the chain sells, receipt audit 403: offer only, confirmed)
+  let biggerPack = false;
   // A stand-in from another concept of the family (12.10): only ever looked for on a missing line, after the
   // product's own concept found nothing (the callers' tier order). It is offered with 'other-family' and is
   // otherwise held to every rule below; the softenings that let a same-concept product through with a caveat
@@ -2076,11 +2101,21 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     if (missing && !family && (!shopperSize || noCount || onePiece || kinds || noLength)) caveats.push('size-unconfirmed');
     else {
       // Both sizes known and apart (11.10): for a missing line a pack up to OTHER_SIZE_SPAN times bigger or
-      // smaller is offered as 'other-size'; a cheaper offer, a family stand-in, or anything further off, is
-      // still refused.
-      if (!(missing && !family) || ratio === null || ratio > OTHER_SIZE_SPAN + 1e-9 || ratio < 1 / OTHER_SIZE_SPAN - 1e-9) return { ok: false, reason: 'size' };
+      // smaller is offered as 'other-size'; a family stand-in, or anything further off, is still refused.
+      // A cheaper offer on a line the chain sells (29.11.2026, receipt audit 403; rulings 3 and 6, Naor 22.11.2026: the
+      // exact size wins when it is cheaper at the till, the bigger pack is the alternative, another brand of the same
+      // kind is valid): a BIGGER pack of a measure both sizes state, up to OTHER_SIZE_SPAN times the shopper's, is
+      // accepted with 'other-size' and offered only (`biggerPack`: `offerOnly` + `confirmOnly` - never applied on its
+      // own, never by a take-all). The callers keep it only when its line is cheaper at the till AND per unit of
+      // measure (cheaperForTheQuantity), and rank it after every candidate inside the tolerance (compareCandidates:
+      // fewer caveats first). A smaller pack is still refused as a cheaper offer: cheaper only because it is smaller; so
+      // is a multipack against a single (or the reverse) - the pack rule below is for a missing line's whole packs.
+      const bigger = !missing && !family && ratio !== null && ratio > 1 && ratio <= OTHER_SIZE_SPAN + 1e-9 && measures(shopperSize, candidateSize)
+        && !packMismatch(shopperSize, candidateSize, packUnit);
+      if ((!(missing && !family) && !bigger) || ratio === null || ratio > OTHER_SIZE_SPAN + 1e-9 || ratio < 1 / OTHER_SIZE_SPAN - 1e-9) return { ok: false, reason: 'size' };
       caveats.push('other-size');
       if (measures(shopperSize, candidateSize)) packs = wholePacks(ratio, qty);
+      if (bigger) biggerPack = true;
     }
   }
   // A bare count against the shopper's pack of a measure (28.11.2026, receipt audit 127; the asymmetric rule of 20.11):
@@ -2287,9 +2322,9 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // `assumed`: the candidate's scent was let through because the shopper's product states none (sameVariant).
   // Not a caveat the shopper reads - the callers only rank such a candidate after every one that matches outright.
   const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
-  if (offerOnly) verdict.offerOnly = true;
+  if (offerOnly || biggerPack) verdict.offerOnly = true;
   if (cheaperPiece) verdict.cheaperPiece = true;
-  if (confirmOnly || muchCheaper || percentUnknown) verdict.confirmOnly = true;
+  if (confirmOnly || muchCheaper || percentUnknown || biggerPack) verdict.confirmOnly = true;
   if (muchCheaper) verdict.muchCheaper = true;
   if (qty !== null) verdict.packs = packs;
   if (exactPieces) verdict.exactPieces = true;
