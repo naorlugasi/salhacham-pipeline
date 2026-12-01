@@ -551,3 +551,26 @@
   הרשת היחידה שנשארה כושלת היא `mck` - `laib: no online branch for 7290661400001` - ולכן ריצת החזרה שמנסה רק אותה
   מדווחת שכל הרשתות נכשלו, ומשאירה את סימון `.publish-pending`. הקטלוג עצמו פורסם ב-08:13 עם הקטלוג האחרון הטוב של
   mck. `data/pipeline-status.json` שונה במקום ולא נדחף.
+
+## 1.12.2026 - שופרסל אצל נאור, וקטלוגים שלא מעודכנים להיום
+
+- [ ] **לבדוק את שופרסל על המק עכשיו, ולדווח אילו רשתות/סניפים בלי שורות להיום ולמה** — ביקש: סשן הצינור, בשם נאור.
+  נאור (1.12, כלשונו): "תעביר למרלוג שהשופרסל לא עובד לו ובכללי תבדוק איזה קטלוגים לא מעודכנים להיום אנחנו צריכים לפתור את הבעיות האלה".
+  למה: בדוח `ops/runs/2026-12-01.md` שופרסל נראית תקינה (listed 418, 417/419 סניפים, המחירון המקוון מ-03:40), ולכן מהצד
+  שלנו לא ידוע מה נאור ראה. לא לנחש - להריץ ולהדביק פלט אמיתי:
+  ```bash
+  cd ~/Projects/SalHacham/pipeline && git pull
+  node scripts/fetch-prices.mjs shufersal
+  node pipeline/run.mjs --chains shufersal
+  launchctl print gui/$(id -u)/com.salhacham.prices | grep -E 'state|last exit|runs'
+  launchctl print gui/$(id -u)/com.salhacham.retry | grep -E 'state|last exit|runs'
+  duckdb -readonly data/pipeline/prices.duckdb -c "select chain_id, count(distinct store_id) filter (where run_date = current_date) as today, count(distinct store_id) filter (where run_date >= current_date - 14) as recent from prices_current group by 1 order by 1"
+  ls -la ~/Projects/SalHacham/pipeline/.publish-pending ~/Library/Logs/salhacham/.publish-pending 2>/dev/null
+  ```
+  (אם `fetch-prices.mjs` לא מקבל שם רשת כארגומנט, להריץ כמו שהסקריפט היומי מריץ אותו לרשת אחת ולכתוב איך.) לא לקמט
+  `data/` מהבדיקה הזו: אם `fetch-prices` שינה קבצים תחת `data/`, להחזיר עם `git checkout -- data/` לפני שכותבים כאן.
+  מה לדווח כאן: הפלט של כל פקודה (שגיאות כלשונן), מצב שני ה-LaunchAgents, הטבלה מ-DuckDB, והאם נאור ראה את התקלה
+  במק עצמו (חלון, התראה, דוח) או באתר - ואם באתר, באיזה מסך ועל איזה מוצר.
+  מה כבר ידוע מהדוחות (סשן הצינור מתקן בקוד, לא צריך לגעת בזה כאן): ויקטורי, מחסני השוק ואושר עד נכשלות כל בוקר ב-05:55
+  ועוברות ב-08:00; ב-29-30.11 מחסני השוק נשארה כושלת כל היום ו-10 ריצות --only-failed נגמרו ב-"every chain failed";
+  רמי לוי 0/99 בשלב כל-הסניפים היום ("unexpected end of file" - קובץ פגום אחד מפיל את כל הרשת); אושר עד 2/24 בבוקר.
