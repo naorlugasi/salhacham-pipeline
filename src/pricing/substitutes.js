@@ -89,6 +89,19 @@ function productsByConcept(mapping) {
   return index;
 }
 
+const gtinIndexes = new WeakMap();
+/** The catalogue product of a barcode (products.json), or null. */
+function productOfGtin(mapping, gtin) {
+  if (!gtin) return null;
+  let index = gtinIndexes.get(mapping);
+  if (!index) {
+    index = new Map();
+    for (const p of mapping.productsById.values()) if (p.gtin) index.set(String(p.gtin), p);
+    gtinIndexes.set(mapping, index);
+  }
+  return index.get(String(gtin)) ?? mapping.productsById.get(String(gtin)) ?? null;
+}
+
 function isPrivateLabelCandidate(product, storeItem, chainId) {
   return !!(storeItem?.privateLabel || product.privateLabelOf === chainId);
 }
@@ -189,7 +202,15 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
         // (owner ruling 16 amended, Naor 1.12.2026: a bag for a weighed nut line - only when no weighed row answers it)
         if (verdict.bagFallback) entry.bagFallback = true;
         // (Naor 1.12.2026, Victory salmon: a weighed row for a packed meat or fish line - only when no packed row answers it)
-        if (verdict.weighedFallback) entry.weighedFallback = true;
+        if (verdict.weighedFallback) {
+          // (guard, 1.12.2026, from the products track's membership round): a weighed product resolves to a chain row
+          // through its concept or its name, and a barcoded row is its own product - offered for a packed line only
+          // when that product is of the concept it answers ('חזה הודו גולן' sold by weight is pastrami-turkey, never
+          // turkey breast), and a row tagged with another concept never.
+          const own = productOfGtin(mapping, item.gtin);
+          if ((own && own.conceptId !== conceptId) || (item.conceptId && item.conceptId !== conceptId)) { entry.reason = 'form-of-sale'; continue; }
+          entry.weighedFallback = true;
+        }
         // (29.11.2026, receipt audit 741/894/901: a cup whose pack count is unknown - ranked after every known count)
         if (verdict.countUnknown) entry.countUnknown = true;
         // (owner ruling 15, 27.11.2026: under the price band's lower side - offered with 'much-cheaper', confirmed by the

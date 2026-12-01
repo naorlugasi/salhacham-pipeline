@@ -53,3 +53,20 @@ test('packed first - the weighed fillet is offered only at a chain with no packe
   const both = new MappingEngine({ products: [PACK, WEIGHED, otherPack], catalogs: { victory: { items: [row(WEIGHED, 89.9), row(otherPack, 39.9)] } }, strictGtin: true });
   assert.deepEqual(findSubstitutes({ ...args, mapping: both }).map((s) => s.product.id), [otherPack.id]);
 });
+
+test('guard: a weighed row is offered only when its own product is of the concept it answers (products track, 1.12.2026)', () => {
+  const TURKEY = 'turkey-breast';
+  CONCEPTS[TURKEY] = { id: TURKEY, sizeUnit: 'g', category: MEAT };
+  CONCEPTS['pastrami-turkey'] = { id: 'pastrami-turkey', sizeUnit: 'g', category: 'נקניקים' };
+  const pack = product('7290000000888', 'חזה הודו 500 גרם', TURKEY, g(500), { basePrice: 34.9 });
+  // the weighed turkey-breast product of the chain resolves, through its concept, to a weighed barcoded row whose own
+  // product is pastrami ('חזה הודו גולן' sold by weight) - that is no turkey breast
+  const weighedBreast = product('victory:900001', 'חזה הודו במשקל', TURKEY, null, { gtin: null, isWeighted: true });
+  const pastrami = product('7290000000999', 'חזה הודו גולן', 'pastrami-turkey', null, { isWeighted: true, category: 'נקניקים' });
+  const row = (q, price, conceptId) => ({ storeItemId: `S_${q.id}`, gtin: q.gtin, code: q.gtin ?? q.id, name: q.name, price, isWeighted: true, unit: 'ק"ג', inStock: true, promotions: [], conceptId });
+  const args = { product: pack, qty: 1, chainId: 'victory', policy: 'cheapest', purpose: 'missing', referencePrice: 34.9 };
+  const wrong = new MappingEngine({ products: [pack, weighedBreast, pastrami], catalogs: { victory: { items: [row(pastrami, 69.9, TURKEY)] } }, strictGtin: true });
+  assert.deepEqual(findSubstitutes({ ...args, mapping: wrong }), [], 'a pastrami row is never offered for turkey breast');
+  const right = new MappingEngine({ products: [pack, weighedBreast], catalogs: { victory: { items: [row({ ...weighedBreast, gtin: null }, 69.9, TURKEY)] } }, strictGtin: true });
+  assert.deepEqual(findSubstitutes({ ...args, mapping: right }).map((s) => [s.product.id, s.caveats, s.confirmOnly]), [[weighedBreast.id, ['other-form-of-sale'], true]]);
+});
