@@ -574,3 +574,21 @@
   מה כבר ידוע מהדוחות (סשן הצינור מתקן בקוד, לא צריך לגעת בזה כאן): ויקטורי, מחסני השוק ואושר עד נכשלות כל בוקר ב-05:55
   ועוברות ב-08:00; ב-29-30.11 מחסני השוק נשארה כושלת כל היום ו-10 ריצות --only-failed נגמרו ב-"every chain failed";
   רמי לוי 0/99 בשלב כל-הסניפים היום ("unexpected end of file" - קובץ פגום אחד מפיל את כל הרשת); אושר עד 2/24 בבוקר.
+
+- [ ] **אחרי `git pull`: לטעון מחדש את סוכן ה-retry (שלוש משבצות חדשות), להריץ פעם אחת את אינדקס הסניפים, ולהשלים את רמי לוי של היום** — ביקש: סשן הצינור.
+  ```bash
+  cd ~/Projects/SalHacham/pipeline && git pull
+  launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.salhacham.retry.plist
+  cp ops/launchd/com.salhacham.retry.plist ~/Library/LaunchAgents/com.salhacham.retry.plist
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.salhacham.retry.plist
+  launchctl print gui/$(id -u)/com.salhacham.retry | grep -E 'state|Hour|Minute' | head
+  node pipeline/run.mjs --chains ramilevy,osherad
+  node scripts/build-branch-index.mjs && ls -la data/branch-index.json && git checkout -- data/ 2>/dev/null; rm -f data/branch-index.json
+  ```
+  למה: (1) ויקטורי, מחסני השוק ואושר עד מפרסמות את הקובץ אחרי 05:55, והריצה החוזרת הראשונה הייתה 08:00 - נוספו
+  06:30, 07:00, 07:30 ב-`ops/launchd/com.salhacham.retry.plist`; התקנה מחדש של ה-plist חובה כדי שייכנסו. (2) רמי לוי עמדה
+  היום על 0/99 סניפים בגלל קובץ פגום אחד - התיקון בקוד (קובץ פגום מדולג ומורד מחדש) נכנס, וריצה ידנית של שתי הרשתות
+  משלימה את היום. (3) `scripts/build-branch-index.mjs` חדש (אינדקס זיהוי לקבלות, `docs/PIPELINE-CONTRACT.md` §2.6) ורץ
+  מעכשיו בכל ריצה יומית לפני הבנייה; ההרצה כאן רק בודקת שהוא עובד על ה-DB המלא - **לא לקמט את הקובץ ידנית**, הוא ייכנס
+  ב-commit של ריצת 05:55. מה לדווח: שורת ה-`branch-index:` (כמה פריטים לכל רשת, גודל MB), שורות ה-listed/FAILED של
+  רמי לוי ואושר עד, ושהסוכן מציג 12 משבצות.

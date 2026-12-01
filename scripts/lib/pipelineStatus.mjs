@@ -103,7 +103,10 @@ export function nextChainStatus({ previous = null, outcome, now = nowIsraelISO()
 export function updatePipelineStatus(filePath, chainOutcomes, { now = nowIsraelISO() } = {}) {
   const current = readPipelineStatus(filePath);
   for (const [chainId, outcome] of Object.entries(chainOutcomes)) {
-    current.chains[chainId] = nextChainStatus({ previous: current.chains[chainId] ?? null, outcome, now });
+    const previous = current.chains[chainId] ?? null;
+    // everyStore (additive, 1.12.2026, scripts/lib/freshness.mjs) is written after the every-store stage, i.e.
+    // after this file was committed; a fetch must carry it over or the next publish would always drop it.
+    current.chains[chainId] = { ...nextChainStatus({ previous, outcome, now }), ...(previous?.everyStore ? { everyStore: previous.everyStore } : {}) };
   }
   current.runAt = now;
   writePipelineStatus(filePath, current);

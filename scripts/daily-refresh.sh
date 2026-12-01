@@ -42,12 +42,15 @@ ENV_FILE="$HOME/.config/salhacham/pipeline.env"
 LOCK_DIR="$LOG_DIR/.run.lock"
 RUN_LOCK="$LOCK_DIR" # the lock this run holds; an --only-failed run next to a daily every-store stage takes .retry.lock
 PENDING_MARK="$LOG_DIR/.publish-pending"   # exists while the last run fetched but did not publish
+PENDING_AT_START=0; [ -e "$PENDING_MARK" ] && PENDING_AT_START=1
+CATCHUP_MARK="$LOG_DIR/.catchup-$(date +%Y-%m-%d)" # the once-a-day every-store catch-up of an --only-failed run (1.12)
+CATCHUP_CHAINS=""
 STATUS_FILE="data/pipeline-status.json"
-DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json)
+DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json)
 # What a new run may throw away before it starts: the generated catalogs, never the status file - it is
 # the memory of the last fetch, and a run that fetched but could not publish (red test, push failure)
 # leaves its "ok" entries only there (22.9: discarding it re-marked two recovered chains as failed).
-DISCARD_PATHS=(data/products.json data/products data/products-index.json data/catalogs data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json)
+DISCARD_PATHS=(data/products.json data/products data/products-index.json data/catalogs data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json)
 PULL_RETRIES="${PULL_RETRIES:-3}"
 PULL_RETRY_WAIT="${PULL_RETRY_WAIT:-30}"
 FETCH_RETRIES="${FETCH_RETRIES:-3}"
@@ -91,7 +94,14 @@ if [ "$MODE" = "retry" ]; then
   # A run that fetched but did not publish (red test, push failure) leaves PENDING_MARK behind; the
   # retry then publishes even when no chain is down - otherwise a test fixed at 11:42 would wait for
   # tomorrow's 05:55 (it happened on 22.9: four runs, nothing published, every chain fine).
-  if [ -z "$RETRY_TARGETS" ] && [ ! -e "$PENDING_MARK" ]; then
+  # Every-store catch-up (1.12.2026): some chains publish their branch files after the morning stage is over -
+  # Osher Ad stood at 2/24 every morning and 24/24 by the afternoon. Once a day, from 12:00, a retry loads the
+  # chains still under 90% of the stores seen in the last 14 days. Read-only probe: if the daily stage still
+  # holds the DuckDB, the probe fails and there is no catch-up this slot.
+  if [ "$(date +%H)" -ge 12 ] && [ ! -e "$CATCHUP_MARK" ] && command -v duckdb >/dev/null 2>&1 && [ -f data/pipeline/prices.duckdb ]; then
+    CATCHUP_CHAINS="$(duckdb -readonly data/pipeline/prices.duckdb -noheader -list -c "select chain_id from prices_current group by 1 having count(distinct store_id) filter (where run_date = date '$(date +%Y-%m-%d)') < 0.9 * count(distinct store_id) filter (where run_date >= date '$(date +%Y-%m-%d)' - 14) order by 1" 2>/dev/null | tr '\n' ' ' | sed 's/ *$//')"
+  fi
+  if [ -z "$RETRY_TARGETS" ] && [ ! -e "$PENDING_MARK" ] && [ -z "$CATCHUP_CHAINS" ]; then
     log "--only-failed: no chain is failed or missing in $STATUS_FILE and nothing is pending - nothing to do"
     exit 0
   fi
@@ -155,7 +165,7 @@ write_report() {
   [ -f "$REPORT" ] || printf '# ריצות %s\n\nמה כל ריצה של מרלוג הסיקה באותו יום. נכתב אוטומטית על ידי `scripts/daily-refresh.sh`; הלוג המלא נשאר ב-`~/Library/Logs/salhacham/%s.log` על המק.\n' "$DATE" "$DATE" > "$REPORT"
   {
     printf '\n## %s - %s run: %s\n\n' "$(date '+%H:%M')" "$MODE" "$result"
-    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: )' \
+    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: )' \
       | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2} ([0-9:]{8}) /\1 /; s/^/- /' | cut -c1-400
   } >> "$REPORT"
 }
@@ -355,6 +365,14 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
   ALL_CHAINS="${targets:-$(all_price_chains)}"
   # shellcheck disable=SC2086
   if node scripts/lib/pipelineStatus.mjs all-failed "$STATUS_FILE" $ALL_CHAINS; then
+    # An --only-failed run re-fetches only the chains that were down. When they are all still down and the last
+    # publish went through, nothing is lost: the site keeps that publish. Reporting it as a failed run set the
+    # pending mark, and on 29-30.11 every slot from 09:00 to 20:00 ended "FAILED - nothing published" for one
+    # chain (mck) while the other thirteen were current (1.12.2026).
+    if [ "$MODE" = "retry" ] && [ "$PENDING_AT_START" = 0 ]; then
+      log "warn: --only-failed: $ALL_CHAINS still failing - nothing new to publish, the last publish stands"
+      return 2
+    fi
     log "ERROR: prices:fetch: every chain failed - nothing to publish"
     return 1
   fi
@@ -369,6 +387,13 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
   fi
   log "chains ok: $OK_COUNT, failed: $BAD_COUNT${BAD_IDS:+ ($BAD_IDS)}"
 
+  # אינדקס הזיהוי של קבצי הסניפים (docs/PIPELINE-CONTRACT.md §2.6): נבנה מה-DuckDB של כל הסניפים, שברגע הזה
+  # עדיין מחזיק את הטעינה של הריצה הקודמת - וזה בדיוק מה שרוצים. כישלון = אזהרה בלבד, הקובץ האחרון נשאר.
+  # ריצה יומית בלבד: ריצת --only-failed יכולה לרוץ לצד שלב כל-הסניפים שכותב לאותו DuckDB. לפני שעון הבנייה
+  # האיטית, כדי שזמנו לא ייספר לבנייה.
+  if [ "$MODE" != "retry" ]; then
+    node scripts/build-branch-index.mjs 2>&1 | tee -a "$LOG"; [ "${PIPESTATUS[0]}" = 0 ] || log "warn: branch-index: not computed (exit ${PIPESTATUS[0]}) - the last published file stays"
+  fi
   # A build that runs long has twice looked like a runaway regex and once turned out to be the machine
   # (26.9: 52,015s after 13.5h of failing network). The pipeline session asked for the machine's state
   # next to the stack sample, because that is what tells the two apart - so take both, automatically.
@@ -409,7 +434,14 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
 SOFT=1
 if [ "$MODE" = "retry" ]; then
   # shellcheck disable=SC2086
-  if publish_catalog "$RETRY_TARGETS"; then PUBLISH_OK=1; else PUBLISH_OK=0; log "warn: the catalog was not published"; fi
+  if [ -z "$RETRY_TARGETS" ] && [ "$PENDING_AT_START" = 0 ]; then
+    log "--only-failed: no chain to re-fetch - only the every-store catch-up ($CATCHUP_CHAINS)"
+    PUBLISH_OK=1
+  else
+    publish_catalog "$RETRY_TARGETS"; PRC=$?
+    # 2 = every retried chain is still down and nothing was pending: the last publish stands (see publish_catalog)
+    if [ "$PRC" = 0 ] || [ "$PRC" = 2 ]; then PUBLISH_OK=1; else PUBLISH_OK=0; log "warn: the catalog was not published"; fi
+  fi
 else
   if publish_catalog; then PUBLISH_OK=1; else PUBLISH_OK=0; log "warn: the catalog was not published - running the store pipeline anyway"; fi
 fi
@@ -425,7 +457,16 @@ SOFT=0
 # not a second collection of every store, and it must not run the (long, browser-touching) chain
 # scrape or the DuckDB load a second time in the same day.
 if [ "$MODE" = "retry" ]; then
-  log "--only-failed: done, skipping the every-store pipeline (daily run only)"
+  if [ -n "$CATCHUP_CHAINS" ] && [ "$RUN_LOCK" = "$LOCK_DIR" ]; then
+    touch "$CATCHUP_MARK"
+    log "--only-failed: every-store catch-up for chains still incomplete today: $CATCHUP_CHAINS (per-chain budget 600s)"
+    node pipeline/run.mjs --chains "$(echo $CATCHUP_CHAINS | tr ' ' ',')" --chain-timeout 600 2>&1 | tee -a "$LOG"
+    CU_COUNTS="$(duckdb -readonly data/pipeline/prices.duckdb -noheader -list -c "select chain_id || ':' || count(distinct store_id) filter (where run_date = date '$DATE') || '/' || count(distinct store_id) filter (where run_date >= date '$DATE' - 14) from prices_current group by 1 order by 1" 2>/dev/null | tr '\n' ' ')"
+    log "pipeline: catch-up finished. stores loaded today/known: ${CU_COUNTS:-unknown}"
+    node scripts/lib/freshness.mjs "$STATUS_FILE" "$DATE" "$CU_COUNTS" --write 2>&1 | tee -a "$LOG"
+  else
+    log "--only-failed: done, skipping the every-store pipeline (daily run only)"
+  fi
 elif command -v duckdb >/dev/null 2>&1; then
   echo pipeline > "$LOCK_DIR/stage" # lets the hourly --only-failed retry run alongside (see its lock probe)
   PIPELINE_RETRIES="${PIPELINE_RETRIES:-2}"
@@ -436,7 +477,7 @@ elif command -v duckdb >/dev/null 2>&1; then
   loaded_chains() { [ -f "$DB" ] || return 0; duckdb "$DB" -noheader -list -c "select distinct chain_id from prices_current where run_date = date '$TODAY'" 2>/dev/null; }
   # A chain counts as incomplete when it has no rows for today, or when today's load covers less
   # than 90% of the stores that chain is known to have (a portal that dropped half its files).
-  incomplete_chains() { [ -f "$DB" ] || return 0; duckdb "$DB" -noheader -list -c "select chain_id from prices_current group by 1 having count(distinct store_id) filter (where run_date = date '$TODAY') < 0.9 * count(distinct store_id)" 2>/dev/null; }
+  incomplete_chains() { [ -f "$DB" ] || return 0; duckdb "$DB" -noheader -list -c "select chain_id from prices_current group by 1 having count(distinct store_id) filter (where run_date = date '$TODAY') < 0.9 * count(distinct store_id) filter (where run_date >= date '$TODAY' - 14)" 2>/dev/null; }
   missing_chains() {
     local loaded chain out=""
     loaded=" $(loaded_chains | tr '\n' ' ') "
@@ -444,7 +485,7 @@ elif command -v duckdb >/dev/null 2>&1; then
     for chain in $(incomplete_chains); do case " $out " in *" $chain "*) ;; *) out="$out $chain" ;; esac; done
     echo "${out# }"
   }
-  coverage() { [ -f "$DB" ] || return 0; duckdb "$DB" -noheader -list -c "select chain_id || ' ' || count(distinct store_id) filter (where run_date = date '$TODAY') || '/' || count(distinct store_id) from prices_current group by chain_id order by chain_id" 2>/dev/null | tr '\n' ' '; }
+  coverage() { [ -f "$DB" ] || return 0; duckdb "$DB" -noheader -list -c "select chain_id || ' ' || count(distinct store_id) filter (where run_date = date '$TODAY') || '/' || count(distinct store_id) filter (where run_date >= date '$TODAY' - 14) from prices_current group by chain_id order by chain_id" 2>/dev/null | tr '\n' ' '; }
   # A portal that stops answering (Shufersal did on 20.9) would otherwise keep the pipeline waiting
   # for hours: every invocation is bounded, and whatever did not load is picked up by the loop below.
   # 90 minutes (29.9, was 60): the whole stage took 40 on a good morning (27.9), and pipeline/run.mjs now lets one
@@ -564,6 +605,9 @@ elif command -v duckdb >/dev/null 2>&1; then
     SLEEPS="$(pmset -g log 2>/dev/null | awk -v s="$PIPE_START" 'substr($0, 1, 19) >= s && ($4 == "Sleep" || $4 == "Wake" || $4 == "DarkWake") && $5 != "Requests" { r = ""; if (match($0, /due to [^:\/]*/)) r = " (" substr($0, RSTART + 7, RLENGTH - 7); if (r != "") r = substr(r, 1, 30) ")"; printf "%s %s%s; ", substr($2, 1, 5), $4, r }' | cut -c1-300)"
     log "warn: the every-store stage took $((PIPE_SECS / 60)) min (a good morning: 30-40) - sleep/wake while it ran: ${SLEEPS:-none recorded}"
   fi
+  # Per-chain freshness (Naor 1.12.2026: "איזה קטלוגים לא מעודכנים להיום"): online file date and stores loaded
+  # today/known, one line in the report plus a warn per stale chain; the counts go into the status file too.
+  node scripts/lib/freshness.mjs "$STATUS_FILE" "$TODAY" "$(coverage | sed -E 's/([a-z_]+) ([0-9]+\/[0-9]+)/\1:\2/g')" --write 2>&1 | tee -a "$LOG"
 else
   log "pipeline skipped: duckdb CLI not installed (brew install duckdb)"
 fi

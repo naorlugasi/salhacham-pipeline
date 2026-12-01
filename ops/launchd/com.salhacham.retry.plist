@@ -19,8 +19,14 @@
   </array>
   <key>WorkingDirectory</key>
   <string>/Users/naor/Projects/SalHacham/pipeline</string>
+  <!-- 06:30, 07:00, 07:30 added 1.12.2026: Victory and Mechsanei HaShuk (laib portal) and Osher Ad fail the
+       05:55 run every morning and passed only at 08:00 - their files appear on the portals after 05:55. The
+       retry runs alongside the daily run's every-store stage under its own lock, so these slots are safe. -->
   <key>StartCalendarInterval</key>
   <array>
+    <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>30</integer></dict>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>30</integer></dict>
     <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
     <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>0</integer></dict>
     <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
