@@ -24,6 +24,7 @@ import { compatible, rules, noConsumerBrand } from '../src/pricing/substituteRul
 const PRODUCE = 'ירקות ופירות';
 const CONCEPTS = {
   lettuce: { id: 'lettuce', sizeUnit: null, category: PRODUCE },
+  'garlic-peeled': { id: 'garlic-peeled', sizeUnit: 'g', category: PRODUCE },
   'green-onion': { id: 'green-onion', sizeUnit: null, category: PRODUCE },
   'herbs-frozen-coriander': { id: 'herbs-frozen-coriander', sizeUnit: null, category: PRODUCE },
   'cottage-5': { id: 'cottage-5', sizeUnit: 'g', category: 'חלב וביצים' },
@@ -199,4 +200,15 @@ test('a produce piece under half the price passes as `offerOnly`, and only that;
       assert.deepEqual(line.autoSwap, { reason: 'cheaper-piece', original: { productId: lettuceBag.id, unitPrice: 7.9, linePrice: 7.9 } });
     }
   }
+});
+
+test('two packs that both state a weight are one form whatever their names say (backend, QA R1 COMPARE-27 item 6, 1.12.2026)', () => {
+  const g170 = { value: 170, unit: 'g', count: 1 };
+  // Victory's peeled garlic took 'שום קלוף 170 גרם ארוז' with 'other-form-of-sale' for the word 'ארוז' alone
+  const cloves = piece('garlic-peeled', 'שיני שום קלופות הקסם הירוק 170 גרם', { size: g170 });
+  assert.deepEqual(missing(cloves, piece('garlic-peeled', 'שום קלוף 170 גרם ארוז', { size: g170 }), { qty: 1, referencePrice: 9.9, candidatePrice: 8.9 }), { ok: true, packs: 1 });
+  // one side without a weight keeps the caveat: the green-onion bag against the bunch, and a bag of lettuce against a head
+  const bag = piece('green-onion', 'בצל ירוק בשקית חסלט', { size: unit });
+  assert.deepEqual(missing(bag, piece('green-onion', 'בצל ירוק יח'), { qty: 1, referencePrice: 7.9, candidatePrice: 5.9 }), { ok: true, caveats: ['other-form-of-sale'], packs: 1 });
+  assert.deepEqual(missing(piece('lettuce', 'חסה ערבית (שקית ) חסלט', { size: unit }), piece('lettuce', 'חסה ברכת קטיף מהדרין'), { qty: 1, referencePrice: 6.9, candidatePrice: 5.9 }), { ok: true, caveats: ['other-form-of-sale'], packs: 1 });
 });

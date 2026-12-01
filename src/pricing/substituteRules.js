@@ -1365,6 +1365,11 @@ function statesPacked(names, r) {
   return texts.some((t) => r.formOfSale.packed.some((re) => re.test(t)));
 }
 
+/** A size stated as a weight or a volume (g / ml), not a count or unknown. */
+function measured(size) {
+  return !!size && (size.unit === 'g' || size.unit === 'ml') && size.value > 0;
+}
+
 /** Grams in one pack of a size, or null when it is no weight (a count, a volume, unknown). */
 export function gramsOf(size) {
   if (!size || size.unit !== 'g' || !(size.value > 0)) return null;
@@ -2095,8 +2100,10 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // the bunch 'בצל ירוק יח') they are the loose and the packed form of the same produce. For a line the chain cannot
   // fill it is a stand-in priced per piece with the visible caveat 'other-form-of-sale' (and so never applied on its
   // own). A cheaper offer on a line the chain sells is not touched: a head for a bag stays the same form of sale there
-  // (the per-piece price is what the shopper pays either way), and a family leaf never takes it.
-  else if (missing && !family && formP === 'pack' && formC === 'pack'
+  // (the per-piece price is what the shopper pays either way), and a family leaf never takes it. Two packs that both
+  // state a weight or a volume are one form whatever their names say (backend, QA R1 COMPARE-27 item 6, 1.12.2026:
+  // peeled garlic 170 g against 'שום קלוף 170 גרם ארוז' - the word 'ארוז' adds nothing to a stated 170 g).
+  else if (missing && !family && formP === 'pack' && formC === 'pack' && !(measured(product.size) && measured(candidate.size))
     && statesPacked([product.name, ...(product.names ?? [])], r) !== statesPacked([candidate.name, ...(candidate.names ?? []), candidateName], r)) caveats.push('other-form-of-sale');
   // Two weighed products have no package to compare - both are priced by the kilo - so the size check does not
   // apply to them. Before 1.10 it refused them on a null size: 690 weighed products (entrecote, fish by the kilo)
