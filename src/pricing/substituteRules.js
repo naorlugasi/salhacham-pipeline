@@ -514,10 +514,23 @@ export function compileRules(raw) {
     if (groups._candidateUnknown !== 'assumed') throw new Error(`substitute rules: variant.groups.${conceptId}._candidateUnknown = "${groups._candidateUnknown}" (assumed)`);
     variantGroupCandidateUnknown.add(conceptId);
   }
+  // `variant.groups.<conceptId>._candidateUnknownOffer: [groupIds]` (owner ruling, Naor 1.12.2026, to QA: asked whether
+  // a 'classic' oriental cookie should be offered as a cheaper option for one 'with sesame', "כן, להציע"): a shopper's
+  // product that states one of these kinds accepts a candidate whose names state no kind - as a cheaper offer too, not
+  // only for a missing line - `assumed` and `confirmOnly` (offered, never the lead, never applied on its own); never across
+  // a family. A candidate that states another kind stays refused.
+  const variantGroupCandidateUnknownOffer = new Map();
+  for (const [conceptId, groups] of Object.entries(raw.variant?.groups ?? {})) {
+    if (conceptId.startsWith('_') || groups?._candidateUnknownOffer === undefined) continue;
+    const ids = groups._candidateUnknownOffer;
+    if (!Array.isArray(ids) || !ids.length || ids.some((id) => !Array.isArray(groups[id]))) throw new Error(`substitute rules: variant.groups.${conceptId}._candidateUnknownOffer needs a list of the concept's group ids`);
+    variantGroupCandidateUnknownOffer.set(conceptId, new Set(ids.map((id) => `kind:${id}`)));
+  }
   return {
     percentUnconfirmed,
     variantGroupAttr,
     variantGroupCandidateUnknown,
+    variantGroupCandidateUnknownOffer,
     formOfSale,
     trays,
     bags,
@@ -1758,13 +1771,19 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   // product states one, in a concept whose groups say `_candidateUnknown: assumed` (29.11.2026, receipt audit 422: an
   // unbranded 6 x 72 pack of baby wipes, scent unstated, for a scented Babysitter pack): unknown on the candidate's
   // side - `assumed` and confirmed by the shopper (`out.confirm`) for a line the chain cannot fill; 'kind' otherwise.
-  const groupUnknown = !cutKind && !!conceptId && !!r.variantGroupCandidateUnknown?.has(conceptId) && mine.kinds.size === 1 && !theirs.kinds.size;
+  const offerKinds = (!cutKind && conceptId && r.variantGroupCandidateUnknownOffer?.get(conceptId)) || null;
+  const groupOffer = !!offerKinds && !family && mine.kinds.size === 1 && offerKinds.has([...mine.kinds][0]) && !theirs.kinds.size;
+  const groupUnknown = !groupOffer && !cutKind && !!conceptId && !!r.variantGroupCandidateUnknown?.has(conceptId) && mine.kinds.size === 1 && !theirs.kinds.size;
+  if (groupOffer) {
+    kindAssumed = true;
+    if (out) out.confirm = true;
+  }
   if (groupUnknown) {
     if (!missing || family) return 'kind';
     kindAssumed = true;
     if (out) out.confirm = true;
   }
-  if (!cutKind && !groupUnknown && !equal(mine.kinds, theirs.kinds)) {
+  if (!cutKind && !groupUnknown && !groupOffer && !equal(mine.kinds, theirs.kinds)) {
     const unstated = (conceptId && r.kindUnstated?.get(conceptId)) || null;
     if (unstated && missing && !family && !mine.kinds.size && !chainKinds.size && theirs.kinds.size === 1 && unstated.has([...theirs.kinds][0])) kindAssumed = true;
     else {
