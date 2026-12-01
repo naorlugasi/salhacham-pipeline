@@ -98,7 +98,10 @@ test('ruling 8: loose and a packed bag sold by the kilo are two forms - a stand-
 test('ruling 8 does not reach outside produce: nuts and cheese stay weighed only against weighed (confirmed 100, refuted 175)', () => {
   const nuts = { name: 'אגוזים קלופים', conceptId: 'walnuts', category: 'פיצוחים ופירות יבשים', isWeighted: true, size: null, brand: null };
   const bag = { name: 'אגוזי מלך קלופים 500 גר', conceptId: 'walnuts', category: 'פיצוחים ופירות יבשים', isWeighted: false, size: g(500), brand: null };
-  assert.equal(missing(nuts, bag, { requireSize: true, qty: 0.198 }).reason, 'form-of-sale');
+  // (ruling 16 as amended by Naor 1.12.2026: a nut bag is offered only as the fallback of rules.json formOfSale.bags -
+  // confirmOnly, and dropped beside a weighed stand-in - not as ruling 8's produce stand-in)
+  const verdict = missing(nuts, bag, { requireSize: true, qty: 0.198 });
+  assert.deepEqual([verdict.ok, verdict.bagFallback, verdict.confirmOnly], [true, true, true]);
   const bulgarian = { name: 'בולגרית 24%', conceptId: 'bulgarian-cheese', category: 'חלב וביצים', isWeighted: true, size: null, brand: null };
   assert.equal(missing(bulgarian, { ...bulgarian, isWeighted: false, size: g(250), name: 'בולגרית 24% 250 גר' }, { qty: 0.3 }).reason, 'form-of-sale');
 });

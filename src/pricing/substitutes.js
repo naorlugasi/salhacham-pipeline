@@ -186,6 +186,8 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
         // (owner ruling 12, 27.11.2026: a last-resort other kind, or a candidate whose names state no kind for a cracked
         // olive - offered, never applied on its own)
         if (verdict.confirmOnly) entry.confirmOnly = true;
+        // (owner ruling 16 amended, Naor 1.12.2026: a bag for a weighed nut line - only when no weighed row answers it)
+        if (verdict.bagFallback) entry.bagFallback = true;
         // (29.11.2026, receipt audit 741/894/901: a cup whose pack count is unknown - ranked after every known count)
         if (verdict.countUnknown) entry.countUnknown = true;
         // (owner ruling 15, 27.11.2026: under the price band's lower side - offered with 'much-cheaper', confirmed by the
@@ -218,6 +220,11 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
       const priced = priceLine({ unitPrice: item.price, qty: entry.packs ?? qty, promotions: item.promotions, isWeighted: item.isWeighted });
       Object.assign(entry, { ok: true, privateLabel, unitPrice: item.price, lineTotal: priced.total, savings: priced.savings });
     }
+  }
+  // Owner ruling 16 amended (Naor 1.12.2026, "במידה ואין שקול אפשר להציע שקית"): weighed first - a packed bag stands in for
+  // a weighed nut line only when no weighed row of the chain does.
+  if (out.some((e) => e.bagFallback) && out.some((e) => e.ok && !e.bagFallback && e.candidate.isWeighted)) {
+    for (const e of out) if (e.bagFallback) Object.assign(e, { ok: false, reason: 'form-of-sale' });
   }
   return out;
 }

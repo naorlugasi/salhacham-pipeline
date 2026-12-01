@@ -443,6 +443,14 @@ export function compileRules(raw) {
   const trays = rawTrays && Array.isArray(rawTrays.departments)
     ? { departments: new Set(rawTrays.departments.filter((d) => typeof d === 'string')), concepts: (rawTrays.concepts ?? []).filter((c) => typeof c === 'string' && c) }
     : null;
+  // `formOfSale.bags` (owner ruling 16 amended, Naor 1.12.2026: "בעניין אגוזי המלך וכדומה במידה ואין שקול אפשר להציע
+  // שקית"): departments (nuts, seeds, dried fruit) where a weighed line the chain cannot fill may be offered a packed bag
+  // of known weight - but only when the chain has no weighed stand-in (evaluateSubstitutes drops the bag beside one).
+  // Same treatment as a tray: per kilo, caveat 'other-form-of-sale', `confirmOnly`. Read by bagsStandIn() below.
+  const rawBags = raw.formOfSale?.bags;
+  const bags = rawBags && Array.isArray(rawBags.departments)
+    ? { departments: new Set(rawBags.departments.filter((d) => typeof d === 'string')) }
+    : null;
   const percentDepartments = new Set((raw.percent?.departments ?? []).filter((d) => typeof d === 'string'));
   // `unbranded` (ruling 8 follow-through, Naor 22.11.2026, "כן, כולן"; 27.11.2026, r4-en-produce-unit-offers): the
   // departments whose products have no consumer brand - the grower's or packer's name on a head of lettuce is no
@@ -504,6 +512,7 @@ export function compileRules(raw) {
     variantGroupCandidateUnknown,
     formOfSale,
     trays,
+    bags,
     flavourIsKind,
     crossBrandFlavour,
     kindwordIsFlavour,
@@ -1358,6 +1367,19 @@ export function traysStandIn(product, candidate, r = rules()) {
   return !!id && t.concepts.some((c) => id === c || id.startsWith(`${c}-`));
 }
 
+/**
+ * Owner ruling 16 as amended (Naor 1.12.2026): may this packed bag answer this weighed nut / seed / dried-fruit line?
+ * The shopper's product is weighed, the candidate is sold by the unit, both of one department of rules.json
+ * `formOfSale.bags`. Only a fallback: the caller holds it to a line the chain cannot fill, inside the concept, a bag of
+ * known weight, and evaluateSubstitutes drops it when the chain has an accepted weighed stand-in. One direction only
+ * (a packed line against a weighed row is not ruled).
+ */
+export function bagsStandIn(product, candidate, r = rules()) {
+  const b = r.bags;
+  if (!b || !product?.isWeighted || candidate?.isWeighted) return false;
+  return b.departments.has(product.category) && candidate.category === product.category;
+}
+
 /** Does any of these names state a packed word of rules.json `formOfSale.packed` (a loose word wins: 'תפזורת')? */
 function statesPacked(names, r) {
   const texts = names.filter(Boolean).map((n) => normalizeText(n));
@@ -2089,7 +2111,9 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // `formOfSale.trays`) is the other form of sale too - for a line the chain cannot fill, inside the concept, a tray of
   // known weight, compared per kilo, and only on the shopper's confirm (`confirmOnly`, below). Every kind and cut rule
   // after this still applies (a thigh skewer is no breast tray).
-  const trayForm = formP === null && crossWeight && traysStandIn(product, candidate, r);
+  // Ruling 16 amended (Naor 1.12.2026): a weighed nut line may take a bag, the same way, as a fallback only (bagFallback).
+  const bagForm = formP === null && crossWeight && bagsStandIn(product, candidate, r);
+  const trayForm = formP === null && crossWeight && (traysStandIn(product, candidate, r) || bagForm);
   const otherForm = (formP !== null && formC !== null && formP !== formC) || trayForm;
   if (crossWeight && !otherForm) return { ok: false, reason: 'form-of-sale' };
   if (otherForm && (!missing || family || (crossWeight && !gramsOf(product.isWeighted ? candidate.size : product.size)))) return { ok: false, reason: 'form-of-sale' };
@@ -2460,6 +2484,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   if (cheaperPiece) verdict.cheaperPiece = true;
   if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm) verdict.confirmOnly = true;
   if (countUnknown) verdict.countUnknown = true;
+  if (bagForm && missing && !family) verdict.bagFallback = true;
   if (muchCheaper) verdict.muchCheaper = true;
   if (qty !== null) verdict.packs = packs;
   if (exactPieces) verdict.exactPieces = true;

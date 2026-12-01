@@ -46,7 +46,8 @@ test('ruling 20: nothing else is relaxed - a cheaper offer, an unsized tray, the
   assert.equal(judge(salmon, product('7290000000501', 'פילה סלמון 500 גרם', 'salmon', MEAT, g(500)), { referencePrice: 120, candidatePrice: 55 }).reason, 'form-of-sale', 'fish is not in the ruling');
   const NUTS = 'פיצוחים ופירות יבשים';
   const mix = product('yochananof:93642', 'תערובת בריאות במשקל', 'nuts-mix', NUTS, null, { isWeighted: true });
-  assert.equal(judge(mix, product('7290000000502', 'תערובת בריאות 400 גרם', 'nuts-mix', NUTS, g(400)), { referencePrice: 88, candidatePrice: 32 }).reason, 'form-of-sale', 'ruling 16');
+  // ruling 16 as amended 1.12.2026: a nut bag is its own fallback (formOfSale.bags), never a tray of ruling 20
+  assert.equal(traysStandIn(mix, product('7290000000502', 'תערובת בריאות 400 גרם', 'nuts-mix', NUTS, g(400)), r), false, 'ruling 16');
 });
 
 test('ruling 20: the per-kilo band still holds - a tray far dearer per kilo is refused', () => {

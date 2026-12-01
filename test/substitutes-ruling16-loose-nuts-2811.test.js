@@ -12,6 +12,11 @@ import { compatible, rules, saleForm } from '../src/pricing/substituteRules.js';
  * `formOfSale` (produce) as isWeighted alone, reason 'form-of-sale'. These tests pin it, on a line the chain cannot
  * fill, with a bag of known weight (the one case ruling 8 lets through in produce). Names are the chains' own, from
  * the 19.11 snapshot; the rules are the live rules.json, the concepts' size unit is pinned here.
+ *
+ * Amended by Naor 1.12.2026 ("בעניין אגוזי המלך וכדומה במידה ואין שקול אפשר להציע שקית", R1 walnuts, COMPARE-27): the
+ * weighed line still takes a weighed row first; only when the chain has no weighed stand-in is a packed bag of known
+ * weight offered - per kilo, 'other-form-of-sale', confirmOnly (rules.json formOfSale.bags). A packed line is still
+ * not offered a weighed row (not ruled), a cheaper offer stays the same form of sale, an unsized bag stays refused.
  */
 const NUTS = 'פיצוחים ופירות יבשים';
 const CONCEPTS = { walnuts: { id: 'walnuts', sizeUnit: 'g' }, 'almonds-snack': { id: 'almonds-snack', sizeUnit: 'g' }, 'seeds-sunflower': { id: 'seeds-sunflower', sizeUnit: 'g' } };
@@ -38,11 +43,19 @@ test('ruling 16: nuts and seeds have no form of sale but isWeighted (ruling 8 is
   }
 });
 
-test('ruling 16: a weighed nut or seed line refuses a packed bag of known weight on a missing line, both ways', () => {
+test('ruling 16 amended: a weighed nut or seed line may take a packed bag of known weight on a missing line - the other way is not ruled', () => {
   for (const [conceptId, loose, packed] of PAIRS) {
-    assert.equal(missing(loose, packed, { qty: 0.198, referencePrice: 59.9, candidatePrice: 14.9 }).reason, 'form-of-sale', `${conceptId}: weighed line, packed bag`);
+    const verdict = missing(loose, packed, { qty: 0.198, referencePrice: 59.9, candidatePrice: 14.9 });
+    assert.deepEqual([verdict.ok, verdict.caveats, verdict.confirmOnly, verdict.bagFallback], [true, ['other-form-of-sale'], true, true], `${conceptId}: weighed line, packed bag`);
     assert.equal(missing(packed, loose, { qty: 1, referencePrice: 14.9, candidatePrice: 59.9 }).reason, 'form-of-sale', `${conceptId}: packed line, weighed row`);
+    assert.equal(missing(loose, packed, { qty: 0.198, referencePrice: 59.9, candidatePrice: 14.9, purpose: 'cheaper' }).reason, 'form-of-sale', `${conceptId}: a cheaper offer stays the same form`);
+    assert.equal(missing(loose, { ...packed, size: null }, { qty: 0.198, referencePrice: 59.9, candidatePrice: 14.9 }).reason, 'form-of-sale', `${conceptId}: an unsized bag cannot be compared per kilo`);
   }
+});
+
+test('ruling 16 amended: the bag is compared per kilo - a bag far dearer per kilo is refused', () => {
+  const [, loose, packed] = PAIRS[0];
+  assert.equal(missing(loose, packed, { qty: 0.198, referencePrice: 59.9, candidatePrice: 40 }).reason, 'price-band', '160/kg against 59.90/kg');
 });
 
 test('ruling 16: a weighed nut or seed line still takes a weighed row of the same product', () => {
@@ -51,7 +64,7 @@ test('ruling 16: a weighed nut or seed line still takes a weighed row of the sam
   }
 });
 
-test('ruling 16: at a chain that sells walnuts only in bags, the weighed walnut line is offered the weighed row only', () => {
+test('ruling 16 amended: weighed first - the bag is offered only at a chain with no weighed walnut row', () => {
   const p = (id, name, isWeighted, size) => ({ id, gtin: id, name, conceptId: 'walnuts', category: NUTS, size, unit: isWeighted ? 'ק"ג' : "יח'", isWeighted, aliases: [], privateLabelOf: null, brand: null, basePrice: 59.9 });
   const shopper = p('2000000000101', 'אגוז מלך במשקל', true, null);
   const bagged = p('7290000000301', 'אגוז מלך 250 גר', false, g(250));
@@ -59,7 +72,7 @@ test('ruling 16: at a chain that sells walnuts only in bags, the weighed walnut 
   const row = (q, price) => ({ storeItemId: `S_${q.id}`, gtin: q.gtin, code: q.gtin, name: q.name, price, isWeighted: q.isWeighted, unit: q.unit, inStock: true, promotions: [] });
   const args = { product: shopper, qty: 0.198, chainId: 'chain', policy: 'cheapest', purpose: 'missing', referencePrice: 59.9 };
   const onlyBag = new MappingEngine({ products: [shopper, bagged, quarters], catalogs: { chain: { items: [row(bagged, 14.9)] } }, strictGtin: true });
-  assert.deepEqual(findSubstitutes({ ...args, mapping: onlyBag }), [], 'the bag is never the weighed line\'s stand-in');
+  assert.deepEqual(findSubstitutes({ ...args, mapping: onlyBag }).map((s) => [s.product.id, s.caveats, s.confirmOnly, s.packs]), [[bagged.id, ['other-form-of-sale'], true, 1]], 'no weighed row: the bag, confirmed by the shopper');
   const both = new MappingEngine({ products: [shopper, bagged, quarters], catalogs: { chain: { items: [row(bagged, 14.9), row(quarters, 54.9)] } }, strictGtin: true });
   assert.deepEqual(findSubstitutes({ ...args, mapping: both }).map((s) => s.product.id), [quarters.id]);
 });
