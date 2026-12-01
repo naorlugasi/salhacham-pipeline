@@ -7216,6 +7216,12 @@
    "departments": [
     "פיצוחים ופירות יבשים"
    ]
+  },
+  "weighedForPacked": {
+   "_doc": "Owner ruling, Naor 1.12.2026 (the Victory salmon case, QA session: asked whether to offer the weighed fillet for a packed line, \"כן, להציע\"): the reverse of `trays` - a PACKED meat, poultry or fish line (the departments below) that the chain cannot fill, at a chain that sells the same product only by weight, is offered the weighed row, priced per kilo for the grams of the shopper's packs, caveat 'other-form-of-sale', `confirmOnly`. A fallback only: dropped when the chain has an accepted packed stand-in. Only inside the concept (fresh and frozen are separate concepts, so frozen answers frozen), never a family leaf, never a cheaper offer, and the shopper's pack must state its weight. Read by weighedForPackedStandIn() in src/pricing/substituteRules.js and evaluateSubstitutes() in src/pricing/substitutes.js; an older engine ignores the key.",
+   "departments": [
+    "בשר ועוף"
+   ]
   }
  },
  "unbranded": {

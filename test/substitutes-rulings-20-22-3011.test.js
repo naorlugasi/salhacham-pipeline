@@ -40,7 +40,8 @@ test('ruling 20: a packed pargit tray of known weight answers a counter-weighed 
 test('ruling 20: nothing else is relaxed - a cheaper offer, an unsized tray, the other direction, a family leaf, fish and nuts stay refused', () => {
   assert.equal(judge(SKEWERS, TRAY, { purpose: 'cheaper' }).reason, 'form-of-sale', 'a cheaper offer stays the same form of sale');
   assert.equal(judge(SKEWERS, { ...TRAY, size: null }).reason, 'form-of-sale', 'an unsized tray cannot be compared per kilo');
-  assert.equal(judge({ ...TRAY, basePrice: 36.9 }, SKEWERS, { referencePrice: 36.9, candidatePrice: 69.9 }).reason, 'form-of-sale', 'the shopper\'s line is the weighed one');
+  // (the reverse - a packed line, the weighed row - is its own ruling since 1.12.2026: test/substitutes-weighed-for-packed-0112)
+  assert.equal(judge({ ...TRAY, basePrice: 36.9 }, SKEWERS, { referencePrice: 36.9, candidatePrice: 69.9 }).weighedFallback, true, 'the reverse is weighedForPacked, not a tray');
   assert.equal(judge(SKEWERS, { ...TRAY, conceptId: 'chicken-breast', name: 'חזה עוף טרי מגש 500 גרם' }).ok, false, 'a breast tray is no thigh skewer');
   const salmon = product('yochananof:502311', 'פילה סלמון טרי', 'salmon', MEAT, null, { isWeighted: true });
   assert.equal(judge(salmon, product('7290000000501', 'פילה סלמון 500 גרם', 'salmon', MEAT, g(500)), { referencePrice: 120, candidatePrice: 55 }).reason, 'form-of-sale', 'fish is not in the ruling');

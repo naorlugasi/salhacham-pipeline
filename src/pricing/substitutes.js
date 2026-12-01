@@ -188,6 +188,8 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
         if (verdict.confirmOnly) entry.confirmOnly = true;
         // (owner ruling 16 amended, Naor 1.12.2026: a bag for a weighed nut line - only when no weighed row answers it)
         if (verdict.bagFallback) entry.bagFallback = true;
+        // (Naor 1.12.2026, Victory salmon: a weighed row for a packed meat or fish line - only when no packed row answers it)
+        if (verdict.weighedFallback) entry.weighedFallback = true;
         // (29.11.2026, receipt audit 741/894/901: a cup whose pack count is unknown - ranked after every known count)
         if (verdict.countUnknown) entry.countUnknown = true;
         // (owner ruling 15, 27.11.2026: under the price band's lower side - offered with 'much-cheaper', confirmed by the
@@ -222,9 +224,11 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
     }
   }
   // Owner ruling 16 amended (Naor 1.12.2026, "במידה ואין שקול אפשר להציע שקית"): weighed first - a packed bag stands in for
-  // a weighed nut line only when no weighed row of the chain does.
-  if (out.some((e) => e.bagFallback) && out.some((e) => e.ok && !e.bagFallback && e.candidate.isWeighted)) {
-    for (const e of out) if (e.bagFallback) Object.assign(e, { ok: false, reason: 'form-of-sale' });
+  // a weighed nut line only when no weighed row of the chain does. And its reverse for meat and fish (Naor 1.12.2026,
+  // Victory salmon, "כן, להציע"): a weighed row stands in for a packed line only when no packed row of the chain does.
+  const fallback = (e) => e.bagFallback || e.weighedFallback;
+  if (out.some(fallback) && out.some((e) => e.ok && !fallback(e) && !!e.candidate.isWeighted === !!product.isWeighted)) {
+    for (const e of out) if (fallback(e)) Object.assign(e, { ok: false, reason: 'form-of-sale' });
   }
   return out;
 }
