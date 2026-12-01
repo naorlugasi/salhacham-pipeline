@@ -19,7 +19,7 @@ Huggies). מה שמכריע הוא **תכונות שנקראות מהשם**: מ�
 | `container` | `bottle\|can\|carton\|bag\|box\|jar\|tube\|cup\|bucket\|pouch\|spray\|stick\|dispenser` | חדש, `config/attributes.json` |
 | `scent` | `scented\|unscented` | חדש; שלילה עם ניגוד מפורש (`unscented`) |
 | `flavour` | **קבוצה** של מילות טעם/וריאנט | `variantSignature()` הקיים (`src/pricing/substituteRules.js`) - אותו אוצר מילים, לא כפול |
-| `diet` | **קבוצה**: `lactose-free, sugar-free, vegan, gluten-free, goat-milk, whole-grain, decaf, low-sodium, low-fat` | `dietSignature()` הקיים |
+| `diet` | **קבוצה**: `lactose-free, sugar-free, vegan, gluten-free, goat-milk, whole-grain, decaf, low-sodium, low-fat, reduced-sugar` | `dietSignature()` הקיים |
 | `code` | מערך `{kind, value}`, `kind ∈ stage\|shade\|size\|strength\|model\|dose` | רג'קס עם קבוצת לכידה, `config/attributes.json` |
 | `brand` | מחרוזת אחת | שדה `brand` של הרשתות (רוב), או מילה מתוך השם שתואמת לקסיקון (ראו §4) |
 

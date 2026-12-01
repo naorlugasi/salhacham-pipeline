@@ -222,5 +222,6 @@ test('variant.kindUnstated: the mechanics, and everywhere else no kind is still 
   // the real rules: plain olives do not take stuffed ones, nor plain pretzels coated ones
   assert.equal(missing(pack('olives', PANTRY, 'זיתים 560 גרם', g(560)), pack('olives', PANTRY, 'זיתים ממולאים בפלפל 560 גרם', g(560))).reason, 'variant');
   assert.equal(missing(pack('pretzels', SNACKS, 'בייגלה 400 גרם', g(400)), pack('pretzels', SNACKS, 'בייגלה מצופה שוקולד 400 גרם', g(400))).reason, 'variant');
-  assert.deepEqual([...r.kindUnstated.keys()], ['oil-olive']);
+  // 1.12.2026: a bare nut name may be roasted or raw - the nut concepts joined (concepts-fallback-membership-0112-nuts.test.js)
+  assert.deepEqual([...r.kindUnstated.keys()], ['oil-olive', 'almonds-snack', 'cashews', 'pecans', 'hazelnuts', 'chestnuts']);
 });

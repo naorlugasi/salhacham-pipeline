@@ -119,12 +119,13 @@ test('a tie is not settled by the alphabet: fewer refusals, then a provably narr
   // 1:1, and the second name is refused by the fresh concept -> the tin
   assert.equal(vote('אננס שלם 850 גרם', 'פרוסות אננס בסירופ קל ויליפוד 490 גרם').winner, 'canned-pineapple');
   // 1:1 with nothing to tell them apart: an ice cream tub by one name, pistachios by the other
-  const v = vote('שטראוס פיסטוק קרמל מוקה', 'גלידה 5 טעמים שטראוס 2 ליטר');
+  // (until 1.12.2026 the first name was the chain's own 'שטראוס פיסטוק קרמל מוקה'; the nut concept now refuses 'מוקה')
+  const v = vote('שטראוס פיסטוק קלוי', 'גלידה 5 טעמים שטראוס 2 ליטר');
   assert.equal(v.winner, null);
   assert.deepEqual([...v.tied].sort(), ['icecream-tub', 'pistachios']);
   // the build lists it and goes on
   const report = {};
-  const product = productOf('7290010569052', { a: 'שטראוס פיסטוק קרמל מוקה', b: 'גלידה 5 טעמים שטראוס 2 ליטר' }, 10, report);
+  const product = productOf('7290010569052', { a: 'שטראוס פיסטוק קלוי', b: 'גלידה 5 טעמים שטראוס 2 ליטר' }, 10, report);
   assert.equal(product.conceptId, null);
   assert.deepEqual(report.conceptVoteTies.map((t) => [t.id, [...t.tied].sort()]), [['g7290010569052', ['icecream-tub', 'pistachios']]]);
   // conceptRefines is the proof matchingConcepts already uses inside one name
