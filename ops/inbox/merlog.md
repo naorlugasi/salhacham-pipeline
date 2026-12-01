@@ -611,3 +611,18 @@
     אושר עד `downloaded 25`, 24/24.
   - אינדקס הסניפים: `63853 items, 14371 internal codes, 21.8 MB` (shufersal 17834, keshet 12053, tivtaam 11752, carrefour 8507, ramilevy 8407,
     mck 7276, victory 3192, yochananof 2850, hazihinam 2425, osherad 2271, shukcity 2170). הקובץ נמחק אחר כך לפי הבקשה, `data/` הוחזר.
+
+## 1.12.2026 - מחירי סניפים למה שקובץ האונליין משמיט
+
+- [ ] **אחרי `git pull`: הרצה יבשה אחת של `build-branch-fill` על ה-DB המלא, בלי בנייה ובלי commit** — ביקש: סשן הצינור (נאור, 1.12, דרך סשן הבדיקות ונקרא מילה במילה בסשן הראשי: "כן תציג את המוצר מהסניפים").
+  ```bash
+  cd ~/Projects/SalHacham/pipeline && git pull
+  node scripts/build-branch-fill.mjs
+  for c in shufersal ramilevy carrefour yochananof tivtaam osherad hazihinam keshet shukcity; do [ -f data/prices/$c/branch-fill.json ] && node -e 'const f=require("./data/prices/'$c'/branch-fill.json");console.log("'$c'",f.count,"of",f.regularStores,"regular stores;",f.items.slice(0,3).map(i=>i.name+" "+i.price+" ("+i.stores+")").join(" | "))'; done
+  node -e 'const f=require("./data/prices/shufersal/branch-fill.json");console.log(f.items.filter(i=>["7290017291949","7296073612193"].includes(i.gtin)))'
+  ```
+  למה: הקוד החדש (`scripts/build-branch-fill.mjs`, `config/branch-fill.json`) רץ מעכשיו בכל ריצה יומית לפני הבנייה, ומוסיף
+  לקטלוג של כל רשת את הברקודים שלפחות חצי מהסניפים הרגילים שלה מוכרים וקובץ האונליין משמיט (למשל שום קלוף 170 גרם בשופרסל),
+  במחיר החציוני של הסניפים ועם `priceSource: "branches"`. הקבצים ב-`data/prices/` לא נכנסים ל-git, כך שההרצה הזו לא משנה
+  שום דבר שמתפרסם; היא נותנת לסשן הראשי את המספרים האמיתיים לכל רשת לפני ריצת 05:55. מה לדווח: שורת ה-`branch-fill`
+  ופלט הלולאה, ושני הברקודים של השום.

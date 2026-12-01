@@ -36,6 +36,7 @@ import { loadSalIsraelConfig } from '../src/basket/salIsraelConfig.js';
 import { extractAttrs, buildBrandLexicon, setBrandLexicon, computeAttrsVersion } from '../src/catalog/attrs.js';
 import { inheritPerIdRecords } from '../src/catalog/identity.js';
 import { findStrongAliases } from '../src/catalog/strongAliases.js';
+import { fillRows } from './build-branch-fill.mjs';
 
 /** "הסל של ישראל" (config/sal-israel.json) gtins that must always make it into products.json, even
  *  sold by fewer than --min-chains chains (docs/SAL-ISRAEL.md) - tolerant of a missing/empty config,
@@ -1008,6 +1009,19 @@ export function applyStrongAliases(chains, reviewedAliases = [], { notAliases = 
   return result;
 }
 
+let branchFillConfig;
+/** The branch-fill rows of a chain that config/branch-fill.json publishes, minus every barcode already in `items`. */
+function branchFillRows(chainId, items, aliases) {
+  if (process.env.BRANCH_FILL === '0') return [];
+  const file = path.join(PRICES, chainId, 'branch-fill.json');
+  if (!existsSync(file)) return [];
+  branchFillConfig ??= JSON.parse(readFileSync(path.join(ROOT, 'config', 'branch-fill.json'), 'utf8'));
+  const chain = branchFillConfig.chains?.[chainId];
+  if (!chain || chain.publish === false) return [];
+  const have = new Set(items.map((i) => i.gtin).filter(Boolean));
+  return applyGtinAliases(fillRows(JSON.parse(readFileSync(file, 'utf8'))), aliases).filter((r) => r.gtin && !have.has(r.gtin) && have.add(r.gtin));
+}
+
 /** `aliases` defaults to config/products/aliases.json but a caller may pass its own list - in particular
  *  `[]` for a truly raw, unfolded load (tests; a tool that needs to see a gtin exactly as the chains
  *  published it, before any alias rewrite - docs/ALIASES.md). */
@@ -1027,6 +1041,11 @@ export function loadChains(aliases = loadGtinAliases()) {
     const catalog = existsSync(full) ? JSON.parse(readFileSync(full, 'utf8')) : { chainId, items: [], source: null };
     catalog.items = catalog.items.filter((item) => !(Number.isFinite(item.price) && item.price > 0 && item.price < MIN_REAL_PRICE));
     catalog.items = applyGtinAliases(catalog.items, aliases);
+    // Branch prices for what the online file leaves out (Naor 1.12.2026, "כן תציג את המוצר מהסניפים";
+    // config/branch-fill.json, scripts/build-branch-fill.mjs): rows marked priceSource 'branches', never a barcode the
+    // online file has. BRANCH_FILL=0 builds without them.
+    const fill = branchFillRows(chainId, catalog.items, aliases);
+    if (fill.length) catalog.items = [...catalog.items, ...fill];
     chains[chainId] = { catalog, online: audit && existsSync(online) ? JSON.parse(readFileSync(online, 'utf8')) : null, codes: audit && existsSync(codes) ? JSON.parse(readFileSync(codes, 'utf8')) : null };
   }
   return chains;

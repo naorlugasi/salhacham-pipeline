@@ -165,7 +165,7 @@ write_report() {
   [ -f "$REPORT" ] || printf '# ריצות %s\n\nמה כל ריצה של מרלוג הסיקה באותו יום. נכתב אוטומטית על ידי `scripts/daily-refresh.sh`; הלוג המלא נשאר ב-`~/Library/Logs/salhacham/%s.log` על המק.\n' "$DATE" "$DATE" > "$REPORT"
   {
     printf '\n## %s - %s run: %s\n\n' "$(date '+%H:%M')" "$MODE" "$result"
-    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: )' \
+    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|branch-fill [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: )' \
       | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2} ([0-9:]{8}) /\1 /; s/^/- /' | cut -c1-400
   } >> "$REPORT"
 }
@@ -393,6 +393,9 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
   # האיטית, כדי שזמנו לא ייספר לבנייה.
   if [ "$MODE" != "retry" ]; then
     node scripts/build-branch-index.mjs 2>&1 | tee -a "$LOG"; [ "${PIPESTATUS[0]}" = 0 ] || log "warn: branch-index: not computed (exit ${PIPESTATUS[0]}) - the last published file stays"
+    # מחירי סניפים למה שקובץ האונליין של הרשת משמיט (נאור 1.12.2026, "כן תציג את המוצר מהסניפים"; config/branch-fill.json):
+    # data/prices/<chain>/branch-fill.json, ש-products:build מוסיף לקטלוג עם priceSource "branches". כישלון = אזהרה, הקובץ האחרון נשאר.
+    node scripts/build-branch-fill.mjs 2>&1 | tee -a "$LOG"; [ "${PIPESTATUS[0]}" = 0 ] || log "warn: branch-fill: not computed (exit ${PIPESTATUS[0]}) - the last files stay"
   fi
   # A build that runs long has twice looked like a runaway regex and once turned out to be the machine
   # (26.9: 52,015s after 13.5h of failing network). The pipeline session asked for the machine's state

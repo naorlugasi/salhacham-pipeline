@@ -1,0 +1,19 @@
+{
+ "_doc": "Branch prices for what a chain's online file leaves out (Naor 1.12.2026, to QA, read verbatim by the main session: \"כן תציג את המוצר מהסניפים\"; case: Shufersal peeled garlic 7290017291949, sold in 255 branches, absent from the online store 413). scripts/build-branch-fill.mjs reads the every-store DuckDB and writes data/prices/<chain>/branch-fill.json; scripts/build-products.mjs adds those rows to the chain's catalogue with priceSource 'branches' (docs/PIPELINE-CONTRACT.md §2.2). A barcode qualifies when the chain's online file does not have it and at least `share` of the chain's REGULAR branches (and at least `minStores`) sold it in the last `windowDays` days of the DuckDB; its price is the median over those regular branches. Regular = store type in `storeTypes` (1 = a physical branch; 2/3 are delivery and virtual stores), city not in `excludeCities` (CBS code 2600 = Eilat, VAT-free), name matching none of the chain's `excludeNames` (pharmacies and wholesale formats). Packed goods only: a weighed row is never filled. `chains` lists the chains filled; a chain not listed is never filled: ybitan, quik and yochananof_b are other formats of one download; Victory and Mechsanei HaShuk (laib portal, online file = branch 097) are not listed until their counts are measured on מרלוג. `publish: false`: the chain is measured (branch-fill.json is written, its count is in the run report) but the build does not add its rows - held for a decision (1.12.2026: Keshet would add about 3,800 rows to a 9,500-row online catalogue, Shuk City about 650 to 3,700).",
+ "share": 0.5,
+ "minStores": 5,
+ "windowDays": 7,
+ "storeTypes": ["1"],
+ "excludeCities": ["2600"],
+ "chains": {
+  "shufersal": { "excludeNames": ["^\\s*(BE|Be|be)", "^\\s*(GOOD|Good|גוד)", "^\\s*יוניברס", "אילת"] },
+  "ramilevy": { "excludeNames": ["אילת"] },
+  "carrefour": { "excludeNames": ["אילת"] },
+  "yochananof": { "excludeNames": ["אילת"] },
+  "tivtaam": { "excludeNames": ["אילת"] },
+  "osherad": { "excludeNames": ["אילת"] },
+  "hazihinam": { "excludeNames": ["אילת"] },
+  "keshet": { "excludeNames": ["אילת"], "publish": false },
+  "shukcity": { "excludeNames": ["אילת"], "publish": false }
+ }
+}
