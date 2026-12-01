@@ -67,6 +67,22 @@ export function fillRows(fill) {
   }));
 }
 
+/**
+ * The rows a chain's catalogue takes from its fill (Pure): none when the chain is held (`publish: false`), and none
+ * with a warn line when they would be more than `maxShare` of the online rows - a range, not a gap (main session
+ * 1.12.2026). `have`: the online file's barcodes (aliases folded); `online`: its row count.
+ */
+export function fillForChain({ chainId, rows, have, online, config }) {
+  const chain = config.chains?.[chainId];
+  if (!chain || chain.publish === false) return { rows: [] };
+  const fresh = rows.filter((r) => r.gtin && !have.has(r.gtin));
+  const max = Number(config.maxShare);
+  if (Number.isFinite(max) && fresh.length > max * online) {
+    return { rows: [], warn: `warn: branch-fill: ${chainId} would add ${fresh.length} rows to ${online} online rows (over ${Math.round(max * 100)}%) - not filled today, its catalogue goes out without branch prices` };
+  }
+  return { rows: fresh };
+}
+
 function findDuckdb() {
   if (process.env.DUCKDB_BIN) return process.env.DUCKDB_BIN;
   for (const p of ['/opt/homebrew/bin/duckdb', '/usr/local/bin/duckdb', '/usr/bin/duckdb']) if (existsSync(p)) return p;

@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { branchFill, regularStore, fillRows } from '../scripts/build-branch-fill.mjs';
+import { branchFill, regularStore, fillRows, fillForChain } from '../scripts/build-branch-fill.mjs';
 
 const config = JSON.parse(readFileSync(new URL('../config/branch-fill.json', import.meta.url), 'utf8'));
 const SHUFERSAL = config.chains.shufersal;
@@ -48,4 +48,17 @@ test('config: the threshold is at least half the regular branches, Eilat exclude
   assert.equal(config.chains.keshet.publish, false);
   assert.equal(config.chains.shukcity.publish, false);
   for (const id of ['victory', 'mck', 'ybitan', 'quik', 'yochananof_b']) assert.equal(config.chains[id], undefined, id);
+});
+
+test('a chain whose fill is over maxShare of its online catalogue is not filled that day, with a warn line', () => {
+  const rows = Array.from({ length: 20 }, (_, i) => ({ gtin: `72900000001${String(i).padStart(2, '0')}` }));
+  const have = new Set(['7290000000100']);
+  const ok = fillForChain({ chainId: 'shufersal', rows, have, online: 1000, config });
+  assert.equal(ok.rows.length, 19, 'the online barcode is never added twice');
+  assert.equal(ok.warn, undefined);
+  const over = fillForChain({ chainId: 'shufersal', rows, have, online: 100, config });
+  assert.deepEqual(over.rows, []);
+  assert.match(over.warn, /^warn: branch-fill: shufersal would add 19 rows to 100 online rows \(over 10%\) - not filled today/);
+  assert.deepEqual(fillForChain({ chainId: 'keshet', rows, have, online: 1000, config }), { rows: [] }, 'held');
+  assert.deepEqual(fillForChain({ chainId: 'victory', rows, have, online: 1000, config }), { rows: [] }, 'not listed');
 });

@@ -36,7 +36,7 @@ import { loadSalIsraelConfig } from '../src/basket/salIsraelConfig.js';
 import { extractAttrs, buildBrandLexicon, setBrandLexicon, computeAttrsVersion } from '../src/catalog/attrs.js';
 import { inheritPerIdRecords } from '../src/catalog/identity.js';
 import { findStrongAliases } from '../src/catalog/strongAliases.js';
-import { fillRows } from './build-branch-fill.mjs';
+import { fillRows, fillForChain } from './build-branch-fill.mjs';
 
 /** "הסל של ישראל" (config/sal-israel.json) gtins that must always make it into products.json, even
  *  sold by fewer than --min-chains chains (docs/SAL-ISRAEL.md) - tolerant of a missing/empty config,
@@ -1016,10 +1016,11 @@ function branchFillRows(chainId, items, aliases) {
   const file = path.join(PRICES, chainId, 'branch-fill.json');
   if (!existsSync(file)) return [];
   branchFillConfig ??= JSON.parse(readFileSync(path.join(ROOT, 'config', 'branch-fill.json'), 'utf8'));
-  const chain = branchFillConfig.chains?.[chainId];
-  if (!chain || chain.publish === false) return [];
   const have = new Set(items.map((i) => i.gtin).filter(Boolean));
-  return applyGtinAliases(fillRows(JSON.parse(readFileSync(file, 'utf8'))), aliases).filter((r) => r.gtin && !have.has(r.gtin) && have.add(r.gtin));
+  const rows = [...new Map(applyGtinAliases(fillRows(JSON.parse(readFileSync(file, 'utf8'))), aliases).map((r) => [r.gtin, r])).values()];
+  const { rows: out, warn } = fillForChain({ chainId, rows, have, online: items.length, config: branchFillConfig });
+  if (warn) console.log(warn);
+  return out;
 }
 
 /** `aliases` defaults to config/products/aliases.json but a caller may pass its own list - in particular
