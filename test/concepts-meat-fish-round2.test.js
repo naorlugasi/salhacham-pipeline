@@ -61,7 +61,8 @@ test('fish-dried-salted stays out of the way of concepts that already own their 
   // herring (produce-deli-frozen.json) and salmon-frozen (this file) both already claim their own
   // "דג ... מלוח" listings; a bucket concept without these guards would conflict with both.
   assert.equal(assignConcept("חתיכות פילה דג הרינג מלוח בשמן מצונן 400 גר", concepts), 'herring');
-  assert.equal(assignConcept('פילה דג סלמון מלוח פרוס(מוכן לאכילה) קפוא 100 גר', concepts), 'salmon-frozen');
+  // 1.12: salted, sliced, ready to eat is not the raw frozen fish (type-words `processed`)
+  assert.equal(assignConcept('פילה דג סלמון מלוח פרוס(מוכן לאכילה) קפוא 100 גר', concepts), null);
 });
 
 // --- existing-concept fixes this round ---
