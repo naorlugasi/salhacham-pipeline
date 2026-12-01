@@ -206,9 +206,10 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
           // (guard, 1.12.2026, from the products track's membership round): a weighed product resolves to a chain row
           // through its concept or its name, and a barcoded row is its own product - offered for a packed line only
           // when that product is of the concept it answers ('חזה הודו גולן' sold by weight is pastrami-turkey, never
-          // turkey breast), and a row tagged with another concept never.
+          // turkey breast). The product decides; the row's own concept tag only for a barcode with no product (backend
+          // 1.12.2026: 7290000652832 is salmon-portions-frozen in the products but tagged salmon-frozen on the row).
           const own = productOfGtin(mapping, item.gtin);
-          if ((own && own.conceptId !== conceptId) || (item.conceptId && item.conceptId !== conceptId)) { entry.reason = 'form-of-sale'; continue; }
+          if (own ? own.conceptId !== conceptId : (item.conceptId && item.conceptId !== conceptId)) { entry.reason = 'form-of-sale'; continue; }
           entry.weighedFallback = true;
         }
         // (29.11.2026, receipt audit 741/894/901: a cup whose pack count is unknown - ranked after every known count)

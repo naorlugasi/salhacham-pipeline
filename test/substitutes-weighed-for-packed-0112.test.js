@@ -70,3 +70,10 @@ test('guard: a weighed row is offered only when its own product is of the concep
   const right = new MappingEngine({ products: [pack, weighedBreast], catalogs: { victory: { items: [row({ ...weighedBreast, gtin: null }, 69.9, TURKEY)] } }, strictGtin: true });
   assert.deepEqual(findSubstitutes({ ...args, mapping: right }).map((s) => [s.product.id, s.caveats, s.confirmOnly]), [[weighedBreast.id, ['other-form-of-sale'], true]]);
 });
+
+test('guard: the barcode\'s product decides over the row\'s concept tag (backend, 1.12.2026: 7290000652832)', () => {
+  const pair = product('7290000652832', 'זוג סלמון קפוא ללא עור 100% דג- תנובה', 'salmon-portions-frozen', null, { isWeighted: true });
+  const item = { storeItemId: 'S_pair', gtin: pair.gtin, code: pair.gtin, name: pair.name, price: 89.9, isWeighted: true, unit: 'ק"ג', inStock: true, promotions: [], conceptId: 'salmon-frozen' };
+  const mapping = new MappingEngine({ products: [PACK, pair], catalogs: { victory: { items: [item] } }, strictGtin: true });
+  assert.deepEqual(findSubstitutes({ product: PACK, qty: 1, chainId: 'victory', mapping, policy: 'cheapest', purpose: 'missing', referencePrice: 49.9 }).map((s) => s.product.id), [pair.id]);
+});
