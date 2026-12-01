@@ -11,7 +11,8 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { fetchRetry, listRetailer } from './listing.mjs';
+import { rmSync } from 'node:fs';
+import { fetchRetry, listRetailer, decodeArchive } from './listing.mjs';
 
 export const RAW = (root, chainId, date) => path.join(root, 'data', 'pipeline', 'raw', chainId, date);
 export const MANIFEST = (root, chainId, date) => path.join(root, 'data', 'pipeline', 'runs', date, `${chainId}.json`);
@@ -48,9 +49,16 @@ export async function fetchRetailer({ root, chainId, src, date, kinds = ['PriceF
     try {
       const url = f.url ?? (f.resolve ? await f.resolve() : null);
       if (!url) throw new Error('no download url');
-      const res = await fetchRetry(url, { headers: f.headers ?? {}, timeoutMs: 120000 });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const buf = Buffer.from(await res.arrayBuffer());
+      // A truncated download ("unexpected end of file") used to be stored with a sha1, so every retry pass skipped
+      // it and the loader failed the whole chain: verify the bytes decode, re-download up to 2 more times.
+      let buf, lastErr;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const res = await fetchRetry(url, { headers: f.headers ?? {}, timeoutMs: 120000 });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        buf = Buffer.from(await res.arrayBuffer());
+        try { decodeArchive(buf); lastErr = null; break; } catch (err) { lastErr = err; }
+      }
+      if (lastErr) { rmSync(path.join(dir, f.name), { force: true }); throw new Error(`corrupt archive: ${lastErr.message}`); }
       const sha1 = createHash('sha1').update(buf).digest('hex');
       writeFileSync(path.join(dir, f.name), buf);
       manifest.files[f.name] = { kind: f.kind, storeId: f.storeId, sub: f.sub, ts: f.ts, sha1, bytes: buf.length, storeName: f.storeName ?? null, downloadedAt: new Date().toISOString() };

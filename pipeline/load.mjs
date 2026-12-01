@@ -19,7 +19,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node
 import path from 'node:path';
 import { decodeArchive } from './listing.mjs';
 import { parsePriceFile, parseElements } from '../src/catalog/priceXml.js';
-import { RAW, readManifest } from './fetch.mjs';
+import { RAW, MANIFEST, readManifest } from './fetch.mjs';
 
 export const DB = (root) => path.join(root, 'data', 'pipeline', 'prices.duckdb');
 
@@ -90,13 +90,26 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
   // Files are processed one at a time and written to disk immediately (416 Shufersal stores x 15k
   // items would not fit in memory as strings).
   const priceFiles = Object.entries(manifest.files).filter(([, m]) => m.kind === 'PriceFull' && m.sha1);
+  const manifestPath = MANIFEST(root, chainId, date);
   const groupOf = new Map();      // signature -> group id (12 hex chars)
   const storeGroup = [];          // [storeId, group]
   let rowCount = 0, fileIdx = 0;
   const filesCsv = ['chain_id,name,kind,store_id,ts,sha1,bytes,rows,run_date,status'];
   const header = 'chain_id,store_id,code,gtin,price,unit_price,is_weighted,name,manufacturer,file_ts';
+  const corrupt = [];
   for (const [name, m] of priceFiles) {
-    const parsed = parsePriceFile(decodeArchive(readFileSync(path.join(dir, name))));
+    let parsed;
+    try { parsed = parsePriceFile(decodeArchive(readFileSync(path.join(dir, name)))); }
+    catch (err) {
+      // One truncated file must not fail the chain: skip it, drop the bytes and the sha1 so the next pass re-downloads it.
+      log(`${chainId} skipped corrupt ${name}: ${err.message}`);
+      corrupt.push(name);
+      filesCsv.push([chainId, name, 'PriceFull', m.storeId, m.ts, m.sha1, m.bytes, 0, runDate, 'corrupt'].map(csvEscape).join(','));
+      rmSync(path.join(dir, name), { force: true });
+      delete manifest.files[name].sha1;
+      manifest.files[name].error = `corrupt archive: ${err.message}`;
+      continue;
+    }
     const sig = createHash('sha1').update(parsed.items.map((it) => `${it.code}|${it.price}`).sort().join('\n')).digest('hex').slice(0, 12);
     groupOf.set(sig, (groupOf.get(sig) ?? 0) + 1);
     storeGroup.push([m.storeId, sig]);
@@ -111,6 +124,7 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
   }
   if (fileIdx) sql += `insert into staging select * from read_csv('${path.join(tmp, 'prices-*.csv')}', header = true, union_by_name = false, columns = {chain_id: 'varchar', store_id: 'varchar', code: 'varchar', gtin: 'varchar', price: 'double', unit_price: 'double', is_weighted: 'boolean', name: 'varchar', manufacturer: 'varchar', file_ts: 'varchar'});\n`;
   for (const [storeId, sig] of storeGroup) sql += `update stores set content_group = '${sig}' where chain_id = '${chainId}' and store_id = '${storeId}';\n`;
+  if (corrupt.length) writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
   const byHash = groupOf;
   writeFileSync(path.join(tmp, 'files.csv'), filesCsv.join('\n'));
 
@@ -122,12 +136,12 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
     create temp table changed_count as select count(*) as n from prices_current c join staging s using (chain_id, store_id, code) where c.price <> s.price;
     insert or replace into prices_current select chain_id, store_id, code, gtin, price, unit_price, is_weighted, name, manufacturer, file_ts, date '${runDate}' from staging;
     insert or replace into files select chain_id, name, kind, store_id, ts, sha1, bytes, rows, run_date, status from read_csv('${path.join(tmp, 'files.csv')}', header = true, all_varchar = true);
-    insert into runs select date '${runDate}', '${chainId}', 'load', 'ok', ${priceFiles.length}, ${rowCount}, (select n from changed_count), timestamp '${started.replace('T', ' ').replace('Z', '')}', now(), null;
+    insert into runs select date '${runDate}', '${chainId}', 'load', 'ok', ${priceFiles.length - corrupt.length}, ${rowCount}, (select n from changed_count), timestamp '${started.replace('T', ' ').replace('Z', '')}', now(), null;
     commit;
     select (select n from changed_count) as changed;
   `;
   const result = duck(root, stagingSql + sql + finish, { json: true });
   const changed = Number(result?.[0]?.changed ?? 0);
   log(`${chainId.padEnd(12)} stores ${storeCount}, price files ${priceFiles.length} in ${byHash.size} content groups, rows ${rowCount}, price changes ${changed}`);
-  return { stores: storeCount, files: priceFiles.length, groups: byHash.size, rows: rowCount, changed };
+  return { stores: storeCount, files: priceFiles.length - corrupt.length, corrupt: corrupt.length, groups: byHash.size, rows: rowCount, changed };
 }

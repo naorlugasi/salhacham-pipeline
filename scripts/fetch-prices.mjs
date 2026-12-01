@@ -162,7 +162,7 @@ export function sourceDateFromName(name) {
 }
 
 // ---------------------------------------------------------------- portals
-const portals = {
+export const portals = {
   async shufersal(src) {
     const pick = async (catId) => {
       const html = await fetchText(`https://prices.shufersal.co.il/FileObject/UpdateCategory?catID=${catId}&storeId=${src.store}&page=1`);
@@ -204,7 +204,7 @@ const portals = {
       const sizes = new Map();
       for (const r of allRows) { const m = r.fname.match(/-(\d{3})-(\d{3})-/); if (m && (!sizes.has(m[1] + '-' + m[2]) || sizes.get(m[1] + '-' + m[2]).size < r.size)) sizes.set(m[1] + '-' + m[2], r); }
       const biggest = [...sizes.values()].sort((a, b) => b.size - a.size)[0];
-      if (!biggest) return { price: null, promo: null };
+      if (!biggest) return { price: null, promo: null, listed: allRows.length };
       priceName = biggest.fname;
       src.store = biggest.fname.match(/-(\d{3})-(\d{3})-/)[2];
       src.storeName = `${src.storeName} - not published, using the largest store ${src.store} instead`;
@@ -274,18 +274,31 @@ const portals = {
   },
   /** Laib (Victory, Mahsanei Hashuk, H. Cohen): a JSON API behind laibcatalog.co.il/<chain>/index.html.
    *  getbranches lists branches, getfiles lists every file; downloads are /webapi/<edi>/<fileName>. */
-  async laib(src) {
+  async laib(src, { wait = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 3, waitMs = 20000 } = {}) {
     const api = (path) => fetch(`https://laibcatalog.co.il/webapi/api/${path}?edi=${src.chain}`, { headers: { 'user-agent': UA } }).then((r) => { if (!r.ok) throw new Error(`laib ${path}: HTTP ${r.status}`); return r.json(); });
-    const branches = await api('getbranches');
-    const files = await api('getfiles');
     const num = (b) => String(b.number ?? b.Number).padStart(3, '0');
-    const branch = branches.find((b) => src.store && num(b) === src.store) ?? branches.find((b) => /אינטרנט|אונליין|online|מרלוג/i.test(b.name ?? b.Name ?? ''));
-    if (!branch) throw new Error(`laib: no online branch for ${src.chain}: ${branches.map((b) => b.name ?? b.Name).join(', ')}`);
-    src.store = num(branch);
-    src.storeName = branch.name ?? branch.Name;
-    const pick = (type) => latest(files.filter((f) => String(f.branchNumber).padStart(3, '0') === src.store && String(f.fileType).toLowerCase() === type).map((f) => f.fileName));
+    // getbranches sometimes answers [] (or fails) in the early morning while getfiles is fine: a configured store
+    // does not need the branch list (the every-store listing never asks for it).
+    let branches = [];
+    try { const b = await api('getbranches'); if (Array.isArray(b)) branches = b; } catch (err) { if (!src.store) throw err; }
+    let branch = branches.find((b) => src.store && num(b) === src.store) ?? (src.store ? null : branches.find((b) => /אינטרנט|אונליין|online|מרלוג/i.test(b.name ?? b.Name ?? '')));
+    if (!branch && !src.store) throw new Error(`laib: no online branch for ${src.chain}: ${branches.map((b) => b.name ?? b.Name).join(', ')}`);
+    if (branch) { src.store = num(branch); src.storeName = branch.name ?? branch.Name ?? src.storeName; }
+    const pick = (files, type) => latest(files.filter((f) => String(f.branchNumber).padStart(3, '0') === src.store && String(f.fileType).toLowerCase() === type).map((f) => f.fileName));
+    let files = [], priceName = null;
+    for (let i = 0; i < tries; i++) {
+      files = await api('getfiles');
+      if (!Array.isArray(files)) files = [];
+      priceName = pick(files, 'pricefull');
+      if (priceName) break;
+      if (i < tries - 1) await wait(waitMs);
+    }
+    if (!priceName) {
+      const newest = latest(files.map((f) => f.fileName).filter(Boolean));
+      throw new Error(`${src.chainId ?? src.chain}: no PriceFull published yet for store ${src.store} (portal listed ${files.length} files, newest ${newest ?? 'none'})`);
+    }
     const url = (n) => (n ? `https://laibcatalog.co.il/webapi/${src.chain}/${n}` : null);
-    return { price: url(pick('pricefull')), promo: url(pick('promofull')) };
+    return { price: url(priceName), promo: url(pick(files, 'promofull')) };
   },
 };
 
@@ -309,7 +322,8 @@ export function fillCatalog(catalog, fill, store) {
 
 /** `offline`: rebuild catalog.full.json from the PriceFull/PromoFull already on disk (no portal access). */
 export async function fetchChain(chainId, { offline = false } = {}) {
-  const src = { ...SOURCES[chainId] };
+  if (!SOURCES[chainId]) throw new Error(`unknown chain ${chainId}`);
+  const src = { ...SOURCES[chainId], chainId };
   if (!src) throw new Error(`unknown chain ${chainId}`);
   const dir = path.join(OUT, chainId);
   mkdirSync(dir, { recursive: true });
@@ -323,7 +337,10 @@ export async function fetchChain(chainId, { offline = false } = {}) {
     files = { price: prev?.price ?? 'PriceFull.xml', promo: prev?.promo ?? (promoXml ? 'PromoFull.xml' : null) };
   } else {
     files = await portals[src.portal](src);
-    if (!files.price) throw new Error(`${chainId}: no PriceFull found for store ${src.store}`);
+    if (!files.price) {
+      if (files.listed != null) throw new Error(`${chainId}: no PriceFull published yet for ${src.store ? `store ${src.store}` : 'any store'} (portal listed ${files.listed} files, newest none)`);
+      throw new Error(`${chainId}: no PriceFull found for store ${src.store}`);
+    }
     priceXml = await download(files.price);
     promoXml = await download(files.promo);
     writeFileSync(path.join(dir, 'PriceFull.xml'), priceXml);
