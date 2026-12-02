@@ -230,7 +230,7 @@ test('jachnun: baked is a kind; the raw roll, however the chain writes it, is th
 
 test('scouring-pad: flat cut pads are a kind apart from the sponge pad', () => {
   for (const [name, k] of [['כריות קרצוף חתוכות 12 יחידות', 'cut'], ['סרטי קרצוף', 'cut'], ['כריות יפניות 6יח XPO', null], ["כריות קרצוף לכלים 6 יח' TNX", null],
-    ['כריות קרצוף לשבת 2י XPO', 'shabbat'], ['כריות קרצוף נירוסטה 2 יח TNX', 'steel-wool']]) assert.equal(kind(name, 'scouring-pad'), k, name);
+    ['כריות קרצוף לשבת 2י XPO', null], ['כריות קרצוף נירוסטה 2 יח TNX', 'steel-wool']]) assert.equal(kind(name, 'scouring-pad'), k, name);
   const pad = (name, n) => pack('scouring-pad', 'ניקיון וטואלטיקה', name, units(n));
   // R3 #21, shufersal: the 12 cut pads led for a 6-pack of sponge pads
   const sponge = pad('כריות הפלא לניקוי כלים עם פס הקרצוף הירוק, 6 יח', 6);

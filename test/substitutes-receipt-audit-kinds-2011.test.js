@@ -141,7 +141,7 @@ test('lettuce, cleaning-wipes, scouring-pad, paper-towel, pita, lip-stick, cooki
     ['עלי חסה ערבית שטופים (ק)', 'leaves'], ['חסה אייסברג קצוץ קטי', 'leaves'], ['חסה אייסברג', 'iceberg'], ['לבבות חסה שטופה', 'romaine']]);
   kinds('cleaning-wipes', [['מגבוני קוויק דוחה אבק ניחוח מרכך 50 יח', 'dust'], ['מגבוני חיטוי כלורקס', 'disinfect'], ['קוויק מגבונים לניקוי וחיטוי רצפה', 'floor'],
     ['אנטי קאלק מטליות לחות לניקוי כללי סנו 50 יחידות', null]]);
-  kinds('scouring-pad', [['כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה', 'shabbat'], ['כריות קרצוף לשבת קודש 2 יח TNX', 'shabbat'],
+  kinds('scouring-pad', [['כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה', null], ['כריות קרצוף לשבת קודש 2 יח TNX', null],
     ['כרית קרצוף נירוסטה רמילוי', 'steel-wool'], ['כריות יפניות רמי לוי 4 יח', null]]);
   // (a double roll left the kinds on 27.11.2026 for the `_more` axis variant.axes.paper-towel.roll - more paper on one
   // core, another size; test/substitutes-ruling-orders-2711.test.js)
@@ -154,7 +154,8 @@ test('lettuce, cleaning-wipes, scouring-pad, paper-towel, pita, lip-stick, cooki
     ['צאבי שפתון לחות בגוון', null], ['קליניק שפתון פופ מאט13', null]]);
   kinds('cookies-savory', [['עוגיות מזרחיות עם שומשום 400 גר עבאדי', 'sesame'], ['עוגיות מלוחות עם קצח 450ג פרווה', 'nigella'], ['עוגיות מזרחיות חמסה 400 גרם רמי לוי', null]]);
   const pads = (name, n) => pack('scouring-pad', 'ניקיון וטואלטיקה', name, units(n));
-  assert.equal(missing(pads('כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה', 4), pads('כריות יפניות רמי לוי 4 יח', 4)).reason, 'variant');
+  // (Naor 1.12.2026, "כריות ניקוי לשבת הם לא מוצר אחר": the Shabbat pad is no kind of its own - test/substitutes-policy-pads-0112.test.js)
+  assert.equal(missing(pads('כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה', 4), pads('כריות יפניות רמי לוי 4 יח', 4)).ok, true);
 });
 
 test('beer: a stout is dark, wheat / IPA / unfiltered are kinds; liquid-hand-soap-general: kids and baby soaps are one kind', () => {
