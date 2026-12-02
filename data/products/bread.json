@@ -564,7 +564,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "pita",
   "conceptFamily": {
    "id": "pita",
@@ -581,8 +581,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "שאשא",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -1078,7 +1078,7 @@
    "אנג'ל מארז 6 לחמניות רכות וארוכות בסגנון אמריקה"
   ],
   "icon": "🍞",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "bread-rolls",
   "conceptFamily": {
    "id": "bread",
@@ -1327,10 +1327,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119384549",
-  "basePrice": 5.4,
+  "basePrice": 5.5,
   "aliases": [],
   "icon": "🍞",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "crackers-rice",
   "conceptFamily": {
    "id": "crackers",
@@ -3461,7 +3461,7 @@
   "id": "g7290000531977",
   "name": "בורקס גבינה זוגלובק",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "זוגלובק",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000531977",
@@ -3478,11 +3478,15 @@
    "id": "bakery-frozen-dough-pastry",
    "name": "בצקים, פיצות ומאפים קפואים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "זוגלובק",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -3876,7 +3880,7 @@
   "basePrice": 39.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "bourekas-frozen",
   "conceptFamily": {
    "id": "bourekas-frozen",
@@ -4480,7 +4484,7 @@
   "basePrice": 22.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "bourekas-frozen",
   "conceptFamily": {
    "id": "bourekas-frozen",
@@ -4497,7 +4501,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "גידרון",
+  "manufacturer": "מאפיית ישראל חיפה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -4793,7 +4797,7 @@
   "id": "g7290006741363",
   "name": "בורקס תפו\"א זוגלובק",
   "category": "מאפים ולחם",
-  "brand": "מאפיית אריאל וגידרון",
+  "brand": "זוגלובק",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006741363",
@@ -6407,7 +6411,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מאפיית אריאל וגידרון",
+  "manufacturer": "זוגלובק",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -6550,7 +6554,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "puff-pastry-dough",
   "conceptFamily": {
    "id": "puff-pastry-dough",
@@ -6806,7 +6810,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "phyllo-dough",
   "conceptFamily": {
    "id": "phyllo-dough",
@@ -6870,7 +6874,7 @@
   "basePrice": 19,
   "aliases": [],
   "icon": "🍞",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "phyllo-dough",
   "conceptFamily": {
    "id": "phyllo-dough",
@@ -6887,7 +6891,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "שלושת האופים",
+  "manufacturer": "שגמור",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -8029,10 +8033,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290008343503",
-  "basePrice": 19.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "jachnun",
   "conceptFamily": {
    "id": "jachnun",
@@ -8189,10 +8193,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002327103",
-  "basePrice": 19.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "jachnun",
   "conceptFamily": {
    "id": "jachnun",
@@ -8242,38 +8246,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "שגמור",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004068196",
-  "name": "גבינה מוצרלה לפיצה 2",
-  "category": "מאפים ולחם",
-  "brand": "מחלבות גד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290004068196",
-  "basePrice": 36.5,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 4,
-  "conceptId": "frozen-pizza-ready",
-  "conceptFamily": {
-   "id": "frozen-pizza-ready",
-   "name": "פיצה קפואה מוכנה"
-  },
-  "conceptGroup": {
-   "id": "bakery-frozen-dough-pastry",
-   "name": "בצקים, פיצות ומאפים קפואים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מחלבות גד",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -8981,14 +8953,14 @@
   "id": "g7290002079613",
   "name": "דוידוביץ חלה קלועה מתוקה ארוזה 500 גרם",
   "category": "מאפים ולחם",
-  "brand": "דוידוביץ",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002079613",
   "basePrice": 10.8,
   "aliases": [],
   "icon": "🍞",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "challah",
   "conceptFamily": {
    "id": "challah",
@@ -9005,8 +8977,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "דוידוביץ",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -10587,14 +10559,14 @@
   "id": "g7290119371624",
   "name": "חטיף טורטיני 25 גר חטיפי עלית",
   "category": "מאפים ולחם",
-  "brand": "שטראוס גרופ",
+  "brand": "שטראוס גרופ בע\"מ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119371624",
-  "basePrice": 4.8,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 9,
+  "chains": 8,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -11242,7 +11214,7 @@
   "basePrice": 10.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "crackers",
   "conceptFamily": {
    "id": "crackers",
@@ -11680,38 +11652,6 @@
   "verified": false
  },
  {
-  "id": "g7290017339610",
-  "name": "חלה בריוש 6 כדורים ה",
-  "category": "מאפים ולחם",
-  "brand": "המחמצת",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290017339610",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "challah",
-  "conceptFamily": {
-   "id": "challah",
-   "name": "חלה"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "המחמצת",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g3662444002766",
   "name": "חלה בריוש ראובנס 500 גרם",
   "category": "מאפים ולחם",
@@ -11803,38 +11743,6 @@
   },
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019267737",
-  "name": "חלה ויז'ניץ/הצבי",
-  "category": "מאפים ולחם",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019267737",
-  "basePrice": 23.2,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "challah",
-  "conceptFamily": {
-   "id": "challah",
-   "name": "חלה"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
@@ -12095,14 +12003,14 @@
   "id": "g7290017947372",
   "name": "חלה מתוקה ארוזה 500גר",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "מאפית אנגל",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017947372",
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "challah",
   "conceptFamily": {
    "id": "challah",
@@ -12119,8 +12027,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מאפית אנגל",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -12153,38 +12061,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000498300",
-  "name": "חלה מתוקה ברמן 500 ג",
-  "category": "מאפים ולחם",
-  "brand": "מאפית י את א ברמן בע",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000498300",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "challah",
-  "conceptFamily": {
-   "id": "challah",
-   "name": "חלה"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מאפית י את א ברמן בע",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -12862,7 +12738,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "challah",
   "conceptFamily": {
    "id": "challah",
@@ -12879,7 +12755,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מאפית אנגל",
+  "manufacturer": "הפריט בפיקוח",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -13139,6 +13015,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290019267737",
+  "name": "חלה שאבעס בייקרי 50",
+  "category": "מאפים ולחם",
+  "brand": "ספיישל בייקרי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019267737",
+  "basePrice": 23.2,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 2,
+  "conceptId": "challah",
+  "conceptFamily": {
+   "id": "challah",
+   "name": "חלה"
+  },
+  "conceptGroup": {
+   "id": "bakery-bread-rolls-pita",
+   "name": "לחם, לחמניות ופיתות"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ספיישל בייקרי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -14303,7 +14211,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112124319",
-  "basePrice": 19.9,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -14738,6 +14646,38 @@
   "verified": false
  },
  {
+  "id": "g7290112191069",
+  "name": "טורטיה מזונות 320",
+  "category": "מאפים ולחם",
+  "brand": "די.או.או פיפ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112191069",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 2,
+  "conceptId": "tortilla-wrap",
+  "conceptFamily": {
+   "id": "tortilla-wrap",
+   "name": "טורטיה"
+  },
+  "conceptGroup": {
+   "id": "bakery-bread-rolls-pita",
+   "name": "לחם, לחמניות ופיתות"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 8
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "די.או.או פיפ",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g724133417794",
   "name": "טורטיה מזונות טורטיל",
   "category": "מאפים ולחם",
@@ -14745,7 +14685,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "724133417794",
-  "basePrice": 4.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -14773,7 +14713,7 @@
   "id": "g7290018195192",
   "name": "טורטיה מזונות מקמח",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "לאבאליה גידה שנאי וט",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018195192",
@@ -14790,11 +14730,15 @@
    "id": "bakery-bread-rolls-pita",
    "name": "לחם, לחמניות ופיתות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 540,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "לאבאליה גידה שנאי וט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -14882,6 +14826,38 @@
   "verified": true
  },
  {
+  "id": "g7290112191076",
+  "name": "טורטיה מקמח חיטה",
+  "category": "מאפים ולחם",
+  "brand": "די.או.או פיפ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112191076",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "tortilla-wrap",
+  "conceptFamily": {
+   "id": "tortilla-wrap",
+   "name": "טורטיה"
+  },
+  "conceptGroup": {
+   "id": "bakery-bread-rolls-pita",
+   "name": "לחם, לחמניות ופיתות"
+  },
+  "size": {
+   "value": 320,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "די.או.או פיפ",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290013381897",
   "name": "טורטיה מקמח חיטה 8יח 320גר",
   "category": "מאפים ולחם",
@@ -14949,14 +14925,14 @@
   "id": "g7290112191083",
   "name": "טורטיה מקמח חיטה מלא",
   "category": "מאפים ולחם",
-  "brand": "DOO PIP",
+  "brand": "די.או.או פיפ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112191083",
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "tortilla-wrap",
   "conceptFamily": {
    "id": "tortilla-wrap",
@@ -15086,7 +15062,7 @@
    "טורטיה ראפ מקמח תירס 450 גר 12 יח שקדיה"
   ],
   "icon": "🍞",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "tortilla-wrap",
   "conceptFamily": {
    "id": "tortilla-wrap",
@@ -15146,7 +15122,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "tortilla-wrap",
   "conceptFamily": {
    "id": "tortilla-wrap",
@@ -15356,38 +15332,6 @@
   "verified": false
  },
  {
-  "id": "g7290112191076",
-  "name": "טורטיות 8 יח' אמיגוס",
-  "category": "מאפים ולחם",
-  "brand": "דו דיפ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290112191076",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 2,
-  "conceptId": "tortilla-wrap",
-  "conceptFamily": {
-   "id": "tortilla-wrap",
-   "name": "טורטיה"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 8
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "די.או.או פיפ",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290014288300",
   "name": "טורטיות בינוני",
   "category": "מאפים ולחם",
@@ -15516,38 +15460,6 @@
   "verified": false
  },
  {
-  "id": "g7290112191069",
-  "name": "טורטיות מזונות 8 יח",
-  "category": "מאפים ולחם",
-  "brand": "דו דיפ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290112191069",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 3,
-  "conceptId": "tortilla-wrap",
-  "conceptFamily": {
-   "id": "tortilla-wrap",
-   "name": "טורטיה"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 8
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "די.או.או פיפ",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290006737632",
   "name": "טורטיות מזונות מקמח",
   "category": "מאפים ולחם",
@@ -15619,7 +15531,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117909652",
-  "basePrice": 14.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -15647,7 +15559,7 @@
   "id": "g7290006737618",
   "name": "טורטיות מקמח חיטה 6",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "לאבאליה גידה שנאי וט",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006737618",
@@ -15664,18 +15576,22 @@
    "id": "bakery-bread-rolls-pita",
    "name": "לחם, לחמניות ופיתות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 390,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "לאבאליה גידה שנאי וט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
   "id": "g7290006737755",
   "name": "טורטיות מקמח חיטה 8*",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "לאבאליה גידה שנאי וט",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006737755",
@@ -15692,18 +15608,22 @@
    "id": "bakery-bread-rolls-pita",
    "name": "לחם, לחמניות ופיתות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 320,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "לאבאליה גידה שנאי וט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
   "id": "g7290006737625",
   "name": "טורטיות מקמח חיטה מל",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "לאבאליה גידה שנאי וט",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006737625",
@@ -15720,11 +15640,15 @@
    "id": "bakery-bread-rolls-pita",
    "name": "לחם, לחמניות ופיתות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 390,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "לאבאליה גידה שנאי וט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -16741,10 +16665,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002079477",
-  "basePrice": 8,
+  "basePrice": 8.38,
   "aliases": [],
   "icon": "🍞",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "bread-white-sliced",
   "conceptFamily": {
    "id": "bread",
@@ -17777,10 +17701,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002079927",
-  "basePrice": 14.7,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "bread-whole-wheat",
   "conceptFamily": {
    "id": "bread",
@@ -17797,7 +17721,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "דוידוביץ",
+  "manufacturer": "מאפיית דוידוביץ",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -18610,6 +18534,38 @@
   "verified": true
  },
  {
+  "id": "g7290017746906",
+  "name": "לחם כוסמין מלא 100% 600 גרם",
+  "category": "מאפים ולחם",
+  "brand": "מאפיית דוידוביץ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290017746906",
+  "basePrice": 20.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 4,
+  "conceptId": "bread-spelt",
+  "conceptFamily": {
+   "id": "bread",
+   "name": "לחם"
+  },
+  "conceptGroup": {
+   "id": "bakery-bread-rolls-pita",
+   "name": "לחם, לחמניות ופיתות"
+  },
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מאפיית דוידוביץ ובניו בע",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000574615",
   "name": "לחם כוסמין מלא 100% 750 גר דגנית עין בר",
   "category": "מאפים ולחם",
@@ -18671,38 +18627,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290017746906",
-  "name": "לחם כוסמין מלא כפרי",
-  "category": "מאפים ולחם",
-  "brand": "מאפיית דוידוביץ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290017746906",
-  "basePrice": 20.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 5,
-  "conceptId": "bread-spelt",
-  "conceptFamily": {
-   "id": "bread",
-   "name": "לחם"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "דוידוביץ",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -19024,7 +18948,7 @@
   "basePrice": 20.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "bread-white-sliced",
   "conceptFamily": {
    "id": "bread",
@@ -19041,7 +18965,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "רו.מאר ס.ר.ל ויה קטנ",
+  "manufacturer": "רן.מאר ס.ר.ל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -21675,7 +21599,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002661184",
-  "basePrice": 6.9,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -22432,7 +22356,7 @@
   "basePrice": 14.5,
   "aliases": [],
   "icon": "🍞",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "bread-whole-wheat",
   "conceptFamily": {
    "id": "bread",
@@ -22589,6 +22513,32 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290004685454",
+  "name": "לחם שיבולת שועל לחם",
+  "category": "מאפים ולחם",
+  "brand": "מאפית י את א ברמן בע",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004685454",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מאפית י את א ברמן בע",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -26300,7 +26250,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "bread-rolls",
   "conceptFamily": {
    "id": "bread",
@@ -26863,6 +26813,32 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g788792288560",
+  "name": "לקקן מיקס דונאטס לול",
+  "category": "מאפים ולחם",
+  "brand": "שאנטו ליי פוד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "788792288560",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "שאנטו ליי פוד",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -28591,10 +28567,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017947419",
-  "basePrice": 15.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "bread-rolls",
   "conceptFamily": {
    "id": "bread",
@@ -28623,10 +28599,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017947389",
-  "basePrice": 14.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "bread-rolls",
   "conceptFamily": {
    "id": "bread",
@@ -28655,10 +28631,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017947396",
-  "basePrice": 14.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "bread-rolls",
   "conceptFamily": {
    "id": "bread",
@@ -29051,7 +29027,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013080486",
-  "basePrice": 9.9,
+  "basePrice": 8.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -29854,6 +29830,38 @@
   "verified": false
  },
  {
+  "id": "g7290020748386",
+  "name": "מארז פיצה מרגריטה מש",
+  "category": "מאפים ולחם",
+  "brand": "מעיין הבצק ייצור ושי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020748386",
+  "basePrice": 32.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "frozen-pizza-ready",
+  "conceptFamily": {
+   "id": "frozen-pizza-ready",
+   "name": "פיצה קפואה מוכנה"
+  },
+  "conceptGroup": {
+   "id": "bakery-frozen-dough-pastry",
+   "name": "בצקים, פיצות ומאפים קפואים"
+  },
+  "size": {
+   "value": 1020,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מעיין הבצק ייצור ושי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290017746586",
   "name": "מארז פיתה 10 יחידות",
   "category": "מאפים ולחם",
@@ -30333,7 +30341,7 @@
   "basePrice": 17.5,
   "aliases": [],
   "icon": "🍞",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "pita",
   "conceptFamily": {
    "id": "pita",
@@ -30425,7 +30433,7 @@
   "basePrice": 17.8,
   "aliases": [],
   "icon": "🍞",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "pita",
   "conceptFamily": {
    "id": "pita",
@@ -30757,6 +30765,38 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אריביה אס.אי.",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004068196",
+  "name": "מוצרלה לפיצה 22%",
+  "category": "מאפים ולחם",
+  "brand": "מחלבות גד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004068196",
+  "basePrice": 36.5,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 3,
+  "conceptId": "frozen-pizza-ready",
+  "conceptFamily": {
+   "id": "frozen-pizza-ready",
+   "name": "פיצה קפואה מוכנה"
+  },
+  "conceptGroup": {
+   "id": "bakery-frozen-dough-pastry",
+   "name": "בצקים, פיצות ומאפים קפואים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מחלבות גד",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -32150,7 +32190,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010757930",
-  "basePrice": 21.9,
+  "basePrice": 20.2,
   "aliases": [],
   "icon": "🍞",
   "chains": 5,
@@ -32370,7 +32410,7 @@
   "id": "g7290006741387",
   "name": "מלוואח זוגלובק 700 ג",
   "category": "מאפים ולחם",
-  "brand": "מאפיית גידרון",
+  "brand": "זוגלובק",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006741387",
@@ -32633,7 +32673,7 @@
   "basePrice": 10.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "tortilla-wrap",
   "conceptFamily": {
    "id": "tortilla-wrap",
@@ -33005,38 +33045,6 @@
    "count": 1
   },
   "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מצות יהודה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000598130",
-  "name": "מצות חמץ יהודה 400 ג",
-  "category": "מאפים ולחם",
-  "brand": "מצות יהודה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000598130",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "matzah",
-  "conceptFamily": {
-   "id": "matzah",
-   "name": "מצה"
-  },
-  "conceptGroup": {
-   "id": "bakery-crackers-crispbread",
-   "name": "קרקרים ופריכיות"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "מצות יהודה",
   "manufacturerKnown": true,
@@ -33749,7 +33757,7 @@
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 6,
+  "chains": 5,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -33775,7 +33783,7 @@
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 6,
+  "chains": 5,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -33876,10 +33884,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112495112",
-  "basePrice": 14.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 11,
+  "chains": 10,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -35077,38 +35085,6 @@
   "verified": false
  },
  {
-  "id": "g679723335616",
-  "name": "עוגה בטעם דבש בציפוי",
-  "category": "מאפים ולחם",
-  "brand": "ג. איכות בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "679723335616",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ג. איכות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002769590",
   "name": "עוגה בטעם דבש ותפוח",
   "category": "מאפים ולחם",
@@ -35141,102 +35117,6 @@
   "verified": false
  },
  {
-  "id": "g679723335609",
-  "name": "עוגה בטעם דבש עונג כ",
-  "category": "מאפים ולחם",
-  "brand": "ג. איכות בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "679723335609",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ג. איכות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290119045860",
-  "name": "עוגה בטעם דבש קרמל ה",
-  "category": "מאפים ולחם",
-  "brand": "קפולסקי אדל בעמ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290119045860",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 450,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "קפולסקי אדל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g679723335630",
-  "name": "עוגה בטעם דבש תפוח ע",
-  "category": "מאפים ולחם",
-  "brand": "ג. איכות בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "679723335630",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ג. איכות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290006775047",
   "name": "עוגה בטעם שוקולד",
   "category": "מאפים ולחם",
@@ -35247,7 +35127,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "cake-chocolate",
   "conceptFamily": {
    "id": "cake",
@@ -36622,102 +36502,6 @@
   "verified": false
  },
  {
-  "id": "g7290002769668",
-  "name": "עוגת בטעם דבש בריידמ",
-  "category": "מאפים ולחם",
-  "brand": "מאפיית אריאל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002769668",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 450,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מאפיית אריאל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002769545",
-  "name": "עוגת בטעם דבש ותפוח",
-  "category": "מאפים ולחם",
-  "brand": "עוגיות הזהב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002769545",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 2,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 450,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוגיות הזהב",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002767015",
-  "name": "עוגת בטעם דבש ותפוח",
-  "category": "מאפים ולחם",
-  "brand": "מאפיית אריאל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002767015",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-honey",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מאפיית אריאל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290001330852",
   "name": "עוגת בלדה נוטלה.",
   "category": "מאפים ולחם",
@@ -37336,6 +37120,38 @@
   "verified": false
  },
  {
+  "id": "g7290002769545",
+  "name": "עוגת דבש 450 גרם.",
+  "category": "מאפים ולחם",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002769545",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "cake-honey",
+  "conceptFamily": {
+   "id": "cake",
+   "name": "עוגה"
+  },
+  "conceptGroup": {
+   "id": "bakery-cakes-pastries",
+   "name": "עוגות ומאפים מתוקים"
+  },
+  "size": {
+   "value": 450,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290006775078",
   "name": "עוגת דבש אחווה 400 ג",
   "category": "מאפים ולחם",
@@ -37343,10 +37159,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006775078",
-  "basePrice": 7.2,
+  "basePrice": 7.8,
   "aliases": [],
   "icon": "🍞",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "cake-honey",
   "conceptFamily": {
    "id": "cake",
@@ -37690,7 +37506,7 @@
    "עוגת הבית דבש ותפוח עץ עם פירורים 400 גר"
   ],
   "icon": "🍞",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "cake-honey",
   "conceptFamily": {
    "id": "cake",
@@ -37724,7 +37540,7 @@
    "עוגת הבית בטעם דבש קלאסית (400 גרם)אסם"
   ],
   "icon": "🍞",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "cake-honey",
   "conceptFamily": {
    "id": "cake",
@@ -41008,6 +40824,38 @@
   "verified": false
  },
  {
+  "id": "g7290002769316",
+  "name": "עוגת קראנץ 500 גרם",
+  "category": "מאפים ולחם",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002769316",
+  "basePrice": 15.1,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "cake-krantz",
+  "conceptFamily": {
+   "id": "cake",
+   "name": "עוגה"
+  },
+  "conceptGroup": {
+   "id": "bakery-cakes-pastries",
+   "name": "עוגות ומאפים מתוקים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290119040568",
   "name": "עוגת קראנץ אגוזים 500 גר",
   "category": "מאפים ולחם",
@@ -42638,38 +42486,6 @@
   "verified": false
  },
  {
-  "id": "g7290002769316",
-  "name": "עוגת שמרים במילוי בט",
-  "category": "מאפים ולחם",
-  "brand": "עוגיות הזהב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002769316",
-  "basePrice": 15.1,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 2,
-  "conceptId": "cake-yeast",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוגיות הזהב",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290006775337",
   "name": "עוגת שמרים במילוי פרג",
   "category": "מאפים ולחם",
@@ -42730,38 +42546,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אחדות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g761742699425",
-  "name": "עוגת שמרים גבינה עונ",
-  "category": "מאפים ולחם",
-  "brand": "אנטיקביץ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "761742699425",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-yeast",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "אנטיקביץ",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -43370,38 +43154,6 @@
   "verified": false
  },
  {
-  "id": "g761742699401",
-  "name": "עוגת שמרים שוקולד עו",
-  "category": "מאפים ולחם",
-  "brand": "אנטיקביץ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "761742699401",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "cake-yeast",
-  "conceptFamily": {
-   "id": "cake",
-   "name": "עוגה"
-  },
-  "conceptGroup": {
-   "id": "bakery-cakes-pastries",
-   "name": "עוגות ומאפים מתוקים"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "אנטיקביץ",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7296073473671",
   "name": "עוגת תפוזים ללא גלוטן350",
   "category": "מאפים ולחם",
@@ -43496,7 +43248,7 @@
   "basePrice": 10,
   "aliases": [],
   "icon": "🍞",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "tortilla-wrap",
   "conceptFamily": {
    "id": "tortilla-wrap",
@@ -45389,7 +45141,7 @@
   "id": "g7290019974567",
   "name": "פיצה אישית ללא גלוטן",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "מולינו בייקרי",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019974567",
@@ -45406,11 +45158,15 @@
    "id": "bakery-frozen-dough-pastry",
    "name": "בצקים, פיצות ומאפים קפואים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 270,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מולינו בייקרי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -45827,7 +45583,7 @@
   "id": "g7290117268865",
   "name": "פיצה מרגריטה איטלקית",
   "category": "מאפים ולחם",
-  "brand": null,
+  "brand": "אס. אר. אל",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117268865",
@@ -45844,11 +45600,15 @@
    "id": "bakery-frozen-dough-pastry",
    "name": "בצקים, פיצות ומאפים קפואים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 960,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אס. אר. אל",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -48146,38 +47906,6 @@
   "verified": false
  },
  {
-  "id": "g670087442040",
-  "name": "פיתות יופי של פיתה",
-  "category": "מאפים ולחם",
-  "brand": "מאפיית המשפחה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "670087442040",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "pita",
-  "conceptFamily": {
-   "id": "pita",
-   "name": "פיתות"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מאפיית המשפחה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290004685478",
   "name": "פיתות כוסמין 100% קמח כוסמין מלא - 10 בשקית",
   "category": "מאפים ולחם",
@@ -48918,7 +48646,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 9,
+  "chains": 8,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -48966,7 +48694,7 @@
   "basePrice": 11,
   "aliases": [],
   "icon": "🍞",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "crispbread-protein",
   "conceptFamily": {
    "id": "crispbread",
@@ -48995,10 +48723,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290110579760",
-  "basePrice": 10.9,
+  "basePrice": 11,
   "aliases": [],
   "icon": "🍞",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "crispbread-protein",
   "conceptFamily": {
    "id": "crispbread",
@@ -49030,7 +48758,7 @@
   "basePrice": 11,
   "aliases": [],
   "icon": "🍞",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "crispbread-protein",
   "conceptFamily": {
    "id": "crispbread",
@@ -50158,6 +49886,38 @@
   "verified": false
  },
  {
+  "id": "g25675015050",
+  "name": "פריכיות אורז פשקס 14",
+  "category": "מאפים ולחם",
+  "brand": "RACIO S.R.O.",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "25675015050",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crackers-rice",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 140,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "RACIO S.R.O.",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000436470",
   "name": "פריכיות אורז שוקולד 80ג רמילוי",
   "category": "מאפים ולחם",
@@ -50283,6 +50043,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g25675015289",
+  "name": "פריכיות דגנים פשקס 1",
+  "category": "מאפים ולחם",
+  "brand": "RACIO S.R.O.",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "25675015289",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crispbread-mixed-grain",
+  "conceptFamily": {
+   "id": "crispbread",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 140,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "RACIO S.R.O.",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -54680,7 +54472,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "rusks",
   "conceptFamily": {
    "id": "rusks",
@@ -55832,32 +55624,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "טחנות קמח דגן",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000598093",
-  "name": "קניידלך מצות יהודה 2",
-  "category": "מאפים ולחם",
-  "brand": "מצות יהודה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000598093",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 130,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מצות יהודה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -58512,6 +58278,38 @@
   "verified": false
  },
  {
+  "id": "g43427130516",
+  "name": "קרקר מלוח ליברס 388",
+  "category": "מאפים ולחם",
+  "brand": "ביי ואלי פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427130516",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crackers",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 388,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ביי ואלי פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290014321335",
   "name": "קרקר מקמח שקדים 120 גרם",
   "category": "מאפים ולחם",
@@ -59788,6 +59586,102 @@
   "verified": false
  },
  {
+  "id": "g7290016005240",
+  "name": "קרקר תפוא בטעם קינמו",
+  "category": "מאפים ולחם",
+  "brand": "מצות כרמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290016005240",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crackers",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מצות כרמל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002405313",
+  "name": "קרקר תפוא בצל כרמל 1",
+  "category": "מאפים ולחם",
+  "brand": "מצות כרמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002405313",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crackers",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מצות כרמל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002405245",
+  "name": "קרקר תפוא טבעי כרמל",
+  "category": "מאפים ולחם",
+  "brand": "מצות כרמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002405245",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crackers",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מצות כרמל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290120870024",
   "name": "קרקראנץ קרקר כוסמין דק",
   "category": "מאפים ולחם",
@@ -60958,32 +60852,6 @@
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
   "manufacturer": "אנטיקוביץ",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002767121",
-  "name": "רוגלך שמרים בטעם שוק",
-  "category": "מאפים ולחם",
-  "brand": "עוגיות הזהב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002767121",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "עוגיות הזהב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -62835,14 +62703,14 @@
   "id": "g7290018928400",
   "name": "תערובת לאפיית עוגות כשלפ",
   "category": "מאפים ולחם",
-  "brand": "מולינו",
+  "brand": "DFS",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018928400",
   "basePrice": 23.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -62853,7 +62721,7 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "מולינו",
+  "manufacturer": "DFS",
   "manufacturerKnown": true,
   "verified": false
  },
