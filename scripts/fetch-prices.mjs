@@ -24,7 +24,7 @@ import { gunzipSync, inflateRawSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parsePriceFile, parsePromoFile, buildCatalogFromFiles } from '../src/catalog/priceXml.js';
-import { jerusalemOffsetMinutes, updatePipelineStatus } from './lib/pipelineStatus.mjs';
+import { jerusalemOffsetMinutes, nowIsraelISO, updatePipelineStatus } from './lib/pipelineStatus.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'prices');
@@ -80,7 +80,8 @@ export const SOURCES = {
   // the site's regular prices equal file 305 (26/26), 311, 312 and 313 (100% on their overlap) but not
   // 309 "קרית גת" (13/44). 305 is the largest online file and is the catalog source.
   shukcity: { portal: 'bina', host: 'shuk-hayir.binaprojects.com', chain: '7290058148776', sub: '000', store: '305', storeName: 'אונליין - אשקלון צפוני (matches the site, 26/26)' },
-  // Osher Ad has no online store: the largest branch file stands in for the chain (store prices).
+  // Osher Ad has no online store: a branch file stands in for the chain (store prices) - 026, then 023, from
+  // config/stand-in-stores.json (2.12.2026, standInChoice); the largest file listed only when neither will do.
   osherad: { portal: 'publishedprices', user: 'osherad', chain: '7290103152017', sub: '001', store: null, storeName: 'אושר עד (no online store)', onlineStore: false },
 };
 
@@ -161,6 +162,28 @@ export function sourceDateFromName(name) {
   return `${y}-${mo}-${d}T${h}:${mi}:${se}${sign}${String(Math.floor(abs / 60)).padStart(2, '0')}:${String(abs % 60).padStart(2, '0')}`;
 }
 
+/**
+ * Which file a chain without an online store takes (config/stand-in-stores.json, main session 2.12.2026). Pure.
+ *   listed: the PriceFull names the portal lists; stores: the stand-in stores in order; today: 'YYYY-MM-DD' (Israel);
+ *   lastGood: { store, sourceDate } of the catalog.full.json on disk, or null; now: ms.
+ * Returns { use: name, store } for today's file of the first stand-in store listed; { keep: message } when none is
+ * listed and the last good catalogue is a stand-in store's at most maxAgeHours old; otherwise { largest: warn }.
+ */
+export function standInChoice({ listed, chain, stores, today, lastGood = null, maxAgeHours, now = Date.now() }) {
+  for (const store of stores) {
+    const name = latest(listed.filter((n) => new RegExp(`^PriceFull${chain}-(?:\\d{3}-)?${store}-`, 'i').test(n)));
+    if (name && String(sourceDateFromName(name) ?? '').slice(0, 10) === today) return { use: name, store };
+  }
+  const age = lastGood?.sourceDate ? (now - Date.parse(lastGood.sourceDate)) / 3600e3 : Infinity;
+  if (lastGood && stores.includes(String(lastGood.store)) && age <= maxAgeHours) {
+    return { keep: `stand-in stores ${stores.join(', ')} have not published today's file yet - keeping the last good file of store ${lastGood.store} (${lastGood.sourceDate}); a retry takes today's once it is listed` };
+  }
+  const why = !lastGood ? 'no last good catalogue' : !stores.includes(String(lastGood.store)) ? `the last good catalogue is store ${lastGood.store}'s` : `the last good file of store ${lastGood.store} is ${Math.round(age)}h old (limit ${maxAgeHours}h)`;
+  return { largest: `warn: stand-in: no file of stores ${stores.join(', ')} from ${today} and ${why} - taking the largest file listed` };
+}
+
+const STAND_IN = JSON.parse(readFileSync(path.join(ROOT, 'config', 'stand-in-stores.json'), 'utf8'));
+
 // ---------------------------------------------------------------- portals
 export const portals = {
   async shufersal(src) {
@@ -200,6 +223,17 @@ export const portals = {
     const forStore = (names, kind) => names.filter((n) => new RegExp(`^${kind}${src.chain}-(?:\\d{3}-)?${src.store}-`, 'i').test(n));
     const wanted = forStore(all, 'PriceFull');
     let priceName = latest(wanted);
+    // An empty listing stays the portal's "not published yet" error below (a failed chain keeps its last catalogue anyway).
+    if (!priceName && src.standIn && all.length) {
+      const choice = standInChoice({ listed: all, chain: src.chain, ...src.standIn });
+      if (choice.keep) throw new Error(`${src.chainId}: ${choice.keep}`);
+      if (choice.use) {
+        priceName = choice.use;
+        src.store = choice.store;
+        src.storeName = `${src.storeName} - stand-in store ${choice.store}`;
+        src.onlineStore = false;
+      } else console.log(`${choice.largest} (${src.chainId})`);
+    }
     if (!priceName) {
       const sizes = new Map();
       for (const r of allRows) { const m = r.fname.match(/-(\d{3})-(\d{3})-/); if (m && (!sizes.has(m[1] + '-' + m[2]) || sizes.get(m[1] + '-' + m[2]).size < r.size)) sizes.set(m[1] + '-' + m[2], r); }
@@ -327,6 +361,12 @@ export async function fetchChain(chainId, { offline = false } = {}) {
   if (!src) throw new Error(`unknown chain ${chainId}`);
   const dir = path.join(OUT, chainId);
   mkdirSync(dir, { recursive: true });
+  const standIn = STAND_IN.chains?.[chainId];
+  if (standIn && !offline) {
+    let lastGood = null;
+    try { const prev = JSON.parse(readFileSync(path.join(dir, 'catalog.full.json'), 'utf8')); lastGood = { store: prev.source?.store ?? null, sourceDate: prev.sourceDate ?? null }; } catch { /* none on disk */ }
+    src.standIn = { stores: standIn.stores, maxAgeHours: Number(STAND_IN.maxAgeHours), today: nowIsraelISO().slice(0, 10), lastGood };
+  }
   let files, priceXml, promoXml;
   if (offline) {
     const pricePath = path.join(dir, 'PriceFull.xml');

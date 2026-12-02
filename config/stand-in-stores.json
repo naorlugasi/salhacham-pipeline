@@ -1,0 +1,7 @@
+{
+ "_doc": "A chain with no online store whose catalogue stands in from one of its branches (main session 2.12.2026, an engineering stabilisation after QA's Osher Ad check). Osher Ad's fetch used to take the largest file the portal listed at that moment; branches publish at different hours (028 at 07:00, 011 at 07:10, 023 and 026 at 08:00), so the catalogue flipped between four stores from run to run and products came and went with it (Segal semi-dry white, sold in 19 of 24 branches, is in 026's file and not in 028's). scripts/fetch-prices.mjs now takes, in order: (1) today's file of the first store in `stores` the portal lists; (2) otherwise, when the last good catalog.full.json is from one of `stores` and its sourceDate is at most `maxAgeHours` old, the chain is recorded as failed with that message and keeps that catalogue - its sourceDate, fetchStatus 'failed' and failedSince say how old the prices are, and the --only-failed retry fetches today's file once it is listed; (3) otherwise the largest file listed, as before, with a warn line. Chains not listed here are untouched.",
+ "maxAgeHours": 48,
+ "chains": {
+  "osherad": { "stores": ["026", "023"] }
+ }
+}
