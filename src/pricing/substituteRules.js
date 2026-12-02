@@ -1451,6 +1451,13 @@ function singlePieceSameForm(product, pNames, candidate, cNames, r) {
   return one(product.size, pNames) && one(candidate.size, cNames);
 }
 
+/** Heads in one row of produce sold by the piece: its size's pieces, else 2 for a pair word in its own names, else 1. */
+function headsOf(side, names) {
+  const size = side?.size;
+  if (size?.unit === 'unit') return (size.value || 1) * (size.count ?? 1) * (size.perPack ?? 1);
+  return names.filter(Boolean).some((n) => /(?<![א-ת])(צמד|זוג)/u.test(normalizeText(n))) ? 2 : 1;
+}
+
 /** Does any of these names state a packed word of rules.json `formOfSale.packed` (a loose word wins: 'תפזורת')? */
 function statesPacked(names, r) {
   const texts = names.filter(Boolean).map((n) => normalizeText(n));
@@ -2501,6 +2508,9 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     caveats.push('other-kind');
     // (another lettuce kind, `_otherKindNote`, as a cheaper offer: offered only, like a bigger pack - never applied)
     if (!missing) { if (!axisNote.kindNote) return { ok: false, reason: 'variant' }; offerOnly = true; }
+    // (the ONE difference: another lettuce kind of another count - a pair "צמד חסה" for one gambit head - is refused;
+    // backend review of bb92e8d)
+    if (axisNote.kindNote && headsOf(product, [product.name]) !== headsOf(candidate, [candidate.name, candidateName])) return { ok: false, reason: 'variant' };
   }
   if (variant !== 'same' && variant !== 'assumed') {
     // Another kind of the concept is never softened (20.11, receipt audit): the same brand's frozen peas are not

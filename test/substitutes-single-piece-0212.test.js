@@ -62,3 +62,11 @@ test('another lettuce kind carries other-kind, either way round; as a cheaper of
   assert.equal(missing(piece('lettuce', 'חסה ערבית'), piece('lettuce', 'חסה אייסברג')).ok, false);
   assert.equal(missing(piece('lettuce', 'חסה גמביט'), piece('lettuce', 'חסה לאליק')).ok, false);
 });
+
+test('another lettuce kind is the one difference: a pair for one head is refused (backend review of bb92e8d)', () => {
+  const gambit = piece('lettuce', 'חסה גמביט קראנצית כרמלים יחידה');
+  assert.deepEqual(missing(gambit, piece('lettuce', 'צמד חסה מהדרין יבולי הכפר', { size: { value: 1, unit: 'unit', count: 2 } })), { ok: false, reason: 'variant' });
+  assert.deepEqual(missing(piece('lettuce', 'חסה גמביט'), piece('lettuce', 'חסה זוגות מהדרין ערו')), { ok: false, reason: 'variant' });
+  // the same kind is no kind difference: a gambit pair stays what it was
+  assert.equal(missing(piece('lettuce', 'חסה גביטה'), gambit).ok, true, 'גביטה is a gambit word');
+});
