@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { branchFill, regularStore, fillRows, fillForChain } from '../scripts/build-branch-fill.mjs';
+import { branchFill, regularStore, fillRows, fillForChain, chainFillFile } from '../scripts/build-branch-fill.mjs';
 
 const config = JSON.parse(readFileSync(new URL('../config/branch-fill.json', import.meta.url), 'utf8'));
 const SHUFERSAL = config.chains.shufersal;
@@ -61,4 +61,21 @@ test('a chain whose fill is over maxShare of its online catalogue is not filled 
   assert.match(over.warn, /^warn: branch-fill: shufersal would add 19 rows to 100 online rows \(over 10%\) - not filled today/);
   assert.deepEqual(fillForChain({ chainId: 'keshet', rows, have, online: 1000, config }), { rows: [] }, 'held');
   assert.deepEqual(fillForChain({ chainId: 'victory', rows, have, online: 1000, config }), { rows: [] }, 'not listed');
+});
+
+// 2.12.2026, Osher Ad (no online store; its stand-in store changes between runs): the fill was computed against store
+// 026's file, a retry run that skips build-branch-fill re-fetched and published against store 028, and Segal semi-dry
+// white 7290000521022 - in 026's file, not in 028's, sold in 19 of 24 branches at 19.90 - was in neither.
+test('a fill computed against one online file still covers a barcode the next online file leaves out', () => {
+  const stores = new Set(Array.from({ length: 24 }, (_, i) => String(i + 1).padStart(3, '0')));
+  const segal = (s) => ({ gtin: '7290000521022', store_id: s, price: 19.9, is_weighted: false, name: 'יין סגל לבן חצי יבש', manufacturer: 'יקבי ברקן' });
+  const common = (s) => ({ gtin: '7290000521008', store_id: s, price: 19.9, is_weighted: false, name: 'יין סגל אדום יבש', manufacturer: 'יקבי ברקן' });
+  const rows = [...stores].flatMap((s, i) => (i < 19 ? [segal(s), common(s)] : [common(s)]));
+  const online026 = new Set(['7290000521022', '7290000521008']);
+  const file = chainFillFile({ chainId: 'osherad', rows, regular: stores, online: online026, config, sourceRunDate: '2026-12-02', generatedAt: 'x' });
+  assert.equal(file.count, 0, 'store 026 has both: nothing missing in this run');
+  assert.equal(file.qualified, 2);
+  const have028 = new Set(['7290000521008']);
+  const { rows: added } = fillForChain({ chainId: 'osherad', rows: fillRows(file), have: have028, online: 6000, config });
+  assert.deepEqual(added.map((r) => [r.gtin, r.price, r.priceSource, r.branchStores, r.branchKnown]), [['7290000521022', 19.9, 'branches', 19, 24]]);
 });

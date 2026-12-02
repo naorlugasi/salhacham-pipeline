@@ -3,6 +3,10 @@
  * data/prices/<chain>/branch-fill.json - branch prices for the barcodes a chain's online file leaves out (Naor
  * 1.12.2026: "כן תציג את המוצר מהסניפים"; rules in config/branch-fill.json). scripts/build-products.mjs adds these
  * rows to the chain's catalogue with priceSource 'branches' and the store counts (docs/PIPELINE-CONTRACT.md §2.2).
+ * The file lists every barcode that qualifies, online or not; the build subtracts the online file it builds with
+ * (2.12.2026: Osher Ad has no online store and its stand-in store changes between runs - the fill was computed
+ * against store 026, a retry run that skips this script published against 028, and Segal semi-dry white, sold in
+ * 19 of 24 branches and in 026's file but not 028's, was in neither).
  * Data only from the every-store DuckDB (data/pipeline/prices.duckdb, the chains' published branch files).
  *
  *   node scripts/build-branch-fill.mjs
@@ -56,6 +60,17 @@ export function branchFill({ rows, regular, online, aliases = new Map(), config 
     items.push({ gtin, name: count((r) => r.name) ?? '', manufacturer: count((r) => r.manufacturer), price: round2(price), stores: stores.length, known });
   }
   return items;
+}
+
+/**
+ * The branch-fill.json of one chain (Pure): every barcode that qualifies, whether or not the online file has it -
+ * the build subtracts the online file it builds with, which a retry run may have replaced since. `count` is how many
+ * the online file of this run leaves out (the run report's number), `qualified` how many the file lists.
+ */
+export function chainFillFile({ chainId, rows, regular, online, aliases = new Map(), config, sourceRunDate, generatedAt = new Date().toISOString() }) {
+  const items = branchFill({ rows, regular, online: new Set(), aliases, config });
+  const count = items.filter((i) => !online.has(i.gtin)).length;
+  return { chainId, generatedAt, sourceRunDate, regularStores: regular.size, share: config.share, count, qualified: items.length, items };
 }
 
 /** The rows branch-fill.json adds to a chain's catalog.full.json items (scripts/build-products.mjs loadChains). Pure. */
@@ -119,12 +134,12 @@ function main() {
         const stores = duckJson(bin, db, `select s.store_id, s.store_type, s.city, s.name from stores s where s.chain_id = ${sqlText(chainId)} and s.store_id in (select distinct store_id from prices_current where chain_id = ${sqlText(chainId)} and ${window})`);
         const regular = new Set(stores.filter((s) => regularStore(s, chainConfig, config)).map((s) => s.store_id));
         const rows = duckJson(bin, db, `select gtin, store_id, price, is_weighted, name, manufacturer from prices_current where chain_id = ${sqlText(chainId)} and ${window} and gtin is not null and gtin <> ''`);
-        const items = branchFill({ rows, regular, online, aliases, config });
+        const file = chainFillFile({ chainId, rows, regular, online, aliases, config, sourceRunDate: d });
         const out = path.join(dataRoot, 'data', 'prices', chainId, 'branch-fill.json');
         const tmp = `${out}.tmp`;
-        writeFileSync(tmp, JSON.stringify({ chainId, generatedAt: new Date().toISOString(), sourceRunDate: d, regularStores: regular.size, share: config.share, count: items.length, items }) + '\n');
+        writeFileSync(tmp, JSON.stringify(file) + '\n');
         renameSync(tmp, out);
-        report.push(`${chainId} ${items.length} (${regular.size} regular stores)`);
+        report.push(`${chainId} ${file.count} (${regular.size} regular stores, ${file.qualified} qualify)`);
       } catch (e) {
         report.push(`${chainId} failed`);
         warn(`${chainId}: ${String(e?.message ?? e).split('\n')[0]}`);
