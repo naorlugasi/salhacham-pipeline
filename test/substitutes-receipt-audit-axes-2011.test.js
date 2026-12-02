@@ -293,7 +293,8 @@ test('compileRules: `_candidateUnknown` takes only "assumed", and only on an `_u
   assert.deepEqual([compiled.unknownPasses, compiled.unknownAssumed], [true, true]);
 });
 
-test("a Japanese scouring pad: a pad whose names do not say 'יפני' is only assumed for a missing line, never a cheaper offer", () => {
+test("a Japanese scouring pad is a cleaning pad like any other (Naor 1.12.2026, reversing receipt audit 101)", () => {
+  // Naor: "היפני זה סתם חרטוט אין טעם לשום היגיון ליפני זה כרית ניקוי נקודה" - the japanese axis was removed
   // R1 #18 (receipt audit 101): ramilevy sells 'כריות יפניות' and plain 'כריות קרצוף' side by side - the 10 plain pads
   // at 5.20 led the exact Japanese 4-pack once the price band's lower side stopped refusing them (owner ruling 15)
   const pad = (name, n) => pack('scouring-pad', 'בית וכלים', name, units(n), { brand: 'רמי לוי' });
@@ -301,8 +302,8 @@ test("a Japanese scouring pad: a pad whose names do not say 'יפני' is only a
   const plain = pad('כריות קרצוף רמי לוי 10 יח', 10);
   const verdict = missing(japanese, plain);
   assert.equal(verdict.ok, true);
-  assert.equal(verdict.assumed, true, 'listed, never the lead while a Japanese pad exists');
-  assert.equal(cheaper(japanese, pad('כריות קרצוף 4 יח', 4)).reason, 'variant', 'never "the same for less"');
+  assert.equal(verdict.assumed, undefined, 'the same product');
+  assert.deepEqual(cheaper(japanese, pad('כריות קרצוף 4 יח', 4)), { ok: true }, 'a cheaper offer too');
   // another Japanese pack is the same product; a line that does not say Japanese takes either (unknown on its side)
   assert.equal(missing(japanese, pad('כריות יפניות רמי לוי 9 יח', 9)).assumed, undefined);
   assert.equal(missing(plain, pad('כריות יפניות רמי לוי 9 יח', 9)).assumed, undefined);

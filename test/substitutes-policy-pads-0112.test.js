@@ -17,14 +17,14 @@ test('ruling (1): the 11 concepts take a cheaper offer; the rest of missingOnly 
   for (const c of ['cookies', 'noodles']) assert.equal(conceptPolicy(c, r), 'missingOnly', c);
 });
 
-test('ruling (2): a Shabbat pad stands in for Japanese pads on a missing line (Osher Ad, 7290108359060 for 7290103706555)', () => {
+test('ruling (2): a Shabbat pad stands in for Japanese pads, missing and cheaper (Osher Ad, 7290108359060 for 7290103706555)', () => {
   const unit4 = { value: 1, unit: 'unit', count: 4 };
   const pad = (gtin, name) => ({ id: gtin, gtin, name, conceptId: 'scouring-pad', category: 'ניקיון וטואלטיקה', isWeighted: false, size: unit4, brand: null });
   const japanese = pad('7290103706555', 'כריות יפניות XPO 4 יחידו');
   const shabbat = pad('7290108359060', 'כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה');
   const judge = (purpose) => compatible({ product: japanese, candidate: shabbat, requireSize: false, referencePrice: 10, candidatePrice: 8, candidateName: shabbat.name, purpose }, r);
-  // its name does not say 'יפני': the Japanese axis (28.11, receipt audit 101) lets it through as assumed for a missing line
-  assert.deepEqual(judge('missing'), { ok: true, assumed: true });
-  // and, as before, not as "the same for less" - the Shabbat word is no longer the reason
-  assert.equal(judge('cheaper').reason, 'variant');
+  // (Naor 1.12.2026, later: "היפני זה סתם חרטוט ... זה כרית ניקוי נקודה" - the japanese axis is gone too: the same product,
+  // for a missing line and as a cheaper offer)
+  assert.deepEqual(judge('missing'), { ok: true });
+  assert.deepEqual(judge('cheaper'), { ok: true });
 });

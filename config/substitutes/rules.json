@@ -6577,16 +6577,7 @@
      ]
     }
    },
-   "scouring-pad": {
-    "japanese": {
-     "_doc": "28.11.2026 (receipt audit 101, review of owner ruling 15): a Japanese scouring pad ('כריות יפניות') is sold beside plain scouring pads ('כריות קרצוף') by the same chain, so a name that does not say 'יפני' is not known to be one. `_candidateUnknown: assumed`: for a Japanese line the chain cannot fill such a candidate is listed but never leads while a Japanese one exists, and it is never a cheaper offer; a line that does not say 'יפני' takes either. `_unknown: pass` is what an engine that predates `_candidateUnknown` keeps doing.",
-     "_unknown": "pass",
-     "_candidateUnknown": "assumed",
-     "japanese": [
-      "(?<![א-ת])יפני"
-     ]
-    }
-   },
+   "_scouring-pad_removed": "1.12.2026, Naor (to QA): \"היפני זה סתם חרטוט אין טעם לשום היגיון ליפני זה כרית ניקוי נקודה\" - the japanese axis of 28.11 (receipt audit 101) was removed: a Japanese pad is a cleaning pad like any other, for missing lines and cheaper offers alike.",
    "paper-towel": {
     "roll": {
      "_doc": "27.11.2026 (receipt audit X41, ruling 3; step r5-en-ruling-orders): a double roll is two rolls' worth on one core. `_more: other-size`: a shopper's product whose names state no roll value (a regular roll) takes a double-roll candidate as another size (caveat other-size, a missing line only); a double-roll shopper takes only double rolls - a regular roll states nothing and is refused (confirmed 683, 685, 691). Was a kind (variant.groups.paper-towel.double-roll, P4 20.11) until 27.11.2026.",
