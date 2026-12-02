@@ -30,3 +30,18 @@ test('a smoked fish is not the fresh one', () => {
   assert.notEqual(assignConcept('דניס בעישון קר/חם בו', concepts), 'denis-whole');
   assert.notEqual(assignConcept('נסיכת הנילוס בעישון', concepts), 'nile-perch');
 });
+
+// Backend 2.12.2026 (QA R3, Hazi Hinam receipt "פילה סלמון טרי"): the search wants every word of the query in the
+// card's name and synonyms, so a fresh card with no "טרי" lost the line to a single-chain pack that had it.
+test('a fresh card answers a search that says טרי, and its frozen twin never does', () => {
+  const byId = new Map(concepts.map((c) => [c.id, c]));
+  const fresh = (c) => (c.synonyms ?? []).some((s) => /(^| )טרי( |$)/u.test(s));
+  assert.ok(fresh(byId.get('salmon')), 'salmon');
+  assert.ok(byId.get('salmon').synonyms.includes('פילה סלמון טרי'));
+  const twins = concepts.filter((c) => c.id.endsWith('-frozen') && byId.has(c.id.slice(0, -'-frozen'.length)) && c.file === 'meat-fish-frozen.json');
+  assert.ok(twins.length > 80);
+  for (const t of twins) {
+    assert.ok(fresh(byId.get(t.id.slice(0, -'-frozen'.length))), t.id);
+    assert.ok(!fresh(t), `${t.id} says טרי`);
+  }
+});

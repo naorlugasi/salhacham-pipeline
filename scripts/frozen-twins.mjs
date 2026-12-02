@@ -6,9 +6,12 @@
  * concept entries, not something the pipeline derives at run time.
  *
  * This script keeps them in step with the fresh concepts they mirror, so a rule is edited once:
- *   - every concept listed in type-words.json `frozenTwins.concepts` refuses the frozen words in its `none`;
+ *   - every concept listed in type-words.json `frozenTwins.concepts` refuses the frozen words in its `none`, and
+ *     carries one synonym with "טרי", so a receipt line that says fresh ("פילה סלמון טרי") finds the fresh card
+ *     (backend 2.12.2026: the search wants every word of the query in the card's name and synonyms);
  *   - config/concepts/meat-fish-frozen.json holds one `<id>-frozen` twin per listed concept: the same rules,
- *     plus the frozen words as one more `all` pattern, and the same category, size, kind and explicit family.
+ *     plus the frozen words as one more `all` pattern, and the same category, size, kind and explicit family. Its
+ *     synonyms are the fresh ones with "קפוא" and without "טרי": a frozen card never answers a search for fresh.
  *
  *   node scripts/frozen-twins.mjs           write both
  *   node scripts/frozen-twins.mjs --check   exit 1 if either is out of step (test/frozenTwins.test.js runs it)
@@ -24,6 +27,8 @@ const OUT_FILE = 'meat-fish-frozen.json';
 const SKIP = new Set(['families.json', 'index.json', 'type-words.json', OUT_FILE]);
 
 const readRaw = (file) => readFileSync(path.join(DIR, file), 'utf8');
+const FRESH = /(^| )טרי( |$)/u;
+const withoutFresh = (s) => s.split(' ').filter((w) => w && w !== 'טרי').join(' ');
 const serialize = (json, like) => JSON.stringify(json, null, 1) + (like === undefined || like.endsWith('\n') ? '\n' : '');
 
 export function frozenTwinPlan(dir = DIR) {
@@ -42,6 +47,8 @@ export function frozenTwinPlan(dir = DIR) {
       if (!wanted.has(c.id)) continue;
       c.match.none ??= [];
       if (!c.match.none.includes(word)) { c.match.none.push(word); changed = true; }
+      c.synonyms ??= [];
+      if (!c.synonyms.some((x) => FRESH.test(x))) { c.synonyms.push(`${c.synonyms[0] ?? c.name.replace(/\s*\(.*\)\s*/u, ' ').trim()} טרי`); changed = true; }
       bases.set(c.id, c);
     }
     files.set(file, { raw, json, changed });
@@ -57,7 +64,7 @@ export function frozenTwinPlan(dir = DIR) {
       category: c.category,
       sizeUnit: c.sizeUnit ?? null,
       ...(c.defaultSize !== undefined ? { defaultSize: c.defaultSize } : {}),
-      synonyms: [...new Set((c.synonyms?.length ? c.synonyms : [c.name]).map((s) => `${s} ${label}`))],
+      synonyms: [...new Set((c.synonyms?.length ? c.synonyms : [c.name]).map((s) => `${withoutFresh(s)} ${label}`))],
       ...(c.kind ? { kind: c.kind } : {}),
       ...(c.family ? { family: c.family } : {}), // an explicit family on the fresh concept is the twin's too (3.11 family splits: ribs → beef/lamb)
       match: { ...rest, all: [...(c.match.all ?? []), word], none: none.filter((p) => p !== word) },
