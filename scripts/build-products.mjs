@@ -144,19 +144,26 @@ export const bestName = (names, { abbreviationCost = 0 } = {}) => {
   const won = entries[0] ?? null;
   if (!won || !abbreviationCost || !abbreviationMarks(won.n)) return won?.n ?? null;
   // An abbreviated winner gives way only to a name that keeps everything it says (main session 2.12.2026: a truncated name is
-  // no better than an abbreviated one): every number and every word of 3+ letters, not cut off (a prefix of a longer name),
+  // no better than an abbreviated one): every number and every word (keepsEverything), not cut off (a prefix of a longer name),
   // with fewer marks and at least as many votes. Best of those by score less the marks' cost.
   const full = entries.filter((e) => e !== won && e.count >= won.count && abbreviationMarks(e.n) < abbreviationMarks(won.n)
     && keepsEverything(won.n, e.n) && !entries.some((o) => o.n.length > e.n.length && o.n.startsWith(e.n)))
     .sort((x, y) => (y.score - abbreviationCost * abbreviationMarks(y.n)) - (x.score - abbreviationCost * abbreviationMarks(x.n)));
   return (full[0] ?? won).n;
 };
-const nameWords = (n) => String(n).replace(/[.,()\-+*/\\:'"`]/g, ' ').replace(/(\d)([א-ת])/gu, '$1 $2').replace(/([א-ת])(\d)/gu, '$1 $2').split(/\s+/).filter(Boolean);
-/** Does `other` keep every number and every word of 3+ letters `name` states (a word may be written longer or shorter, never as
- * an initial: "ס.ק" does not keep "סטארקיסט")? */
+const nameWords = (n) => String(n).replace(/(?<!\d)\.|\.(?!\d)|[,()\-+*/\\:'"`]/g, ' ').replace(/(\d)([א-ת])/gu, '$1 $2').replace(/([א-ת])(\d)/gu, '$1 $2').split(/\s+/).filter(Boolean);
+/** Does `other` keep every word `name` states (main session 2.12.2026: zero losses)? A number exactly; a piece of a dotted
+ * abbreviation ("ס" of "ס.גוף") as the start of some word ("ספריי"); any other word of 1-2 letters exactly ("רד", "ק" and "ג"
+ * of "ק"ג"); a longer word as itself or written longer ("חלבו" -> "חלבון"), never shorter ("פלמול" does not keep "פלמוליב") or as an initial ("ס.ק" does not keep "סטארקיסט"). */
 const keepsEverything = (name, other) => {
   const theirs = nameWords(other);
-  return nameWords(name).every((w) => (/^\d/.test(w) ? theirs.includes(w) : w.length < 3 || theirs.some((x) => x === w || (x.length >= 3 && (x.startsWith(w) || w.startsWith(x))))));
+  const pieces = new Set([...String(name).matchAll(/([א-ת]+)\.(?=[א-ת])|(?<=[א-ת]\.)([א-ת]+)/gu)].map((m) => m[1] ?? m[2]));
+  return nameWords(name).every((w) => {
+    if (/^\d/.test(w)) return theirs.includes(w);
+    if (pieces.has(w)) return theirs.some((x) => x.startsWith(w));
+    if (w.length < 3) return theirs.includes(w);
+    return theirs.some((x) => x === w || x.startsWith(w));
+  });
 };
 /** One vote per chain FAMILY for each name, not one per chain. Sibling chains share a storefront and publish the
  * same names - carrefour, ybitan and quik; yochananof and its pickup sub-chain - so counting them separately let a
