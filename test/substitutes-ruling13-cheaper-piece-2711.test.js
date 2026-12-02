@@ -215,9 +215,9 @@ test('compatible(): the piece carries cheaperPiece only with the evidence; offer
   assert.equal(head.offerOnly, true);
   assert.equal(head.cheaperPiece, true);
   const george = product('679723285355', "חסה ג'ורג'יה", 'lettuce', { size: unit, basePrice: 9.9 });
-  const other = compatible({ ...base, product: george, referencePrice: 9.9 });
-  assert.equal(other.offerOnly, true, 'another lettuce variety is still let through as an offer');
-  assert.equal(other.cheaperPiece, undefined, 'but its name word is not in the head\'s names');
+  // another lettuce kind is no cheaper offer at all since Naor's 2.12.2026 ruling ("יש הבדל בין סוגי החסה ופה צריך
+  // הערה", rules.json variant.groups.lettuce._otherKindNote): it was let through as an offer, now refused on the kind
+  assert.deepEqual(compatible({ ...base, product: george, referencePrice: 9.9 }), { ok: false, reason: 'variant' });
 });
 
 test('a pack of unknown weight in a concept not sold by the piece stays an offer (mushrooms)', () => {
@@ -260,11 +260,14 @@ test('a piece more than maxRatio (3) times cheaper stays an offer; 3 times is ap
   assert.equal(line.autoSwap?.reason, 'cheaper-piece');
 });
 
-test('another lettuce variety stays an offer: the shopper\'s name word is not in the head\'s (George for Arab lettuce)', () => {
+test('another lettuce variety is no cheaper offer (George for Arab lettuce; Naor 2.12.2026: "יש הבדל בין סוגי החסה ופה צריך הערה")', () => {
   const george = product('679723285355', "חסה ג'ורג'יה", 'lettuce', { size: unit, basePrice: 9.9 });
   const arab = product('7290016270013', 'חסה ערבית', 'lettuce', { size: unit });
   const m = engine('hazihinam', [row(george, 9.9), row(arab, 3.9)], [george, arab]);
-  notApplied(compare(m, 'hazihinam', [{ productId: george.id, qty: 1 }]).lines[0], arab.id, 'George');
+  const [line] = compare(m, 'hazihinam', [{ productId: george.id, qty: 1 }]).lines;
+  assert.equal(line.status, 'ok');
+  assert.equal(line.autoSwap, undefined);
+  assert.equal(line.alternative ?? null, null, 'not offered: another kind is offered only for a line the chain cannot fill, with its note');
 });
 
 test('the shopper\'s bag, kashrut and grower words do not stand in the way (R4 cilantro, ramilevy)', () => {

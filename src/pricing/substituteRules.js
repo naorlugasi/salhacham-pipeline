@@ -534,11 +534,25 @@ export function compileRules(raw) {
     if (!Array.isArray(ids) || !ids.length || ids.some((id) => !Array.isArray(groups[id]))) throw new Error(`substitute rules: variant.groups.${conceptId}._candidateUnknownOffer needs a list of the concept's group ids`);
     variantGroupCandidateUnknownOffer.set(conceptId, new Set(ids.map((id) => `kind:${id}`)));
   }
+  // `variant.groups.<conceptId>._otherKindNote: [groupIds]` (owner ruling, Naor 2.12.2026, to the main session: "כן ארוז
+  // ושקית אותו מוצר / אבל יש הבדל בין סוגי החסה ופה צריך הערה"): kinds of the concept that stand in for each other on a
+  // line the chain cannot fill with the caveat 'other-kind' (confirmOnly), never as a cheaper offer, never across a family.
+  // A name that states no kind is the concept's plain kind (lettuce: plain is Arab lettuce, receipt audit 20.11), so it
+  // is one of them too, either way round. A kind outside the list keeps the strict kind rule (refused against any of
+  // these and against none).
+  const variantGroupOtherKindNote = new Map();
+  for (const [conceptId, groups] of Object.entries(raw.variant?.groups ?? {})) {
+    if (conceptId.startsWith('_') || groups?._otherKindNote === undefined) continue;
+    const ids = groups._otherKindNote;
+    if (!Array.isArray(ids) || !ids.length || ids.some((id) => !Array.isArray(groups[id]))) throw new Error(`substitute rules: variant.groups.${conceptId}._otherKindNote needs a list of the concept's group ids`);
+    variantGroupOtherKindNote.set(conceptId, new Set(ids.map((id) => `kind:${id}`)));
+  }
   return {
     percentUnconfirmed,
     variantGroupAttr,
     variantGroupCandidateUnknown,
     variantGroupCandidateUnknownOffer,
+    variantGroupOtherKindNote,
     formOfSale,
     singlePiece,
     trays,
@@ -1805,7 +1819,16 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
     kindAssumed = true;
     if (out) out.confirm = true;
   }
-  if (!cutKind && !groupUnknown && !groupOffer && !equal(mine.kinds, theirs.kinds)) {
+  // Owner ruling of 2.12.2026 (Naor: "יש הבדל בין סוגי החסה ופה צריך הערה", rules.json `_otherKindNote`): between the
+  // listed kinds and the plain one (no kind) another kind is the caveat 'other-kind' for a missing line, never a silent
+  // stand-in and never a cheaper offer.
+  const noteKinds = (!cutKind && !groupUnknown && !groupOffer && conceptId && r.variantGroupOtherKindNote?.get(conceptId)) || null;
+  if (noteKinds && !equal(mine.kinds, theirs.kinds) && mine.kinds.size <= 1 && theirs.kinds.size <= 1
+    && [...mine.kinds, ...theirs.kinds].every((k) => noteKinds.has(k))) {
+    if (!missing || family) return 'kind';
+    kindAssumed = true;
+    if (out) { out.confirm = true; out.otherKind = true; }
+  } else if (!cutKind && !groupUnknown && !groupOffer && !equal(mine.kinds, theirs.kinds)) {
     const unstated = (conceptId && r.kindUnstated?.get(conceptId)) || null;
     if (unstated && missing && !family && !mine.kinds.size && !chainKinds.size && theirs.kinds.size === 1 && unstated.has([...theirs.kinds][0])) kindAssumed = true;
     else {
