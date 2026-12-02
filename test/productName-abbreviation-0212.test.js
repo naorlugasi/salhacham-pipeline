@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { bestName, abbreviationMarks } from '../scripts/build-products.mjs';
+import { readFileSync } from 'node:fs';
 import { compatible, rules } from '../src/pricing/substituteRules.js';
 
 const SEGAL = ['סגל לבן חצי יבש 750', 'יין סגל לבן חצי יבש', 'סגל לבן חצי יבש 750 מ"ל', 'יין סגל לבן רג.ח.יבש750מ', 'של סגל, יין לבן חצי יבש'];
@@ -14,9 +15,9 @@ test('abbreviation marks: a dot between letters, a number glued to a word', () =
 });
 
 test('the display name: a full name wins a tie on votes; the aisle pick is unchanged; more votes still win', () => {
-  assert.notEqual(bestName(SEGAL, { abbreviated: true }), 'יין סגל לבן רג.ח.יבש750מ');
+  assert.notEqual(bestName(SEGAL, { abbreviationCost: 6 }), 'יין סגל לבן רג.ח.יבש750מ');
   assert.equal(bestName(SEGAL), 'יין סגל לבן רג.ח.יבש750מ', 'the aisle reads the old pick');
-  assert.equal(bestName(['יין סגל לבן רג.ח.יבש750מ', 'יין סגל לבן רג.ח.יבש750מ', 'סגל לבן חצי יבש'], { abbreviated: true }), 'יין סגל לבן רג.ח.יבש750מ');
+  assert.equal(bestName(['יין סגל לבן רג.ח.יבש750מ', 'יין סגל לבן רג.ח.יבש750מ', 'סגל לבן חצי יבש'], { abbreviationCost: 6 }), 'יין סגל לבן רג.ח.יבש750מ');
 });
 
 test('wine sweetness reads "ח.יבש" as semi-dry: Segal takes a semi-dry stand-in again (Yochananof, Hazi Hinam)', () => {
@@ -27,4 +28,8 @@ test('wine sweetness reads "ח.יבש" as semi-dry: Segal takes a semi-dry stand
   assert.equal(judge(wine('7290017289182', 'לבן חצי יבש סדרת ישראלי')).ok, true);
   assert.equal(judge(wine('7290008802529', 'וינו לבן חצי יבש 750 מ"ל')).ok, true);
   assert.equal(judge(wine('7290000000002', 'יין לבן יבש 750 מ"ל')).ok, false, 'dry is not semi-dry');
+});
+
+test('the display-name rule is held off (config/product-names.json, main session 2.12.2026)', () => {
+  assert.equal(JSON.parse(readFileSync(new URL('../config/product-names.json', import.meta.url), 'utf8')).abbreviationCost, 0);
 });

@@ -124,14 +124,15 @@ const cleanName = (s) => String(s ?? '').replace(PROMO_PREFIX, '').replace(/^[\s
 /** Abbreviation marks in a chain name (backend 2.12.2026: Shufersal's "יין סגל לבן רג.ח.יבש750מ" won on length over "סגל לבן
  * חצי יבש 750 מ"ל" once Osher Ad stopped listing the wine, and its "ח.יבש" read as no sweetness): a dot between two letters
  * ("רג.ח.") and a number glued to a word ("יבש750מ"). Each costs a name ABBREVIATION_COST of its score, so a full name wins
- * a tie on votes; a name more chains agree on still wins. The display name only (`abbreviated`): the aisle is still read
+ * a tie on votes; a name more chains agree on still wins. The display name only (`abbreviationCost`): the aisle is still read
  * from the old pick (projectProduct). */
-const ABBREVIATION_COST = 6;
+// config/product-names.json `abbreviationCost` (0 = off; held by the main session 2.12.2026 until the before/after list is checked).
+const ABBREVIATION_COST = (() => { try { return Number(JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'config', 'product-names.json'), 'utf8')).abbreviationCost) || 0; } catch { return 0; } })();
 export const abbreviationMarks = (n) => (String(n).match(/[א-ת]\.[א-ת]/gu)?.length ?? 0) + (String(n).match(/[א-ת]\d|\d[א-ת]/gu)?.length ?? 0);
-export const bestName = (names, { abbreviated = false } = {}) => {
+export const bestName = (names, { abbreviationCost = 0 } = {}) => {
   const c = new Map();
   for (const n of names) if (n && n.length > 2) c.set(n, (c.get(n) ?? 0) + 1);
-  const entries = [...c.entries()].map(([n, count]) => ({ n, count, score: count * 10 + Math.min(n.length, 40) - (abbreviated ? ABBREVIATION_COST * abbreviationMarks(n) : 0) }));
+  const entries = [...c.entries()].map(([n, count]) => ({ n, count, score: count * 10 + Math.min(n.length, 40) - (abbreviationCost ? abbreviationCost * abbreviationMarks(n) : 0) }));
   const similarFrequency = (a, b) => Math.abs(a.count - b.count) <= Math.max(a.count, b.count) * 0.5;
   entries.sort((a, b) => {
     if (similarFrequency(a, b)) {
@@ -1342,7 +1343,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // wrong way - a truncated old name sometimes carried the keyword ("פרוטי בר- חטיף פרי") that the full name does
   // not ("פרוטיבר בטעם תות"). Voting the aisle across every chain's name was tried and was worse, 278 moves. So
   // the aisle stays exactly where it was, and making it robust to one chain's bad name is its own problem.
-  const commonName = bestName(familyVotes(g.named), { abbreviated: true });
+  const commonName = bestName(familyVotes(g.named), { abbreviationCost: ABBREVIATION_COST });
   const categoryName = bestName(g.names);
   const manualName = displayName(`g${gtin}`);
   const undecided = {};
