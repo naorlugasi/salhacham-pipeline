@@ -29,6 +29,7 @@ test('not one head, or not a listed concept: the caveat stays', () => {
   assert.ok(caveats(missing(loose, piece('broccoli', 'ברוקולי ארוז -גן הירק', { size: { value: 1000, unit: 'g', count: 1 } }))).includes('other-form-of-sale'), 'a stated weight');
   assert.ok(caveats(missing(piece('lettuce', 'חסה ערבית'), piece('lettuce', 'חסה ערבית ארוזה', { size: { value: 1, unit: 'unit', count: 2 } }))).includes('other-form-of-sale'), 'two in the pack');
   assert.ok(caveats(missing(piece('lettuce', 'חסה ערבית'), piece('lettuce', 'צמד חסה ארוז'))).includes('other-form-of-sale'), 'a pair by name');
+  assert.ok(caveats(missing(piece('lettuce', 'חסה ערבית'), piece('lettuce', 'חסה ערבית ארוזה', { size: { value: 1, unit: 'unit', count: 1, perPack: 3 } }))).includes('other-form-of-sale'), 'a bag of 3 heads (perPack, backend review)');
   assert.ok(caveats(missing(piece('lettuce', 'לבבות חסה'), piece('lettuce', 'לבבות חסה בשקית'))).includes('other-form-of-sale'), 'hearts come several to a bag');
   assert.ok(caveats(missing(piece('green-onion', 'בצל ירוק'), piece('green-onion', 'בצל ירוק בשקית חסלט כפרי', { size: unit }))).includes('other-form-of-sale'), 'a bunch against a bag was not ruled');
   assert.ok(!rules().singlePiece.concepts.has('herb-parsley') && !rules().singlePiece.concepts.has('celery'));

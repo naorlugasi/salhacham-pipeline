@@ -1432,7 +1432,7 @@ export function weighedForPackedStandIn(product, candidate, r = rules()) {
 function singlePieceSameForm(product, pNames, candidate, cNames, r) {
   const sp = r.singlePiece;
   if (!sp || !sp.concepts.has(product.conceptId) || candidate.conceptId !== product.conceptId) return false;
-  const one = (size, names) => (!size || (size.unit === 'unit' && (size.value ?? 1) <= 1 && (size.count ?? 1) <= 1))
+  const one = (size, names) => (!size || isSinglePiece(size))
     && !names.filter(Boolean).map((n) => normalizeText(n)).some((t) => sp.notSingle.some((re) => re.test(t)));
   return one(product.size, pNames) && one(candidate.size, cNames);
 }
