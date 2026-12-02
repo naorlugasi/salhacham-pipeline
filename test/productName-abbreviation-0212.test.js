@@ -14,10 +14,17 @@ test('abbreviation marks: a dot between letters, a number glued to a word', () =
   assert.equal(abbreviationMarks('סגל לבן חצי יבש 750 מ"ל'), 0);
 });
 
-test('the display name: a full name wins a tie on votes; the aisle pick is unchanged; more votes still win', () => {
-  assert.notEqual(bestName(SEGAL, { abbreviationCost: 6 }), 'יין סגל לבן רג.ח.יבש750מ');
-  assert.equal(bestName(SEGAL), 'יין סגל לבן רג.ח.יבש750מ', 'the aisle reads the old pick');
-  assert.equal(bestName(['יין סגל לבן רג.ח.יבש750מ', 'יין סגל לבן רג.ח.יבש750מ', 'סגל לבן חצי יבש'], { abbreviationCost: 6 }), 'יין סגל לבן רג.ח.יבש750מ');
+test('the display name: an abbreviated winner gives way only to a name that keeps everything it says', () => {
+  // a full name that keeps every number and word wins a tie on votes; the aisle pick (no cost) is unchanged
+  const toto = ['טוסו שוקולד חלב 100גרם לל"ת', 'טוסו שוקולד חלב 100 גרם'];
+  assert.equal(bestName(toto, { abbreviationCost: 6 }), 'טוסו שוקולד חלב 100 גרם');
+  assert.equal(bestName(toto), 'טוסו שוקולד חלב 100גרם לל"ת');
+  // main session 2.12.2026: a truncated name is no better - "על האש" cut off, or a cut-off prefix of a longer name
+  assert.equal(bestName(['המבורג.ניויורק על האש400', 'המבורגר ניו יורק על'], { abbreviationCost: 6 }), 'המבורג.ניויורק על האש400');
+  // Segal: every full name drops "יין" or the 750 - the abbreviated name stays (the sweetness rule reads it now)
+  assert.equal(bestName(SEGAL, { abbreviationCost: 6 }), 'יין סגל לבן רג.ח.יבש750מ');
+  // an initial does not keep a word: "ס.ק" is not "סטארקיסט"
+  assert.equal(bestName(['ממרח טונה סטארקיסט3*160ג', 'ממרח טונה ס.ק 3*160'], { abbreviationCost: 6 }), 'ממרח טונה סטארקיסט3*160ג');
 });
 
 test('wine sweetness reads "ח.יבש" as semi-dry: Segal takes a semi-dry stand-in again (Yochananof, Hazi Hinam)', () => {

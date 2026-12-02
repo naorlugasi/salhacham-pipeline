@@ -132,7 +132,7 @@ export const abbreviationMarks = (n) => (String(n).match(/[א-ת]\.[א-ת]/gu)?.
 export const bestName = (names, { abbreviationCost = 0 } = {}) => {
   const c = new Map();
   for (const n of names) if (n && n.length > 2) c.set(n, (c.get(n) ?? 0) + 1);
-  const entries = [...c.entries()].map(([n, count]) => ({ n, count, score: count * 10 + Math.min(n.length, 40) - (abbreviationCost ? abbreviationCost * abbreviationMarks(n) : 0) }));
+  const entries = [...c.entries()].map(([n, count]) => ({ n, count, score: count * 10 + Math.min(n.length, 40) }));
   const similarFrequency = (a, b) => Math.abs(a.count - b.count) <= Math.max(a.count, b.count) * 0.5;
   entries.sort((a, b) => {
     if (similarFrequency(a, b)) {
@@ -141,7 +141,22 @@ export const bestName = (names, { abbreviationCost = 0 } = {}) => {
     }
     return b.score - a.score;
   });
-  return entries[0]?.n ?? null;
+  const won = entries[0] ?? null;
+  if (!won || !abbreviationCost || !abbreviationMarks(won.n)) return won?.n ?? null;
+  // An abbreviated winner gives way only to a name that keeps everything it says (main session 2.12.2026: a truncated name is
+  // no better than an abbreviated one): every number and every word of 3+ letters, not cut off (a prefix of a longer name),
+  // with fewer marks and at least as many votes. Best of those by score less the marks' cost.
+  const full = entries.filter((e) => e !== won && e.count >= won.count && abbreviationMarks(e.n) < abbreviationMarks(won.n)
+    && keepsEverything(won.n, e.n) && !entries.some((o) => o.n.length > e.n.length && o.n.startsWith(e.n)))
+    .sort((x, y) => (y.score - abbreviationCost * abbreviationMarks(y.n)) - (x.score - abbreviationCost * abbreviationMarks(x.n)));
+  return (full[0] ?? won).n;
+};
+const nameWords = (n) => String(n).replace(/[.,()\-+*/\\:'"`]/g, ' ').replace(/(\d)([א-ת])/gu, '$1 $2').replace(/([א-ת])(\d)/gu, '$1 $2').split(/\s+/).filter(Boolean);
+/** Does `other` keep every number and every word of 3+ letters `name` states (a word may be written longer or shorter, never as
+ * an initial: "ס.ק" does not keep "סטארקיסט")? */
+const keepsEverything = (name, other) => {
+  const theirs = nameWords(other);
+  return nameWords(name).every((w) => (/^\d/.test(w) ? theirs.includes(w) : w.length < 3 || theirs.some((x) => x === w || (x.length >= 3 && (x.startsWith(w) || w.startsWith(x))))));
 };
 /** One vote per chain FAMILY for each name, not one per chain. Sibling chains share a storefront and publish the
  * same names - carrefour, ybitan and quik; yochananof and its pickup sub-chain - so counting them separately let a
