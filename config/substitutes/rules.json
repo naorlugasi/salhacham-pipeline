@@ -7435,6 +7435,31 @@
     "פיצוחים ופירות יבשים"
    ]
   },
+  "singlePiece": {
+   "_doc": "Owner ruling, Naor 2.12.2026 (to the main session, asked \"ראש בודד ארוז (חסה או ברוקולי בשקית) נחשב אותו מוצר כמו בתפזורת, בלי הערה?\" - \"כן, אותו מוצר\"): in these concepts one head packed in a bag and the loose head are the same product, so a line the chain cannot fill takes the other with no 'other-form-of-sale' caveat, either way round. Both rows sold by the unit, neither states a weight or a volume, neither a count above one, and neither name holds a notSingle word (hearts come several to a bag, leaves and florets are no head, a pair is two). Not covered, the caveat stays: multi-piece packs (avocado, cucumber, cherry tomatoes), packs with a stated weight, herbs and bunches (parsley, cilantro, green onion: bunch against bag was not asked). Left out as unsure: lettuce hearts (לבבות), celery (head or leaves). Read by singlePieceSameForm() in src/pricing/substituteRules.js; an older engine ignores the key and keeps the caveat.",
+   "concepts": [
+    "lettuce",
+    "broccoli",
+    "cauliflower",
+    "cabbage-red",
+    "cabbage-white"
+   ],
+   "notSingle": [
+    "לבבות",
+    "(?<![א-ת])עלי",
+    "צמד",
+    "זוג",
+    "פרחי",
+    "(?<![א-ת])מיני",
+    "בייבי",
+    "שטופ",
+    "קצוצ",
+    "חתוכ",
+    "מקלוני",
+    "מיקרו",
+    "קיסר"
+   ]
+  },
   "weighedForPacked": {
    "_doc": "Owner ruling, Naor 1.12.2026 (the Victory salmon case, QA session: asked whether to offer the weighed fillet for a packed line, \"כן, להציע\"): the reverse of `trays` - a PACKED meat, poultry or fish line (the departments below) that the chain cannot fill, at a chain that sells the same product only by weight, is offered the weighed row, priced per kilo for the grams of the shopper's packs, caveat 'other-form-of-sale', `confirmOnly`. A fallback only: dropped when the chain has an accepted packed stand-in. Only inside the concept (fresh and frozen are separate concepts, so frozen answers frozen), never a family leaf, never a cheaper offer, and the shopper's pack must state its weight. Read by weighedForPackedStandIn() in src/pricing/substituteRules.js and evaluateSubstitutes() in src/pricing/substitutes.js; an older engine ignores the key.",
    "departments": [

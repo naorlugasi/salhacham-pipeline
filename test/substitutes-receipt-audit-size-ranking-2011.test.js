@@ -240,9 +240,9 @@ test('receipt R1 line 13, Osher Ad: the 3.90 head of lettuce is offered before t
   const katif = product('7290000000978', 'חסה ברכת קטיף מהדרין', 'lettuce', P, null);
   const list = listAt([shopper, sized, tkuma, katif], [row(sized, 7.9, 'חסה ערבית מהדרין חסל'), row(katif, 5.9), row(tkuma, 3.9)], shopper);
   assert.deepEqual(ids(list), [tkuma.id, katif.id, sized.id]);
-  // a concept with no size unit: no size caveat, as before. The bag is the packed form of the shopper's loose head
-  // (ruling 8 by the piece, r4-en-produce-unit-offers review fix 27.11.2026): its caveat says so
-  assert.deepEqual(list.map((e) => e.caveats ?? null), [null, null, ['other-form-of-sale']]);
+  // a concept with no size unit: no size caveat, as before. The bag holds one head: the same product as the shopper's
+  // loose head (Naor 2.12.2026, rules.json formOfSale.singlePiece), so no 'other-form-of-sale' either
+  assert.deepEqual(list.map((e) => e.caveats ?? null), [null, null, null]);
 });
 
 test('receipt R4 line 4, Rami Levy: a 3.20 bunch of coriander before the 70 g tray at 8.00, for a 100 g shopper pack', () => {

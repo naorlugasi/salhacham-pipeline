@@ -459,6 +459,14 @@ export function compileRules(raw) {
   const weighedForPacked = rawWfp && Array.isArray(rawWfp.departments)
     ? { departments: new Set(rawWfp.departments.filter((d) => typeof d === 'string')) }
     : null;
+  // `formOfSale.singlePiece` (owner ruling, Naor 2.12.2026, via the main session: "ראש בודד ארוז (חסה או ברוקולי בשקית)
+  // נחשב אותו מוצר כמו בתפזורת, בלי הערה?" - "כן, אותו מוצר"): concepts where one head packed in a bag is the loose
+  // head itself, so the by-the-piece caveat below is not given. `notSingle`: name words that make a row something
+  // else than one head (hearts, leaves, florets, a pair). Read by singlePieceSameForm(); nothing in an older config.
+  const rawSingle = raw.formOfSale?.singlePiece;
+  const singlePiece = rawSingle && Array.isArray(rawSingle.concepts)
+    ? { concepts: new Set(rawSingle.concepts.filter((c) => typeof c === 'string' && c)), notSingle: saleWords(rawSingle.notSingle, 'singlePiece.notSingle') }
+    : null;
   const percentDepartments = new Set((raw.percent?.departments ?? []).filter((d) => typeof d === 'string'));
   // `unbranded` (ruling 8 follow-through, Naor 22.11.2026, "כן, כולן"; 27.11.2026, r4-en-produce-unit-offers): the
   // departments whose products have no consumer brand - the grower's or packer's name on a head of lettuce is no
@@ -532,6 +540,7 @@ export function compileRules(raw) {
     variantGroupCandidateUnknown,
     variantGroupCandidateUnknownOffer,
     formOfSale,
+    singlePiece,
     trays,
     bags,
     weighedForPacked,
@@ -1415,6 +1424,19 @@ export function weighedForPackedStandIn(product, candidate, r = rules()) {
   return w.departments.has(product.category) && candidate.category === product.category;
 }
 
+/**
+ * Owner ruling of 2.12.2026 (Naor: a packed single head is "אותו מוצר" as the loose one): are these two rows sold by the
+ * unit both one head of a rules.json `formOfSale.singlePiece` concept - no weight or volume stated, no count above one,
+ * no `notSingle` word in their names? Then a bag against a loose head is no other form of sale, either way round.
+ */
+function singlePieceSameForm(product, pNames, candidate, cNames, r) {
+  const sp = r.singlePiece;
+  if (!sp || !sp.concepts.has(product.conceptId) || candidate.conceptId !== product.conceptId) return false;
+  const one = (size, names) => (!size || (size.unit === 'unit' && (size.value ?? 1) <= 1 && (size.count ?? 1) <= 1))
+    && !names.filter(Boolean).map((n) => normalizeText(n)).some((t) => sp.notSingle.some((re) => re.test(t)));
+  return one(product.size, pNames) && one(candidate.size, cNames);
+}
+
 /** Does any of these names state a packed word of rules.json `formOfSale.packed` (a loose word wins: 'תפזורת')? */
 function statesPacked(names, r) {
   const texts = names.filter(Boolean).map((n) => normalizeText(n));
@@ -2170,9 +2192,11 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // own). A cheaper offer on a line the chain sells is not touched: a head for a bag stays the same form of sale there
   // (the per-piece price is what the shopper pays either way), and a family leaf never takes it. Two packs that both
   // state a weight or a volume are one form whatever their names say (backend, QA R1 COMPARE-27 item 6, 1.12.2026:
-  // peeled garlic 170 g against 'שום קלוף 170 גרם ארוז' - the word 'ארוז' adds nothing to a stated 170 g).
+  // peeled garlic 170 g against 'שום קלוף 170 גרם ארוז' - the word 'ארוז' adds nothing to a stated 170 g). One head of
+  // lettuce, broccoli or cauliflower in a bag is the loose head (Naor 2.12.2026, formOfSale.singlePiece): no caveat.
   else if (missing && !family && formP === 'pack' && formC === 'pack' && !(measured(product.size) && measured(candidate.size))
-    && statesPacked([product.name, ...(product.names ?? [])], r) !== statesPacked([candidate.name, ...(candidate.names ?? []), candidateName], r)) caveats.push('other-form-of-sale');
+    && statesPacked([product.name, ...(product.names ?? [])], r) !== statesPacked([candidate.name, ...(candidate.names ?? []), candidateName], r)
+    && !singlePieceSameForm(product, [product.name, ...(product.names ?? [])], candidate, [candidate.name, ...(candidate.names ?? []), candidateName], r)) caveats.push('other-form-of-sale');
   // Two weighed products have no package to compare - both are priced by the kilo - so the size check does not
   // apply to them. Before 1.10 it refused them on a null size: 690 weighed products (entrecote, fish by the kilo)
   // in sized concepts could neither get a stand-in nor be one. Nor does it between a weighed line and a box

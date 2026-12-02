@@ -207,8 +207,9 @@ test('two packs that both state a weight are one form whatever their names say (
   // Victory's peeled garlic took 'שום קלוף 170 גרם ארוז' with 'other-form-of-sale' for the word 'ארוז' alone
   const cloves = piece('garlic-peeled', 'שיני שום קלופות הקסם הירוק 170 גרם', { size: g170 });
   assert.deepEqual(missing(cloves, piece('garlic-peeled', 'שום קלוף 170 גרם ארוז', { size: g170 }), { qty: 1, referencePrice: 9.9, candidatePrice: 8.9 }), { ok: true, packs: 1 });
-  // one side without a weight keeps the caveat: the green-onion bag against the bunch, and a bag of lettuce against a head
+  // one side without a weight keeps the caveat: the green-onion bag against the bunch (a bag of one head of lettuce
+  // against a loose head is the same product since Naor's 2.12.2026 ruling - formOfSale.singlePiece, its own test)
   const bag = piece('green-onion', 'בצל ירוק בשקית חסלט', { size: unit });
   assert.deepEqual(missing(bag, piece('green-onion', 'בצל ירוק יח'), { qty: 1, referencePrice: 7.9, candidatePrice: 5.9 }), { ok: true, caveats: ['other-form-of-sale'], packs: 1 });
-  assert.deepEqual(missing(piece('lettuce', 'חסה ערבית (שקית ) חסלט', { size: unit }), piece('lettuce', 'חסה ברכת קטיף מהדרין'), { qty: 1, referencePrice: 6.9, candidatePrice: 5.9 }), { ok: true, caveats: ['other-form-of-sale'], packs: 1 });
+  assert.deepEqual(missing(piece('lettuce', 'חסה ערבית (שקית ) חסלט', { size: unit }), piece('lettuce', 'חסה ברכת קטיף מהדרין'), { qty: 1, referencePrice: 6.9, candidatePrice: 5.9 }), { ok: true, packs: 1 });
 });
