@@ -490,8 +490,32 @@ function sortByUnitPrice(entries, product, qty = null, shopper = null) {
     return ratio > 0 ? Math.abs(Math.log(ratio)) : null;
   };
   const shopperNamesAMeasure = !product.size && !product.isWeighted && namesAMeasure(product.name);
-  const sorted = leadWithAMatch(entries.sort((a, b) => compareByUnitPrice(a, b, key, gap, outside, shopperNamesAMeasure, near, sizeGap)));
+  const sorted = leadWithAMatch(payLessNearTheLead(entries.sort((a, b) => compareByUnitPrice(a, b, key, gap, outside, shopperNamesAMeasure, near, sizeGap)), product, key));
   for (const e of sorted) unitKeys.set(e, key(e));
+  return sorted;
+}
+
+/** How close per kilo two weighed-against-packed candidates are for the one cheaper to pay to lead (payLessNearTheLead). */
+const PAY_LESS_SPAN = 0.05;
+
+/**
+ * Naor 2.12.2026 ("כן, זולה לתשלום", R1 compare, Carrefour walnuts; the backend's payLessNearTheLead, be96536): a line
+ * weighed against packed (a nut bag, a tray, a weighed row for a packed line - ordered per kilo for the shopper's
+ * quantity) is led by the candidate cheaper to pay when it is within 5% per kilo of the lead - 200 g at 17.20 (86.0/kg)
+ * before 280 g at 24.00 (85.7/kg) for 198 g of walnuts. Only the run at the head of the per-kilo order that is within
+ * the span moves; everything else stays. Packed against packed is untouched (the size-band ruling is open).
+ */
+function payLessNearTheLead(sorted, product, key) {
+  const cross = (e) => !!product.isWeighted !== !!e.candidate.isWeighted;
+  const lead = sorted[0];
+  const base = lead ? key(lead) : null;
+  if (!lead || base === null || !(base > 0) || !cross(lead)) return sorted;
+  let end = 1;
+  while (end < sorted.length && cross(sorted[end]) && key(sorted[end]) !== null && key(sorted[end]) <= base * (1 + PAY_LESS_SPAN)) end++;
+  if (end === 1) return sorted;
+  let best = 0;
+  for (let i = 1; i < end; i++) if (sorted[i].lineTotal < sorted[best].lineTotal - TIE_EPSILON) best = i;
+  if (best > 0) sorted.unshift(...sorted.splice(best, 1));
   return sorted;
 }
 

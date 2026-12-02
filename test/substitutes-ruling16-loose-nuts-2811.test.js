@@ -76,3 +76,19 @@ test('ruling 16 amended: weighed first - the bag is offered only at a chain with
   const both = new MappingEngine({ products: [shopper, bagged, quarters], catalogs: { chain: { items: [row(bagged, 14.9), row(quarters, 54.9)] } }, strictGtin: true });
   assert.deepEqual(findSubstitutes({ ...args, mapping: both }).map((s) => s.product.id), [quarters.id]);
 });
+
+test('Naor 2.12.2026 ("כן, זולה לתשלום"): weighed against packed, the bag cheaper to pay leads when within 5% per kilo (Carrefour walnuts)', () => {
+  const p = (id, name, isWeighted, size) => ({ id, gtin: id, name, conceptId: 'walnuts', category: NUTS, size, unit: isWeighted ? 'ק"ג' : "יח'", isWeighted, aliases: [], privateLabelOf: null, brand: null, basePrice: 89.9 });
+  const shopper = p('2000000000101', 'אגוז מלך במשקל', true, null);
+  const small = p('7290000000311', 'אגוז מלך 200 גרם', false, g(200));
+  const big = p('7290000000312', 'אגוז מלך 280 גרם', false, g(280));
+  const far = p('7290000000313', 'אגוז מלך 100 גרם', false, g(100));
+  const row = (q, price) => ({ storeItemId: `S_${q.id}`, gtin: q.gtin, code: q.gtin, name: q.name, price, isWeighted: false, unit: "יח'", inStock: true, promotions: [] });
+  const args = { product: shopper, qty: 0.198, chainId: 'carrefour', policy: 'cheapest', purpose: 'missing', referencePrice: 89.9 };
+  const mapping = new MappingEngine({ products: [shopper, small, big], catalogs: { carrefour: { items: [row(small, 17.2), row(big, 24)] } }, strictGtin: true });
+  // 280 g at 24 is 85.7/kg, 200 g at 17.20 is 86.0/kg: within 5%, the 200 g pays less for 198 g and leads
+  assert.deepEqual(findSubstitutes({ ...args, mapping }).map((s) => s.product.id), [small.id, big.id]);
+  // outside 5% per kilo the per-kilo order stands: 100 g at 10 is 100/kg
+  const wide = new MappingEngine({ products: [shopper, far, big], catalogs: { carrefour: { items: [row(far, 10), row(big, 24)] } }, strictGtin: true });
+  assert.deepEqual(findSubstitutes({ ...args, mapping: wide }).map((s) => s.product.id), [big.id, far.id]);
+});
