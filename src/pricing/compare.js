@@ -257,12 +257,16 @@ function toCheaperAlternative(candidate, against, allCaveats = false) {
     // the shopper's quantity takes.
     ...(isMuchCheaper(candidate) ? { caveats: allCaveats ? [...candidate.caveats] : [...otherSize(candidate), 'much-cheaper'] } : otherSize(candidate).length ? { caveats: otherSize(candidate) } : {}),
     ...(candidate.confirmOnly ? { confirmOnly: true } : {}),
-    ...(otherSize(candidate).length && candidate.packs ? { packs: candidate.packs } : {}),
+    ...(candidate.caveats?.includes('other-size') && candidate.packs ? { packs: candidate.packs } : {}),
   };
 }
 
-/** The 'other-size' caveat of a bigger-pack cheaper offer (receipt audit 403), as a list: [] on every other offer. */
-const otherSize = (c) => (c?.caveats?.includes('other-size') ? ['other-size'] : []);
+/**
+ * The caveats a cheaper offer carries besides 'much-cheaper', as a list ([] on every other offer): 'other-size' of a
+ * bigger pack (receipt audit 403) and 'other-kind' of another lettuce kind (Naor 2.12.2026, "פה צריך הערה": offered,
+ * confirmed, with its note - rules.json variant.groups.lettuce._otherKindNote).
+ */
+const otherSize = (c) => ['other-size', 'other-kind'].filter((k) => c?.caveats?.includes(k));
 
 /**
  * The ranked SAME-PRODUCT candidates a line the chain cannot fill may choose from - same leaf only, never

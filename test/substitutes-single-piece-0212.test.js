@@ -37,8 +37,9 @@ test('not one head, or not a listed concept: the caveat stays', () => {
 
 // Naor refined the ruling the same day (to the main session): "כן ארוז ושקית אותו מוצר / אבל יש הבדל בין סוגי החסה
 // ופה צריך הערה" - rules.json variant.groups.lettuce._otherKindNote. Plain lettuce (a name with no kind: Arab lettuce)
-// and gambit, silk, Georgia, 'refined' stand in for each other with the caveat 'other-kind', a missing line only.
-test('another lettuce kind carries other-kind, either way round, and is never a cheaper offer', () => {
+// and gambit, silk, Georgia, 'refined' stand in for each other with the caveat 'other-kind' - a cheaper offer too,
+// offered only (main session 2.12.2026: a note, not a refusal).
+test('another lettuce kind carries other-kind, either way round; as a cheaper offer it is offered only, confirmed', () => {
   const cheaper = (product, candidate) => compatible({ product, candidate, requireSize: false, purpose: 'cheaper', referencePrice: 6.9, candidatePrice: 5.9 });
   const arabBag = piece('lettuce', 'חסה ערבית (שקית ) חסלט', { size: unit });
   const pairs = [
@@ -50,7 +51,8 @@ test('another lettuce kind carries other-kind, either way round, and is never a 
   for (const [shopper, candidate] of pairs) {
     const v = missing(shopper, candidate);
     assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-kind'], true], `${shopper.name} <- ${candidate.name}`);
-    assert.equal(cheaper(shopper, candidate).ok, false, `${shopper.name} <- ${candidate.name} as a cheaper offer`);
+    const c = cheaper(shopper, candidate);
+    assert.deepEqual([c.ok, c.caveats, c.offerOnly, c.confirmOnly], [true, ['other-kind'], true, true], `${shopper.name} <- ${candidate.name} as a cheaper offer: offered with its note`);
   }
   // the same kind, packed or loose: no note (the first ruling); plain is plain
   assert.deepEqual(caveats(missing(piece('lettuce', 'חסה ערבית'), arabBag)), []);

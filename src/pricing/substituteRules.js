@@ -1820,14 +1820,15 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
     if (out) out.confirm = true;
   }
   // Owner ruling of 2.12.2026 (Naor: "יש הבדל בין סוגי החסה ופה צריך הערה", rules.json `_otherKindNote`): between the
-  // listed kinds and the plain one (no kind) another kind is the caveat 'other-kind' for a missing line, never a silent
-  // stand-in and never a cheaper offer.
+  // listed kinds and the plain one (no kind) another kind is the caveat 'other-kind', never a silent stand-in - for a
+  // missing line and, offered only and confirmed (main session 2.12.2026: "פה צריך הערה", not "don't offer"; ruling 13's
+  // George for Arab lettuce stays an offer), as a cheaper offer too. Never across a family.
   const noteKinds = (!cutKind && !groupUnknown && !groupOffer && conceptId && r.variantGroupOtherKindNote?.get(conceptId)) || null;
   if (noteKinds && !equal(mine.kinds, theirs.kinds) && mine.kinds.size <= 1 && theirs.kinds.size <= 1
     && [...mine.kinds, ...theirs.kinds].every((k) => noteKinds.has(k))) {
-    if (!missing || family) return 'kind';
+    if (family) return 'kind';
     kindAssumed = true;
-    if (out) { out.confirm = true; out.otherKind = true; }
+    if (out) { out.confirm = true; out.otherKind = true; out.kindNote = true; }
   } else if (!cutKind && !groupUnknown && !groupOffer && !equal(mine.kinds, theirs.kinds)) {
     const unstated = (conceptId && r.kindUnstated?.get(conceptId)) || null;
     if (unstated && missing && !family && !mine.kinds.size && !chainKinds.size && theirs.kinds.size === 1 && unstated.has([...theirs.kinds][0])) kindAssumed = true;
@@ -2498,6 +2499,8 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   if (axisNote.otherKind && variant === 'assumed') {
     if (caveats.length) return { ok: false, reason: 'variant' };
     caveats.push('other-kind');
+    // (another lettuce kind, `_otherKindNote`, as a cheaper offer: offered only, like a bigger pack - never applied)
+    if (!missing) { if (!axisNote.kindNote) return { ok: false, reason: 'variant' }; offerOnly = true; }
   }
   if (variant !== 'same' && variant !== 'assumed') {
     // Another kind of the concept is never softened (20.11, receipt audit): the same brand's frozen peas are not
