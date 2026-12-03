@@ -116,9 +116,11 @@ test('compatible in a concept counted in pieces: two stated lengths are compared
   // a 7.5 m roll is never "the same size" as a 60 m one, nor eight times the length "another size"
   assert.equal(rolls(short, long).reason, 'size');
   assert.equal(rolls(long, short).reason, 'size');
-  // a shorter roll is never a same-size cheaper offer (before the fix: ok with no caveat); since 3.12.2026 (rules.json
-  // sizeBand) six 10 m rolls covering the 60 m line are an offer of another size, confirm-only
-  const shorter = rolls(long, foil('נייר אלומיניום 10 מטר', m(10)), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 14 });
+  // a shorter roll is never a same-size cheaper offer (before the fix: ok with no caveat); in a department of rules.json
+  // sizeBand six 10 m rolls covering the 60 m line are an offer of another size, elsewhere still refused
+  assert.equal(rolls(long, foil('נייר אלומיניום 10 מטר', m(10)), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 14 }).reason, 'size');
+  const inBand = (f) => ({ ...f, category: 'ניקיון וטואלטיקה' });
+  const shorter = rolls(inBand(long), inBand(foil('נייר אלומיניום 10 מטר', m(10))), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 14 });
   assert.deepEqual([shorter.caveats, shorter.sizeBand, shorter.confirmOnly], [['other-size'], true, true]);
   // inside the size tolerance the same size; twice the length another size, in whole rolls
   assert.deepEqual(rolls(short, foil('נייר אלומיניום 8 מטר', m(8))), { ok: true });

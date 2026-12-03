@@ -50,7 +50,7 @@ test('compatible(): under the lower side is an offer with muchCheaper + confirmO
   // kind, diet and size rules refuse first, whatever the price
   assert.equal(judge(shopper, lactoseFree, { referencePrice: 9.9, candidatePrice: 3.9 }).reason, 'diet');
   // (3.12.2026, rules.json sizeBand: three 100 g packs cover a 250 g line - a cheaper offer of another size now, with the flag)
-  assert.deepEqual(judge(shopper, small, { referencePrice: 9.9, candidatePrice: 1.5, purpose: 'cheaper' }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, muchCheaper: true, sizeBand: true });
+  assert.deepEqual(judge(shopper, small, { referencePrice: 9.9, candidatePrice: 1.5, purpose: 'cheaper' }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, muchCheaper: true, sizeBand: true, lineAmountRatio: 1.2 });
   // no reference price, no band
   assert.deepEqual(judge(shopper, other, { candidatePrice: 3.9 }), { ok: true });
 });

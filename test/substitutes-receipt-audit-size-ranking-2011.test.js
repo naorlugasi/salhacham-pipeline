@@ -101,9 +101,8 @@ test('a single piece against a pack of two or three pieces is still "single agai
   assert.equal(judge(single, pair).reason, 'pack');
   assert.equal(judge(pair, single).reason, 'pack', 'and the other way round');
   assert.equal(judge(single, brush('מברשות שיניים שישייה', units(6))).reason, 'size', 'six times the size is refused on size first');
-  // a cheaper offer since 3.12.2026 (rules.json sizeBand): twice the line's amount, offer-only and confirm-only
-  assert.deepEqual(judge(single, pair, { purpose: 'cheaper' }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true });
-  assert.equal(judge(single, brush('מברשות שיניים שלישייה', units(3)), { purpose: 'cheaper' }).reason, 'size', 'three times the line: outside the band');
+  // (a toothbrush's department is outside rules.json sizeBand.departments: the cheaper route is as before 3.12.2026)
+  assert.equal(judge(single, pair, { purpose: 'cheaper' }).reason, 'size');
   assert.equal(judge(single, pair, { sizeUnit: undefined }).reason, 'pack', 'without the unit: the same answer');
   // a bath sponge against the chain's pack of three: refused, at the pack's price it is no offer for one sponge
   const sponge = (name, size) => ({ name, conceptId: 'sponge', category: 'בית וכלים', isWeighted: false, size });
@@ -172,7 +171,9 @@ test('the bags of one tea box are not a multipack; lunchbox bags against a famil
   const bifix = tea('חליטת מנטה ביופיקס 2', g(40), 'bifix');
   const pompadour = tea('פומפדור חליטת צמחים מנטה', g(2.25, 20), 'פומפדור');
   assert.deepEqual(judge(bifix, pompadour, { candidateName: 'תה צמחים מנטה 20שק*2.25ג', referencePrice: 8.8, candidatePrice: 16.5 }), { ok: true });
-  assert.equal(judge(bifix, pompadour, { sizeUnit: undefined }).reason, 'pack', 'without the unit: as before');
+  // without the unit the two read as a single against a multipack; since 3.12.2026 (main, sizeBand) a missing line takes it
+  // on the amounts inside the ×3 span - another size, never applied on its own
+  assert.deepEqual(judge(bifix, pompadour, { sizeUnit: undefined }), { ok: true, caveats: ['other-size'] }, 'without the unit');
   const snack = (name, size) => ({ name, conceptId: 'bamba', category: 'חטיפים ומתוקים', isWeighted: false, size });
   assert.equal(compatible({ product: snack('במבה 200 גרם', g(200)), candidate: snack('במבה מארז 10*25 גרם', g(25, 10)), requireSize: true, sizeUnit: 'g', purpose: 'missing' }).reason, 'pack');
   // in a piece-counted concept too: six 75 g rolls against one 450 g bag, and two measured multipacks

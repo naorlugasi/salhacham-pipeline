@@ -192,12 +192,13 @@ test('ruling 2: a twin pack of the shopper\'s 125 ml tube is the exact size for 
   const twin = product('7290111936647', 'מארז זוג משחת שיניים קולגייט מקס פרש נשימה רעננה', 'toothpaste', HOME, ml(125, 2), { brand: 'קולגייט' });
   const gel = product('7290002730811', 'משחת שיניים ג\'ל פסים מרעננים קולגייט 100 מ"ל', 'toothpaste', HOME, ml(100), { brand: 'קולגייט' });
   assert.deepEqual(missing(shopper, twin, { qty: 2 }), { ok: true, packs: 1, exactPieces: true });
-  // one tube against a twin pack: still the pack rule's
-  assert.equal(missing(shopper, twin, { qty: 1 }).reason, 'pack');
+  // one tube against a twin pack: since 3.12.2026 (main, sizeBand: a multipack against singles on a missing line, compared
+  // on the amounts inside the ×3 span) another size, never applied on its own - the pack rule refused it before
+  assert.deepEqual(missing(shopper, twin, { qty: 1 }), { ok: true, caveats: ['other-size'], packs: 1 });
   // the mirror: a twin-pack line of one, two single tubes
   assert.deepEqual(missing(twin, shopper, { qty: 1 }), { ok: true, packs: 2, exactPieces: true });
   // another measure per piece is no twin of the shopper's: 2 x 100 ml for 125 ml stays refused
-  assert.equal(missing(shopper, { ...twin, size: ml(100, 2) }, { qty: 2 }).reason, 'pack');
+  assert.deepEqual(missing(shopper, { ...twin, size: ml(100, 2) }, { qty: 2 }).caveats, ['other-size'], 'another size now (main 3.12.2026), not the twin');
   const list = listAt([shopper, twin, gel], [row(twin, 19.9), row(gel, 11.9)], shopper, 2);
   assert.deepEqual(ids(list), [twin.id, gel.id]);
   assert.equal(list[0].lineTotal, 19.9);

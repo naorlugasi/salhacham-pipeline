@@ -67,8 +67,11 @@ test('garlic-peeled measures in grams: a 500 g pack is another size for a 1 kg p
   assert.deepEqual([half.ok, half.caveats, half.sizeBand, half.confirmOnly], [true, ['other-size'], true, true]);
   const small = compatible({ product: pack('שום קלוף 500 גרם', 500), candidate: pack('שום קלוף 170 גרם', 170), requireSize, referencePrice: 16.9, candidatePrice: 9.9, purpose: 'cheaper' });
   assert.deepEqual([small.ok, small.caveats, small.sizeBand], [true, ['other-size'], true]);
-  // three times the line is outside the band: still refused on size
-  assert.equal(compatible({ product: pack('שום קלוף 500 גרם', 500), candidate: pack('שום קלוף 1.5 ק"ג', 1500), requireSize, referencePrice: 16.9, candidatePrice: 39.9, purpose: 'cheaper', qty: 1 }).reason, 'size');
+  // three times the line is outside the band, and stays the single bigger pack of 29.11.2026 (offer-only, no band flag);
+  // four times is refused on size
+  const third = compatible({ product: pack('שום קלוף 500 גרם', 500), candidate: pack('שום קלוף 1.5 ק"ג', 1500), requireSize, referencePrice: 16.9, candidatePrice: 39.9, purpose: 'cheaper', qty: 1 });
+  assert.deepEqual([third.ok, third.offerOnly, third.sizeBand], [true, true, undefined]);
+  assert.equal(compatible({ product: pack('שום קלוף 500 גרם', 500), candidate: pack('שום קלוף 2 ק"ג', 2000), requireSize, referencePrice: 16.9, candidatePrice: 49.9, purpose: 'cheaper', qty: 1 }).reason, 'size');
   // Another brand's kilo is still a cheaper offer for the kilo.
   const same = compatible({ product: kilo, candidate: pack('שום קלוף 1 ק"ג ערוגו', 1000), requireSize, referencePrice: 29.9, candidatePrice: 24.9, purpose: 'cheaper' });
   assert.equal(same.ok, true);

@@ -106,8 +106,8 @@ test('receipt R3 line 34, Osher Ad: a twin pack of toothbrushes stands in for tw
   assert.deepEqual(judge(shopper, twin, { qty: 2 }), { ok: true, caveats: ['other-size'], packs: 1 });
   assert.equal(judge(shopper, twin, { qty: 1 }).reason, 'pack', 'one brush against a twin pack: still refused');
   assert.equal(judge(shopper, twin).reason, 'pack', 'no quantity: refused as before');
-  // a cheaper offer since 3.12.2026 (rules.json sizeBand: a multipack against singles, the line's amount), confirm-only
-  assert.deepEqual(judge(shopper, twin, { qty: 2, purpose: 'cheaper' }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, packs: 1 });
+  // never for a cheaper offer: a toothbrush's department is outside rules.json sizeBand.departments (3.12.2026)
+  assert.equal(judge(shopper, twin, { qty: 2, purpose: 'cheaper' }).reason, 'size', 'never for a cheaper offer');
   // and the other way: a twin pack bought, two singles answer it exactly
   assert.deepEqual(judge(twin, shopper, { qty: 1 }), { ok: true, caveats: ['other-size'], packs: 2 });
   // one sponge against a pack of three stays refused unless the shopper buys three

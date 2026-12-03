@@ -44,7 +44,7 @@ const quick = product('8431876253894', 'ניילון נצמד 60 מ X 2', 'plast
 const nicole = product('7290000197753', 'ניקול זוג ניילון נצמד 30 מטר', 'plastic-wrap', HOME, m(30, 2), { brand: 'ניקול' });
 const single = product('7290000000001', 'ניילון נצמד 60 מטר', 'plastic-wrap', HOME, m(60, 1), { brand: 'ניקול' });
 const short = product('7290000000002', 'ניילון נצמד 15 מטר זוג', 'plastic-wrap', HOME, m(15, 2), { brand: 'ניקול' });
-const bigger = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, packs: 1 };
+const bigger = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, lineAmountRatio: 2, packs: 1 };
 
 test('403: compatible() accepts a bigger pack as a cheaper offer - other-size, offer only, confirmed; never a smaller one', () => {
   assert.deepEqual(judge(sano, quick, { candidateName: 'ניילון נצמד 60 מ X 2', referencePrice: 11.2, candidatePrice: 8.9, qty: 1 }), bigger);
@@ -53,10 +53,10 @@ test('403: compatible() accepts a bigger pack as a cheaper offer - other-size, o
   assert.equal(judge(sano, quick, { referencePrice: 11.2, candidatePrice: 8.9, qty: 3 }).packs, 2);
   // From 3.12.2026 (rules.json sizeBand, Naor: "כן לשניהם"): smaller packs covering the line, and a single against a
   // twin pack, are offers of another size inside half to twice the line's amount (the callers keep them 10% cheaper per metre)
-  const band = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true };
-  assert.deepEqual(judge(sano, short, { referencePrice: 11.2, candidatePrice: 5 }), band);
-  assert.deepEqual(judge(sano, single, { referencePrice: 11.2, candidatePrice: 8 }), band);
-  assert.deepEqual(judge(sano, { ...single, size: m(120, 1) }, { referencePrice: 11.2, candidatePrice: 8 }), band);
+  const band = (lineAmountRatio) => ({ ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, lineAmountRatio });
+  assert.deepEqual(judge(sano, short, { referencePrice: 11.2, candidatePrice: 5 }), band(1));
+  assert.deepEqual(judge(sano, single, { referencePrice: 11.2, candidatePrice: 8 }), band(1));
+  assert.deepEqual(judge(sano, { ...single, size: m(120, 1) }, { referencePrice: 11.2, candidatePrice: 8 }), band(2));
   // beyond the band (200 m for 60), and across a family, as before
   assert.equal(judge(sano, { ...quick, size: m(100, 2) }, { referencePrice: 11.2, candidatePrice: 8.9 }).reason, 'size');
   assert.equal(judge(sano, { ...quick, conceptId: 'aluminum-foil' }, { referencePrice: 11.2, candidatePrice: 8.9, sameSizeUnit: true }).reason, 'size');

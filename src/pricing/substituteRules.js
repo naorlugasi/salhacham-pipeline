@@ -737,13 +737,22 @@ export const autoApplies = (conceptId, r = rules()) => !r || !conceptId || conce
  *                     singles too
  *   minSavingPerUnit  such an offer must be at least this much cheaper per unit of measure (the callers' check)
  *   maxPerLine        at most this many such offers per line (the callers' cut)
+ *   departments       the shopper's departments the band applies in (main 3.12.2026: the cosmetics and hair opt-out of the
+ *                     ruling, and only where a size is an amount, never a capacity); elsewhere the cheaper route is as before
  * Always offer-only and confirm-only. Null without the key: the cheaper route keeps sizeTolerance and the bigger pack up
  * to OTHER_SIZE_SPAN (29.11.2026), as an engine before 3.12.2026 did.
  */
 function compileSizeBand(raw) {
   if (!raw) return null;
   const num = (k, def) => (Number(raw[k]) > 0 ? Number(raw[k]) : def);
-  const band = { sameSize: num('sameSize', 0.15), min: num('min', 0.5), max: num('max', 2), minSavingPerUnit: num('minSavingPerUnit', 0.1), maxPerLine: num('maxPerLine', 2) };
+  const band = { sameSize: num('sameSize', 0.15), min: num('min', 0.5), max: num('max', 2), minSavingPerUnit: num('minSavingPerUnit', 0.1), maxPerLine: num('maxPerLine', 2),
+    // `departments`: where a size is the amount of product the shopper gets (food, drink, cleaning, paper and disposables).
+    // Elsewhere - cosmetics and hair, pharmacy, kitchenware and appliances (a kettle's litres are its capacity), pets,
+    // baby, general - the band does not apply and the cheaper route is what it was before 3.12.2026. Null: everywhere.
+    departments: Array.isArray(raw.departments) ? new Set(raw.departments.filter((d) => !String(d).startsWith('_'))) : null,
+    // `excludeGroups`: tree groups (conceptGroup) left out inside those departments - the personal care that the chains
+    // shelve with cleaning (shampoo, deodorant, body wash) and the tools that are no amount (razors, brushes).
+    excludeGroups: new Set((Array.isArray(raw.excludeGroups) ? raw.excludeGroups : []).filter((g) => !String(g).startsWith('_'))) };
   if (!(band.min < 1 && band.max > 1)) throw new Error(`substitute rules: sizeBand min ${band.min} / max ${band.max} must hold 1 between them`);
   return band;
 }
@@ -2331,6 +2340,10 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // (a bigger pack offered as a cheaper offer on a line the chain sells, receipt audit 403: offer only, confirmed)
   let biggerPack = false;
   let inSizeBand = false;
+  let lineAmountRatio = null;
+  // The size band applies in the shopper's department only (rules.json sizeBand.departments, main 3.12.2026).
+  const bandHere = !!r.sizeBand && (!r.sizeBand.departments || r.sizeBand.departments.has(product.category))
+    && !r.sizeBand.excludeGroups?.has(product.conceptGroup?.id ?? product.conceptGroup ?? null);
   // (a cup whose pack count is unknown, offered for a missing line only: unknownCountCup, 29.11.2026)
   let countUnknown = false;
   // (a pack inside OTHER_SIZE_SPAN of the shopper's whole line only, not of one pack: receipt audit 247, 29.11.2026)
@@ -2426,7 +2439,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // concept measured in metres would (one 7.5 m roll against "2 × 7.5 מטר" is a single against a multipack).
   const packUnit = bothLengths ? 'm' : sizeUnit;
   // The cheaper route's own same-size tolerance (rules.json sizeBand.sameSize, Naor 3.12.2026); a missing line keeps sizeTolerance.
-  const sameSizeTolerance = !missing && r.sizeBand ? r.sizeBand.sameSize : r.sizeTolerance;
+  const sameSizeTolerance = !missing && bandHere ? r.sizeBand.sameSize : r.sizeTolerance;
   if (requireSize && !bothWeighed && !sizeWithin(shopperSize, candidateSize, sameSizeTolerance)) {
     // Only the shopper's own size may be unknown (Naor, 2.10: "מוצר חסר שהגודל שלו לא ידוע"). An unsized
     // CANDIDATE against a known size matched anything: in production on 3.10 a 2-litre tub of five flavours was
@@ -2490,10 +2503,13 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
       const lineQty = Number.isFinite(qty) && qty > 0 ? qty : 1;
       const bandPacks = ratio !== null ? wholePacks(ratio, lineQty) : null;
       const lineAmount = ratio !== null ? (bandPacks * ratio) / lineQty : null;
-      const band = !!r.sizeBand && !missing && !family && lineAmount !== null && measures(shopperSize, candidateSize)
+      const band = bandHere && !missing && !family && lineAmount !== null && measures(shopperSize, candidateSize)
         && lineAmount >= r.sizeBand.min - 1e-9 && lineAmount <= r.sizeBand.max + 1e-9;
-      const bigger = r.sizeBand ? band : !missing && !family && ratio !== null && ratio > 1 && ratio <= OTHER_SIZE_SPAN + 1e-9 && measures(shopperSize, candidateSize)
+      // The single bigger pack up to OTHER_SIZE_SPAN of one shopper pack (29.11.2026) stays where the band does not take it:
+      // above twice the line, and outside the band's departments (main 3.12.2026: those pairs are not lost).
+      const oneBigger = !missing && !family && ratio !== null && ratio > 1 && ratio <= OTHER_SIZE_SPAN + 1e-9 && measures(shopperSize, candidateSize)
         && !packMismatch(shopperSize, candidateSize, packUnit);
+      const bigger = band || oneBigger;
       // The span on a missing line of several packs (29.11.2026, receipt audit 247; ruling 2 - whole packs covering the
       // quantity): a pack beyond OTHER_SIZE_SPAN of ONE of the shopper's packs is still inside it against the whole line
       // the shopper bought - four 80 g bags are 320 g, and one 400 g bag of the same pretzels covers them (1.25 of the
@@ -2513,7 +2529,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
       caveats.push('other-size');
       if (measures(shopperSize, candidateSize)) packs = wholePacks(ratio, qty);
       if (bigger) biggerPack = true;
-      if (band) inSizeBand = true;
+      if (band) { inSizeBand = true; lineAmountRatio = lineAmount; }
     }
   }
   // A bare count against the shopper's pack of a measure (28.11.2026, receipt audit 127; the asymmetric rule of 20.11):
@@ -2583,18 +2599,22 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // A multipack against singles on the cheaper route (rules.json sizeBand, Naor 3.12.2026, "כן לשניהם"): the same
     // band of the line's amount as another size - a 60 m roll for a 2 x 30 m pack, two 1.5 L for a 6 x 500 ml pack - as
     // 'other-size', offer-only and confirm-only.
-    const shapeRatio = exact === null && samePiece === null && r.sizeBand && !missing && !family && measures(shopperSize, candidateSize) ? sizeRatio(shopperSize, candidateSize) : null;
+    // On a missing line the same comparison of amounts, inside the OTHER_SIZE_SPAN of the missing route (main 3.12.2026):
+    // 'other-size' like any other size there, never applied on its own.
+    const shapeRatio = exact === null && samePiece === null && bandHere && !family && measures(shopperSize, candidateSize) ? sizeRatio(shopperSize, candidateSize) : null;
+    let shapeAccepted = false;
     if (shapeRatio !== null) {
       const lineQty = Number.isFinite(qty) && qty > 0 ? qty : 1;
       const amount = (wholePacks(shapeRatio, lineQty) * shapeRatio) / lineQty;
-      if (amount >= r.sizeBand.min - 1e-9 && amount <= r.sizeBand.max + 1e-9) {
+      const [lo, hi] = missing ? [1 / OTHER_SIZE_SPAN, OTHER_SIZE_SPAN] : [r.sizeBand.min, r.sizeBand.max];
+      if (amount >= lo - 1e-9 && amount <= hi + 1e-9) {
         if (!caveats.includes('other-size')) caveats.push('other-size');
         packs = wholePacks(shapeRatio, qty);
-        biggerPack = true;
-        inSizeBand = true;
+        shapeAccepted = true;
+        if (!missing) { biggerPack = true; inSizeBand = true; lineAmountRatio = amount; }
       }
     }
-    if (inSizeBand) { /* accepted in the band above */ }
+    if (shapeAccepted) { /* accepted on the amounts above */ }
     else if (exact === null && samePiece === null) return { ok: false, reason: 'pack' };
     else {
       if (samePiece !== null) {
@@ -2773,7 +2793,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   if (bagForm && missing && !family) verdict.bagFallback = true;
   if (weighedForm && missing && !family) verdict.weighedFallback = true;
   if (muchCheaper) verdict.muchCheaper = true;
-  if (inSizeBand) verdict.sizeBand = true;
+  if (inSizeBand) { verdict.sizeBand = true; verdict.lineAmountRatio = Math.round(lineAmountRatio * 100) / 100; }
   if (qty !== null) verdict.packs = packs;
   if (exactPieces) verdict.exactPieces = true;
   if (pieceOff) verdict.pieceOutside = true;

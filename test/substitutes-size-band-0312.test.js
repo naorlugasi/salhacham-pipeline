@@ -19,7 +19,13 @@ const cheaper = (p, c, qty = 1) => compatible({ product: p, candidate: c, requir
 const BAND = ['other-size'];
 
 test('rules.json sizeBand: ±15% same size, half to twice the line, 10% per unit, two a line', () => {
-  assert.deepEqual(rules().sizeBand, { sameSize: 0.15, min: 0.5, max: 2, minSavingPerUnit: 0.1, maxPerLine: 2 });
+  const { departments, excludeGroups, ...numbers } = rules().sizeBand;
+  assert.deepEqual(numbers, { sameSize: 0.15, min: 0.5, max: 2, minSavingPerUnit: 0.1, maxPerLine: 2 });
+  // only where a size is an amount (main 3.12.2026): food, drink, cleaning, paper and disposables - never cosmetics, hair,
+  // pharmacy, kitchenware or appliances (a kettle's litres are its capacity), pets, baby or general
+  for (const d of ['משקאות', 'שימורים', 'ניקיון וטואלטיקה']) assert.ok(departments.has(d), d);
+  for (const d of ['טיפוח ויופי', 'פארם ותוספים', 'בית וכלים', 'בעלי חיים', 'תינוקות', 'כללי']) assert.ok(!departments.has(d), d);
+  for (const g of ['cleaning-body-face', 'cleaning-hair-care']) assert.ok(excludeGroups.has(g), g);
   assert.equal(compileRules({}).sizeBand, null, 'without the key the cheaper route is as before');
   assert.throws(() => compileRules({ sizeBand: { min: 1.2, max: 2 } }), /must hold 1/);
 });
@@ -63,4 +69,30 @@ test('the callers: at least 10% cheaper per unit of measure, and no more than tw
   assert.equal(ids.includes('2'), false, 'under 10% per gram');
   assert.equal(ids.length, 2);
   assert.ok(offers.every((o) => o.confirmOnly && o.offerOnly && o.caveats?.includes('other-size')));
+});
+
+// main 3.12.2026, three corrections before the band went live.
+test('only where a size is an amount: cosmetics and hair keep the old cheaper route, a kettle is never offered two', () => {
+  const shampoo = (name, ml) => ({ name, conceptId: 'shampoo', category: 'ניקיון וטואלטיקה', conceptGroup: { id: 'cleaning-hair-care' }, isWeighted: false, size: size(ml, 'ml') });
+  const route = (p, c) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 });
+  assert.deepEqual(route(shampoo('שמפו 500 מ"ל', 500), shampoo('שמפו 400 מ"ל', 400)), { ok: true, packs: 1 }, 'the same size at ±25%, as before');
+  assert.equal(route(shampoo('שמפו 500 מ"ל', 500), shampoo('שמפו 250 מ"ל', 250)).reason, 'size', 'no smaller packs in the hair group');
+  const kettle = (name, ml) => ({ name, conceptId: 'kettle', category: 'בית וכלים', isWeighted: false, size: size(ml, 'ml') });
+  assert.equal(route(kettle('קומקום 3 ליטר', 3000), kettle('קומקום 1.8 ליטר', 1800)).reason, 'size', 'a capacity is no amount');
+});
+
+test('the single bigger pack up to three of one shopper pack stays where the band does not take it', () => {
+  const p = (grams) => item('pretzels', `בייגלה ${grams} גרם`, size(grams, 'g'));
+  const big = cheaper(p(400), p(1000));
+  assert.deepEqual([big.ok, big.caveats, big.offerOnly, big.confirmOnly, big.sizeBand], [true, ['other-size'], true, true, undefined], '2.5 of the line: above the band, the 29.11 bigger pack');
+  assert.equal(cheaper(p(400), p(1400)).reason, 'size', 'beyond three times one pack');
+});
+
+test('a missing line takes a multipack against singles on the amounts, inside the ×3 span', () => {
+  const soda = (name, s) => item('soda-water', name, s);
+  const one = soda('סודה 1.5 ליטר', size(1500, 'ml'));
+  const six = soda('סודה 6*500 מ"ל', size(500, 'ml', 6));
+  const missing = (p, c, qty) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty });
+  assert.deepEqual(missing(six, one, 1), { ok: true, caveats: ['other-size'], packs: 2 });
+  assert.equal(missing(one, soda('סודה 12*500 מ"ל', size(500, 'ml', 12)), 1).reason, 'size', 'four times the line');
 });
