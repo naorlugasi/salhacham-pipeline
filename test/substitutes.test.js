@@ -852,7 +852,9 @@ test('compatible: a known size outside the tolerance softens to other-size on a 
   const p16 = { ...towel, name: 'מגבות נייר קשת 16 יח', size: { value: 1, unit: 'unit', count: 16 } };
   const p8 = { ...towel, name: 'מגבות נייר 8 גלילים', size: { value: 1, unit: 'unit', count: 8 }, brand: 'שניב' };
   const p4 = { ...towel, name: 'מגבות נייר 4 גלילים', size: { value: 1, unit: 'unit', count: 4 }, brand: 'שניב' };
-  assert.equal(compatible({ product: p16, candidate: p8, requireSize: true }).reason, 'size', 'a cheaper offer stays strict');
+  // a cheaper offer of another size since 3.12.2026 (rules.json sizeBand: two 8-packs cover the 16), offer-only and confirm-only
+  assert.deepEqual(compatible({ product: p16, candidate: p8, requireSize: true }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true });
+  assert.equal(compatible({ product: p16, candidate: { ...p8, size: { value: 1, unit: 'unit', count: 48 } }, requireSize: true }).reason, 'size', 'three times the line: outside the band');
   assert.deepEqual(compatible({ product: p16, candidate: p8, requireSize: true, purpose: 'missing' }), { ok: true, caveats: ['other-size'] });
   assert.deepEqual(compatible({ product: p8, candidate: p16, requireSize: true, purpose: 'missing' }), { ok: true, caveats: ['other-size'] }, 'and the other way round');
   assert.equal(compatible({ product: p16, candidate: p4, requireSize: true, purpose: 'missing' }).reason, 'size', 'a quarter is too far');

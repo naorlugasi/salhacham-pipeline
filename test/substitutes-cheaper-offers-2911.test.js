@@ -44,18 +44,20 @@ const quick = product('8431876253894', 'ניילון נצמד 60 מ X 2', 'plast
 const nicole = product('7290000197753', 'ניקול זוג ניילון נצמד 30 מטר', 'plastic-wrap', HOME, m(30, 2), { brand: 'ניקול' });
 const single = product('7290000000001', 'ניילון נצמד 60 מטר', 'plastic-wrap', HOME, m(60, 1), { brand: 'ניקול' });
 const short = product('7290000000002', 'ניילון נצמד 15 מטר זוג', 'plastic-wrap', HOME, m(15, 2), { brand: 'ניקול' });
-const bigger = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, packs: 1 };
+const bigger = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, packs: 1 };
 
 test('403: compatible() accepts a bigger pack as a cheaper offer - other-size, offer only, confirmed; never a smaller one', () => {
   assert.deepEqual(judge(sano, quick, { candidateName: 'ניילון נצמד 60 מ X 2', referencePrice: 11.2, candidatePrice: 8.9, qty: 1 }), bigger);
   // two of the shopper's packs are one bigger pack: whole packs for the quantity (ruling 2)
   assert.equal(judge(sano, quick, { referencePrice: 11.2, candidatePrice: 8.9, qty: 2 }).packs, 1);
   assert.equal(judge(sano, quick, { referencePrice: 11.2, candidatePrice: 8.9, qty: 3 }).packs, 2);
-  // a smaller pack is cheaper only because it is smaller; a single against a twin pack is another pack
-  assert.equal(judge(sano, short, { referencePrice: 11.2, candidatePrice: 5 }).reason, 'size');
-  assert.equal(judge(sano, single, { referencePrice: 11.2, candidatePrice: 8 }).reason, 'pack');
-  assert.equal(judge(sano, { ...single, size: m(120, 1) }, { referencePrice: 11.2, candidatePrice: 8 }).reason, 'size');
-  // beyond OTHER_SIZE_SPAN, and across a family, as before
+  // From 3.12.2026 (rules.json sizeBand, Naor: "כן לשניהם"): smaller packs covering the line, and a single against a
+  // twin pack, are offers of another size inside half to twice the line's amount (the callers keep them 10% cheaper per metre)
+  const band = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true };
+  assert.deepEqual(judge(sano, short, { referencePrice: 11.2, candidatePrice: 5 }), band);
+  assert.deepEqual(judge(sano, single, { referencePrice: 11.2, candidatePrice: 8 }), band);
+  assert.deepEqual(judge(sano, { ...single, size: m(120, 1) }, { referencePrice: 11.2, candidatePrice: 8 }), band);
+  // beyond the band (200 m for 60), and across a family, as before
   assert.equal(judge(sano, { ...quick, size: m(100, 2) }, { referencePrice: 11.2, candidatePrice: 8.9 }).reason, 'size');
   assert.equal(judge(sano, { ...quick, conceptId: 'aluminum-foil' }, { referencePrice: 11.2, candidatePrice: 8.9, sameSizeUnit: true }).reason, 'size');
   // the same size is the plain cheaper offer it was
@@ -72,8 +74,11 @@ test('403: findSubstitute offers the bigger pack only when it is cheaper at the 
   const offer = cheaper(at(all, [row(sano, 11.2, 'סנו סושי פלסטיק נצמד'), row(quick, 8.9)]), sano, 11.2);
   assert.equal(offer?.product.id, quick.id);
   assert.deepEqual([offer.caveats, offer.confirmOnly, offer.offerOnly, offer.lineTotal], [['other-size'], true, true, 8.9]);
-  // dearer at the till: no offer (ruling 3 - the exact size wins when it is cheaper at the till)
-  assert.equal(cheaper(at(all, [row(sano, 11.2), row(quick, 11.9)]), sano, 11.2), null);
+  // dearer at the till but half the price per metre: offered since 3.12.2026 (sizeBand - judged per unit of measure,
+  // at least 10% cheaper); at 21 (12.5% cheaper per metre than 120 m at 22.4) too, at 21.5 (4% cheaper) not
+  assert.equal(cheaper(at(all, [row(sano, 11.2), row(quick, 11.9)]), sano, 11.2)?.product.id, quick.id);
+  assert.equal(cheaper(at(all, [row(sano, 11.2), row(quick, 19.6)]), sano, 11.2)?.product.id, quick.id);
+  assert.equal(cheaper(at(all, [row(sano, 11.2), row(quick, 21.5)]), sano, 11.2), null);
   // a same-size pack that is cheaper leads, even when the bigger pack is cheaper still
   assert.equal(cheaper(at(all, [row(sano, 11.2), row(quick, 8.9), row(nicole, 10.5)]), sano, 11.2)?.product.id, nicole.id);
 });

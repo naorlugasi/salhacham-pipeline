@@ -7986,5 +7986,13 @@
   }
  },
  "priceBand": 2,
- "sizeTolerance": 0.25
+ "sizeTolerance": 0.25,
+ "sizeBand": {
+  "_doc": "Owner ruling, Naor 3.12.2026 (\"כן לשניהם\", relayed by the main session): the cheaper offer on a line the chain sells. A same-size offer is within sameSize (±15%; a missing line keeps sizeTolerance ±25% and the ×3 span). Another size is offered when the whole packs of it that cover the line hold between min and max times the line total amount (the shopper size times the quantity; e.g. two 1.5 L for a 6 x 500 ml pack, one 400 g for four 80 g), smaller or bigger, and a multipack against singles under the same rule; at least minSavingPerUnit cheaper per unit of measure (judged per unit, not on the till line), always offer-only and confirm-only, at most maxPerLine such offers a line. Read by compatible() (src/pricing/substituteRules.js compileSizeBand; verdict.sizeBand) and the callers (substitutes.js cheaperForTheQuantity, rankedSameConcept; the backend the same).",
+  "sameSize": 0.15,
+  "min": 0.5,
+  "max": 2,
+  "minSavingPerUnit": 0.1,
+  "maxPerLine": 2
+ }
 }

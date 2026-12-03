@@ -194,6 +194,7 @@ export function evaluateSubstitutes({ product, qty, chainId, mapping, policy, pu
         if (verdict.caveats) entry.caveats = verdict.caveats;
         if (verdict.assumed) entry.assumed = true;
         if (verdict.offerOnly) entry.offerOnly = true;
+        if (verdict.sizeBand) entry.sizeBand = true;
         // (owner ruling 13, review fix 28.11.2026: of those, the one piece the callers apply by themselves)
         if (verdict.cheaperPiece) entry.cheaperPiece = true;
         // (owner ruling 12, 27.11.2026: a last-resort other kind, or a candidate whose names state no kind for a cracked
@@ -1016,7 +1017,12 @@ function rankedSameConcept(entries, args) {
   // after the same brand, so a same-brand candidate with a caveat (another size) does not lead an exact one.
   const maker = args.byMaker === false ? null : statesMaker(args.product);
   const makerTier = maker ? (e) => (sameMakerEntry(args.product, e) ? 0 : 1) : null;
-  return [...entries].filter((e) => cheaperForTheQuantity(e, args)).sort((a, b) => compareCandidates(a, b, args.product, makerTier));
+  const kept = [...entries].filter((e) => cheaperForTheQuantity(e, args)).sort((a, b) => compareCandidates(a, b, args.product, makerTier));
+  // At most sizeBand.maxPerLine offers of another size a line (Naor 3.12.2026); the same-size ones are not counted.
+  const max = loadRules().sizeBand?.maxPerLine;
+  if (!max) return kept;
+  let other = 0;
+  return kept.filter((e) => !e.sizeBand || ++other <= max);
 }
 
 /**
@@ -1031,8 +1037,12 @@ function rankedSameConcept(entries, args) {
 function cheaperForTheQuantity(entry, args) {
   const ref = args.referenceLine;
   if (!(Number.isFinite(ref) && ref > 0)) return true;
-  if (entry.lineTotal >= ref - TIE_EPSILON) return false;
   const equivalent = packEquivalentPrice(entry, args.product, args.qty);
+  // Another size inside rules.json sizeBand (Naor 3.12.2026): judged per unit of measure only - at least
+  // minSavingPerUnit cheaper - since a pack up to twice the line's amount costs more at the till by design.
+  const band = entry.sizeBand ? loadRules().sizeBand : null;
+  if (band) return equivalent !== null && equivalent <= ref * (1 - band.minSavingPerUnit) + TIE_EPSILON;
+  if (entry.lineTotal >= ref - TIE_EPSILON) return false;
   return equivalent === null || equivalent < ref - TIE_EPSILON;
 }
 

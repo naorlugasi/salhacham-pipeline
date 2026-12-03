@@ -54,17 +54,21 @@ test('near-miss: fried, confit and roasted garlic cloves are a cooked product, n
   for (const name of ['שיני שום מטוגנים 100 גר', 'שיני שום קונפי 250 גרם', 'שיני שום קלויות 200 גרם']) isNot(name, 'garlic-peeled');
 });
 
-test('garlic-peeled measures in grams: a 500 g pack is not a cheaper offer for a 1 kg pack', () => {
+test('garlic-peeled measures in grams: a 500 g pack is another size for a 1 kg pack, never the same', () => {
   // The concept now holds 170 g, 500 g and 1 kg packs. With sizeUnit null no size check ran at all, and tivtaam's
   // 500 g 7290019693970 at 15.9 came back as a "cheaper" 1 kg 7290011488017 (29.9) - inside the price band.
   const requireSize = conceptById('garlic-peeled').sizeUnit !== null; // what evaluateSubstitutes derives
   assert.equal(conceptById('garlic-peeled').sizeUnit, 'g');
   const pack = (name, grams) => ({ name, category: 'ירקות ופירות', conceptId: 'garlic-peeled', isWeighted: false, size: { value: grams, unit: 'g', count: 1 } });
   const kilo = pack('שיני שום קלוף 1 ק"ג', 1000);
+  // From 3.12.2026 (rules.json sizeBand, Naor): smaller packs whose whole packs cover the line are an offer of another
+  // size - never the same size, offer-only and confirm-only; the callers keep it only 10% cheaper per gram.
   const half = compatible({ product: kilo, candidate: pack('שום קלוף - 500 גרם ארוז', 500), requireSize, referencePrice: 29.9, candidatePrice: 15.9, purpose: 'cheaper' });
-  assert.deepEqual([half.ok, half.reason], [false, 'size']);
+  assert.deepEqual([half.ok, half.caveats, half.sizeBand, half.confirmOnly], [true, ['other-size'], true, true]);
   const small = compatible({ product: pack('שום קלוף 500 גרם', 500), candidate: pack('שום קלוף 170 גרם', 170), requireSize, referencePrice: 16.9, candidatePrice: 9.9, purpose: 'cheaper' });
-  assert.deepEqual([small.ok, small.reason], [false, 'size']);
+  assert.deepEqual([small.ok, small.caveats, small.sizeBand], [true, ['other-size'], true]);
+  // three times the line is outside the band: still refused on size
+  assert.equal(compatible({ product: pack('שום קלוף 500 גרם', 500), candidate: pack('שום קלוף 1.5 ק"ג', 1500), requireSize, referencePrice: 16.9, candidatePrice: 39.9, purpose: 'cheaper', qty: 1 }).reason, 'size');
   // Another brand's kilo is still a cheaper offer for the kilo.
   const same = compatible({ product: kilo, candidate: pack('שום קלוף 1 ק"ג ערוגו', 1000), requireSize, referencePrice: 29.9, candidatePrice: 24.9, purpose: 'cheaper' });
   assert.equal(same.ok, true);

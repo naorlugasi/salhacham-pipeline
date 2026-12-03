@@ -37,6 +37,9 @@ test('247: four 80 g bags are a 320 g line - one 400 g bag of the same pretzels 
   const trays = (name, n) => ({ name, conceptId: 'disposable-aluminum-trays', category: 'בית וכלים', isWeighted: false, size: { value: 1, unit: 'unit', count: n } });
   assert.equal(compatible({ product: trays('תבניות אלומיניום 4 במארז', 4), candidate: trays('תבניות אלומניום 20 יח', 20), requireSize: true, sizeUnit: 'unit', sameSizeUnit: true, referencePrice: null, candidatePrice: null, purpose: 'missing', qty: 2 }, r).reason, 'size');
   assert.equal(missing(small, food('pretzels', 'בייגלה שמיניות 1.5 ק"ג', { value: 1500, unit: 'g', count: 1 }), { qty: 4 }).reason, 'size', 'beyond the span of the line too');
-  assert.equal(compatible({ product: small, candidate: big, requireSize: true, sizeUnit: 'g', sameSizeUnit: true, referencePrice: null, candidatePrice: null, candidateName: big.name, purpose: 'cheaper', qty: 4 }, r).reason, 'size', 'a cheaper offer is not measured on the line');
+  // a cheaper offer is measured on the line too since 3.12.2026 (rules.json sizeBand, Naor; the backend's R3#12): one 400 g
+  // bag for four 80 g is 1.25 of the line - another size, offer-only and confirm-only
+  const offer = compatible({ product: small, candidate: big, requireSize: true, sizeUnit: 'g', sameSizeUnit: true, referencePrice: null, candidatePrice: null, candidateName: big.name, purpose: 'cheaper', qty: 4 }, r);
+  assert.deepEqual([offer.caveats, offer.sizeBand, offer.confirmOnly, offer.packs], [['other-size'], true, true, 1]);
   assert.equal(missing(small, food('pretzels', 'בייגלה שטוחים מלוח 400 גרם', g(400)), { qty: 4 }).reason, 'variant', 'the shape is still the product');
 });

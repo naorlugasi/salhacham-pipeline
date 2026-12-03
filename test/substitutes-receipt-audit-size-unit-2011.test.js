@@ -30,8 +30,10 @@ test('eggplant-salad: a bigger tub for a missing 250 g line is offered as anothe
   assert.equal(check(shamir, { ...tub('חציל במיונז', 0), size: null }, 'missing').reason, 'size', 'an unsized tub against a known size');
 });
 
-test('eggplant-salad: another size is not a cheaper offer, the same size still is', () => {
+test('eggplant-salad: another size is a cheaper offer only inside the size band, the same size still is', () => {
   const ahla = tub('סלט חצילים במיונז 500 גרם', 500);
-  assert.equal(check(ahla, tub('חציל במיונז אסלי 250 גרם', 250), 'cheaper', { referencePrice: 16.8, candidatePrice: 8.9 }).reason, 'size');
+  // since 3.12.2026 (rules.json sizeBand): two 250 g tubs cover the line - another size, offer-only and confirm-only
+  assert.deepEqual(check(ahla, tub('חציל במיונז אסלי 250 גרם', 250), 'cheaper', { referencePrice: 16.8, candidatePrice: 8.9 }).caveats, ['other-size']);
+  assert.equal(check(ahla, tub('חציל במיונז אסלי 2 ק"ג', 2000), 'cheaper', { referencePrice: 16.8, candidatePrice: 40 }).reason, 'size', 'four times the line: outside the band');
   assert.equal(check(ahla, tub('חציל במיונז 500 גרם שמיר', 500), 'cheaper', { referencePrice: 16.8, candidatePrice: 12.9 }).ok, true);
 });

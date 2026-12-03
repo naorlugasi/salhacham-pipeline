@@ -106,7 +106,8 @@ test('receipt R3 line 34, Osher Ad: a twin pack of toothbrushes stands in for tw
   assert.deepEqual(judge(shopper, twin, { qty: 2 }), { ok: true, caveats: ['other-size'], packs: 1 });
   assert.equal(judge(shopper, twin, { qty: 1 }).reason, 'pack', 'one brush against a twin pack: still refused');
   assert.equal(judge(shopper, twin).reason, 'pack', 'no quantity: refused as before');
-  assert.equal(judge(shopper, twin, { qty: 2, purpose: 'cheaper' }).reason, 'size', 'never for a cheaper offer');
+  // a cheaper offer since 3.12.2026 (rules.json sizeBand: a multipack against singles, the line's amount), confirm-only
+  assert.deepEqual(judge(shopper, twin, { qty: 2, purpose: 'cheaper' }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, packs: 1 });
   // and the other way: a twin pack bought, two singles answer it exactly
   assert.deepEqual(judge(twin, shopper, { qty: 1 }), { ok: true, caveats: ['other-size'], packs: 2 });
   // one sponge against a pack of three stays refused unless the shopper buys three
@@ -142,10 +143,14 @@ test('receipt R5 line 14, Carrefour: two Bouvard 120 g at 23.80 are no cheaper o
   assert.equal(findSubstitute(args)?.product.id, bouvard.id);
   // per gram it is dearer: 23.80 for 240 g is 30.95 for the 312 g the shopper buys
   assert.equal(findSubstitute({ ...args, referenceLine: 27 }), null);
-  // at 10.5 a pack (27.30 for 312 g) it is still dearer per gram: not offered; at 9.9 (25.74 for 312 g) it is
+  // at 10.5 a pack (27.30 for 312 g) it is still dearer per gram: not offered. Since 3.12.2026 120 g is another size for
+  // 156 g (rules.json sizeBand.sameSize ±15%): three packs cover the line, and the offer must be 10% cheaper per gram -
+  // at 9.9 (25.74 for 312 g, 4.7% under 27) it is not; at 8.5 (22.10, 18% under) it is, three packs for 25.50
   assert.equal(findSubstitute({ ...args, mapping: new MappingEngine({ products: [milka, bouvard], catalogs: { chain: { items: [row(milka, 13.9), row(bouvard, 10.5)] } }, strictGtin: true }), referenceLine: 27 }), null);
   const fair = new MappingEngine({ products: [milka, bouvard], catalogs: { chain: { items: [row(milka, 13.9), row(bouvard, 9.9)] } }, strictGtin: true });
-  assert.equal(findSubstitute({ ...args, mapping: fair, referenceLine: 27 })?.lineTotal, 19.8);
+  assert.equal(findSubstitute({ ...args, mapping: fair, referenceLine: 27 }), null);
+  const cheap = new MappingEngine({ products: [milka, bouvard], catalogs: { chain: { items: [row(milka, 13.9), row(bouvard, 8.5)] } }, strictGtin: true });
+  assert.equal(findSubstitute({ ...args, mapping: cheap, referenceLine: 27 })?.lineTotal, 25.5);
 });
 
 test('receipt R4 line 14, Shufersal: 250 g of tahini salad at 12.90 is no saving on 300 g at 14.90', () => {

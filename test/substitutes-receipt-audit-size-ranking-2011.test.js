@@ -101,7 +101,9 @@ test('a single piece against a pack of two or three pieces is still "single agai
   assert.equal(judge(single, pair).reason, 'pack');
   assert.equal(judge(pair, single).reason, 'pack', 'and the other way round');
   assert.equal(judge(single, brush('מברשות שיניים שישייה', units(6))).reason, 'size', 'six times the size is refused on size first');
-  assert.equal(judge(single, pair, { purpose: 'cheaper' }).reason, 'size');
+  // a cheaper offer since 3.12.2026 (rules.json sizeBand): twice the line's amount, offer-only and confirm-only
+  assert.deepEqual(judge(single, pair, { purpose: 'cheaper' }), { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true });
+  assert.equal(judge(single, brush('מברשות שיניים שלישייה', units(3)), { purpose: 'cheaper' }).reason, 'size', 'three times the line: outside the band');
   assert.equal(judge(single, pair, { sizeUnit: undefined }).reason, 'pack', 'without the unit: the same answer');
   // a bath sponge against the chain's pack of three: refused, at the pack's price it is no offer for one sponge
   const sponge = (name, size) => ({ name, conceptId: 'sponge', category: 'בית וכלים', isWeighted: false, size });
