@@ -1352,8 +1352,43 @@
     "לימונ",
     "ליימ",
     "למונ"
-   ]
+   ],
+   "bourekas-frozen": [
+    "ממולא"
+   ],
+   "cookies-sandwich-filled": [
+    "ממולא"
+   ],
+   "stuffed-grape-leaves": [
+    "ממולא"
+   ],
+   "stuffed-zucchini": [
+    "ממולא"
+   ],
+   "stuffed-eggplant": [
+    "ממולא"
+   ],
+   "stuffed-pepper": [
+    "ממולא"
+   ],
+   "gyoza-dimsum": [
+    "ממולא"
+   ],
+   "candy-filled": [
+    "ממולא"
+   ],
+   "kishke": [
+    "ממולא"
+   ],
+   "ferrero-rocher": [
+    "ממולא"
+   ],
+   "_doc_0312": "3.12.2026 (backend from QA's cheaper-offer audit: Victory's \"בורקס במילוי גבינה\" was refused against \"בורקס גבינה\"): \"במילוי X\" / \"ממולא X\" names the filling X and adds nothing beside it (variant.onlyAlone). A bare ממולא / \"עם מילוי\" naming no filling is still a kind where a product may be filled or not (olives, dates, chocolate, toffee); in the concepts filled by definition it is exempt here: bourekas-frozen, cookies-sandwich-filled, stuffed-grape-leaves, stuffed-zucchini, stuffed-eggplant, stuffed-pepper, gyoza-dimsum, candy-filled, kishke, ferrero-rocher."
   },
+  "onlyAlone": [
+   "_3.12.2026: a flavour word that adds nothing when the next word (after עם / בטעם / בטעמי / טעמי / קרם) is a flavour the name states - ממולא, in every surface form the fold reads (ממולא, ממולאת, ממולאים, מילוי, במילוי): \"בורקס במילוי גבינה\" is the cheese boureka, \"קרמוגית ממולא שוקו\" the chocolate one. Naming no filling (\"שוקולד חלב ממולא\", \"תמרים ממולאים\", \"שוקולד מריר עם מילוי\") it stays. Read by readVariant in src/pricing/substituteRules.js.",
+   "ממולא"
+  ],
   "_compounds": "27.11.2026 (receipt audit 325/608, r3-en-kind-taste-brand): a taste two words name together that holds one of them. { all: [words], covers: [words] }: a name stating every word of `all` and one stating `covers` and nothing else of `all` read as the same taste, either way round. Lemon-lime holds lemon: Schweppes lemon soda stands in for a lemon-lime soda with no caveat, in every concept (water-soda, juices, cleaning) - not only inside soda-lemon-lime, where both words are exempt anyway. Lime alone, mint-lime and lemon-mint are not lemon-lime. Read after the fold and the exemptions; never across a kind or an axis.",
   "_joined": "27.11.2026 (review of r3-en-kind-taste-brand): a word a chain writes run together from two taste words, read as the two words wherever a name states it - 'לימונענע' is lemon and mint, as 'לימון נענע' is. Until it was read, the run-together word stated no taste at all: 'מיץ לימונענע 400 מ\\\"ל פרימור' read only the 'לימון' of another chain's name, and variant.compounds took a lemon-mint drink for lemon-lime with no caveat. { word: [parts] }; a word joins the list from the catalogue (every taste word of the vocabulary that a name writes glued to another), never from one receipt. Read before the kind, the axes and the flavours; whole word only, behind an attached prefix letter.",
   "joined": {

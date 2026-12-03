@@ -626,6 +626,8 @@ export function compileRules(raw) {
     pieceWordsByConcept,
     unknownCountConcepts,
     groupsOnly,
+    variantOnlyAlone: (raw.variant?.onlyAlone ?? []).filter((w) => !String(w).startsWith('_')),
+    variantFoldSources: new Map(Object.entries(raw.variant?.fold ?? {}).filter(([k, v]) => !k.startsWith('_') && Array.isArray(v))),
     kindIsFlavour,
     sizeKinds,
     kindUnstated,
@@ -995,6 +997,19 @@ function readVariantUncached(name, r, conceptId, strip) {
   for (const w of vocabulary) {
     if (!take(w)) continue;
     if (!exempt?.has(canonical(w))) out.flavours.add(canonical(w));
+  }
+  // `variant.onlyAlone` (3.12.2026): a word that adds nothing when it is followed by the filling it names - "ממולא" in
+  // "קרמוגית ממולא שוקו" / "עוגיות ממולאות שוקולד" is that filling, as "במילוי X" is. At the end of a name, naming none
+  // ("שוקולד חלב ממולא", "תמרים ממולאים"), it stays: a filled product against a plain one.
+  for (const w of r.variantOnlyAlone ?? []) {
+    if (!out.flavours.has(w) || out.flavours.size < 2) continue;
+    // (every surface form the fold reads as `w`: "ממולא", "ממולאים", "מילוי", "במילוי")
+    const forms = [w, ...(r.variantFoldSources?.get(w) ?? [])].map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const m = new RegExp(`(?<![א-ת])(?:ב|ו|ה)?(?:${forms}) +(?:(?:עמ|בטעמ|בטעמי|טעמי|טעמ|קרמ) +)*([א-תa-z]+)`, 'u').exec(out.text);
+    const next = m ? m[1].replace(/^ב(?=[א-ת]{3})/u, '') : null;
+    // (the next word must be one of the flavours the name states - "טופי ממולא טרופי" names no filling)
+    const isFlavour = (f) => f !== w && next && (f.startsWith(next) || next.startsWith(f)) && Math.min(f.length, next.length) >= 3;
+    if (next && [...out.flavours].some(isFlavour)) out.flavours.delete(w);
   }
   return out;
 }
