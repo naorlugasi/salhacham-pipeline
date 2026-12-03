@@ -104,14 +104,17 @@ test('labaneh: the spelling "לבנה" at the head of the name is labaneh; a whi
 
 test('seeds-popcorn-kernels: "תירס לפופקורן", "גרגירי תירס פופקורן" and a vacuum pack are kernels; ready and microwave popcorn stay', () => {
   for (const name of ['תירס לפופקורן 500ג סוגת', 'תירס פופקורן 500 גר', 'גרגירי תירס פופקורן אורגני 500 גרם', 'פופקורן סלקטד בוואקום', 'פופקורן אריזת ואקום', 'גרעיני תירס לפופקורן סוגת']) is(name, 'seeds-popcorn-kernels');
-  for (const name of ['פופקורן מלוח מוכן', 'פופקורן קרמל 180 גר', 'פופקורן למיקרוגל חמאה', 'פופקורן סטראז חטיף תירס גבינת צדר 142 ג']) is(name, 'popcorn');
+  for (const name of ['פופקורן מלוח מוכן', 'פופקורן קרמל 180 גר', 'פופקורן סטראז חטיף תירס גבינת צדר 142 ג']) is(name, 'popcorn');
+  // 3.12.2026 (popcorn split): microwave popcorn is its own concept (popcorn-microwave) - the word, a multipack of bags, or a flavoured pack of 300 g and up
+  is('פופקורן למיקרוגל חמאה', 'popcorn-microwave');
   // 27.11.2026 (r5-tr-food-membership, findings 266 and 516): 22.11 left 'פופקורן מיה 500 גרם' and 'סוגת פופקורן 1 ק"ג' in popcorn
   // ("no name word separates them"). The size IS in the name: a pack of 400 g or more (or a kilo) with no word of readiness
   // (flavour, microwave, bags, snack, caramel, cheese, salted, ready) is raw kernels. Ready and microwave popcorn keep every one of those words.
   for (const name of ['פופקורן מיה 500 גרם', 'סוגת פופקורן 1 ק"ג', "פופקורן 1 ק'ג", 'פופקורן רמי לוי 1 ק"ג', 'פופקורן 1קג רמילוי', 'פופקורן 500ג רמילוי',
     'פופקורן הנמל 1.2 ק"ג', 'פופקורן אינדירה 1.4', "פופקורן אורגני 500 גר'-הרדוף"]) is(name, 'seeds-popcorn-kernels');
-  for (const name of ['פופקורן בטעם קרמל 600 גרם', 'פופקורן להכנה במיקרוגל בטעם חמאה 6 שקיות', 'פופקורן קולנוע 200 גר', 'פופקורן טבעי 5 * 100 גרם',
-    'קרטורס פופקורן גבינה 184 גרם', 'פוף פופקורן בטעם קרמל למיקרו 360 גרם']) is(name, 'popcorn');
+  for (const name of ['פופקורן קולנוע 200 גר', 'קרטורס פופקורן גבינה 184 גרם']) is(name, 'popcorn');
+  for (const name of ['פופקורן בטעם קרמל 600 גרם', 'פופקורן להכנה במיקרוגל בטעם חמאה 6 שקיות', 'פופקורן טבעי 5 * 100 גרם',
+    'פוף פופקורן בטעם קרמל למיקרו 360 גרם']) is(name, 'popcorn-microwave');
 });
 
 // --- ready rice meals (P2 "Not done") ---------------------------------------------------------------------------------

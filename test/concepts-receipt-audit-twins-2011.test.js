@@ -74,7 +74,7 @@ test('yieldToStatedKind: the generic winner gives way only to a kind that was vo
   // the concept vote): "מזון לחתול" names no format, and the wet / dry concepts refuse the word מזון. The general
   // wafer joined the same day (concept leftovers): "וופל לואקר" names no shape, and a barcode one chain calls
   // "וופל מצופה" or "קוביות וופל" is that kind (the six shape leaves; never the cone or KitKat).
-  assert.deepEqual(concepts.filter((c) => c.yieldsTo !== undefined).map((c) => c.id).sort(), ['hummus-prepared', 'pet-food-cat', 'pet-food-dog', 'potato-white', 'soap-liquid', 'tahini-raw', 'wafers']);
+  assert.deepEqual(concepts.filter((c) => c.yieldsTo !== undefined).map((c) => c.id).sort(), ['hummus-prepared', 'pet-food-cat', 'pet-food-dog', 'popcorn', 'potato-white', 'soap-liquid', 'tahini-raw', 'wafers']);
   // 27.11.2026 (r5-tr-food-membership): ready hummus yields to the chickpeas a chain states ("חומוס בשקית" names read as hummus); on equal votes the kind fewer names refused wins
   assert.equal(yieldToStatedKind('hummus-prepared', votes({ 'hummus-prepared': 2, 'chickpeas-frozen': 1, 'chickpeas-canned': 1 }), concepts, new Map([['chickpeas-canned', 1]])), 'chickpeas-frozen');
   // only the kinds that carry a state word (frozen, canned): one name that reads as dry chickpeas does not turn a ready-hummus barcode into legumes

@@ -203,7 +203,9 @@ test('popcorn: a machine, a bowl, a paper box, a prawn cracker, popcorn chicken 
     'צונגו פופקורן מצופה 600 גר עוף טוב', 'צ\'ונגו פופקורן- מיני שניצל מצופה', 'צ\'ונגו פופקורן מצופה']) isNot(name, 'popcorn');
   is('גלידת שמנת משובחת שלגון עגול SVALYA פופקורן 58 גרם', 'icecream-stick');
   // 27.11.2026 (r5-tr-food-membership): 'פופקורן מיה 500 גרם' was listed here as popcorn; a bulk pack with no word of readiness is kernels (seeds-popcorn-kernels, leftovers test)
-  for (const name of ['פופקורן מלוח מוכן', 'פופקורן קרמל 180 גר', 'פופקורן למיקרוגל חמאה', 'חטיף פופקורן מקורמל']) is(name, 'popcorn');
+  for (const name of ['פופקורן מלוח מוכן', 'פופקורן קרמל 180 גר', 'חטיף פופקורן מקורמל']) is(name, 'popcorn');
+  // 3.12.2026 (popcorn split): microwave popcorn is its own concept (popcorn-microwave) - the word, a multipack of bags, or a flavoured pack of 300 g and up
+  is('פופקורן למיקרוגל חמאה', 'popcorn-microwave');
 });
 
 test('chocolate-filled-snack: a spread, cigarettes, a mop head, freeze pops and a hair balm are not the snack', () => {

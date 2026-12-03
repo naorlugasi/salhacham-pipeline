@@ -25,7 +25,9 @@ test('walnuts: oil, nut-party spread, Amicelli, nut mixes, hair dye, tiger nuts,
 
 test('popcorn: a bulk pack of 400 g or more with no word of readiness is kernels; ready, flavoured and microwave popcorn stay', () => {
   for (const name of ["פופקורן 1 ק'ג", 'פופקורן מיה 500 גרם', 'פופקורן רמי לוי 1 ק"ג', 'פופקורן 1קג רמילוי', 'פופקורן הנמל 1.2 ק"ג', 'פופקורן אינדירה 1.4']) is(name, 'seeds-popcorn-kernels');
-  for (const name of ['פופקורן בטעם קרמל 600 גרם', 'פופקורן להכנה במיקרוגל בטעם חמאה 6 שקיות', 'פופקורן קולנוע 200 גר', 'פופקורן מלוח מוכן']) is(name, 'popcorn');
+  for (const name of ['פופקורן קולנוע 200 גר', 'פופקורן מלוח מוכן']) is(name, 'popcorn');
+  // 3.12.2026 (popcorn split): microwave popcorn is its own concept (popcorn-microwave) - the word, a multipack of bags, or a flavoured pack of 300 g and up
+  for (const name of ['פופקורן בטעם קרמל 600 גרם', 'פופקורן להכנה במיקרוגל בטעם חמאה 6 שקיות']) is(name, 'popcorn-microwave');
   // the two verified pins that said popcorn for sealed kernel bags now say kernels
   for (const g of ['g7290001990421', 'g7290003643776']) assert.equal(verifiedRecord(g)?.conceptId, 'seeds-popcorn-kernels', g);
 });
