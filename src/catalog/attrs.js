@@ -85,6 +85,7 @@ export function compileAttributes(raw) {
     container: compileNegatableGroups(raw.container, null, 'container'),
     scent: compileNegatableGroups(raw.scent, raw.scent?.negative, 'scent'),
     code: Object.fromEntries(Object.entries(raw.code ?? {}).filter(([k]) => !k.startsWith('_'))),
+    codeInConcept: new Map(Object.entries(raw.code?._inConcept ?? {}).filter(([k]) => !k.startsWith('_'))),
   };
 }
 
@@ -165,10 +166,24 @@ function setFromNames(fullNames, reader) {
  * conflict unit - a stage disagreement never blanks an unrelated shade reading on the same product.
  * `model` is skipped on a name where `dose` already matched (object key order in the config puts dose
  * before model), so a vitamin's own code is not ALSO published as a generic model. */
-function codesFromNames(fullNames, codeConfig) {
+function codesFromNames(fullNames, codeConfig, inConcept = null) {
   const byKind = new Map(); // kind -> Map(value -> Set(name))
+  const add = (kind, value, name) => {
+    if (!byKind.has(kind)) byKind.set(kind, new Map());
+    const forValue = byKind.get(kind);
+    if (!forValue.has(value)) forValue.set(value, new Set());
+    forValue.get(value).add(name);
+  };
   for (const name of fullNames) {
     const text = normalizeText(name);
+    // code._inConcept: read on the name as the chain wrote it (normalizeText drops the parentheses "(7)" needs), and
+    // only for a kind the generic patterns did not already read off this name.
+    const generic = new Set(Object.entries(codeConfig).filter(([, src]) => new RegExp(src, 'iu').test(text)).map(([k]) => k));
+    for (const [kind, patternSrc] of Object.entries(inConcept ?? {})) {
+      if (generic.has(kind)) continue;
+      const m = new RegExp(patternSrc, 'iu').exec(String(name));
+      if (m) add(kind, /^\d+$/.test(m[1]) ? String(Number(m[1])) : String(m[1]).toUpperCase(), name); // "(08)" is strength 8
+    }
     let doseMatched = false;
     for (const [kind, patternSrc] of Object.entries(codeConfig)) {
       if (kind === 'model' && doseMatched) continue;
@@ -384,7 +399,7 @@ export function extractAttrs(names, { brandField = [], conceptId = null, substRu
   const diet = setFromNames(fullNames, (n) => dietSignature(n, r, conceptId, { notADiet: false }));
   if (diet.value) { attrs.diet = diet.value; sources.diet = diet.sources; }
 
-  const codes = codesFromNames(fullNames, cfg.code);
+  const codes = codesFromNames(fullNames, cfg.code, conceptId ? cfg.codeInConcept?.get(conceptId) : null);
   if (codes.values.length) { attrs.code = codes.values; sources.code = codes.sources; }
   conflicts.push(...codes.conflicts);
 

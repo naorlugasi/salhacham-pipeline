@@ -66,6 +66,10 @@
   "size": "(?<![א-ת])מידה ?([a-z]{1,3}|\\d{1,2})(?![a-z0-9])",
   "strength": "(?<![א-ת])עוצמה ?(\\d{1,3})(?![א-ת0-9])",
   "dose": "(?<![א-ת])ויטמינ ([a-z][0-9]{0,2}) ?(\\d{2,5})?",
-  "model": "(?<![a-z0-9])([a-z]{1,3}) ?(\\d{2,5})(?![a-z0-9])"
+  "model": "(?<![a-z0-9])([a-z]{1,3}) ?(\\d{2,5})(?![a-z0-9])",
+  "_inConcept": {
+   "_doc": "conceptId -> { kind: pattern } read on the name as the chain wrote it, only inside that concept (3.12.2026, backend from QA's R3 rerun): a coffee capsule states its strength as a number in parentheses, mck's 'ג'ייקובס קפסולות קפה, קלאסיקו (7), 10 יח'' - elsewhere a parenthesised number is a count ('(12)') or a code. Read only when the generic pattern of the same kind found nothing on that name.",
+   "coffee-capsules": { "strength": "\\(\\s*(\\d{1,2})\\s*\\)" }
+  }
  }
 }
