@@ -149,7 +149,23 @@ const PACK_WORDS = {
   // The chains' ~20-character cut lands inside the pack word often enough to matter: "מגבוני האגיס אקסטרה קר
   // ללא בישום רביעיי" (Naor's search, 3.10) read as 56 units off its "56 יח'" instead of a 4-pack.
   'שלישיי': 3, 'רביעיי': 4, 'חמישיי': 5, 'שישיי': 6, 'שמיניי': 8, 'עשיריי': 10,
+  // The plural (3.12.2026, products survey): "מארז פחיות ספרייט ליים רביעיות 250 מ"ל" is a pack of four cans and was
+  // read as one 250 ml can. Not "שמיניות": "בייגלה שמיניות" is the figure-eight pretzel.
+  'שלישיות': 3, 'רביעיות': 4, 'חמישיות': 5, 'שישיות': 6, 'עשיריות': 10,
 };
+// A plural counts only beside a weight or a volume: alone ("רביעיות שוקולד מריר 4*10", "אפלסנקס שישיות") it would
+// hide the weight the chains' own fields state.
+const PLURAL_PACK_WORDS = new Set(['שלישיות', 'רביעיות', 'חמישיות', 'שישיות', 'עשיריות']);
+/** The count a pack word in `text` states ("רביעיית", "שישיות"), or null. */
+export function packWordCount(text) {
+  const m = PACK_WORD_RE.exec(String(text ?? ''));
+  return m ? PACK_WORDS[m[1]] : null;
+}
+// A weight of protein is no pack size (3.12.2026, products survey): "משקה GO בטעם קפה 25 גרם חלבון" is a 340 ml drink
+// with 25 g of protein in it, and "יוגורט GO חלבון 20 גרם" a 200 g cup. A weight beside the word חלבון, either side, up to
+// 60 g, is dropped before the name is read; a tub of protein powder ("אבקת חלבון 900 גרם") keeps its weight.
+const PROTEIN_WEIGHT_RE = new RegExp(String.raw`(?<![\d.,])(\d{1,2}(?:[.,]\d+)?)\s*(?:גרם|גר${QUOTE}?|ג${QUOTE}?)(?![\p{L}])\s*(?:של\s*)?חלבון|חלבון\s*(\d{1,2}(?:[.,]\d+)?)\s*(?:גרם|גר${QUOTE}?|ג${QUOTE}?)(?![\p{L}])`, 'gu');
+const dropProteinWeight = (text) => text.replace(PROTEIN_WEIGHT_RE, (all, a, b) => (toNum(a ?? b) <= 60 ? (a ? ' חלבון' : 'חלבון ') : all));
 const PACK_WORD_RE = new RegExp(
   String.raw`(?<![\p{L}])(${Object.keys(PACK_WORDS).sort((a, b) => b.length - a.length).join('|')})(?![\p{L}])`,
   'u',
@@ -298,7 +314,7 @@ export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = u
   if (!text.trim()) return null;
   // Eggs are never sold by volume: "12 ביצים חופש L" is egg size L, not 12 litres (3.11.2026).
   if (EGGS_RE.test(text)) text = text.replace(EGG_BARE_LITRE_RE, ' ');
-  text = dropCapacity(text).replace(SIZE_CLASS_FUSED_RE, '$1 ');
+  text = dropProteinWeight(dropCapacity(text).replace(SIZE_CLASS_FUSED_RE, '$1 '));
   // A product measured in metres (foil, cling wrap, baking paper) states its length: that is its size (27.11.2026).
   if (unitHint === 'm') {
     const length = readLength(text);
@@ -396,7 +412,7 @@ export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = u
       if (!cls || diaperGuarded(cls)) continue;
       return { value: rangeValue(m) * cls.factor, unit: cls.unit, count };
     }
-    return { value: 1, unit: 'unit', count };
+    if (!PLURAL_PACK_WORDS.has(packMatch[1])) return { value: 1, unit: 'unit', count };
   }
 
   // 4. A single plain size ("500 גרם", "1.5 ליטר", "150-200 גרם" -> first number).

@@ -31,7 +31,7 @@ import { isGtin, gtinCheckDigitOk } from '../src/catalog/priceXml.js';
 import { concepts as defaultConcepts, assignConcept, readConcepts, conceptRefines, conceptById, conceptFiles, typeWords, hasFlavourMarker, resolveFamily, stripManufacturer, isUsableManufacturer, cleanManufacturerName, CONCEPTS_DIR, INDEX_FILE, TYPE_WORDS_FILE } from '../src/catalog/concepts.js';
 import { verifiedRecord, applyVerified } from '../src/catalog/verified.js';
 import { conceptAssignment } from '../src/catalog/conceptAssignments.js';
-import { parseSize, describeSize, statesSinglePiece, sizeUnitsConfig, sizeUnitsTableForChain, sizeFromChainFields, resolveChainFieldSize } from '../src/catalog/size.js';
+import { parseSize, describeSize, statesSinglePiece, packWordCount, sizeUnitsConfig, sizeUnitsTableForChain, sizeFromChainFields, resolveChainFieldSize } from '../src/catalog/size.js';
 import { loadSalIsraelConfig } from '../src/basket/salIsraelConfig.js';
 import { extractAttrs, buildBrandLexicon, setBrandLexicon, computeAttrsVersion } from '../src/catalog/attrs.js';
 import { inheritPerIdRecords } from '../src/catalog/identity.js';
@@ -472,6 +472,67 @@ const pickSizeFromChainFields = (chainFields, config = sizeUnitsConfig()) => {
   }
   return resolveChainFieldSize(candidates);
 };
+
+/** The chain-field size (pickSizeFromChainFields) with the number of chain FAMILIES whose own fields state the same total
+ * (within 5%; grams and millilitres read as one measure, as the chains mix them on the same pack). */
+const chainFieldConsensus = (chainFields, config = sizeUnitsConfig()) => {
+  const size = pickSizeFromChainFields(chainFields, config);
+  if (!size) return null;
+  const total = size.value * (size.count || 1);
+  const measure = (u) => (u === 'g' || u === 'ml' ? 'gml' : u);
+  const families = new Set();
+  for (const cf of chainFields) {
+    const table = sizeUnitsTableForChain(cf.chain, config);
+    const own = table ? sizeFromChainFields(cf, table) : null;
+    if (!own || measure(own.unit) !== measure(size.unit)) continue;
+    const t = own.value * (own.count || 1);
+    if (Math.abs(t - total) / Math.max(t, total) <= 0.05) families.add(familyHead(cf.chain));
+  }
+  return { size, families: families.size };
+};
+
+/**
+ * A size read from the names, checked against the total the chains' own price-file fields agree on (3.12.2026, products
+ * survey: 61 products more than six times from their concept's price per gram). Only when two or more chain families
+ * state that total, and only for grams or millilitres on both sides. Returns null when the two agree (within 25%) or
+ * cannot be compared, else `{ size, kind }`:
+ *   'total-as-each' - a pack word or count multiplied a figure that was already the whole pack ("לקקן עשיריה 120 גרם",
+ *                     "טורטייה שמינייה 320 גרם", "פיתות שמינייה 800 גר"): the fields state the figure itself.
+ *   'missing-count' - one portion's figure and no count ("המבורגר 100גר 15 יח", "4* דל מונטה 240 מ"ל"): the fields
+ *                     state a whole multiple of it, 2 to 24, and one of the `names` states that number (a protein
+ *                     yogurt's "20 גרם חלבון" against a 200 g cup is not ten portions).
+ *   'contradicted'  - three times or more apart any other way (a protein weight, "4 מ"ל" for a 4 x 330 ml pack,
+ *                     "A2.5 גר" for an 800 g tin): the chains' total is the size.
+ */
+export function reconcileWithChainFields(nameSize, fields, { minFamilies = 2, names = [] } = {}) {
+  if (!nameSize || !fields || fields.families < minFamilies) return null;
+  const gml = (u) => u === 'g' || u === 'ml';
+  const f = fields.size;
+  if (!gml(nameSize.unit) || !gml(f.unit)) return null;
+  const count = nameSize.count || 1;
+  const nt = nameSize.value * count;
+  const ft = f.value * (f.count || 1);
+  if (!(nt > 0) || !(ft > 0)) return null;
+  const off = (a, b) => Math.abs(a - b) / Math.max(a, b);
+  if (off(nt, ft) <= 0.25) return null;
+  if (count > 1 && off(nameSize.value, ft) <= 0.1) {
+    return { kind: 'total-as-each', size: { value: Math.round((nameSize.value / count) * 100) / 100, unit: nameSize.unit, count } };
+  }
+  if (count === 1) {
+    const k = ft / nameSize.value;
+    const n = Math.round(k);
+    if (n >= 2 && n <= 24 && Math.abs(k - n) / k <= 0.03 && statesCount(names, n)) return { kind: 'missing-count', size: { value: nameSize.value, unit: nameSize.unit, count: n } };
+  }
+  if (Math.max(nt, ft) / Math.min(nt, ft) >= 3) return { kind: 'contradicted', size: { value: ft, unit: nameSize.unit, count: 1 } };
+  return null;
+}
+
+/** Whether a name states `n` as a count: the number on its own ("15 יח", "5/55גר", "(4)", "מארז12יח") - not the figure of a
+ * weight or volume ("12 גרם") - or a pack word for it ("רביעיית"). */
+function statesCount(names, n) {
+  const own = new RegExp(String.raw`(?<![\d.,])${n}(?![\d.,])(?!\s*(?:גרם|גר|ג['"׳]|ג(?![א-ת])|ק"ג|קג|מ"ל|מל|ליטר|ל(?![א-ת])|%))`, 'u');
+  return names.some((t) => own.test(String(t)) || packWordCount(t) === n);
+}
 
 /** conceptId (docs/CONCEPTS.md §3), also from every name across chains: the concept the majority of
  * the (non-null) per-name assignConcept results agree on; all-null -> null.
@@ -1440,6 +1501,9 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   let size = nameSize;
   let sizeSource = nameSize ? 'name' : null;
   let promoSized = false;
+  // The names' size against the total the chains' fields agree on (reconcileWithChainFields).
+  const fieldCheck = nameSize && !isWeighted ? reconcileWithChainFields(nameSize, chainFieldConsensus(g.chainFields), { names: g.named.map((x) => x.name) }) : null;
+  if (fieldCheck) { size = fieldCheck.size; sizeSource = fieldCheck.kind === 'contradicted' ? 'chain' : 'name'; }
   // A reviewed size marked `override` (verified against the pack) beats both the name and the chain
   // fields - that is what it is for; without the flag the reviewed size stays the third tier below.
   if (!isWeighted && reviewedOverrides(gtin)) { size = reviewedSize(gtin); sizeSource = 'web'; }
@@ -1517,7 +1581,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     // including to null" as opposed to a product no rule/record/assignment ever touched.
     conceptIdDecided: Boolean(rec && Object.prototype.hasOwnProperty.call(rec, 'conceptId')),
     // Unpublished (warn line only): names that state another size than the one chosen (sizeConflictsOf).
-    promoSized, bareSized: bareSized && v.size === size,
+    promoSized, bareSized: bareSized && v.size === size, sizeFix: fieldCheck && v.size === size ? { kind: fieldCheck.kind, from: nameSize } : null,
     sizeConflicts: isWeighted ? [] : sizeConflictsOf([...familyVotes(g.named), ...promoTexts], v.size, hint),
     sizeVotes: isWeighted || sizeSource !== 'name' || promoSized || v.size !== size ? 0 : sizeNameVotes(familyVotes(g.named), v.size, hint),
   };
@@ -1616,7 +1680,8 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
   const candidates = [...sharedSlice, ...privateLabelExtras, ...salIsraelExtras];
   const sizeInfo = new Map();
   const products = candidates.map(([gtin, g]) => {
-    const { commonName, name, sizeConflicts, sizeVotes, promoSized, bareSized, ...projected } = projectProduct(gtin, g, list);
+    const { commonName, name, sizeConflicts, sizeVotes, promoSized, bareSized, sizeFix, ...projected } = projectProduct(gtin, g, list);
+    if (report && sizeFix) (report.sizeFixes ??= []).push({ id: projected.id, name, kind: sizeFix.kind, from: sizeFix.from, size: projected.size });
     sizeInfo.set(projected.id, { votes: sizeVotes, conflicts: sizeConflicts, bare: bareSized });
     if (report && promoSized) (report.promoSized ??= []).push({ id: projected.id, name, size: projected.size });
     if (report && sizeConflicts?.length) (report.sizeConflicts ??= []).push({ id: projected.id, name, size: projected.size, sizeSource: projected.sizeSource, conflicts: sizeConflicts });
@@ -2469,6 +2534,8 @@ if (isMain) {
   const lostDecimalSizes = report.lostDecimalSizes ?? [];
   if (lostDecimalSizes.length) console.error(`warn: ${lostDecimalSizes.length} product(s) had a size with a lost decimal point (one chain's name, ten times the concept's other brands) - the size is dropped or read from another name: ${lostDecimalSizes.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.before)} -> ${r.after ? describeSize(r.after) : 'no size'})`).join('; ')}${lostDecimalSizes.length > 6 ? ' ...' : ''}`);
   // A web-tier size its own price contradicts (implausibleWebSizes): buildProducts already dropped it; this is the warn line, never an abort.
+  const sizeFixes = report.sizeFixes ?? [];
+  if (sizeFixes.length) console.log(`sizes checked against the chains' fields: ${['total-as-each', 'missing-count', 'contradicted'].map((k) => `${sizeFixes.filter((r) => r.kind === k).length} ${k}`).join(', ')} (${sizeFixes.slice(0, 4).map((r) => `${r.id} ${r.name}: ${describeSize(r.from)} -> ${describeSize(r.size)}`).join('; ')})`);
   if (report.bareSizes) console.log(`bare-number sizes: ${report.bareSizes.kept.length} kept, ${report.bareSizes.dropped} dropped by their price (${report.bareSizes.kept.slice(0, 4).map((r) => `${r.id} ${r.name}`).join('; ')})`);
   const oddWebSizes = report.oddWebSizes ?? [];
   if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure and were DROPPED (the product has no size) - fix or remove the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);
