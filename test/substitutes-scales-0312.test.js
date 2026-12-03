@@ -41,3 +41,16 @@ test('ruling 7 as flags: wine kinds are exact, the sweetness axis is hard, a red
   assert.ok(!variantSignature('ארטמיבסקה יין מבעבע לבן מתוק', undefined, 'wine-sparkling').some((w) => w.startsWith('kind:')));
   assert.throws(() => compileRules({ variant: { axes: { x: { a: { _conflict: 'soft', v: ['ו'] } } } } }), /_conflict/);
 });
+
+// 3.12.2026 (main, on ruling 7 and Naor's 3.12 ruling on the closest list, option b): a white that states no sweetness and
+// names a grape usually sold semi-dry ranks as semi-dry - ordering only, and scaleDetail says it was not stated.
+test('a Riesling that states nothing ranks as semi-dry, flagged as not stated; a stated level always wins', async () => {
+  const { scaleDetail } = await import('../src/pricing/substituteRules.js');
+  assert.deepEqual(scaleDetail(['יין אקסלנס ריזלינג'], 'wine-white'), { sweetness: { level: 1, stated: false } });
+  assert.deepEqual(scaleDetail(['אמרלד ריזלינג כרמל'], 'wine-white'), { sweetness: { level: 1, stated: false } });
+  assert.deepEqual(scaleDetail(['גוורצטרמינר יבש'], 'wine-white'), { sweetness: { level: 0, stated: true } });
+  assert.deepEqual(scaleDetail(['ריזלינג', 'ריזלינג חצי מתוק'], 'wine-white'), { sweetness: { level: 2, stated: true } });
+  assert.deepEqual(scaleDetail(['יין לבן'], 'wine-white'), { sweetness: { level: null, stated: false } });
+  assert.equal(level('יין אקסלנס ריזלינג'), 1);
+  assert.equal(level('קברנה סוביניון', 'wine-red'), null, 'no default on the reds');
+});

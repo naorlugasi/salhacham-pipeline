@@ -233,7 +233,8 @@ export function compileRules(raw) {
         if (!axis) return null; // a rule set without that axis has no scale on it (ordering only, nothing to refuse)
         const axisIds = axis.values.map((v) => v.id);
         if (order.length !== axisIds.length || !axisIds.every((id) => order.includes(id))) throw new Error(`substitute rules: ${where}._order must list every value of the axis once (${axisIds.join(', ')})`);
-        return { id: axisId, order, values: axis.values, defaults: [], firstMatch: true };
+        for (const id of Object.keys(levels?._default ?? {})) if (!order.includes(id)) throw new Error(`substitute rules: ${where}._default.${id} is not a level`);
+        return { id: axisId, order, values: axis.values, defaults: compileGroups(levels?._default ?? {}, `${where}._default`), firstMatch: true };
       }
       const ids = Object.keys(levels ?? {}).filter((k) => !k.startsWith('_'));
       if (!order.length || order.length !== ids.length || !ids.every((id) => order.includes(id))) throw new Error(`substitute rules: ${where}._order must list every level once (${ids.join(', ')})`);
@@ -999,13 +1000,15 @@ export function orderAxisMatch(product, candidate, candidateName = null, r = rul
 /** Whether another kind of this concept is another product by an owner ruling (rules.json variant.exactKinds). */
 export const kindsAreExact = (conceptId, r = rules()) => !!(conceptId && r.exactKinds?.has(conceptId));
 
-/** The level one name states on a scale: one level word, else one `_default` word; null when it states none or two. */
-function scaleLevelOf(axis, name) {
+/** The level one name states on a scale ({ id, stated: true }), else the one its `_default` words give ({ id, stated:
+ * false }); null when it gives none or two. An `_axis` scale reads its axis's first value in rule order. */
+function scaleReadingOf(axis, name) {
   const text = normalizeText(name);
-  if (axis.firstMatch) return axis.values.find((v) => v.res.some((re) => re.test(text)))?.id ?? null;
-  const stated = axis.values.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
-  const found = stated.length ? stated : axis.defaults.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
-  return found.length === 1 ? found[0] : null;
+  const hits = (groups) => groups.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
+  const stated = axis.firstMatch ? hits(axis.values).slice(0, 1) : hits(axis.values);
+  if (stated.length) return stated.length === 1 ? { id: stated[0], stated: true } : null;
+  const byDefault = hits(axis.defaults);
+  return byDefault.length === 1 ? { id: byDefault[0], stated: false } : null;
 }
 
 /**
@@ -1015,11 +1018,27 @@ function scaleLevelOf(axis, name) {
  * same level first, an unknown one after every known one. {} for a concept with no scale.
  */
 export function scaleLevels(names, conceptId, r = rules()) {
+  const out = {};
+  for (const [id, d] of Object.entries(scaleDetail(names, conceptId, r))) out[id] = d.level;
+  return out;
+}
+
+/**
+ * scaleLevels with where each level came from (3.12.2026, main on ruling 7 and Naor's 3.12 ruling on the closest
+ * list): { axisId: { level: index | null, stated: boolean } }. `stated` is false when no name states a level and the
+ * level comes from `_default` (a Riesling that says nothing ranks as semi-dry): an ordering hint only - it never makes an
+ * unknown a match and never removes the "not written" caveat. A level any name states wins over defaults; stated names
+ * that disagree give { level: null, stated: false }.
+ */
+export function scaleDetail(names, conceptId, r = rules()) {
   const axes = (conceptId && r.scalesByConcept?.get(conceptId)) || [];
   const out = {};
   for (const axis of axes) {
-    const levels = new Set((names ?? []).filter(Boolean).map((n) => scaleLevelOf(axis, n)).filter(Boolean));
-    out[axis.id] = levels.size === 1 ? axis.order.indexOf([...levels][0]) : null;
+    const readings = (names ?? []).filter(Boolean).map((n) => scaleReadingOf(axis, n)).filter(Boolean);
+    const stated = new Set(readings.filter((x) => x.stated).map((x) => x.id));
+    const defaulted = new Set(readings.filter((x) => !x.stated).map((x) => x.id));
+    if (stated.size) out[axis.id] = { level: stated.size === 1 ? axis.order.indexOf([...stated][0]) : null, stated: stated.size === 1 };
+    else out[axis.id] = { level: defaulted.size === 1 ? axis.order.indexOf([...defaulted][0]) : null, stated: false };
   }
   return out;
 }
