@@ -381,7 +381,7 @@ export function extractAttrs(names, { brandField = [], conceptId = null, substRu
   // publishing as a flavour here. A length-2 floor is attrs.js's own, on top of the shared function's output.
   const flavour = setFromNames(fullNames, (n) => variantSignature(n, r, flavourConceptId).filter((w) => w.length >= 2));
   if (flavour.value) { attrs.flavour = flavour.value; sources.flavour = flavour.sources; }
-  const diet = setFromNames(fullNames, (n) => dietSignature(n, r));
+  const diet = setFromNames(fullNames, (n) => dietSignature(n, r, conceptId, { notADiet: false }));
   if (diet.value) { attrs.diet = diet.value; sources.diet = diet.sources; }
 
   const codes = codesFromNames(fullNames, cfg.code);

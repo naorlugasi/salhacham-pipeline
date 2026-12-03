@@ -919,6 +919,39 @@
     "gluten-free"
    ]
   },
+  "_inConcept": {
+   "_doc": "conceptId -> { diet group: [patterns] } read only inside that concept, on both sides and in the catalogue's attrs.diet (3.12.2026, backend from QA's closest-list run): on coffee a bare 'נטול' is decaf - yochananof's 'קפסולות אספרסו נטול' was read with no diet against '10קפסולות קפה נטול קפאין' and dropped. Elsewhere a bare 'נטול' says nothing (נטול סוכר / לקטוז / גלוטן are their own words), so it is never a global pattern. Patterns are written in normalized form.",
+   "coffee-capsules": {
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
+    ]
+   },
+   "coffee-instant": {
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
+    ]
+   },
+   "coffee-ground": {
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
+    ]
+   },
+   "coffee-beans": {
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
+    ]
+   },
+   "coffee-turkish": {
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
+    ]
+   },
+   "coffee-roasted-other": {
+    "decaf": [
+     "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
+    ]
+   }
+  },
   "lactose-free": [
    "ללא לקטוז",
    "נטול לקטוז"

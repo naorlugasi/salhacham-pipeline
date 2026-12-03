@@ -581,6 +581,7 @@ export function compileRules(raw) {
     ...compileFormExtras(raw.form),
     diet: compileGroups(raw.diet, 'diet'),
     dietNotADiet: compileDietExtras(raw.diet),
+    dietInConcept: compileDietInConcept(raw.diet),
     required: compileGroups(raw.required, 'required'),
     variantWords,
     variantVocabulary,
@@ -676,6 +677,21 @@ export const autoApplies = (conceptId, r = rules()) => !r || !conceptId || conce
  * cornflakes bar of the same line with no stand-in (audit finding 225). The key starts with "_", which compileGroups
  * skips, so an engine that predates it reads the same groups as before.
  */
+function compileDietInConcept(diet) {
+  const ids = new Set(Object.keys(diet ?? {}).filter((id) => !id.startsWith('_')));
+  const out = new Map();
+  for (const [conceptId, groups] of Object.entries(diet?._inConcept ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const compiled = [];
+    for (const [id, patterns] of Object.entries(groups ?? {})) {
+      if (!ids.has(id)) throw new Error(`diet._inConcept.${conceptId}: "${id}" is not a diet group`);
+      compiled.push([id, (patterns ?? []).map((p) => new RegExp(p, 'u'))]);
+    }
+    out.set(conceptId, compiled);
+  }
+  return out;
+}
+
 function compileDietExtras(diet) {
   const ids = new Set(Object.keys(diet ?? {}).filter((id) => !id.startsWith('_')));
   const out = new Map();
@@ -1246,12 +1262,18 @@ export function formSignature(name, r = rules(), strip = null) {
   return matchedGroups(text, r.form);
 }
 /**
- * The diets a name states. With a `conceptId`, without the labels that are no variant in that concept
- * (diet._notADiet); without one, everything the name says (the catalogue's attrs.diet reads it that way).
+ * The diets a name states. With a `conceptId`, also the words that state a diet only inside that concept
+ * (diet._inConcept, 3.12.2026: a bare "נטול" on coffee is decaf, "קפסולות אספרסו נטול" at yochananof), and
+ * without the labels that are no variant in that concept (diet._notADiet) unless `notADiet` is false (the
+ * catalogue's attrs.diet keeps every label the name says).
  */
-export function dietSignature(name, r = rules(), conceptId = null) {
-  const all = matchedGroups(normalizeText(name), r.diet);
-  const skip = conceptId ? r.dietNotADiet?.get(conceptId) : null;
+export function dietSignature(name, r = rules(), conceptId = null, { notADiet = true } = {}) {
+  const text = normalizeText(name);
+  const all = matchedGroups(text, r.diet);
+  for (const [id, res] of (conceptId ? r.dietInConcept?.get(conceptId) : null) ?? []) {
+    if (!all.includes(id) && res.some((re) => re.test(text))) all.push(id);
+  }
+  const skip = conceptId && notADiet ? r.dietNotADiet?.get(conceptId) : null;
   return skip ? all.filter((id) => !skip.has(id)) : all;
 }
 export const requiredSignature = (name, r = rules()) => matchedGroups(normalizeText(name), r.required);
