@@ -966,6 +966,41 @@ export function implausibleWebSizes(products, { ratio = 6, minPeers = 5 } = {}) 
   return out;
 }
 
+/** The number a name ends in when no unit follows it: "פופקורן אורג500" -> 500, "סוכריות גומי אבטיח 150" -> 150. Two to
+ * four digits after a letter or a space, 20 to 3000, a multiple of 5 (a pack's weight or volume is; a shade, a
+ * model or a name such as "רמי מרטן 1738" mostly is not), not a year; null otherwise (a percent, a decimal, a unit, a number
+ * inside the name). Read only where projectProduct's bare tier allows it. */
+export function bareTrailingNumber(name) {
+  const m = String(name ?? '').trim().match(/(?:^|[\s\u05d0-\u05ea])(\d{2,4})$/u);
+  if (!m) return null;
+  const n = Number(m[1]);
+  return n >= 20 && n <= 3000 && n % 5 === 0 && !(n >= 1990 && n <= 2099) ? n : null;
+}
+
+/** Sizes the bare tier read (sizeInfo .bare) that the product's own price does not bear out: its price per gram or
+ * millilitre against the median of the same concept's products sized by a chain's name or fields (`minPeers` or
+ * more, same unit). Further than `ratio` times either way, or too few peers to tell, and the size goes (a shade or
+ * a slice count read as grams: "גבינת גאודה פרוסה 40" at 15.90). */
+export function implausibleBareSizes(products, info, { ratio = 3, minPeers = 5 } = {}) {
+  const perMeasure = (p) => (p.size && p.basePrice > 0 && p.size.value > 0 ? p.basePrice / (p.size.value * (p.size.count || 1)) : null);
+  const peers = new Map();
+  for (const p of products) {
+    if (!p.conceptId || p.isWeighted || info.get(p.id)?.bare || !(p.sizeSource === 'name' || p.sizeSource === 'chain')) continue;
+    const v = perMeasure(p); if (v === null) continue;
+    const k = `${p.conceptId}|${p.size.unit}`;
+    (peers.get(k) ?? peers.set(k, []).get(k)).push(v);
+  }
+  const dropped = new Set(); const kept = [];
+  for (const p of products) {
+    if (!info.get(p.id)?.bare || !p.size) continue;
+    const v = perMeasure(p); const list = peers.get(`${p.conceptId}|${p.size.unit}`);
+    const mid = list && list.length >= minPeers ? median(list) : null;
+    if (v === null || mid === null || v > mid * ratio || v * ratio < mid) dropped.add(p.id);
+    else kept.push({ id: p.id, name: p.name, size: p.size, timesTheConcept: Math.round((v / mid) * 100) / 100 });
+  }
+  return { dropped, kept };
+}
+
 /** Test-only cache reset (mirrors src/catalog/verified.js's resetVerified), so test/buildProducts.test.js
  *  can inject a reviewed size for a made-up gtin without writing to the real config file. */
 export function resetReviewedSizes(map = null) { reviewedSizes = map; }
@@ -1428,6 +1463,21 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     const promoSize = promoUnitSize(promoTexts, hint);
     if (promoSize) { size = promoSize; sizeSource = 'promo'; promoSized = true; }
   }
+  // A bare number at the end of a name, glued or not, and no unit (3.12.2026, backend R3: Rami Levy's
+  // "פופקורן אורג500" was refused on size). Food only, and only in a concept measured in grams or millilitres,
+  // where the number can only be the pack's weight or volume; elsewhere it is a shade, a model or a cut ("שפתון
+  // טדי טינט20", "לק 255", "מחבת קוטר 26"). Every name that ends in such a number must state the same one. Kept only
+  // when the product's own price agrees (implausibleBareSizes, after every product is projected).
+  let bareSized = false;
+  if (!size && !isWeighted && FOOD_CATEGORIES.has(heuristicCategory)) {
+    // the concept the rules picked, or the reviewed assignment that fills the gap below
+    const unitConcept = picked ?? conceptAssignment(`g${gtin}`);
+    const unit = unitConcept ? conceptById(unitConcept, list)?.sizeUnit : null;
+    if (unit === 'g' || unit === 'ml') {
+      const values = new Set(g.named.map((x) => bareTrailingNumber(x.name)).filter((n) => n !== null));
+      if (values.size === 1) { size = { value: [...values][0], unit, count: 1 }; sizeSource = 'name'; bareSized = true; }
+    }
+  }
   // Last (20.11): a name that says "יחידה" / "בודד" and no number is one piece - only in a concept whose products
   // are single pieces (counted in pieces, defaultSize 1 or 2: a bath sponge, a toothbrush). In a concept that
   // counts what a pack holds, "מגבונים בודד" is one PACK of wipes, and on produce "יחידה" is how it is sold.
@@ -1467,7 +1517,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     // including to null" as opposed to a product no rule/record/assignment ever touched.
     conceptIdDecided: Boolean(rec && Object.prototype.hasOwnProperty.call(rec, 'conceptId')),
     // Unpublished (warn line only): names that state another size than the one chosen (sizeConflictsOf).
-    promoSized,
+    promoSized, bareSized: bareSized && v.size === size,
     sizeConflicts: isWeighted ? [] : sizeConflictsOf([...familyVotes(g.named), ...promoTexts], v.size, hint),
     sizeVotes: isWeighted || sizeSource !== 'name' || promoSized || v.size !== size ? 0 : sizeNameVotes(familyVotes(g.named), v.size, hint),
   };
@@ -1566,8 +1616,8 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
   const candidates = [...sharedSlice, ...privateLabelExtras, ...salIsraelExtras];
   const sizeInfo = new Map();
   const products = candidates.map(([gtin, g]) => {
-    const { commonName, name, sizeConflicts, sizeVotes, promoSized, ...projected } = projectProduct(gtin, g, list);
-    sizeInfo.set(projected.id, { votes: sizeVotes, conflicts: sizeConflicts });
+    const { commonName, name, sizeConflicts, sizeVotes, promoSized, bareSized, ...projected } = projectProduct(gtin, g, list);
+    sizeInfo.set(projected.id, { votes: sizeVotes, conflicts: sizeConflicts, bare: bareSized });
     if (report && promoSized) (report.promoSized ??= []).push({ id: projected.id, name, size: projected.size });
     if (report && sizeConflicts?.length) (report.sizeConflicts ??= []).push({ id: projected.id, name, size: projected.size, sizeSource: projected.sizeSource, conflicts: sizeConflicts });
     const gtinAliases = aliasesByCanonical.get(gtin);
@@ -1591,6 +1641,10 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
     for (const p of products) if (odd.has(p.id)) { p.size = null; p.sizeSource = null; }
     if (report) report.oddWebSizes = oddWebSizes;
   }
+  // A size read from a bare number is dropped when the product's price disagrees with it, or when too few peers can say.
+  const bare = implausibleBareSizes(products, sizeInfo);
+  for (const p of products) if (bare.dropped.has(p.id)) { p.size = null; p.sizeSource = null; }
+  if (report) report.bareSizes = { kept: bare.kept, dropped: bare.dropped.size };
   // Concept products (weighted goods with no GTIN) are added on top, like private-label extras: they
   // never compete for the --max cap since they aren't in `entries`/`shared` at all.
   // The cards are priced from rows, and a barcoded row takes its fresh/frozen side from its product (rowConcept):
@@ -2415,6 +2469,7 @@ if (isMain) {
   const lostDecimalSizes = report.lostDecimalSizes ?? [];
   if (lostDecimalSizes.length) console.error(`warn: ${lostDecimalSizes.length} product(s) had a size with a lost decimal point (one chain's name, ten times the concept's other brands) - the size is dropped or read from another name: ${lostDecimalSizes.slice(0, 6).map((r) => `${r.id} ${r.name} (${describeSize(r.before)} -> ${r.after ? describeSize(r.after) : 'no size'})`).join('; ')}${lostDecimalSizes.length > 6 ? ' ...' : ''}`);
   // A web-tier size its own price contradicts (implausibleWebSizes): buildProducts already dropped it; this is the warn line, never an abort.
+  if (report.bareSizes) console.log(`bare-number sizes: ${report.bareSizes.kept.length} kept, ${report.bareSizes.dropped} dropped by their price (${report.bareSizes.kept.slice(0, 4).map((r) => `${r.id} ${r.name}`).join('; ')})`);
   const oddWebSizes = report.oddWebSizes ?? [];
   if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure and were DROPPED (the product has no size) - fix or remove the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);
   // How much room the weighed band still has. A warn line, never an abort: one bad product must not cancel
