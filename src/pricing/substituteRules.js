@@ -767,7 +767,9 @@ function compileSizeBand(raw) {
     departments: Array.isArray(raw.departments) ? new Set(raw.departments.filter((d) => !String(d).startsWith('_'))) : null,
     // `excludeGroups`: tree groups (conceptGroup) left out inside those departments - the personal care that the chains
     // shelve with cleaning (shampoo, deodorant, body wash) and the tools that are no amount (razors, brushes).
-    excludeGroups: new Set((Array.isArray(raw.excludeGroups) ? raw.excludeGroups : []).filter((g) => !String(g).startsWith('_'))) };
+    excludeGroups: new Set((Array.isArray(raw.excludeGroups) ? raw.excludeGroups : []).filter((g) => !String(g).startsWith('_'))),
+    // `excludeConcepts`: concepts the band leaves out until the owner rules on them (infant formula, 3.12.2026)
+    excludeConcepts: new Set((Array.isArray(raw.excludeConcepts) ? raw.excludeConcepts : []).filter((g) => !String(g).startsWith('_'))) };
   if (!(band.min < 1 && band.max > 1)) throw new Error(`substitute rules: sizeBand min ${band.min} / max ${band.max} must hold 1 between them`);
   return band;
 }
@@ -908,7 +910,10 @@ const variantCaches = new WeakMap();
 function readVariantUncached(name, r, conceptId, strip) {
   const out = { kind: null, axes: {}, identity: new Set(), flavours: new Set(), loose: new Set(), free: new Set(), cut: new Set(), text: '' };
   // (a run-together taste word, `variant.joined`, is read as its parts: "לימונענע" is "לימון נענע")
-  const full = (r.variantJoined ?? []).reduce((t, { re, parts }) => t.replace(re, (_, pre) => `${pre}${parts}`), normalizeText(name));
+  // ("+" right after a number is a word normalizeText would drop: "מידה 5+" is the plus size, read as "5 פלוס" - never
+  // "1+1", a promotion's sum, 3.12.2026)
+  const plus = String(name ?? '').replace(/(\d)\s*\+(?!\d)/gu, '$1 פלוס');
+  const full = (r.variantJoined ?? []).reduce((t, { re, parts }) => t.replace(re, (_, pre) => `${pre}${parts}`), normalizeText(plus));
   if (!full) return out;
   out.text = full;
   // The concept's axes (`variant.axes`): per axis, the first value the name states. Read from the whole name, like
@@ -2377,7 +2382,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const amountsCompare = (a, b) => sizeUnit !== 'unit' || FOOD_CATEGORIES.has(product.category) || (amount(a) && amount(b));
   const bandHere = !!r.sizeBand && (!r.sizeBand.departments || r.sizeBand.departments.has(product.category))
     && !r.sizeBand.excludeGroups?.has(product.conceptGroup?.id ?? product.conceptGroup ?? null)
-    && !r.sizeIs?.has(product.conceptId);
+    && !r.sizeIs?.has(product.conceptId) && !r.sizeBand.excludeConcepts?.has(product.conceptId);
   // (a cup whose pack count is unknown, offered for a missing line only: unknownCountCup, 29.11.2026)
   let countUnknown = false;
   // (a pack inside OTHER_SIZE_SPAN of the shopper's whole line only, not of one pack: receipt audit 247, 29.11.2026)

@@ -20,7 +20,7 @@ const cheaper = (p, c, qty = 1) => compatible({ product: p, candidate: c, requir
 const BAND = ['other-size'];
 
 test('rules.json sizeBand: ±15% same size, half to twice the line, 10% per unit, two a line', () => {
-  const { departments, excludeGroups, ...numbers } = rules().sizeBand;
+  const { departments, excludeGroups, excludeConcepts, ...numbers } = rules().sizeBand;
   assert.deepEqual(numbers, { sameSize: 0.15, min: 0.5, max: 2, minSavingPerUnit: 0.1, maxPerLine: 2 });
   // only where a size is an amount (main 3.12.2026): food, drink, cleaning, paper and disposables - never cosmetics, hair,
   // pharmacy, kitchenware or appliances (a kettle's litres are its capacity), pets, baby or general

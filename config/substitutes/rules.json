@@ -2110,6 +2110,11 @@
     ],
     "comfort-digestive": [
      "קומפורט"
+    ],
+    "hypoallergenic": [
+     "(?<![a-z])h[ .]?a(?![a-z])",
+     "היפואלרגני",
+     "היפו אלרגני"
     ]
    },
    "pasta-spaghetti": {
@@ -3473,38 +3478,44 @@
      "ללא לקטוז"
     ],
     "anti-reflux": [
-     "(?<![א-ת])a r(?![א-ת])",
-     "(?<![a-z])ar(?![a-z])",
+     "(?<![a-zא-ת])a[ .]?r(?![a-zא-ת])",
      "מפחית פליטות"
     ],
     "soy-plant-based": [
      "צמחי",
-     "חלבונ סויה",
-     "סויה"
+     "חלבונ סויה"
     ],
     "comfort-digestive": [
-     "קומפורט",
-     "comfort"
-    ]
+     "קומפורט"
+    ],
+    "hypoallergenic": [
+     "(?<![a-z])h[ .]?a(?![a-z])",
+     "היפואלרגני",
+     "היפו אלרגני"
+    ],
+    "_doc": " 3.12.2026 (main): the special formulas - lactose-free, anti-reflux (A.R), soy/plant, comfort, hypoallergenic (HA) - are kinds on every stage, never a stand-in for a regular one or the other way round."
    },
    "baby-formula-stage-2": {
     "lactose-free": [
      "ללא לקטוז"
     ],
     "anti-reflux": [
-     "(?<![א-ת])a r(?![א-ת])",
-     "(?<![a-z])ar(?![a-z])",
+     "(?<![a-zא-ת])a[ .]?r(?![a-zא-ת])",
      "מפחית פליטות"
     ],
     "soy-plant-based": [
      "צמחי",
-     "חלבונ סויה",
-     "סויה"
+     "חלבונ סויה"
     ],
     "comfort-digestive": [
-     "קומפורט",
-     "comfort"
-    ]
+     "קומפורט"
+    ],
+    "hypoallergenic": [
+     "(?<![a-z])h[ .]?a(?![a-z])",
+     "היפואלרגני",
+     "היפו אלרגני"
+    ],
+    "_doc": " 3.12.2026 (main): the special formulas - lactose-free, anti-reflux (A.R), soy/plant, comfort, hypoallergenic (HA) - are kinds on every stage, never a stand-in for a regular one or the other way round."
    },
    "sesame-seeds": {
     "black": [
@@ -6997,6 +7008,28 @@
      "מסוכר",
      "בסוכר"
     ]
+   },
+   "baby-formula-stage-3": {
+    "lactose-free": [
+     "ללא לקטוז"
+    ],
+    "anti-reflux": [
+     "(?<![a-zא-ת])a[ .]?r(?![a-zא-ת])",
+     "מפחית פליטות"
+    ],
+    "soy-plant-based": [
+     "צמחי",
+     "חלבונ סויה"
+    ],
+    "comfort-digestive": [
+     "קומפורט"
+    ],
+    "hypoallergenic": [
+     "(?<![a-z])h[ .]?a(?![a-z])",
+     "היפואלרגני",
+     "היפו אלרגני"
+    ],
+    "_doc": " 3.12.2026 (main): the special formulas - lactose-free, anti-reflux (A.R), soy/plant, comfort, hypoallergenic (HA) - are kinds on every stage, never a stand-in for a regular one or the other way round."
    }
   },
   "axes": {
@@ -7875,32 +7908,73 @@
    "diapers": {
     "size": {
      "1": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?1(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?1(?![0-9])(?! ?פלוס)"
      ],
      "2": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?2(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?2(?![0-9])(?! ?פלוס)"
      ],
      "3": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?3(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?3(?![0-9])(?! ?פלוס)"
      ],
      "4": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?4(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?4(?![0-9])(?! ?פלוס)"
      ],
      "5": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?5(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?5(?![0-9])(?! ?פלוס)"
      ],
      "6": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?6(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?6(?![0-9])(?! ?פלוס)"
      ],
      "7": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?7(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?7(?![0-9])(?! ?פלוס)"
      ],
      "8": [
-      "(?<![א-ת])(?:מידה|שלב|מס) ?8(?![0-9])"
+      "(?<![א-ת])(?:מידה|שלב|מס) ?8(?![0-9])(?! ?פלוס)"
      ],
-     "_doc": "3.12.2026 (main, checking the size band in baby): a diaper's size number - \"מידה 4\", \"שלב 5\", \"מידה6\" - is the baby's size; another size is another product on every route (a stand-in, a cheaper offer, the size band), never the same diaper in another pack. Read in order 1-8; a name that states none passes (most chains state it; the attribute attrs.code size/stage reads the same words). The pack count is the size rule's.",
+     "_doc": "3.12.2026 (main, checking the size band in baby): a diaper's size number - \"מידה 4\", \"שלב 5\", \"מידה6\" - is the baby's size; another size is another product on every route (a stand-in, a cheaper offer, the size band), never the same diaper in another pack. Read in order 1-8; a name that states none passes (most chains state it; the attribute attrs.code size/stage reads the same words). The pack count is the size rule's. A plus size (\"מידה 4+\", \"שלב 5+\") is its own value, another weight range (main 3.12.2026): the plain number refuses a following פלוס (an object key that is a number is read first in JavaScript, so the order of the keys cannot decide it); readVariant reads a \"+\" after a number as \"פלוס\". Newborn (\"ניו בורן\", \"לרך הנולד\", size 0) is its own value. A candidate that states no size is refused for a shopper whose diaper states one (_unknown refuse: nearly every diaper names its size, and an unsized newborn pack was offered for size 6); a shopper whose diaper states none accepts any.",
+     "_unknown": "refuse",
+     "_conflict": "refuse",
+     "1+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?1 ?פלוס"
+     ],
+     "2+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?2 ?פלוס"
+     ],
+     "3+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?3 ?פלוס"
+     ],
+     "4+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?4 ?פלוס"
+     ],
+     "5+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?5 ?פלוס"
+     ],
+     "6+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?6 ?פלוס"
+     ],
+     "7+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?7 ?פלוס"
+     ],
+     "8+": [
+      "(?<![א-ת])(?:מידה|שלב|מס) ?8 ?פלוס"
+     ],
+     "newborn": [
+      "ניו ?בורנ",
+      "(?<![a-z])new ?born",
+      "(?<![א-ת])(?:ל|ה)?(?:רכ )?(?:ה)?נולד(?![א-ת])",
+      "(?<![א-ת])(?:מידה|שלב|מס) ?0(?![0-9])"
+     ]
+    },
+    "time": {
+     "_doc": "3.12.2026 (main): a night diaper (\"חיתולי לילה\", \"ללילה\", night) is another product than a day one - a hard axis, a diaper that states no time is the day one (_none). Pants and swim are kinds (variant.groups.diapers).",
+     "_none": "day",
      "_unknown": "pass",
-     "_conflict": "refuse"
+     "_conflict": "refuse",
+     "night": [
+      "(?<![א-ת])(?:ל|ה)?לילה",
+      "(?<![a-z])night",
+      "(?<![a-z])overnight"
+     ]
     }
    }
   },
@@ -8348,6 +8422,13 @@
    "cleaning-hair-care",
    "cleaning-shaving",
    "cleaning-tools"
+  ],
+  "excludeConcepts": [
+   "_3.12.2026 (main): infant formula is out of the size band until Naor rules whether it may get cheaper offers across brands and sizes at all - a parent does not switch formula on price per 100 g.",
+   "baby-formula",
+   "baby-formula-stage-1",
+   "baby-formula-stage-2",
+   "baby-formula-stage-3"
   ]
  },
  "sizeIs": {
