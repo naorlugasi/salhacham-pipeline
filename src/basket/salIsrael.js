@@ -34,6 +34,14 @@ function indexByGtin(catalog) {
  * `fetchStatus` field (never a new pipeline field), defaulting to "ok" when there is no status entry
  * for this chain at all (§2.4 of the pipeline contract - "no known failure").
  */
+/** The newest and the oldest of ISO timestamps (any offset), each as written; nulls and unreadable values are skipped. */
+export function sourceDateSpan(dates) {
+  const ok = (dates ?? []).filter((d) => d && Number.isFinite(Date.parse(d)));
+  if (!ok.length) return { latest: null, earliest: null };
+  const sorted = [...ok].sort((a, b) => Date.parse(a) - Date.parse(b));
+  return { latest: sorted.at(-1), earliest: sorted[0] };
+}
+
 function priceStatusFor(catalog) {
   return {
     status: catalog?.fetchStatus === 'failed' ? 'failed' : 'ok',
@@ -279,10 +287,17 @@ export function computeSalIsrael({ config, products = [], catalogs = {}, chains 
   const chainsOut = {};
   for (const chainId of chainIds) chainsOut[chainId] = { name: nameOf(chainId), color: colorOf(chainId) };
 
+  // When the prices the receipt sums were published (additive, 3.12.2026): `generatedAt` is when this file was computed,
+  // which is later than the prices themselves. The newest and the oldest `sourceDate` among the ranked chains
+  // (ranking[].priceStatus.sourceDate, the price file each chain's line was read from); null when none states one.
+  const { latest: pricesAsOf, earliest: pricesAsOfEarliest } = sourceDateSpan(ranking.map((r) => r.priceStatus?.sourceDate));
+
   return {
     version: 1,
     date: today,
     generatedAt: new Date().toISOString(),
+    pricesAsOf,
+    pricesAsOfEarliest,
     basket: config.basket,
     ministry: config.ministry,
     rules: config.rules,

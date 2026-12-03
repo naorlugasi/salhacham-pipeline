@@ -337,6 +337,7 @@ name, category, conceptId, chains, names: ["chain: name"], checks: [{ rule, prio
 - **`basket.sourceName`/`basket.sourceUrl`** (תוספת, מ-23.9): `"משרד הכלכלה והתעשייה"` ו-כתובת החוברת
   הדיגיטלית (אותו ערך כמו `basket.source` היום) - שם/קישור מפורשים למקור, ל"בעלות" ברורה על הטענה
   הציבורית שכל שורה מייצגת. `basket.source` **נשאר כפי שהוא**, תוספתי בלבד.
+- **`pricesAsOf`/`pricesAsOfEarliest`** (תוספת, מ-3.12.2026, ברמת הקובץ): מתי פורסמו המחירים שהקבלה סוכמת - ה-`sourceDate` החדש והישן ביותר מבין הרשתות שב-`ranking` (`ranking[].priceStatus.sourceDate`, קובץ המחירים שממנו נקראה כל שורת רשת; רשתות ב-`excluded` לא נספרות), כל אחד כפי שנכתב (ISO עם היסט). `null` כשאף רשת לא מציינת. `generatedAt` הוא מתי הקובץ הזה חושב, והוא מאוחר מהמחירים עצמם; "מחירים נכונים ל-" על הקבלה צריך להציג את `pricesAsOf`, ואם `pricesAsOfEarliest` מיום אחר - לציין שיש רשת עם מחירים ישנים יותר.
 - **`data/sal-israel-history.jsonl`**: שורה אחת (`{chainId, date, total}`) לכל רשת לכל יום, לא ב-JSON
   יחיד (כדי שריצה חוזרת של אותו יום תוכל להחליף רק את שורות היום, לא לשכתב קובץ ענק). `data/sal-israel.json.history`
   מכיל רק את `rules.historyDays` הימים האחרונים (חיתוך); ה-jsonl הוא המקור המלא.

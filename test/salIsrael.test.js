@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { computeSalIsrael } from '../src/basket/salIsrael.js';
+import { computeSalIsrael, sourceDateSpan } from '../src/basket/salIsrael.js';
 
 const today = '2026-09-22';
 
@@ -464,4 +464,20 @@ test('a basket row carries the department id beside the Hebrew label (23.9)', ()
   assert.equal(byGtin['1'].category, 'שימורים');
   assert.equal(byGtin['2'].categoryId, 'household', 'the id the rest of the API uses, not a transliteration');
   assert.ok(out.products.every((p) => typeof p.categoryId === 'string' && p.categoryId));
+});
+
+// 3.12.2026 (main): the homepage showed the receipt at generatedAt (07:40) beside the chains' prices at 07:10. The receipt
+// says when the prices it sums were published: the newest and the oldest sourceDate of the ranked chains.
+test('pricesAsOf: the newest and the oldest price file of the ranked chains, never the excluded ones', () => {
+  const cfg = config([{ gtin: '1', name: 'p1', category: 'כללי', qty: 1, unit: "יח'", isWeighted: false, referencePrice: null, carrefourPrice: 10 }]);
+  const catalogs = {
+    a: { sourceDate: '2026-12-03T05:25:00+02:00', items: [{ gtin: '1', price: 10, promotions: [] }] },
+    b: { sourceDate: '2026-12-03T07:10:00+02:00', items: [{ gtin: '1', price: 11, promotions: [] }] },
+    c: { sourceDate: '2026-12-03T09:00:00+02:00', items: [] }, // sells nothing of the basket: excluded, not counted
+  };
+  const out = computeSalIsrael({ config: cfg, catalogs, chains, today });
+  assert.equal(out.pricesAsOf, '2026-12-03T07:10:00+02:00');
+  assert.equal(out.pricesAsOfEarliest, '2026-12-03T05:25:00+02:00');
+  assert.deepEqual(sourceDateSpan([null, 'x']), { latest: null, earliest: null });
+  assert.deepEqual(sourceDateSpan(['2026-12-03T05:00:00Z', '2026-12-03T06:00:00+02:00']), { latest: '2026-12-03T05:00:00Z', earliest: '2026-12-03T06:00:00+02:00' });
 });
