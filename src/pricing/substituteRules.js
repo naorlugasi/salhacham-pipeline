@@ -210,6 +210,24 @@ export function compileRules(raw) {
     });
     if (list.length) orderAxesByConcept.set(conceptId, list);
   }
+  // `variant.scales` (3.12.2026, backend from QA's R1 wine finding: a sweet Moscato led the closest list for a semi-dry
+  // white): an ORDERED attribute, where a nearer level is a better stand-in. { conceptId: { axisId: { _order: [levelIds],
+  // levelId: [patterns], _default: { levelId: [patterns] } } } }. `_default` is read only on a name that states no level
+  // (a Moscato that says neither dry nor sweet). Never a refusal: scaleLevels() reports the level, the caller orders by
+  // distance. Compiles to nothing in an engine that predates it.
+  const scalesByConcept = new Map();
+  for (const [conceptId, axes] of Object.entries(raw.variant?.scales ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    const list = Object.entries(axes ?? {}).filter(([axisId]) => !axisId.startsWith('_')).map(([axisId, levels]) => {
+      const where = `variant.scales.${conceptId}.${axisId}`;
+      const order = levels?._order ?? [];
+      const ids = Object.keys(levels ?? {}).filter((k) => !k.startsWith('_'));
+      if (!order.length || order.length !== ids.length || !ids.every((id) => order.includes(id))) throw new Error(`substitute rules: ${where}._order must list every level once (${ids.join(', ')})`);
+      for (const id of Object.keys(levels?._default ?? {})) if (!order.includes(id)) throw new Error(`substitute rules: ${where}._default.${id} is not a level`);
+      return { id: axisId, order, values: compileGroups(levels, where), defaults: compileGroups(levels?._default ?? {}, `${where}._default`) };
+    });
+    if (list.length) scalesByConcept.set(conceptId, list);
+  }
   // Concepts whose kind IS the whole variant (baby wipes: scented vs unscented, however the chain spells it) -
   // for them the generic flavour words are not read at all. Every other concept reads its kind AND its
   // flavours (11.10: before this, a kind group silently switched flavour comparison off for its concept).
@@ -598,6 +616,7 @@ export function compileRules(raw) {
     variantGroupsByConcept,
     variantAxesByConcept,
     orderAxesByConcept,
+    scalesByConcept,
     priceBand: Number(raw.priceBand) > 1 ? Number(raw.priceBand) : 3,
     sizeTolerance: Number(raw.sizeTolerance) > 0 ? Number(raw.sizeTolerance) : 0.25,
   };
@@ -956,6 +975,30 @@ export function orderAxisMatch(product, candidate, candidateName = null, r = rul
     const stated = orderValues(axis, [candidate?.name, candidateName]);
     return stated.size === 1 && stated.has(wanted);
   });
+}
+
+/** The level one name states on a scale: one level word, else one `_default` word; null when it states none or two. */
+function scaleLevelOf(axis, name) {
+  const text = normalizeText(name);
+  const stated = axis.values.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
+  const found = stated.length ? stated : axis.defaults.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
+  return found.length === 1 ? found[0] : null;
+}
+
+/**
+ * The level a product's names state on each scale of its concept (rules.json `variant.scales`, 3.12.2026): { axisId:
+ * index in `_order` | null }. Every name is read (the catalogue name and the chains'); null when none states a level or
+ * they disagree. Ordering only, never a refusal: the caller ranks a stand-in by |shopper level - candidate level|, the
+ * same level first, an unknown one after every known one. {} for a concept with no scale.
+ */
+export function scaleLevels(names, conceptId, r = rules()) {
+  const axes = (conceptId && r.scalesByConcept?.get(conceptId)) || [];
+  const out = {};
+  for (const axis of axes) {
+    const levels = new Set((names ?? []).filter(Boolean).map((n) => scaleLevelOf(axis, n)).filter(Boolean));
+    out[axis.id] = levels.size === 1 ? axis.order.indexOf([...levels][0]) : null;
+  }
+  return out;
 }
 
 /**
