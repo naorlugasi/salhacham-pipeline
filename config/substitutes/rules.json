@@ -1492,7 +1492,24 @@
     "ירקות",
     "בצל",
     "טונה",
-    "גבינות"
+    "גבינות",
+    "פסטו",
+    "אנטיפסטי",
+    "עגבניות",
+    "ריחנ",
+    "בזיליקומ",
+    "מקסיקנית",
+    "ביאנקה",
+    "פפרוני",
+    "חריפה",
+    "תרד",
+    "חצילימ",
+    "פלפלימ",
+    "ארטישוק",
+    "בולגרית",
+    "פטה",
+    "עיזימ",
+    "נפוליטנה"
    ],
    "kebab-frozen": [
     "בשר",
@@ -6097,6 +6114,16 @@
     ],
     "sport": [
      "ספורט"
+    ],
+    "delicate": [
+     "כביסה עדינה",
+     "כביסה ביד",
+     "צמר",
+     "(?<![א-ת])משי(?![א-ת])",
+     "שמפו"
+    ],
+    "with-softener": [
+     "(?<!ניחוח )(?<!בניחוח )מרככ"
     ]
    },
    "laundry-detergent-pods": {
@@ -7030,6 +7057,26 @@
      "היפו אלרגני"
     ],
     "_doc": " 3.12.2026 (main): the special formulas - lactose-free, anti-reflux (A.R), soy/plant, comfort, hypoallergenic (HA) - are kinds on every stage, never a stand-in for a regular one or the other way round."
+   },
+   "washing-machine-cleaner": {
+    "anti-scale": [
+     "אבנית",
+     "חיי מכונת"
+    ],
+    "cleaner": [
+     "ניקוי",
+     "מנקה",
+     "שטיפת",
+     "חיטוי"
+    ]
+   },
+   "frozen-pizza-ready": {
+    "mini": [
+     "(?<![א-ת])מיני(?![א-ת])",
+     "(?<![א-ת])ביס(?![א-ת])",
+     "אישית",
+     "משולש"
+    ]
    }
   },
   "axes": {
@@ -7974,6 +8021,30 @@
       "(?<![א-ת])(?:ל|ה)?לילה",
       "(?<![a-z])night",
       "(?<![a-z])overnight"
+     ]
+    }
+   },
+   "stain-remover": {
+    "form": {
+     "_doc": "3.12.2026: how a stain remover is used, which half the names are silent on. A pre-treatment (spray, brush, soap ball) is put on the stain; an additive (powder, 'תוסף כביסה') or a gel goes into the wash with the detergent. A stated other form is refused; a name that states none is unknown and passes on either side. Pre-treatment is read first: 'ג'ל מרוכז - לטיפול מקדים' is a pre-treatment.",
+     "_unknown": "pass",
+     "pretreat": [
+      "ספריי",
+      "תרסיס",
+      "מרסס",
+      "(?<![א-ת])רסס",
+      "מקדימ",
+      "לפני כביסה",
+      "מברשת",
+      "כדור"
+     ],
+     "additive": [
+      "אבק",
+      "תוספ"
+     ],
+     "gel": [
+      "(?<![א-ת])ג.?ל(?![א-ת])",
+      "נוזל"
      ]
     }
    }

@@ -36,7 +36,8 @@ test('baby-wipes: eye-care wipes are not baby wipes', () => {
 });
 
 test('noneAnyName: only the concepts that declare it are vetoed by a name that does not name them', () => {
-  assert.deepEqual(concepts.filter((c) => c.noneAnyName).map((c) => c.id), ['baby-wipes']);
+  // 3.12.2026: the washing powder and gel join - a barcode one chain names a stain remover or a wash additive (Vanish) is not a detergent
+  assert.deepEqual(concepts.filter((c) => c.noneAnyName).map((c) => c.id).sort(), ['baby-wipes', 'laundry-detergent-liquid', 'laundry-detergent-powder']);
   // M&M candy is "chocolate" in some chains' names; the veto is opt-in, so a none word in one name never moves it
   assert.equal(vote("סוכריות אם אנד אמס M&M מיני'ס שוקולד חלב", 'סוכריות ממ&ס מיניס ש', 'M&M Minis שוקולד 135 גרם', 'אמ אנד אמ מיניס 135 גר', 'שוקולד מיניס 135 גר M&M', 'אם אנד אמס מיניס 135'), 'candy-mm');
 });
