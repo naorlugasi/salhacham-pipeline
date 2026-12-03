@@ -191,7 +191,12 @@ export function compileRules(raw) {
       const candidateUnknown = values?._candidateUnknown ?? null;
       if (candidateUnknown !== null && candidateUnknown !== 'assumed') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._candidateUnknown = "${candidateUnknown}" (assumed)`);
       if (candidateUnknown !== null && (unknown !== 'pass' || more !== null || mismatch !== null || asKind)) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId} with _candidateUnknown needs _unknown: pass (and no _more, _mismatch or _asKind)`);
-      return { id: axisId, unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compileGroups(values, `variant.axes.${conceptId}.${axisId}`) };
+      // `_conflict: "refuse"` (3.12.2026): an owner ruling says a stated other value is another product (ruling 7: a wine's
+      // sweetness). The engine here refuses every non-taste axis conflict anyway; the flag (`hard`) is for a consumer that
+      // softens conflicts into a caveat (the backend's closest list).
+      const conflict = values?._conflict ?? null;
+      if (conflict !== null && conflict !== 'refuse') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._conflict = "${conflict}" (refuse)`);
+      return { id: axisId, ...(conflict ? { hard: true } : {}), unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compileGroups(values, `variant.axes.${conceptId}.${axisId}`) };
     });
     if (list.length) variantAxesByConcept.set(conceptId, list);
   }
@@ -221,13 +226,26 @@ export function compileRules(raw) {
     const list = Object.entries(axes ?? {}).filter(([axisId]) => !axisId.startsWith('_')).map(([axisId, levels]) => {
       const where = `variant.scales.${conceptId}.${axisId}`;
       const order = levels?._order ?? [];
+      // `_axis`: the levels are the values of that variant.axes axis of the concept, read as the axis reads them (the first
+      // value in rule order) - one vocabulary for the refusal and the ordering.
+      if (levels?._axis) {
+        const axis = variantAxesByConcept.get(conceptId)?.find((a) => a.id === levels._axis);
+        if (!axis) return null; // a rule set without that axis has no scale on it (ordering only, nothing to refuse)
+        const axisIds = axis.values.map((v) => v.id);
+        if (order.length !== axisIds.length || !axisIds.every((id) => order.includes(id))) throw new Error(`substitute rules: ${where}._order must list every value of the axis once (${axisIds.join(', ')})`);
+        return { id: axisId, order, values: axis.values, defaults: [], firstMatch: true };
+      }
       const ids = Object.keys(levels ?? {}).filter((k) => !k.startsWith('_'));
       if (!order.length || order.length !== ids.length || !ids.every((id) => order.includes(id))) throw new Error(`substitute rules: ${where}._order must list every level once (${ids.join(', ')})`);
       for (const id of Object.keys(levels?._default ?? {})) if (!order.includes(id)) throw new Error(`substitute rules: ${where}._default.${id} is not a level`);
       return { id: axisId, order, values: compileGroups(levels, where), defaults: compileGroups(levels?._default ?? {}, `${where}._default`) };
-    });
+    }).filter(Boolean);
     if (list.length) scalesByConcept.set(conceptId, list);
   }
+  // `variant.exactKinds` (3.12.2026): concepts where an owner ruling says another kind is another product (ruling 7: a
+  // wine's colour and type). The engine here never softens a kind outside kindIsFlavour anyway; kindsAreExact() is for a
+  // consumer that shows other kinds with a caveat (the backend's closest list).
+  const exactKinds = new Set((raw.variant?.exactKinds ?? []).filter((id) => !String(id).startsWith('_')));
   // Concepts whose kind IS the whole variant (baby wipes: scented vs unscented, however the chain spells it) -
   // for them the generic flavour words are not read at all. Every other concept reads its kind AND its
   // flavours (11.10: before this, a kind group silently switched flavour comparison off for its concept).
@@ -617,6 +635,7 @@ export function compileRules(raw) {
     variantAxesByConcept,
     orderAxesByConcept,
     scalesByConcept,
+    exactKinds,
     priceBand: Number(raw.priceBand) > 1 ? Number(raw.priceBand) : 3,
     sizeTolerance: Number(raw.sizeTolerance) > 0 ? Number(raw.sizeTolerance) : 0.25,
   };
@@ -977,9 +996,13 @@ export function orderAxisMatch(product, candidate, candidateName = null, r = rul
   });
 }
 
+/** Whether another kind of this concept is another product by an owner ruling (rules.json variant.exactKinds). */
+export const kindsAreExact = (conceptId, r = rules()) => !!(conceptId && r.exactKinds?.has(conceptId));
+
 /** The level one name states on a scale: one level word, else one `_default` word; null when it states none or two. */
 function scaleLevelOf(axis, name) {
   const text = normalizeText(name);
+  if (axis.firstMatch) return axis.values.find((v) => v.res.some((re) => re.test(text)))?.id ?? null;
   const stated = axis.values.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
   const found = stated.length ? stated : axis.defaults.filter((v) => v.res.some((re) => re.test(text))).map((v) => v.id);
   return found.length === 1 ? found[0] : null;

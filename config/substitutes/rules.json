@@ -5063,7 +5063,7 @@
     ]
    },
    "wine-sparkling": {
-    "_doc": "28.11.2026, ruling 7 (Naor approved 22.11.2026: a wine stand-in must match kind exactly - colour, sweetness/dryness and type; receipt audit round 9, step r9-en-ruling-gaps). The first group a name matches is its kind; a name that matches none is a sparkling white wine of no stated type. Read before the type: a gift set (another product with the bottle), an alcohol-free sparkling drink and a sparkling grape juice (tirosh) filed here are not a sparkling wine; the colour of a lambrusco or a moscato (rosé against white/red) is read with it. The sweetness is the axis variant.axes wine-sparkling sweetness.",
+    "_doc": "28.11.2026, ruling 7 (Naor approved 22.11.2026: a wine stand-in must match kind exactly - colour, sweetness/dryness and type; receipt audit round 9, step r9-en-ruling-gaps). The first group a name matches is its kind; a name that matches none is a sparkling white wine of no stated type. Read before the type: a gift set (another product with the bottle), an alcohol-free sparkling drink and a sparkling grape juice (tirosh) filed here are not a sparkling wine; the colour of a lambrusco or a moscato (rosé against white/red) is read with it. The sweetness is the axis variant.axes wine-sparkling sweetness. 3.12.2026 (backend from QA: a red sparkling stood in a white sparkling list): a red sparkling wine is its own kind, read after rosé and after the lambrusco and cooler groups that name their own colour.",
     "gift-set": [
      "(?<![א-ת])מארז"
     ],
@@ -5104,6 +5104,12 @@
      "(?<![a-z])rose(?![a-z])",
      "רוזאטו",
      "רוזטו"
+    ],
+    "red": [
+     "(?<![א-ת])אדומ",
+     "(?<![a-z])red(?![a-z])",
+     "(?<![א-ת])רוסו(?![א-ת])",
+     "(?<![a-z])rosso(?![a-z])"
     ]
    },
    "juice-mixed": {
@@ -6912,7 +6918,8 @@
       "(?<![א-ת])יבש(?![א-ת])",
       "(?<![א-ת])ברוט(?![א-ת])",
       "(?<![א-ת])דריי(?![א-ת])"
-     ]
+     ],
+     "_conflict": "refuse"
     }
    },
    "wine-white": {
@@ -6945,7 +6952,8 @@
       "(?<![א-ת])יבש(?![א-ת])",
       "(?<![א-ת])ברוט(?![א-ת])",
       "(?<![א-ת])דריי(?![א-ת])"
-     ]
+     ],
+     "_conflict": "refuse"
     }
    },
    "wine-rose": {
@@ -6978,7 +6986,8 @@
       "(?<![א-ת])יבש(?![א-ת])",
       "(?<![א-ת])ברוט(?![א-ת])",
       "(?<![א-ת])דריי(?![א-ת])"
-     ]
+     ],
+     "_conflict": "refuse"
     }
    },
    "wine-sparkling": {
@@ -7013,7 +7022,8 @@
       "(?<!חצי )(?<![א-ת])ברוט(?![א-ת])",
       "(?<![א-ת])דריי(?![א-ת])",
       "(?<![a-z])brut(?![a-z])"
-     ]
+     ],
+     "_conflict": "refuse"
     }
    },
    "coffee-capsules": {
@@ -7540,152 +7550,59 @@
   "_groups_2911": "29.11.2026 (receipt audit 389 and 317, fin-engine): seeds-sunflower and seeds-pumpkin - shelled kernels ('קלופ', 'מקולפ': קלוף, קלופים, קלופות, מקולף, מקולפת) are another kind than the seeds in their shell; a name that states neither is the in-shell product (the default, no kindUnstated). Measured over frozen-2026-11-19-r11, every chain name of each barcode: sunflower 68 members, 12 state shelled, 0 state in-shell, 56 state neither and carry the in-shell snack words (שחורים, קלויים, פסים, כורדי, ענק, במלח); pumpkin 32 members, 14 shelled, 1 'בקליפה', 17 neither - of those 15 are the white roasted snack (גרעין לבן, קלוי) or an unworded import, 2 are organic 300 g packs ('גרעיני דלעת אורגניים300ג', 'גרעיני דלעת אורגנית 300 גר') that state no form and stay unstated (nothing invented). No in-shell group: 'בקליפה' is the default, and a group would split it from the 56 + 17 that do not say it. chicken-nuggets - a sesame ('שומש' - chosen shorter than the judge's 'שומשומ' so it also matches the cut chain name 'ציפוי שומש') and a corn ('תירס') coating are kinds against the plain one, as cookies-savory's sesame: 16 members, 3 sesame, 1 corn (7290000536743, whose zoglowek name 'קריספי סטיקס טבעי זו' is read with its catalogue name).",
   "_concepts_2011": "20.11 review: the fold of one flavour's spellings (תמר / תמרים, שוקו / שוקולד / קקאו) and the base-word exemptions make names agree that used to differ by accident, and the accident was hiding a missing kind-word. Added with them, from the newly compatible pairs read by name: walnuts (oil, ground, mixed nuts, tiger nuts, and the other products the tree files there: spread, sauce, pie, eclair, hair dye - to be removed when the tree is fixed), silan (a sesame spread), pretzels (a pretzel spread), bamba (בומבה), seasoning-mix-chicken (mustard, fish), wafers (truffles, brownies, tiramisu, cappuccino, halva, dulce de leche), dates (paste, crushed, pressed, sugared, frozen, date fingers, tamarind and amba sauces), the three chocolate bars (sea salt, peel, pecan, marzipan, Oreo, lentils and the like). Not a full kind list for those shelves: that is r1-en-kind-groups.",
   "scales": {
-   "_doc": "3.12.2026: ordered attributes - { conceptId: { axisId: { _order, levelId: [patterns], _default } } }; a nearer level orders a stand-in ahead and never refuses one (src/pricing/substituteRules.js scaleLevels). An engine that predates the key ignores it.",
+   "_doc": "3.12.2026: ordered attributes - { conceptId: { axisId: { _axis, _order } | { _order, levelId: [patterns], _default } } }. A nearer level orders a stand-in ahead and never refuses one (src/pricing/substituteRules.js scaleLevels). `_axis` takes the levels from that variant.axes axis of the concept, read as the axis reads them (first value in rule order), so the ordering and the refusal share one vocabulary. Wine sweetness (backend from QA R1: a sweet Moscato led Osher Ad's closest list for a semi-dry Segal white) is the ruling-7 sweetness axis, dry < semi-dry < semi-sweet < sweet. An engine that predates the key ignores it.",
    "wine-white": {
     "sweetness": {
-     "_doc": "3.12.2026 (backend, from QA R1: Osher Ad offered a sweet Moscato first for \"יין סגל לבן רג.ח.יבש\"). How sweet a wine is, dry < semi-dry < semi-sweet < sweet: ordering only (scaleLevels in src/pricing/substituteRules.js), a nearer level is the better stand-in, never a refusal. Read on every name of a product; a name stating two levels says none, names that disagree say none. Half-levels are spelled by the chains as חצי / חצ / ח (\"רג.ח.יבש\" normalizes to \"רג ח יבש\", \"ח'יבש\" to \"חיבש\"); the full levels refuse them by lookbehind, so \"חצי מתוק\" is never also sweet. Brut is dry. _default, read only on a name that states no level: a Moscato is sweet (the Moscatos on the Israeli shelf are sold as sweet wines); nothing else gets a default.",
+     "_axis": "sweetness",
      "_order": [
       "dry",
       "semi-dry",
       "semi-sweet",
       "sweet"
-     ],
-     "dry": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )יבש",
-      "(?<![א-ת])ברוט(?![א-ת])",
-      "(?<![a-z])(?<!semi )dry(?![a-z])",
-      "(?<![a-z])brut(?![a-z])"
-     ],
-     "semi-dry": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?יבש",
-      "(?<![a-z])semi ?dry"
-     ],
-     "semi-sweet": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?מתוק",
-      "(?<![א-ת])דמי ?סק(?![א-ת])",
-      "(?<![a-z])semi ?sweet"
-     ],
-     "sweet": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )מתוק",
-      "(?<![א-ת])קידוש(?![א-ת])",
-      "(?<![a-z])(?<!semi )sweet(?![a-z])"
-     ],
-     "_default": {
-      "sweet": [
-       "מוסקט"
-      ]
-     }
+     ]
     }
    },
    "wine-red": {
     "sweetness": {
-     "_doc": "Same scale as wine-white.sweetness (3.12.2026).",
+     "_axis": "sweetness",
      "_order": [
       "dry",
       "semi-dry",
       "semi-sweet",
       "sweet"
-     ],
-     "dry": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )יבש",
-      "(?<![א-ת])ברוט(?![א-ת])",
-      "(?<![a-z])(?<!semi )dry(?![a-z])",
-      "(?<![a-z])brut(?![a-z])"
-     ],
-     "semi-dry": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?יבש",
-      "(?<![a-z])semi ?dry"
-     ],
-     "semi-sweet": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?מתוק",
-      "(?<![א-ת])דמי ?סק(?![א-ת])",
-      "(?<![a-z])semi ?sweet"
-     ],
-     "sweet": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )מתוק",
-      "(?<![א-ת])קידוש(?![א-ת])",
-      "(?<![a-z])(?<!semi )sweet(?![a-z])"
-     ],
-     "_default": {
-      "sweet": [
-       "מוסקט"
-      ]
-     }
+     ]
     }
    },
    "wine-rose": {
     "sweetness": {
-     "_doc": "Same scale as wine-white.sweetness (3.12.2026).",
+     "_axis": "sweetness",
      "_order": [
       "dry",
       "semi-dry",
       "semi-sweet",
       "sweet"
-     ],
-     "dry": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )יבש",
-      "(?<![א-ת])ברוט(?![א-ת])",
-      "(?<![a-z])(?<!semi )dry(?![a-z])",
-      "(?<![a-z])brut(?![a-z])"
-     ],
-     "semi-dry": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?יבש",
-      "(?<![a-z])semi ?dry"
-     ],
-     "semi-sweet": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?מתוק",
-      "(?<![א-ת])דמי ?סק(?![א-ת])",
-      "(?<![a-z])semi ?sweet"
-     ],
-     "sweet": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )מתוק",
-      "(?<![א-ת])קידוש(?![א-ת])",
-      "(?<![a-z])(?<!semi )sweet(?![a-z])"
-     ],
-     "_default": {
-      "sweet": [
-       "מוסקט"
-      ]
-     }
+     ]
     }
    },
    "wine-sparkling": {
     "sweetness": {
-     "_doc": "Same scale as wine-white.sweetness (3.12.2026).",
+     "_axis": "sweetness",
      "_order": [
       "dry",
       "semi-dry",
       "semi-sweet",
       "sweet"
-     ],
-     "dry": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )יבש",
-      "(?<![א-ת])ברוט(?![א-ת])",
-      "(?<![a-z])(?<!semi )dry(?![a-z])",
-      "(?<![a-z])brut(?![a-z])"
-     ],
-     "semi-dry": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?יבש",
-      "(?<![a-z])semi ?dry"
-     ],
-     "semi-sweet": [
-      "(?<![א-ת])(?:חצי|חצ|ח) ?מתוק",
-      "(?<![א-ת])דמי ?סק(?![א-ת])",
-      "(?<![a-z])semi ?sweet"
-     ],
-     "sweet": [
-      "(?<![א-ת])(?<!חצי )(?<!חצ )(?<!ח )מתוק",
-      "(?<![א-ת])קידוש(?![א-ת])",
-      "(?<![a-z])(?<!semi )sweet(?![a-z])"
-     ],
-     "_default": {
-      "sweet": [
-       "מוסקט"
-      ]
-     }
+     ]
     }
    }
-  }
+  },
+  "exactKinds": [
+   "_3.12.2026: concepts where an owner ruling makes another kind another product - ruling 7 (Naor approved 22.11.2026): a wine stand-in matches kind exactly, colour, sweetness/dryness and type. Read by kindsAreExact() in src/pricing/substituteRules.js for a consumer that otherwise shows another kind with a caveat; the sweetness axes carry _conflict: refuse for the same ruling.",
+   "wine-white",
+   "wine-red",
+   "wine-rose",
+   "wine-sparkling"
+  ]
  },
  "nearest": {
   "_doc": "A measure the names of a concept state that is not its pack size (a disposable cup's volume; its size is the count). Read by statedMeasure / measureGap in src/pricing/substituteRules.js. It never changes a price, and a distance between two stated measures never refuses a candidate; but when the shopper's product states its measure (a name, or a millilitre size, which in such a concept is the volume of one piece) a candidate that states none is unknown on the candidate's side and is refused on 'size' (26.11.2026, receipt audit X537, compatible()). Beyond that, between two candidates of a missing line that are level on price per unit, private label and caveats, the one whose stated measure is nearest the shopper's comes first, and one that states none comes after one that does (receipt audit 20.11, ruling 539: at 9.90 a 9 oz cup answers a 10 oz line before an 8 oz one). Each entry: pattern (against normalizeText(name), first capture group = the number) and factor (to the common unit, millilitres for cups: 1 oz = 29.57), and optionally max (in the stated unit; a larger number is not read - 27.11.2026: 'כוסות קרטון 506 OZ' is fifty 6 oz cups run together, not one of 14,962 ml, so an ounce reading stops at 32 oz). A number followed by a bare מ at the very end of a name is a chain's name cut short ('50כוסות נייר בינוני 240מ') and reads as millilitres. 27.11.2026 (receipt audit 896/1053/1055/1223): on a missing line the pack COUNT of such a concept is read from every name of the barcode when the size is no count (a number beside יח, else one bare number that is not the cup's volume once these patterns are taken out: '50' in 'כוסות קרטון 50 10O' sized 300 ml), and counts are compared with the size tolerance while the two volumes compare as two ml sizes did (statedCount / pieceCounts).",
