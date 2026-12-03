@@ -121,8 +121,10 @@ test('seeds-popcorn-kernels: "תירס לפופקורן", "גרגירי תירס
 
 test('rice: a ready pouch, a curry meal, a hot cup and rice dumplings are not a bag of rice, and no neighbour claims them', () => {
   for (const name of ['אנקל בנס- אורז ארוך מוכן 220 גרם', 'אנקל בנס- אורז מוכן עגבנייה ובזיל 220 גר', 'ארוחת קארי תפו"א אורז מאודה אורגני 300', 'בצקניות אורז להכנה מהירה טעם קארי 120 גר',
-    'בצקניות אורז להכנה מהירה טעם רוזה 120 גר', 'מנה חמה ווק אורז בסגנון סצ\'ואן', 'לאנץ בוקס אורז וקינואה סטארקיסט 200 גר', 'מנה חמה אורז יסמין בסגנון תאילנדי',
+    'בצקניות אורז להכנה מהירה טעם רוזה 120 גר', 'לאנץ בוקס אורז וקינואה סטארקיסט 200 גר',
     'אנקל בנס- אורז בסמטי להכנה במיקרוגל 220', 'ארוחת קארי שעועית אדומה אורגני 300 גרם', 'ארוחת קארי עדשים כתומות אורגני 300 גרם']) is(name, null);
+  // 3.12.2026 (Naor): the hot cup has a concept of its own - instant-rice reads "מנה חמה" (test/concepts-instant-cups-0312.test.js)
+  for (const name of ['מנה חמה ווק אורז בסגנון סצ\'ואן', 'מנה חמה אורז יסמין בסגנון תאילנדי']) is(name, 'instant-rice');
   for (const [name, id] of [['אורז לבן קלאסי 1 ק"ג', 'rice-white'], ['אורז בסמטי 1 ק"ג', 'rice-basmati'], ['אורז יסמין 1 ק"ג', 'rice-jasmine'], ['עדשים כתומות 500 גרם', 'lentils']]) is(name, id);
   // ... and without the concept they still stand on the pantry shelf, not with the vegetables or the bread
   for (const name of ['אנקל בנס- אורז מוכן עגבנייה ובזיל 220 גר', 'ארוחת קארי תפו"א אורז מאודה אורגני 300', 'בצקניות אורז להכנה מהירה טעם קארי 120 גר']) assert.equal(categorize(name), 'שימורים', name);

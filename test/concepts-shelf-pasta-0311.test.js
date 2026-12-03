@@ -102,7 +102,8 @@ test('every pasta leaf lives in the pasta group; lasagna, cannelloni and fresh-p
     assert.equal(resolveFamily(c, list).id, 'pasta', id);
   }
   for (const id of ['lasagna', 'cannelloni', 'fresh-pasta']) assert.equal(resolveFamily(conceptById(id, list), list).id, id, id);
-  assert.ok(!conceptById('instant-pasta', list));
+  // 3.12.2026 (Naor): instant-pasta, rejected on 3.11, exists now - a pasta cup, in the instant family, never a pasta shape
+  assert.equal(resolveFamily(conceptById('instant-pasta', list), list).id, 'instant');
   assert.deepEqual(raw.families.pasta.without, ['pasta-kids-shapes']);
   // (Naor 1.12.2026: both take a cheaper offer now - test/substitutes-policy-pads-0112.test.js)
   for (const id of ['pasta-other', 'pasta-kids-shapes']) assert.equal(raw.conceptPolicy[id], 'full', id);
