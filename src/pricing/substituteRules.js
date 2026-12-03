@@ -196,7 +196,22 @@ export function compileRules(raw) {
       // softens conflicts into a caveat (the backend's closest list).
       const conflict = values?._conflict ?? null;
       if (conflict !== null && conflict !== 'refuse') throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._conflict = "${conflict}" (refuse)`);
-      return { id: axisId, ...(conflict ? { hard: true } : {}), unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compileGroups(values, `variant.axes.${conceptId}.${axisId}`) };
+      // `_fromGroups: { valueId: [kind group ids] }` (3.12.2026): the values are the concept's own kind groups, read with
+      // their patterns, so an axis over the kinds (a wine's type) has no second vocabulary. `_none: "valueId"`: a side
+      // whose names state no value IS that value (ruling 7: a wine that states no type is the plain wine) - applied per
+      // side in the comparison, never per name, so a chain's cut name does not contradict its full one.
+      const fromGroups = values?._fromGroups ?? null;
+      let compiledValues;
+      if (fromGroups) {
+        const groups = raw.variant?.groups?.[conceptId] ?? {};
+        compiledValues = Object.entries(fromGroups).filter(([id]) => !id.startsWith('_')).map(([id, groupIds]) => {
+          for (const g of groupIds ?? []) if (!Array.isArray(groups[g])) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._fromGroups.${id}: "${g}" is not a kind group of ${conceptId}`);
+          return compileGroups({ [id]: (groupIds ?? []).flatMap((g) => groups[g]) }, `variant.axes.${conceptId}.${axisId}`)[0];
+        });
+      } else compiledValues = compileGroups(values, `variant.axes.${conceptId}.${axisId}`);
+      const noneAs = values?._none ?? null;
+      if (noneAs !== null && compiledValues.some((v) => v.id === noneAs)) throw new Error(`substitute rules: variant.axes.${conceptId}.${axisId}._none "${noneAs}" is also a stated value`);
+      return { id: axisId, ...(conflict ? { hard: true } : {}), ...(noneAs ? { noneAs } : {}), unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compiledValues };
     });
     if (list.length) variantAxesByConcept.set(conceptId, list);
   }
@@ -1962,12 +1977,13 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   // short name states fewer than the catalogue's, never another product; a stated conflict is a flavour difference,
   // noted here and returned after the kind-words, so a kind difference still wins)
   let tasteDiffers = false;
-  for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
+  for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste, noneAs } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
     const fromChains = new Set(others.map((v) => v.axes[id]).filter(Boolean));
-    const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : null);
+    const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : (noneAs && !fromChains.size ? noneAs : null));
     const stated = taste
       ? new Set([[...new Set(candidateReads.flatMap((v) => (v.axes[id] ? v.axes[id].split('+') : [])))].sort().join('+')].filter(Boolean))
       : new Set(candidateReads.map((v) => v.axes[id]).filter(Boolean));
+    if (noneAs && !stated.size) stated.add(noneAs);
     if (!wanted) {
       if (shopperUnknownRefused) return 'kind';
       // (the shopper's names state no value: the plain product of a `_more` axis, which a stated value is more of;

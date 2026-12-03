@@ -68,3 +68,21 @@ test('wine-sparkling colour: a hard axis, rosé read first, an unstated colour p
   assert.equal(colour("יין למברוסקו די לואיג'י רוסו דולצ'ה"), 'red');
   assert.equal(colour('יין פרוסקו ברוט'), null);
 });
+
+// 3.12.2026 (backend; main: "a stated other colour or type is another product"): the wine's type as a hard axis read from
+// the kind groups themselves (_fromGroups), a wine stating no type being the plain one (_none).
+test('wine type: a hard axis over the kind groups, plain when nothing is stated', async () => {
+  const { compatible, compileRules } = await import('../src/pricing/substituteRules.js');
+  for (const c of ['wine-white', 'wine-red', 'wine-rose', 'wine-sparkling']) {
+    const axis = rules().variantAxesByConcept.get(c).find((a) => a.id === 'type');
+    assert.equal(axis.hard, true, c);
+    assert.equal(axis.noneAs, 'plain', c);
+  }
+  assert.deepEqual(rules().variantAxesByConcept.get('wine-sparkling').find((a) => a.id === 'type').values.map((v) => v.id), ['gift-set', 'alcohol-free', 'grape-juice', 'cooler', 'lambrusco', 'moscato']);
+  const w = (name, c) => ({ name, conceptId: c, category: 'משקאות', isWeighted: false, size: { value: 750, unit: 'ml', count: 1 } });
+  const ok = (a, b, c = 'wine-white') => compatible({ product: w(a, c), candidate: w(b, c), requireSize: true, purpose: 'missing' }).ok;
+  assert.equal(ok('יין לבן יבש', 'סנגריה לבן יבש'), false, 'a cooler is no plain wine');
+  assert.equal(ok('ארטמיבסקה יין מבעבע לבן מתוק', 'יין אדום מתוק מבעבע Buzz קריניאנו', 'wine-sparkling'), false);
+  assert.equal(ok('ארטמיבסקה יין מבעבע לבן מתוק', 'יין מבעבע לבן מתוק', 'wine-sparkling'), true);
+  assert.throws(() => compileRules({ variant: { groups: { x: { a: ['א'] } }, axes: { x: { t: { _fromGroups: { a: ['b'] } } } } } }), /is not a kind group/);
+});

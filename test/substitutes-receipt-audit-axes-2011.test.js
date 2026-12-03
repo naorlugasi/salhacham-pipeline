@@ -34,7 +34,8 @@ test('rules.json: every concept with an axis exists in the concept tree, and an 
     assert.ok(ids.has(id), `variant.axes.${id} is not a concept`);
     for (const [axisId, values] of Object.entries(axes)) {
       if (axisId.startsWith('_')) continue;
-      assert.ok(Object.keys(values).some((v) => !v.startsWith('_')), `variant.axes.${id}.${axisId} has no value`);
+      // (an axis over the kind groups, `_fromGroups`, 3.12.2026, holds its values there)
+      assert.ok(Object.keys(values).some((v) => !v.startsWith('_')) || Object.keys(values._fromGroups ?? {}).length, `variant.axes.${id}.${axisId} has no value`);
     }
   }
 });

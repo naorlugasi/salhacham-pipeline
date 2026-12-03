@@ -6920,6 +6920,26 @@
       "(?<![א-ת])דריי(?![א-ת])"
      ],
      "_conflict": "refuse"
+    },
+    "type": {
+     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis.",
+     "_fromGroups": {
+      "cooler": [
+       "cooler"
+      ],
+      "fortified": [
+       "fortified"
+      ],
+      "sparkling": [
+       "sparkling"
+      ],
+      "dessert": [
+       "dessert"
+      ]
+     },
+     "_none": "plain",
+     "_unknown": "pass",
+     "_conflict": "refuse"
     }
    },
    "wine-white": {
@@ -6954,6 +6974,26 @@
       "(?<![א-ת])דריי(?![א-ת])"
      ],
      "_conflict": "refuse"
+    },
+    "type": {
+     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis.",
+     "_fromGroups": {
+      "cooler": [
+       "cooler"
+      ],
+      "fortified": [
+       "fortified"
+      ],
+      "sparkling": [
+       "sparkling"
+      ],
+      "dessert": [
+       "dessert"
+      ]
+     },
+     "_none": "plain",
+     "_unknown": "pass",
+     "_conflict": "refuse"
     }
    },
    "wine-rose": {
@@ -6987,6 +7027,26 @@
       "(?<![א-ת])ברוט(?![א-ת])",
       "(?<![א-ת])דריי(?![א-ת])"
      ],
+     "_conflict": "refuse"
+    },
+    "type": {
+     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis.",
+     "_fromGroups": {
+      "cooler": [
+       "cooler"
+      ],
+      "fortified": [
+       "fortified"
+      ],
+      "sparkling": [
+       "sparkling"
+      ],
+      "dessert": [
+       "dessert"
+      ]
+     },
+     "_none": "plain",
+     "_unknown": "pass",
      "_conflict": "refuse"
     }
    },
@@ -7051,6 +7111,34 @@
       "(?<![a-z])bianco(?![a-z])",
       "(?<![א-ת])ביאנקו(?![א-ת])"
      ]
+    },
+    "type": {
+     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis. Sparkling: a gift set, an alcohol-free drink, a grape juice, a cooler, a lambrusco and a moscato/asti (each with its rosé group) against a plain sparkling wine; colour is the colour axis.",
+     "_fromGroups": {
+      "gift-set": [
+       "gift-set"
+      ],
+      "alcohol-free": [
+       "alcohol-free"
+      ],
+      "grape-juice": [
+       "grape-juice"
+      ],
+      "cooler": [
+       "cooler"
+      ],
+      "lambrusco": [
+       "lambrusco-rose",
+       "lambrusco"
+      ],
+      "moscato": [
+       "moscato-rose",
+       "moscato"
+      ]
+     },
+     "_none": "plain",
+     "_unknown": "pass",
+     "_conflict": "refuse"
     }
    },
    "coffee-capsules": {
