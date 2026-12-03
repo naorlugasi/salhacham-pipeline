@@ -7024,6 +7024,33 @@
       "(?<![a-z])brut(?![a-z])"
      ],
      "_conflict": "refuse"
+    },
+    "colour": {
+     "_doc": "3.12.2026 (backend, after main applied ruling 7 to the closest list): the colour a sparkling wine states - ruling 7 (Naor approved 22.11.2026) makes another colour another product, so a stated other colour is a conflict (_conflict: refuse, compiled `hard`). An unstated colour passes on both sides here (ruling 7 reads a sparkling wine of no stated colour as white, and the kind groups already refuse a stated red or rosé against it); the backend's closest list lists it with a colour-unknown caveat. Values are read in order, rosé first.",
+     "_unknown": "pass",
+     "_conflict": "refuse",
+     "rose": [
+      "רוזה",
+      "ורוד",
+      "פינק",
+      "(?<![a-z])rose(?![a-z])",
+      "רוזאטו",
+      "רוזטו",
+      "(?<![a-z])rosato(?![a-z])"
+     ],
+     "red": [
+      "(?<![א-ת])אדומ",
+      "(?<![a-z])red(?![a-z])",
+      "(?<![א-ת])רוסו(?![א-ת])",
+      "(?<![a-z])rosso(?![a-z])"
+     ],
+     "white": [
+      "(?<![א-ת])לבנ(?![א-ת])",
+      "(?<![a-z])white(?![a-z])",
+      "(?<![a-z])blanc(?![a-z])",
+      "(?<![a-z])bianco(?![a-z])",
+      "(?<![א-ת])ביאנקו(?![א-ת])"
+     ]
     }
    },
    "coffee-capsules": {

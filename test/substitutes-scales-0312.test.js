@@ -54,3 +54,17 @@ test('a Riesling that states nothing ranks as semi-dry, flagged as not stated; a
   assert.equal(level('יין אקסלנס ריזלינג'), 1);
   assert.equal(level('קברנה סוביניון', 'wine-red'), null, 'no default on the reds');
 });
+
+// 3.12.2026 (backend, after main applied ruling 7 to the closest list): sparkling colour as a hard axis.
+test('wine-sparkling colour: a hard axis, rosé read first, an unstated colour passes', async () => {
+  const { normalizeText } = await import('../src/catalog/matching.js');
+  const axis = rules().variantAxesByConcept.get('wine-sparkling').find((a) => a.id === 'colour');
+  assert.equal(axis.hard, true);
+  assert.equal(axis.unknownPasses, true);
+  const colour = (n) => axis.values.find((v) => v.res.some((re) => re.test(normalizeText(n))))?.id ?? null;
+  assert.equal(colour('ארטמיבסקה יין מבעבע לבן מתוק'), 'white');
+  assert.equal(colour('יין אדום מתוק מבעבע Buzz קריניאנו'), 'red');
+  assert.equal(colour('אלגרו למברוסקו רוזה 750מ"ל מבעבע'), 'rose');
+  assert.equal(colour("יין למברוסקו די לואיג'י רוסו דולצ'ה"), 'red');
+  assert.equal(colour('יין פרוסקו ברוט'), null);
+});
