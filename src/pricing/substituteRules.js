@@ -662,6 +662,9 @@ export function compileRules(raw) {
     priceBand: Number(raw.priceBand) > 1 ? Number(raw.priceBand) : 3,
     sizeTolerance: Number(raw.sizeTolerance) > 0 ? Number(raw.sizeTolerance) : 0.25,
     sizeBand: compileSizeBand(raw.sizeBand),
+    // rules.json `sizeIs` (3.12.2026, written by the products session): { conceptId: "capacity" | "dimension" } - a concept
+    // whose size is no amount of product (a kettle's litres, a pot's diameter). The size band never applies there.
+    sizeIs: compileSizeIs(raw.sizeIs),
   };
 }
 
@@ -744,6 +747,16 @@ export const autoApplies = (conceptId, r = rules()) => !r || !conceptId || conce
  * Always offer-only and confirm-only. Null without the key: the cheaper route keeps sizeTolerance and the bigger pack up
  * to OTHER_SIZE_SPAN (29.11.2026), as an engine before 3.12.2026 did.
  */
+function compileSizeIs(raw) {
+  const out = new Map();
+  for (const [conceptId, kind] of Object.entries(raw ?? {})) {
+    if (conceptId.startsWith('_')) continue;
+    if (kind !== 'capacity' && kind !== 'dimension') throw new Error(`substitute rules: sizeIs.${conceptId} = "${kind}" (capacity | dimension)`);
+    out.set(conceptId, kind);
+  }
+  return out;
+}
+
 function compileSizeBand(raw) {
   if (!raw) return null;
   const num = (k, def) => (Number(raw[k]) > 0 ? Number(raw[k]) : def);
@@ -2358,7 +2371,8 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   let lineAmountRatio = null;
   // The size band applies in the shopper's department only (rules.json sizeBand.departments, main 3.12.2026).
   const bandHere = !!r.sizeBand && (!r.sizeBand.departments || r.sizeBand.departments.has(product.category))
-    && !r.sizeBand.excludeGroups?.has(product.conceptGroup?.id ?? product.conceptGroup ?? null);
+    && !r.sizeBand.excludeGroups?.has(product.conceptGroup?.id ?? product.conceptGroup ?? null)
+    && !r.sizeIs?.has(product.conceptId);
   // (a cup whose pack count is unknown, offered for a missing line only: unknownCountCup, 29.11.2026)
   let countUnknown = false;
   // (a pack inside OTHER_SIZE_SPAN of the shopper's whole line only, not of one pack: receipt audit 247, 29.11.2026)

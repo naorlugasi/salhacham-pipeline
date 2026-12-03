@@ -7,7 +7,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MappingEngine } from '../src/catalog/mapping.js';
 import { findSubstitutes, _setConceptLookup } from '../src/pricing/substitutes.js';
-import { compatible, compileRules, rules } from '../src/pricing/substituteRules.js';
+import { readFileSync } from 'node:fs';
+import { compatible, compileRules, rules, RULES_FILE } from '../src/pricing/substituteRules.js';
 
 const CONCEPTS = { 'soda-water': { id: 'soda-water', sizeUnit: 'ml' }, tealights: { id: 'tealights', sizeUnit: 'unit' }, pretzels: { id: 'pretzels', sizeUnit: 'g' }, cornflakes: { id: 'cornflakes', sizeUnit: 'g' } };
 _setConceptLookup((id) => CONCEPTS[id] ?? null);
@@ -95,4 +96,14 @@ test('a missing line takes a multipack against singles on the amounts, inside th
   const missing = (p, c, qty) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty });
   assert.deepEqual(missing(six, one, 1), { ok: true, caveats: ['other-size'], packs: 2 });
   assert.equal(missing(one, soda('סודה 12*500 מ"ל', size(500, 'ml', 12)), 1).reason, 'size', 'four times the line');
+});
+
+test('rules.json sizeIs: a concept whose size is a capacity or a dimension never takes the band', () => {
+  const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+  const withCapacity = compileRules({ ...raw, sizeIs: { pretzels: 'capacity' } });
+  const p = (grams) => item('pretzels', `בייגלה ${grams} גרם`, size(grams, 'g'));
+  const judge = (r) => compatible({ product: p(800), candidate: p(400), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }, r);
+  assert.equal(judge(compileRules(raw)).sizeBand, true);
+  assert.equal(judge(withCapacity).reason, 'size', 'no band: two smaller packs are refused as before');
+  assert.throws(() => compileRules({ sizeIs: { x: 'volume' } }), /capacity \| dimension/);
 });
