@@ -29,8 +29,13 @@ test('in a concept filled by definition the word says nothing', () => {
 
 // backend's regression check (old engine 2d73165 against the band work, missing route): a cream filling named as "קרם"
 // on one side and with its taste on the other was read as two variants; kreplach are filled by definition.
-test('"קרם" names the filling too; kreplach are filled by definition', () => {
-  for (const n of ['שוקולד במילוי קרם חלב 100 גרם.', 'שוקולד חלב ממולא קרם']) assert.ok(!sig(n, 'chocolate-bar-milk').includes('ממולא'), n);
+test('a cream filling: named with its taste it is that taste, alone it is still filled; kreplach are filled by definition', () => {
+  assert.ok(!sig('שוקולד במילוי קרם חלב 100 גרם.', 'chocolate-bar-milk').includes('ממולא'));
+  // backend's review of c3ff7ec: "קרם" ending the name names no taste - never the plain product
+  for (const [filled, plain] of [['עוגיות שוקולד במילוי קרם', 'עוגיות שוקולד'], ['חטיף שוקולד ממולא קרם', 'חטיף שוקולד']]) {
+    assert.deepEqual(sig(filled, 'cookies'), ['ממולא', 'שוקולד'], filled);
+    assert.notDeepEqual(sig(filled, 'cookies'), sig(plain, 'cookies'), plain);
+  }
   assert.deepEqual(sig('צ\'וקטה עוגות אישיות במילוי קרם קרמל בציפוי בטעם שוקולד', 'cake-individual'), ['קרמל', 'שוקולד']);
   assert.deepEqual(sig('כיסונים ממולאים קפואים', 'kreplach'), []);
 });

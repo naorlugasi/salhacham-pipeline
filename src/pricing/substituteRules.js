@@ -1023,12 +1023,14 @@ function readVariantUncached(name, r, conceptId, strip) {
     if (!out.flavours.has(w) || out.flavours.size < 2) continue;
     // (every surface form the fold reads as `w`: "ממולא", "ממולאים", "מילוי", "במילוי")
     const forms = [w, ...(r.variantFoldSources?.get(w) ?? [])].map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    const m = new RegExp(`(?<![א-ת])(?:ב|ו|ה)?(?:${forms}) +(?:(?:עמ|בטעמ|בטעמי|טעמי|טעמ) +)*([א-תa-z]+)`, 'u').exec(out.text);
+    // ("קרם" is skipped like "בטעם": "במילוי קרם חלב" names the milk cream. Ending the name - "במילוי קרם", "ממולא קרם" -
+    // it names no flavour, and the filling word stays, so a cream-filled product is never the plain one: backend review
+    // of c3ff7ec, 3.12.2026)
+    const m = new RegExp(`(?<![א-ת])(?:ב|ו|ה)?(?:${forms}) +(?:(?:עמ|בטעמ|בטעמי|טעמי|טעמ|קרמ) +)*([א-תa-z]+)`, 'u').exec(out.text);
     const next = m ? m[1].replace(/^ב(?=[א-ת]{3})/u, '') : null;
-    // (the next word must be one of the flavours the name states - "טופי ממולא טרופי" names no filling - or "קרם", a cream
-    // filling named as such: "במילוי קרם חלב" and "ממולא קרם" are one filled bar)
+    // (the next word must be one of the flavours the name states - "טופי ממולא טרופי" names no filling)
     const isFlavour = (f) => f !== w && next && (f.startsWith(next) || next.startsWith(f)) && Math.min(f.length, next.length) >= 3;
-    if (next && (next === 'קרמ' || [...out.flavours].some(isFlavour))) out.flavours.delete(w);
+    if (next && [...out.flavours].some(isFlavour)) out.flavours.delete(w);
   }
   return out;
 }
