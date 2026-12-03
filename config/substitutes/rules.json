@@ -6922,24 +6922,37 @@
      "_conflict": "refuse"
     },
     "type": {
-     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis.",
+     "_doc": "3.12.2026, corrected the same day (main after QA: with every type word hard, Moscato and Asti were refused for \"מבעבע לבן מתוק\" and Osher Ad's closest list went empty). PRODUCT TYPES only - a drink that is not the plain wine: hard even against a line that states no type (_none: a wine that states none is the plain one, ruling 7). Style and grape words (Moscato, Asti, Lambrusco, Cava, prosecco...) are the `style` axis, which only ranks. Read from the kind groups themselves (_fromGroups) where a group is one type; the still wines' dessert group mixes the dessert-wine words with Moscato, so dessert has its own words here. Ruling 7 for automatic stand-ins and cheaper offers is the kind groups, unchanged. _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
      "_fromGroups": {
       "cooler": [
        "cooler"
       ],
       "fortified": [
        "fortified"
-      ],
-      "sparkling": [
-       "sparkling"
-      ],
-      "dessert": [
-       "dessert"
       ]
      },
+     "dessert": [
+      "בציר מאוחר",
+      "יינ קינוח"
+     ],
      "_none": "plain",
      "_unknown": "pass",
      "_conflict": "refuse"
+    },
+    "style": {
+     "_doc": "3.12.2026 (main after QA): style and grape words of a wine - a Moscato or an Asti, a Lambrusco, a Cava or a prosecco - order the closest list and never refuse a line that states none (no _conflict, no _none: an unstated side ranks with a caveat). Two stated different styles are still two kinds for automatic stand-ins (ruling 7, the kind groups). _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
+     "_fromGroups": {
+      "sparkling": [
+       "sparkling"
+      ]
+     },
+     "moscato": [
+      "מוסקט",
+      "מוסקאט"
+     ],
+     "_unknown": "pass"
     }
    },
    "wine-white": {
@@ -6976,24 +6989,37 @@
      "_conflict": "refuse"
     },
     "type": {
-     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis.",
+     "_doc": "3.12.2026, corrected the same day (main after QA: with every type word hard, Moscato and Asti were refused for \"מבעבע לבן מתוק\" and Osher Ad's closest list went empty). PRODUCT TYPES only - a drink that is not the plain wine: hard even against a line that states no type (_none: a wine that states none is the plain one, ruling 7). Style and grape words (Moscato, Asti, Lambrusco, Cava, prosecco...) are the `style` axis, which only ranks. Read from the kind groups themselves (_fromGroups) where a group is one type; the still wines' dessert group mixes the dessert-wine words with Moscato, so dessert has its own words here. Ruling 7 for automatic stand-ins and cheaper offers is the kind groups, unchanged. _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
      "_fromGroups": {
       "cooler": [
        "cooler"
       ],
       "fortified": [
        "fortified"
-      ],
-      "sparkling": [
-       "sparkling"
-      ],
-      "dessert": [
-       "dessert"
       ]
      },
+     "dessert": [
+      "בציר מאוחר",
+      "יינ קינוח"
+     ],
      "_none": "plain",
      "_unknown": "pass",
      "_conflict": "refuse"
+    },
+    "style": {
+     "_doc": "3.12.2026 (main after QA): style and grape words of a wine - a Moscato or an Asti, a Lambrusco, a Cava or a prosecco - order the closest list and never refuse a line that states none (no _conflict, no _none: an unstated side ranks with a caveat). Two stated different styles are still two kinds for automatic stand-ins (ruling 7, the kind groups). _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
+     "_fromGroups": {
+      "sparkling": [
+       "sparkling"
+      ]
+     },
+     "moscato": [
+      "מוסקט",
+      "מוסקאט"
+     ],
+     "_unknown": "pass"
     }
    },
    "wine-rose": {
@@ -7030,24 +7056,37 @@
      "_conflict": "refuse"
     },
     "type": {
-     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis.",
+     "_doc": "3.12.2026, corrected the same day (main after QA: with every type word hard, Moscato and Asti were refused for \"מבעבע לבן מתוק\" and Osher Ad's closest list went empty). PRODUCT TYPES only - a drink that is not the plain wine: hard even against a line that states no type (_none: a wine that states none is the plain one, ruling 7). Style and grape words (Moscato, Asti, Lambrusco, Cava, prosecco...) are the `style` axis, which only ranks. Read from the kind groups themselves (_fromGroups) where a group is one type; the still wines' dessert group mixes the dessert-wine words with Moscato, so dessert has its own words here. Ruling 7 for automatic stand-ins and cheaper offers is the kind groups, unchanged. _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
      "_fromGroups": {
       "cooler": [
        "cooler"
       ],
       "fortified": [
        "fortified"
-      ],
-      "sparkling": [
-       "sparkling"
-      ],
-      "dessert": [
-       "dessert"
       ]
      },
+     "dessert": [
+      "בציר מאוחר",
+      "יינ קינוח"
+     ],
      "_none": "plain",
      "_unknown": "pass",
      "_conflict": "refuse"
+    },
+    "style": {
+     "_doc": "3.12.2026 (main after QA): style and grape words of a wine - a Moscato or an Asti, a Lambrusco, a Cava or a prosecco - order the closest list and never refuse a line that states none (no _conflict, no _none: an unstated side ranks with a caveat). Two stated different styles are still two kinds for automatic stand-ins (ruling 7, the kind groups). _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
+     "_fromGroups": {
+      "sparkling": [
+       "sparkling"
+      ]
+     },
+     "moscato": [
+      "מוסקט",
+      "מוסקאט"
+     ],
+     "_unknown": "pass"
     }
    },
    "wine-sparkling": {
@@ -7113,7 +7152,8 @@
      ]
     },
     "type": {
-     "_doc": "3.12.2026 (backend, main confirming ruling 7 for the closest list: \"a stated other colour or type is another product\"): the wine's type as a hard axis, read from the concept's own kind groups (_fromGroups - no second vocabulary). _none: a wine whose names state no type is the plain wine (ruling 7), so a cooler, a fortified or a dessert wine is a stated conflict for a plain one, never an unknown. Grape stays a soft kind and sweetness its own hard axis. Sparkling: a gift set, an alcohol-free drink, a grape juice, a cooler, a lambrusco and a moscato/asti (each with its rosé group) against a plain sparkling wine; colour is the colour axis.",
+     "_doc": "3.12.2026, corrected the same day (main after QA: with every type word hard, Moscato and Asti were refused for \"מבעבע לבן מתוק\" and Osher Ad's closest list went empty). PRODUCT TYPES only - a drink that is not the plain wine: hard even against a line that states no type (_none: a wine that states none is the plain one, ruling 7). Style and grape words (Moscato, Asti, Lambrusco, Cava, prosecco...) are the `style` axis, which only ranks. Read from the kind groups themselves (_fromGroups) where a group is one type; the still wines' dessert group mixes the dessert-wine words with Moscato, so dessert has its own words here. Ruling 7 for automatic stand-ins and cheaper offers is the kind groups, unchanged. _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
      "_fromGroups": {
       "gift-set": [
        "gift-set"
@@ -7126,7 +7166,16 @@
       ],
       "cooler": [
        "cooler"
-      ],
+      ]
+     },
+     "_none": "plain",
+     "_unknown": "pass",
+     "_conflict": "refuse"
+    },
+    "style": {
+     "_doc": "3.12.2026 (main after QA): style and grape words of a wine - a Moscato or an Asti, a Lambrusco, a Cava or a prosecco - order the closest list and never refuse a line that states none (no _conflict, no _none: an unstated side ranks with a caveat). Two stated different styles are still two kinds for automatic stand-ins (ruling 7, the kind groups). _listOnly: the pipeline engine does not apply it (ruling 7 for stand-ins is the kind groups, unchanged); it is read for the backend closest list.",
+     "_listOnly": true,
+     "_fromGroups": {
       "lambrusco": [
        "lambrusco-rose",
        "lambrusco"
@@ -7136,9 +7185,19 @@
        "moscato"
       ]
      },
-     "_none": "plain",
-     "_unknown": "pass",
-     "_conflict": "refuse"
+     "cava": [
+      "קאווה",
+      "(?<![a-z])cava(?![a-z])"
+     ],
+     "prosecco": [
+      "פרוסקו",
+      "(?<![a-z])prosecco(?![a-z])"
+     ],
+     "champagne": [
+      "שמפניה",
+      "(?<![a-z])champagne(?![a-z])"
+     ],
+     "_unknown": "pass"
     }
    },
    "coffee-capsules": {

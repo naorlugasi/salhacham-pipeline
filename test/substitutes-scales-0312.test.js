@@ -78,11 +78,23 @@ test('wine type: a hard axis over the kind groups, plain when nothing is stated'
     assert.equal(axis.hard, true, c);
     assert.equal(axis.noneAs, 'plain', c);
   }
-  assert.deepEqual(rules().variantAxesByConcept.get('wine-sparkling').find((a) => a.id === 'type').values.map((v) => v.id), ['gift-set', 'alcohol-free', 'grape-juice', 'cooler', 'lambrusco', 'moscato']);
+  // (corrected the same day: product types only - styles and grapes are the `style` axis, which only ranks)
+  const ids = (c, a) => rules().variantAxesByConcept.get(c).find((x) => x.id === a).values.map((v) => v.id);
+  assert.deepEqual(ids('wine-sparkling', 'type'), ['gift-set', 'alcohol-free', 'grape-juice', 'cooler']);
+  assert.deepEqual(ids('wine-white', 'type'), ['cooler', 'fortified', 'dessert']);
+  assert.deepEqual(ids('wine-sparkling', 'style'), ['lambrusco', 'moscato', 'cava', 'prosecco', 'champagne']);
+  assert.deepEqual(ids('wine-white', 'style'), ['sparkling', 'moscato']);
+  const style = rules().variantAxesByConcept.get('wine-sparkling').find((x) => x.id === 'style');
+  assert.equal(style.hard, undefined, 'a style only ranks');
+  assert.equal(style.noneAs, undefined, 'an unstated style is unknown, not plain');
   const w = (name, c) => ({ name, conceptId: c, category: 'משקאות', isWeighted: false, size: { value: 750, unit: 'ml', count: 1 } });
   const ok = (a, b, c = 'wine-white') => compatible({ product: w(a, c), candidate: w(b, c), requireSize: true, purpose: 'missing' }).ok;
   assert.equal(ok('יין לבן יבש', 'סנגריה לבן יבש'), false, 'a cooler is no plain wine');
   assert.equal(ok('ארטמיבסקה יין מבעבע לבן מתוק', 'יין אדום מתוק מבעבע Buzz קריניאנו', 'wine-sparkling'), false);
   assert.equal(ok('ארטמיבסקה יין מבעבע לבן מתוק', 'יין מבעבע לבן מתוק', 'wine-sparkling'), true);
   assert.throws(() => compileRules({ variant: { groups: { x: { a: ['א'] } }, axes: { x: { t: { _fromGroups: { a: ['b'] } } } } } }), /is not a kind group/);
+  // the list-only axes add no refusal to automatic stand-ins: ruling 7 there is the kind groups, exactly as before
+  for (const c of ['wine-white', 'wine-red', 'wine-rose', 'wine-sparkling']) for (const a of ['type', 'style']) assert.equal(rules().variantAxesByConcept.get(c).find((x) => x.id === a).listOnly, true, `${c} ${a}`);
+  assert.equal(ok('קאווה איבריקה לבן יבש750', 'יין מבעבע קודורניו קלאסיקו ברוט 750 מל', 'wine-sparkling'), true, 'a Cava against a plain brut: no kind apart, the style axis adds nothing');
+  assert.equal(ok('יין לבן בציר מאוחר מתוק', 'יין לבן מוסקט מתוק'), true, 'both the dessert kind');
 });
