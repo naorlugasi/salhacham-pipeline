@@ -17,7 +17,8 @@ const productOf = (gtin, names, price = 10) => {
 };
 
 test('sizeHint: the concept\'s sizeUnit; a bare number is pieces only outside the food departments', () => {
-  assert.deepEqual(sizeHint('facial-tissue', 'ניקיון וטואלטיקה'), { unitHint: 'unit', bareUnit: 'unit', cuts: true });
+  // (countFirst, 3.12.2026: a non-food concept counted in pieces reads a stated count before a litre or gram figure)
+  assert.deepEqual(sizeHint('facial-tissue', 'ניקיון וטואלטיקה'), { unitHint: 'unit', bareUnit: 'unit', cuts: true, countFirst: true });
   assert.deepEqual(sizeHint('tuna-canned', 'שימורים'), { unitHint: 'g', bareUnit: 'g', cuts: false });
   assert.deepEqual(sizeHint('bread-rolls', 'מאפים ולחם'), { unitHint: 'unit', bareUnit: 'g', cuts: true }, 'rolls are counted, "2*80" on them is grams');
   assert.deepEqual(sizeHint(null, 'משקאות'), { unitHint: null, bareUnit: 'ml', cuts: true });

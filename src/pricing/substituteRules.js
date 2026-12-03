@@ -2370,6 +2370,11 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   let inSizeBand = false;
   let lineAmountRatio = null;
   // The size band applies in the shopper's department only (rules.json sizeBand.departments, main 3.12.2026).
+  // In a non-food concept counted in pieces a weight or a volume is one piece's - a cat toy's 200 g, a water bottle's or a
+  // trash bag's litres - and no amount the shopper gets: there the band compares two counts (or two roll lengths) only
+  // (3.12.2026, main).
+  const amount = (z) => z?.unit === 'unit' || z?.unit === 'm';
+  const amountsCompare = (a, b) => sizeUnit !== 'unit' || FOOD_CATEGORIES.has(product.category) || (amount(a) && amount(b));
   const bandHere = !!r.sizeBand && (!r.sizeBand.departments || r.sizeBand.departments.has(product.category))
     && !r.sizeBand.excludeGroups?.has(product.conceptGroup?.id ?? product.conceptGroup ?? null)
     && !r.sizeIs?.has(product.conceptId);
@@ -2532,7 +2537,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
       const lineQty = Number.isFinite(qty) && qty > 0 ? qty : 1;
       const bandPacks = ratio !== null ? wholePacks(ratio, lineQty) : null;
       const lineAmount = ratio !== null ? (bandPacks * ratio) / lineQty : null;
-      const band = bandHere && !missing && !family && lineAmount !== null && measures(shopperSize, candidateSize)
+      const band = bandHere && !missing && !family && lineAmount !== null && measures(shopperSize, candidateSize) && amountsCompare(shopperSize, candidateSize)
         && lineAmount >= r.sizeBand.min - 1e-9 && lineAmount <= r.sizeBand.max + 1e-9;
       // The single bigger pack up to OTHER_SIZE_SPAN of one shopper pack (29.11.2026) stays where the band does not take it:
       // above twice the line, and outside the band's departments (main 3.12.2026: those pairs are not lost).
@@ -2630,7 +2635,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // 'other-size', offer-only and confirm-only.
     // On a missing line the same comparison of amounts, inside the OTHER_SIZE_SPAN of the missing route (main 3.12.2026):
     // 'other-size' like any other size there, never applied on its own.
-    const shapeRatio = exact === null && samePiece === null && bandHere && !family && measures(shopperSize, candidateSize) ? sizeRatio(shopperSize, candidateSize) : null;
+    const shapeRatio = exact === null && samePiece === null && bandHere && !family && measures(shopperSize, candidateSize) && amountsCompare(shopperSize, candidateSize) ? sizeRatio(shopperSize, candidateSize) : null;
     let shapeAccepted = false;
     if (shapeRatio !== null) {
       const lineQty = Number.isFinite(qty) && qty > 0 ? qty : 1;

@@ -309,7 +309,7 @@ const packOfPacks = (count, perPack) => ({ value: 1, unit: 'unit', count, perPac
  * cut count words ("100 יחי", "24 י") from being read. A name that states its unit in full reads the same with
  * any option.
  */
-export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = unitHint !== 'g' && unitHint !== 'ml' } = {}) {
+export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = unitHint !== 'g' && unitHint !== 'ml', countFirst = false } = {}) {
   let text = narrowLitreReading(String(name ?? ''));
   if (!text.trim()) return null;
   // Eggs are never sold by volume: "12 ביצים חופש L" is egg size L, not 12 litres (3.11.2026).
@@ -415,11 +415,17 @@ export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = u
     if (!PLURAL_PACK_WORDS.has(packMatch[1])) return { value: 1, unit: 'unit', count };
   }
 
-  // 4. A single plain size ("500 גרם", "1.5 ליטר", "150-200 גרם" -> first number).
+  // 4. A single plain size ("500 גרם", "1.5 ליטר", "150-200 גרם" -> first number). With `countFirst` (a non-food concept
+  // counted in pieces, 3.12.2026) a count the name also states wins: the litres of "שקיות אשפה 50 ליטר 20 יח'" are one bag's.
   SIZE_TOKEN_RE.lastIndex = 0;
   for (let m; (m = SIZE_TOKEN_RE.exec(text)); ) {
     const cls = classifyUnit(m[3]);
     if (!cls || diaperGuarded(cls)) continue;
+    if (countFirst) {
+      UNIT_COUNT_RE.lastIndex = 0;
+      const n = UNIT_COUNT_RE.exec(text);
+      if (n && Math.round(toNum(n[1])) >= 2) return { value: 1, unit: 'unit', count: Math.round(toNum(n[1])) };
+    }
     return { value: rangeValue(m) * cls.factor, unit: cls.unit, count: 1 };
   }
 

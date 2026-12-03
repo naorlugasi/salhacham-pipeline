@@ -448,8 +448,11 @@ export function sizeHint(conceptId, category, list = defaultConcepts()) {
   // counted in pieces: "אייליינר גל עמיד - 86 י" and "שפתון 51 יחי" end in a shade number.
   const cuts = unitHint === 'unit' || unitHint === 'm' || (unitHint === null && category !== 'טיפוח ויופי');
   if (unitHint === 'g' || unitHint === 'ml') return { unitHint, bareUnit: unitHint, cuts };
-  if (!category || NO_BARE_UNIT_CATEGORIES.has(category)) return { unitHint, bareUnit: unitHint, cuts };
-  return { unitHint, bareUnit: category === 'משקאות' ? 'ml' : 'g', cuts };
+  // A non-food concept counted in pieces: a count the name states is the size, a litre or gram figure beside it is one
+  // piece's (3.12.2026, main: "שקיות אשפה 50 ליטר 20 יח'" is 20 bags; size.js parseSize `countFirst`).
+  const countFirst = unitHint === 'unit' && !!category && !FOOD_CATEGORIES.has(category);
+  if (!category || NO_BARE_UNIT_CATEGORIES.has(category)) return { unitHint, bareUnit: unitHint, cuts, ...(countFirst ? { countFirst } : {}) };
+  return { unitHint, bareUnit: category === 'משקאות' ? 'ml' : 'g', cuts, ...(countFirst ? { countFirst } : {}) };
 }
 
 /** Size fallback (10.10.2026) when no chain NAME yields one: the chains' own price-file fields
