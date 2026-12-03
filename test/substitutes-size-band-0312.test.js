@@ -24,8 +24,9 @@ test('rules.json sizeBand: ±15% same size, half to twice the line, 10% per unit
   assert.deepEqual(numbers, { sameSize: 0.15, min: 0.5, max: 2, minSavingPerUnit: 0.1, maxPerLine: 2 });
   // only where a size is an amount (main 3.12.2026): food, drink, cleaning, paper and disposables - never cosmetics, hair,
   // pharmacy, kitchenware or appliances (a kettle's litres are its capacity), pets, baby or general
-  for (const d of ['משקאות', 'שימורים', 'ניקיון וטואלטיקה']) assert.ok(departments.has(d), d);
-  for (const d of ['טיפוח ויופי', 'פארם ותוספים', 'בית וכלים', 'בעלי חיים', 'תינוקות', 'כללי']) assert.ok(!departments.has(d), d);
+  for (const d of ['משקאות', 'שימורים', 'ניקיון וטואלטיקה', 'בית וכלים', 'בעלי חיים', 'תינוקות']) assert.ok(departments.has(d), d);
+  // (בית וכלים, pets and baby are in since the products session's sizeIs map marks their capacities and dimensions)
+  for (const d of ['טיפוח ויופי', 'פארם ותוספים', 'כללי']) assert.ok(!departments.has(d), d);
   for (const g of ['cleaning-body-face', 'cleaning-hair-care']) assert.ok(excludeGroups.has(g), g);
   assert.equal(compileRules({}).sizeBand, null, 'without the key the cheaper route is as before');
   assert.throws(() => compileRules({ sizeBand: { min: 1.2, max: 2 } }), /must hold 1/);
@@ -78,7 +79,7 @@ test('only where a size is an amount: cosmetics and hair keep the old cheaper ro
   const route = (p, c) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 });
   assert.deepEqual(route(shampoo('שמפו 500 מ"ל', 500), shampoo('שמפו 400 מ"ל', 400)), { ok: true, packs: 1 }, 'the same size at ±25%, as before');
   assert.equal(route(shampoo('שמפו 500 מ"ל', 500), shampoo('שמפו 250 מ"ל', 250)).reason, 'size', 'no smaller packs in the hair group');
-  const kettle = (name, ml) => ({ name, conceptId: 'kettle', category: 'בית וכלים', isWeighted: false, size: size(ml, 'ml') });
+  const kettle = (name, ml) => ({ name, conceptId: 'kettle-electric', category: 'בית וכלים', isWeighted: false, size: size(ml, 'ml') });
   assert.equal(route(kettle('קומקום 3 ליטר', 3000), kettle('קומקום 1.8 ליטר', 1800)).reason, 'size', 'a capacity is no amount');
 });
 

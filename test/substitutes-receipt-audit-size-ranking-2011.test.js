@@ -106,7 +106,9 @@ test('a single piece against a pack of two or three pieces is still "single agai
   assert.equal(judge(single, pair, { sizeUnit: undefined }).reason, 'pack', 'without the unit: the same answer');
   // a bath sponge against the chain's pack of three: refused, at the pack's price it is no offer for one sponge
   const sponge = (name, size) => ({ name, conceptId: 'sponge', category: 'בית וכלים', isWeighted: false, size });
-  assert.equal(judge(sponge('ספוג רחצה ענק', units(1)), sponge('ספוג רחצה שלישייה', units(3))).reason, 'pack');
+  // since 3.12.2026 (main, rules.json sizeBand: a multipack against singles on a missing line, compared on the amounts
+  // inside the ×3 span) another size, never applied on its own - refused on 'pack' before
+  assert.deepEqual(judge(sponge('ספוג רחצה ענק', units(1)), sponge('ספוג רחצה שלישייה', units(3))), { ok: true, caveats: ['other-size'] });
   // two packs of pieces are two sizes, as before
   assert.deepEqual(judge(brush('מברשות שיניים זוג', units(2)), brush('מברשות שיניים רביעייה', units(4))), { ok: true, caveats: ['other-size'] });
 });
@@ -181,7 +183,7 @@ test('the bags of one tea box are not a multipack; lunchbox bags against a famil
   assert.deepEqual(judge(rolls('לחמניות 450 גרם', g(450)), rolls('לחמניות 6*75 גרם', g(75, 6))), { ok: true });
   // one box against a pack of two boxes is a single against a multipack; a count of pieces against it is a size
   const tissues = (name, size) => ({ name, conceptId: 'tissues', category: 'בית וכלים', isWeighted: false, size });
-  assert.equal(judge(tissues('ממחטות קופסה', units(1)), tissues('ממחטות זוג 2*100', packs(2, 100))).reason, 'pack');
+  assert.deepEqual(judge(tissues('ממחטות קופסה', units(1)), tissues('ממחטות זוג 2*100', packs(2, 100))).caveats, ['other-size'], 'another size on the amounts since 3.12.2026');
   assert.deepEqual(judge(tissues("ממחטות 100 יח'", units(100)), tissues('ממחטות זוג 2*100', packs(2, 100))), { ok: true, caveats: ['other-size'] });
 });
 

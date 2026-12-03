@@ -8189,7 +8189,7 @@
   "minSavingPerUnit": 0.1,
   "maxPerLine": 2,
   "departments": [
-   "_main 3.12.2026: the band applies only where a size is the amount of product the shopper gets. The cosmetics/hair opt-out of Naor's ruling, and capacity or dimension sizes (a kettle's litres, a pot's diameter), are the departments left out: טיפוח ויופי, פארם ותוספים, בית וכלים, בעלי חיים, תינוקות, כללי - there the cheaper route is what it was before 3.12.2026. Read on the shopper's department.",
+   "_main 3.12.2026: the band applies only where a size is the amount of product the shopper gets. Left out: טיפוח ויופי and פארם ותוספים (the cosmetics/hair opt-out of Naor's ruling) and כללי. בית וכלים, בעלי חיים and תינוקות are in since the products session's sizeIs map (c2383a0) marks every concept there whose size is a capacity or a dimension (a kettle, a bucket, a collar, a feeding bottle) - those stay out one by one. Read on the shopper's department.",
    "ירקות ופירות",
    "בשר ועוף",
    "חלב וביצים",
@@ -8200,7 +8200,10 @@
    "מעדנייה",
    "פיצוחים ופירות יבשים",
    "טבעוני",
-   "ניקיון וטואלטיקה"
+   "ניקיון וטואלטיקה",
+   "בית וכלים",
+   "בעלי חיים",
+   "תינוקות"
   ],
   "excludeGroups": [
    "_main 3.12.2026: inside ניקיון וטואלטיקה the chains shelve personal care with the cleaning goods - the cosmetics/hair opt-out takes these tree groups (conceptGroup ids) out of the band, with the tools whose size is no amount. Oral care, feminine hygiene, paper, laundry, wrap and disposables stay in.",
