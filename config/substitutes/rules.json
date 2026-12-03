@@ -1383,7 +1383,10 @@
    "ferrero-rocher": [
     "ממולא"
    ],
-   "_doc_0312": "3.12.2026 (backend from QA's cheaper-offer audit: Victory's \"בורקס במילוי גבינה\" was refused against \"בורקס גבינה\"): \"במילוי X\" / \"ממולא X\" names the filling X and adds nothing beside it (variant.onlyAlone). A bare ממולא / \"עם מילוי\" naming no filling is still a kind where a product may be filled or not (olives, dates, chocolate, toffee); in the concepts filled by definition it is exempt here: bourekas-frozen, cookies-sandwich-filled, stuffed-grape-leaves, stuffed-zucchini, stuffed-eggplant, stuffed-pepper, gyoza-dimsum, candy-filled, kishke, ferrero-rocher."
+   "_doc_0312": "3.12.2026 (backend from QA's cheaper-offer audit: Victory's \"בורקס במילוי גבינה\" was refused against \"בורקס גבינה\"): \"במילוי X\" / \"ממולא X\" names the filling X and adds nothing beside it (variant.onlyAlone). A bare ממולא / \"עם מילוי\" naming no filling is still a kind where a product may be filled or not (olives, dates, chocolate, toffee); in the concepts filled by definition it is exempt here: bourekas-frozen, cookies-sandwich-filled, stuffed-grape-leaves, stuffed-zucchini, stuffed-eggplant, stuffed-pepper, gyoza-dimsum, candy-filled, kishke, ferrero-rocher, kreplach.",
+   "kreplach": [
+    "ממולא"
+   ]
   },
   "onlyAlone": [
    "_3.12.2026: a flavour word that adds nothing when the next word (after עם / בטעם / בטעמי / טעמי / קרם) is a flavour the name states - ממולא, in every surface form the fold reads (ממולא, ממולאת, ממולאים, מילוי, במילוי): \"בורקס במילוי גבינה\" is the cheese boureka, \"קרמוגית ממולא שוקו\" the chocolate one. Naming no filling (\"שוקולד חלב ממולא\", \"תמרים ממולאים\", \"שוקולד מריר עם מילוי\") it stays. Read by readVariant in src/pricing/substituteRules.js.",
