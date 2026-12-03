@@ -38,3 +38,11 @@ test('verified pins: the Dalton Galil rosé is a rosé wine, 212 VIP Rosé Elixi
   assert.equal(verifiedRecord('g7290016607772')?.conceptId, 'wine-rose');
   assert.equal(verifiedRecord('g8411061083482')?.conceptId, 'perfume');
 });
+
+// Naor 3.12 ("כן, להוסיף"): the 11 Keshet "מנה עסקית" barcodes are cooked meals (cheapersal: "מנה עסקית פילה מרלוזה בבלילה 500 גר").
+test('ready-meal: a "מנה עסקית" is a ready meal whatever dish it holds; the plain dish keeps its concept', () => {
+  for (const name of ['מנה עסקית גולש בקר 5', 'מנה עסקית לשון ברוטב', 'מנה עסקית פילה מרלוז', 'מנה עסקית קציצות דג', 'מנה עסקית קציצות עוף', 'מנה עסקית שניצלונים', 'מנה עסקית שוקי עוף ב']) is(name, 'ready-meal');
+  for (const [name, id] of [['מנה עסקית קציצות עוף', 'chicken-meatballs'], ['מנה עסקית שניצלונים', 'chicken-nuggets'], ['מנה עסקית קציצות דג', 'fish-cakes']]) isNot(name, id);
+  for (const name of ['מנה חמה נודלס בטעם עוף', 'מנה חמה פירה עם בצל 56 ג', 'טייסטרס צ\'ויס מנה אישית']) isNot(name, 'ready-meal');
+  assert.ok(loadGroups()['deli-ready-meals'].families.includes('ready-meal'));
+});
