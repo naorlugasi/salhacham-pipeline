@@ -93852,13 +93852,13 @@
     "price": 19.9
    },
    {
-    "chain": "keshet",
-    "name": "לבבות עוף טרי ארוז",
-    "price": 24.9
-   },
-   {
     "chain": "osherad",
     "name": "לבבות עוף טרי עטרה",
+    "price": 19.9
+   },
+   {
+    "chain": "keshet",
+    "name": "לבבות עוף טרי ארוז",
     "price": 24.9
    },
    {
@@ -104043,7 +104043,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000257112",
-  "basePrice": 49.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -106865,6 +106865,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "פילה נסיכת הנילוס טר",
+    "price": 29.9
+   },
+   {
     "chain": "yochananof",
     "name": "פילה נסיכת הנילוס 10",
     "price": 29.9
@@ -106873,11 +106878,6 @@
     "chain": "ramilevy",
     "name": "נסיכת הנילוס",
     "price": 37
-   },
-   {
-    "chain": "osherad",
-    "name": "רצועות פילה דג נילוס",
-    "price": 49.9
    },
    {
     "chain": "victory",
@@ -106908,11 +106908,11 @@
   "formerIds": [
    "g7290000016979",
    "g7290001750681",
+   "g7290002857723",
    "g7290004645823",
    "g7290005609039",
    "g7290006131034",
-   "g7290008255530",
-   "g7290008350006"
+   "g7290008255530"
   ]
  },
  {
@@ -106994,38 +106994,6 @@
    "g7290000645267",
    "g7290000652177"
   ]
- },
- {
-  "id": "g7290002857723",
-  "name": "פילה נסיכת הנילוס טר",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002857723",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "nile-perch",
-  "conceptFamily": {
-   "id": "nile",
-   "name": "פילה נסיכת הנילוס"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "form": "fillet",
-   "brand": "נטו"
-  }
  },
  {
   "id": "g7290001934074",
@@ -110467,7 +110435,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290004226756",
-  "basePrice": 59.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -111882,7 +111850,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290003384310",
-  "basePrice": 89.9,
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -118343,6 +118311,38 @@
   "attrs": {
    "form": "strips",
    "brand": "עופ"
+  }
+ },
+ {
+  "id": "g7290008350006",
+  "name": "רצועות פילה דג נילוס",
+  "category": "בשר ועוף",
+  "brand": "דלידג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290008350006",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "nile-perch",
+  "conceptFamily": {
+   "id": "nile",
+   "name": "פילה נסיכת הנילוס"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דלידג",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "form": "strips",
+   "brand": "דלידג"
   }
  },
  {
@@ -205026,7 +205026,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290008749954",
-  "basePrice": 29.9,
+  "basePrice": 26.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 6,
@@ -239174,6 +239174,41 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "710497376136",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "candy-popping",
+  "conceptFamily": {
+   "id": "candy",
+   "name": "סוכריות"
+  },
+  "conceptGroup": {
+   "id": "candy-sweets",
+   "name": "ממתקים, סוכריות ומסטיקים"
+  },
+  "size": {
+   "value": 50,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "שנטו ביוט פודסטאף",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "שנטו ביוט פודסטאף"
+  }
+ },
+ {
+  "id": "g710497376198",
+  "name": "סוכריות קופצות בטעם",
+  "category": "חטיפים וממתקים",
+  "brand": "שנטו ביוט פודסטאף",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710497376198",
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🍫",
@@ -587821,6 +587856,44 @@
   }
  },
  {
+  "id": "g7290015855839",
+  "name": "תות שדה יח",
+  "category": "ירקות ופירות",
+  "brand": "א. אדמה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290015855839",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "strawberry-fresh",
+  "conceptFamily": {
+   "id": "strawberry-fresh",
+   "name": "תות שדה"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "א. אדמה",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "תות"
+   ],
+   "brand": "א אדמה"
+  }
+ },
+ {
   "id": "g739608182916",
   "name": "תות שדה יחידה 250 ג",
   "category": "ירקות ופירות",
@@ -782005,7 +782078,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018195192",
-  "basePrice": 18.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -1006696,7 +1006769,7 @@
     "תפו",
     "תפוח"
    ],
-   "brand": "Unknown"
+   "brand": "נביעות"
   }
  },
  {
@@ -1161105,6 +1161178,37 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g7290112485380",
+  "name": "לפתניות אמריקאיות בל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "ב פ תעשיות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112485380",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "disposable-bowls",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "ב פ"
+  }
  },
  {
   "id": "g7290019375180",
@@ -1477442,7 +1477546,7 @@
   "id": "g7290010068876",
   "name": "גריסי פנינה כיטוב 1",
   "category": "שימורים",
-  "brand": null,
+  "brand": "ע.רן שיווק כיטוב בע",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010068876",
@@ -1477459,14 +1477563,18 @@
    "id": "pantry-rice-legumes-grains",
    "name": "אורז, קטניות ודגנים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1000,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false,
   "attrs": {
-   "brand": "פנינה"
+   "brand": "ע רן כיטוב בע"
   }
  },
  {
@@ -1526998,7 +1527106,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013927804",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 4,
@@ -1752488,7 +1752596,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290113196896",
-  "basePrice": 14.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 7,
@@ -1752740,7 +1752848,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014094543",
-  "basePrice": 14.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 8,
