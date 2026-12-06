@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readConcepts } from '../src/catalog/concepts.js';
 import { categorize } from '../src/catalog/categorize.js';
-import { compatible } from '../src/pricing/substituteRules.js';
+import { compatible, variantSignature, rules } from '../src/pricing/substituteRules.js';
 
 test('a garment matches no food concept and lands in no food department', () => {
   for (const name of ['סט פיגמה פייר קרדין וופל', 'חולצת וופל ארוכה', 'אוברול וופל דובון', 'מכנסים כותנה ליקרה 5 כיסים CD13 חאקי 42']) {
@@ -76,4 +76,28 @@ test('the coined coconut ice-cream names read as coconut (backend, ruling 8\'s n
   const ic = (n) => item(n, 'icecream-tub', ml(1400));
   for (const v of both(ic("גלידה ל'קרמריה קוקילידה 1.4 ליטר"), ic('בליסימו וניל צרפתי 1.4 ליטר'), 'ml')) assert.equal(v.ok, false);
   assert.equal(both(ic('גלידה קוקולידה 1.4 ליטר'), ic('גלידה בטעם קוקוס 1.4 ליטר'), 'ml')[1].ok, true);
+});
+
+// Main session 6.12.2026, the last round before the final ruling-8 sample - live-route fixes in their own right.
+test('kubbeh is not a dumpling; plural and singular flavour forms read alike', () => {
+  const m = (n) => item(n, 'meat-filled-pastry', g(1000));
+  for (const v of both(m('כיסונים במילוי בשר 1 ק"ג'), m('קובה למרק במילוי בשר 1 ק"ג'), 'g')) assert.equal(v.ok, false);
+  assert.equal(both(m('קובה מרק במילוי בשר 1 ק"ג'), m('קובה חמוסטה מילוי בשר 1 ק"ג'), 'g')[1].ok, true);
+  for (const [a, b] of [['מיץ רימונים', 'מיץ רימון'], ['ריבת שזיפים', 'ריבת שזיף'], ['שוקולד חלב צימוק', 'שוקולד חלב צימוקים']]) assert.deepEqual(variantSignature(a, rules(), 'x'), variantSignature(b, rules(), 'x'), a);
+});
+
+test('coffee: latte, protein and cold instant are kinds of iced coffee; granulated is not freeze-dried', () => {
+  const ic = (n) => item(n, 'iced-coffee-drink', ml(240));
+  for (const v of both(ic('מאסטר קפה לאטה 240 מ"ל'), ic('משקה קפה קר 240 מ"ל'), 'ml')) assert.equal(v.ok, false);
+  for (const v of both(ic('משקה חלבון GO אייס קפה 240 מ"ל'), ic('משקה קפה קר 240 מ"ל'), 'ml')) assert.equal(v.ok, false);
+  const ci = (n) => item(n, 'coffee-instant', g(100));
+  for (const v of both(ci('קפה נמס מיובש בהקפאה 100 גרם'), ci('קפה נמס מגורען 100 גרם'), 'g')) assert.equal(v.ok, false);
+});
+
+test('chocolate format and toilet soap balls are kinds', () => {
+  const ch = (n) => item(n, 'chocolate-bar-milk', g(150));
+  for (const v of both(ch('פרליני שוקולד חלב 150 גר'), ch('שוקולד חלב 150 גרם'), 'g')) assert.equal(v.ok, false);
+  for (const v of both(ch('מטבעות שוקולד חלב 150 גרם'), ch('שוקולד חלב 150 גרם'), 'g')) assert.equal(v.ok, false);
+  const tb = (n) => item(n, 'toilet-cleaner-block', { value: 3, unit: 'unit', count: 1 });
+  for (const v of both(tb('סבון אסלה מוצק כחול 3 יח'), tb('כדוריות סבון אסלה 3 יח'), 'unit')) assert.equal(v.ok, false);
 });

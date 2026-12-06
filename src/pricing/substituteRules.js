@@ -2451,7 +2451,20 @@ function lastResortForm(product, cNames, r) {
   return theirs.length === 1 && theirs[0] === form;
 }
 
-export function compatible({ product, candidate, requireSize, sizeUnit = null, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper', qty = null }, r = rules()) {
+/**
+ * compatibleCore with the mark the backend needs for ruling 8's fill-only form (main session 6.12.2026): a cheaper offer that
+ * passes only because a chain name of the shopper's barcode filled a flavour, kind or axis value - with the fill off it is
+ * refused - carries `filled: true`; the backend makes it confirm-only (caveat 'chain-name'), never plain, never applied.
+ */
+export function compatible(args, r = rules()) {
+  const verdict = compatibleCore(args, r);
+  if (!verdict.ok || !r?.shopperNamesFill || r.shopperNamesOnCheaper || (args.purpose ?? 'cheaper') === 'missing') return verdict;
+  const off = (r._fillOff ??= { ...r, shopperNamesFill: false });
+  if (!compatibleCore(args, off).ok) verdict.filled = true;
+  return verdict;
+}
+
+function compatibleCore({ product, candidate, requireSize, sizeUnit = null, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper', qty = null }, r = rules()) {
   const missing = purpose === 'missing';
   const caveats = [];
   // Ruling 6 (Naor 6.12.2026): the fresh and the frozen twin concepts (X or X-fresh / X-frozen) answer each other on a missing line,

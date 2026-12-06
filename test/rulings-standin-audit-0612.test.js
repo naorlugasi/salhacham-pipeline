@@ -251,3 +251,18 @@ test('ruling 8 fill-only: a filled gender refuses a silent candidate as a cheape
   assert.equal(run(d('קרליין דאודורנט ספריי 150 מל')).ok, false);
   assert.equal(run(d('דאודורנט ספריי לגבר 150 מל')).ok, true);
 });
+
+// Backend 6.12.2026 (main's gate for ruling 8's narrow form): a cheaper offer that passes only because a chain name filled
+// a value carries `filled: true` - the backend makes it confirm-only with the caveat 'chain-name'.
+test('ruling 8 fill-only: a verdict that passes only through the fill is marked filled', async () => {
+  const { compileRules, RULES_FILE } = await import('../src/pricing/substituteRules.js');
+  const { readFileSync } = await import('node:fs');
+  const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+  const on = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: true } });
+  const sp = (name, brand, names) => ({ name, conceptId: 'chocolate-spread', category: 'שימורים', isWeighted: false, size: { value: 500, unit: 'g', count: 1 }, brand, names });
+  const args = { product: sp('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), candidate: sp('ממרח בטעם שוקולד פרה', 'פרה'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 };
+  assert.deepEqual(compatible(args, on), { ok: true, packs: 1, filled: true });
+  assert.equal(compatible(args).filled, undefined, 'off: never marked');
+  assert.equal(compatible({ ...args, candidate: sp('ממרח השחר 500 גרם', 'השחר') }, on).filled, undefined, 'passes anyway: not marked');
+  assert.equal(compatible({ ...args, purpose: 'missing' }, on).filled, undefined, 'the missing route always read the chains\' names');
+});

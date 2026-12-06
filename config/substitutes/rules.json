@@ -1278,7 +1278,8 @@
    ],
    "שוקולד": [
     "שוקו",
-    "קקאו"
+    "קקאו",
+    "שוקולדימ"
    ],
    "אגוז": [
     "אגוזימ",
@@ -1391,7 +1392,38 @@
    ],
    "פצפוצי": [
     "פיצפוצי"
-   ]
+   ],
+   "רימונ": [
+    "רימונימ"
+   ],
+   "צימוקימ": [
+    "צימוק"
+   ],
+   "ורדימ": [
+    "ורד"
+   ],
+   "שזיפ": [
+    "שזיפימ"
+   ],
+   "לימונ": [
+    "לימונימ"
+   ],
+   "אגס": [
+    "אגסימ"
+   ],
+   "אפרסק": [
+    "אפרסקימ"
+   ],
+   "פיסטוק": [
+    "פיסטוקימ"
+   ],
+   "פיקנטי": [
+    "פיקנטיימ"
+   ],
+   "ענבימ": [
+    "ענב"
+   ],
+   "_plurals_0612": "6.12.2026 (main session, from ruling 8's measurement: Toblerone \"צימוק\" read as no flavour): every singular or plural form the catalogue writes (3 names or more) folds into the vocabulary word - \"מיץ רימונים\" read no flavour at all. Not where the form is another word: פירה (mashed potato), מאצות (matzot), פלפלים and חמוצים (the products themselves)."
   },
   "conceptFold": {
    "_doc": "27.11.2026 (review of r5-en-variant-vocabulary): a fold read inside one concept only - { conceptId: { canonical: [spellings] } }, read like variant.fold but nowhere else. popcorn: \"גבינת צדר\" (Straz, a till cut \"גבינת צ\") and \"גבינה\" (Cartor's) are one cheese taste; as a global fold the construct form would have made every \"בטעם גבינת צ'דר\" plain cheese (a cheddar vegan slice against a mozzarella-style one, measured on the 19.11 snapshot), so it is folded here only. sausage-tea (27.11.2026, r6-en-ruling-followthrough): \"בציפוי פלפל\" is the peppered kind \"מפולפל\" (variant.concepts.sausage-tea), so the two spellings are one kind and never a plain or smoked tea salami.",
@@ -4573,11 +4605,15 @@
    "coffee-instant": {
     "freeze-dried": [
      "מיובש",
-     "בהקפאה",
-     "מגורענ"
+     "בהקפאה"
     ],
     "cappuccino-mix": [
      "קפוצינו"
+    ],
+    "granulated": [
+     "מגורענ",
+     "גרגירי",
+     "granul"
     ]
    },
    "juice-orange": {
@@ -4913,6 +4949,22 @@
     "oat-based": [
      "שיבולת",
      "שועל"
+    ],
+    "protein": [
+     "חלבונ",
+     "(?<![a-z])protein",
+     "(?<![א-ת])go(?![a-z])"
+    ],
+    "latte": [
+     "לאטה",
+     "(?<![a-z])latte",
+     "פרפוצינו",
+     "frappuccino"
+    ],
+    "instant-iced": [
+     "קפה נמס.*(?:קר|ice)",
+     "נמס ice",
+     "נמס אייס"
     ]
    },
    "yogurt-goat": {
@@ -7588,8 +7640,12 @@
      "מדבקות",
      "דיסק"
     ],
-    "rim-block": [
+    "balls": [
      "כדוריות",
+     "באבלס",
+     "bubbles"
+    ],
+    "rim-block": [
      "(?<![א-ת])מוצק",
      "(?<![א-ת])סבונ",
      "נתלה"
@@ -8517,7 +8573,62 @@
     "no-88": [
      "מס\\.? ?88(?!\\d)"
     ]
-   }
+   },
+   "meat-filled-pastry": {
+    "kubbeh-soup": [
+     "קובה (?:ל)?מרק",
+     "קובה.*למרק",
+     "חמוסטה"
+    ],
+    "kubbeh-fried": [
+     "קובה.*(?:בורגול|מטוגנ)"
+    ],
+    "kubbeh": [
+     "(?<![א-ת])קובה"
+    ]
+   },
+   "_doc_0612_kubbeh": "6.12.2026 (main session, ruling 8's measurement: a 1.5 kg bag of meat dumplings offered kubbeh for soup): kubbeh is not a dumpling - soup kubbeh (חמוסטה), fried or bulgur kubbeh and other kubbeh are kinds of meat-filled-pastry; dumplings and pelmeni state none.",
+   "_doc_0612_coffee": "6.12.2026 (main session, from the backend's ruling-8 sample: a Master latte offered a cold instant coffee and a GO protein drink): an iced latte or frappuccino, a protein coffee drink and a cold instant coffee are kinds of iced-coffee-drink, read from the name. Instant coffee: granulated (\"מגורען\") is a kind beside freeze-dried, read from the name only - never from the brand (Taster's Choice, Jacobs Gold). (\"מגורען\" had been listed under freeze-dried.)",
+   "chocolate-bar-milk": {
+    "bonbonniere": [
+     "בונבוני",
+     "פרלינ",
+     "(?<![א-ת])כדורי"
+    ],
+    "coins": [
+     "מטבעות"
+    ],
+    "nougat": [
+     "נוגט"
+    ]
+   },
+   "chocolate-bar-dark": {
+    "bonbonniere": [
+     "בונבוני",
+     "פרלינ",
+     "(?<![א-ת])כדורי"
+    ],
+    "coins": [
+     "מטבעות"
+    ],
+    "nougat": [
+     "נוגט"
+    ]
+   },
+   "chocolate-bar-white": {
+    "bonbonniere": [
+     "בונבוני",
+     "פרלינ",
+     "(?<![א-ת])כדורי"
+    ],
+    "coins": [
+     "מטבעות"
+    ],
+    "nougat": [
+     "נוגט"
+    ]
+   },
+   "_doc_0612_format": "6.12.2026 (main session, from the backend's ruling-8 sample: a toilet block offered soap balls; chocolate formats): soap balls (כדוריות) are a form of their own beside the solid rim block; a chocolate bar's format - a bonbonnière or pralines, coins, a nougat bar - is a kind of the bar concepts, read from the words only (Toblerone's names do not say nougat, and a brand is never a product word)."
   },
   "axes": {
    "_doc": "An attribute of a concept that its names state only sometimes (receipt audit 20.11, r1-en-kind-groups). { conceptId: { axisId: { valueId: [patterns] } } }, patterns as in `groups` (normalized text, no final letters); inside an axis the first value that matches is the name's value. The difference from a kind (`groups`): there a name that states nothing IS the plain product of the concept and never matches a named kind; here it is UNKNOWN. Unknown passes on the shopper's side only: a product that states a value (its catalogue name, or the chains' names for a line no chain fills, when they agree) accepts only a candidate whose names state the same value; a product that states none accepts every candidate. An axis with `_unknown: pass` also accepts a candidate that states nothing and refuses only a stated conflict. A mismatch is reported as `variant` and is never softened into other-flavour. Use an axis where most names are silent (a tray's lid, an age band), a kind where the plain product is a product of its own (baked jachnun against the raw one). A `_mismatch: other-flavour` axis (27.11.2026, ruling 5) is the exception: its values are tastes, every value a name states is read as one set, and a stated conflict is a flavour difference - refused as a cheaper offer, offered as other-flavour for a missing line under the flavour rules (same brand only outside crossBrandFlavour); it needs `_unknown: pass`.",
