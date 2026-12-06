@@ -79,9 +79,12 @@ test('tahini-salad, battery-lithium-coin, salt, rice-white: one kind per product
   kinds('tahini-salad', [['סלט טחינה ירוקה עם פטרוזיליה', 'green'], ['טחינה אמיתית ירוקה מונטה קרלו 250 גרם', 'green'], ['סלט טחינה 250 גרם', null], ['טחינה אמיתית 225 גרם', null]]);
   kinds('battery-lithium-coin', [['זוג סוללות ליתיום 2016 דורסל', 'cr2016'], ['סוללות אנרג"יזר 2032 זוג', 'cr2032'], ['סוללות DL/CR 2025', 'cr2025'], ['סוללת ליתיום GP C6 220mA 3V CR2032', 'cr2032']]);
   kinds('salt', [
-    ['מלח מטבח - מלח גס לבישול', 'coarse'], ['מלח שולחן סלית 1 ק"ג', 'fine'], ['מלח עדין מלח הארץ 1 ק"ג', 'fine'], ['מלח דק 250 גרם- קרפו', 'fine'],
-    ['מלח הימלאיה גס 1 ק"ג', 'himalaya-coarse'], ['מלח המליה דק צנצנת 1 קג', 'himalaya-fine'], ['מלח הימלאיה נטורלה גבישי 1 ק"ג', 'himalaya-coarse'],
-    ['מלח הימלאיה ס', 'himalaya'], ['מלח ים במטחנה 360 גרם', 'grinder'], ['מלח אטלנטי אפור גס 1', 'atlantic'], ['מלח ים יבש מלח הארץ 500 גר סוגת', null],
+    // (6.12.2026, main session: what the salt is is the kind - Himalayan, Atlantic/Celtic, sea, low-sodium, seasoned; the grain is
+    // variant.axes.salt.grain, so plain coarse and table salt state no kind)
+    ['מלח מטבח - מלח גס לבישול', null], ['מלח שולחן סלית 1 ק"ג', null], ['מלח עדין מלח הארץ 1 ק"ג', null], ['מלח דק 250 גרם- קרפו', null],
+    ['מלח הימלאיה גס 1 ק"ג', 'himalaya'], ['מלח המליה דק צנצנת 1 קג', 'himalaya'], ['מלח הימלאיה נטורלה גבישי 1 ק"ג', 'himalaya'],
+    ['מלח הימלאיה ס', 'himalaya'], ['מלח ים במטחנה 360 גרם', 'grinder'], ['מלח אטלנטי אפור גס 1', 'atlantic'], ['מלח ים יבש מלח הארץ 500 גר סוגת', 'sea'],
+    ['מלח הארץ מופחת נתרן', 'low-sodium'], ['מלח גורמה טוסקנה 400', 'seasoned'],
   ]);
   kinds('rice-white', [
     ['אורז פרסי סוגת 1 ק"ג', 'persian'], ['אורז תאילנדי 1 ק"ג', 'thai'], ["אורז לבן ארוך אוצרות הודו בני ג'ורג' שוקחה 1 ק\"ג", 'long'],
@@ -175,7 +178,7 @@ test('eggs: the cut grade words "גד" / "בי" are the large and medium grades'
 });
 
 test('bamba and chocolate-bar-white: the kind-words that make another product', () => {
-  assert.deepEqual(variantSignature('חטיף במבה ביסלי מיקס בצל', r, 'bamba'), ['ביסלי']);
+  assert.deepEqual(variantSignature('חטיף במבה ביסלי מיקס בצל', r, 'bamba'), ['ביסלי', 'מיקס']); // (6.12.2026: an assortment reads 'מיקס', variant.fold)
   assert.deepEqual(variantSignature('חטיף במבה קלאסית כלפ', r, 'bamba'), []);
   assert.deepEqual(variantSignature('במבה פרו 80 גרם', r, 'bamba'), ['פרו']);
   // (the base is read on both sides - whole, as "שוקולד לבן", since phase 2. The chocolate bars are not in

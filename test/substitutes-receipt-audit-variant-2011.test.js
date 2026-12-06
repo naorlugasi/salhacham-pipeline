@@ -309,7 +309,8 @@ test('an exemption is given only with the kind-words its newly compatible pairs 
   // not whole dates, sugared hazelnuts are not natural ones.
   // (chocolate-bar-dark is exempt from 27.11.2026: its kind-words are written - a sea-salt, peel or nut bar still
   // reads its kind-word, test/substitutes-ruling-orders-2711.test.js)
-  for (const id of ['dates', 'chocolate-bar-white', 'chocolate-bar-milk', 'cashews', 'pecans', 'hazelnuts', 'nuts-mix']) assert.ok(!r.variantExempt.has(id), id);
+  // (6.12.2026: a concept that is itself a mix exempts 'מיקס' alone - variant.fold._מיקס - which none of these kinds is about)
+  for (const id of ['dates', 'chocolate-bar-white', 'chocolate-bar-milk', 'cashews', 'pecans', 'hazelnuts', 'nuts-mix']) assert.ok(![...(r.variantExempt.get(id) ?? [])].some((w) => w !== 'מיקס'), id);
   // ...and the kinds the folded spellings uncovered there (תמר / תמרים, שוקו / שוקולד / קקאו) are written.
   assert.deepEqual(sig('מחית תמרים 500 גר', 'dates'), ['מחית', 'תמר']);
   assert.deepEqual(sig('תמרים מרוסקים 500 גרם', 'dates'), ['מרוסק', 'תמר']);
@@ -457,7 +458,7 @@ test('rules.json: the new vocabularies compile, and a rule set without them read
   assert.ok(r.variantFold.get('שוקו') === 'שוקולד' && r.variantFold.get('קקאו') === 'שוקולד');
   assert.ok(r.variantExempt.get('silan').has('תמר'));
   // popcorn is exempt since 27.11.2026 (r5-en-variant-vocabulary); mint in dental-picks is not (X128)
-  assert.ok(r.variantExempt.get('popcorn').has('מלוח') && !r.variantExempt.has('dental-picks'));
+  assert.ok(r.variantExempt.get('popcorn').has('מלוח') && ![...(r.variantExempt.get('dental-picks') ?? [])].some((w) => w !== 'מיקס')); // (6.12.2026: non-food concepts exempt 'מיקס' alone)
   assert.ok(r.variantStated.has('חריפ') && r.variantStated.has('מלוח'));
   assert.ok(!r.variantUnstated.has('שימורים') && !r.variantUnstated.has('חטיפים וממתקים'));
 

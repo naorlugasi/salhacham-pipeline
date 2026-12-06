@@ -33,5 +33,41 @@ test('grape juice: its own grapes are no flavour; its colour is an axis; other j
 test('a deodorant is men\'s or women\'s when its name says so', () => {
   const d = (name) => ({ name, conceptId: 'deodorant', category: 'טיפוח ויופי', isWeighted: false, size: { value: 150, unit: 'ml', count: 1 } });
   assert.equal(run(d('ספריי אקס לגבר בלאק 150 מל'), d('דאודורנט ספריי לאישה 150 מל')).reason, 'variant');
-  assert.equal(run(d('ספריי אקס לגבר 150 מל'), d('דאודורנט ספריי 150 מל')).ok, true, 'unstated passes');
+  assert.equal(run(d('ספריי אקס לגבר 150 מל'), d('דאודורנט ספריי 150 מל')).ok, false, 'a stated gender refuses a silent candidate as a cheaper offer (main session 6.12.2026)');
+  assert.equal(run(d('דאודורנט ספריי 150 מל'), d('ספריי אקס לגבר 150 מל')).ok, true, 'a line stating none takes any');
+});
+
+// Main session 6.12.2026, the gap classes ruling 8's measurement showed - every one of them live on the missing route,
+// which already reads the chains' names.
+const item = (name, conceptId, size, category = 'x') => ({ name, conceptId, category, isWeighted: false, size });
+const g = (v) => ({ value: v, unit: 'g', count: 1 }); const ml = (v) => ({ value: v, unit: 'ml', count: 1 });
+const both = (a, b, unit) => ['missing', 'cheaper'].map((purpose) => compatible({ product: a, candidate: b, requireSize: true, sizeUnit: unit, purpose, qty: 1 }));
+
+test('carob is a taste of its own; an assortment answers an assortment; a blended juice is not the plain one', () => {
+  for (const v of both(item('ממרח שוקולד השחר 500 גרם', 'chocolate-spread', g(500)), item('ממרח חרובים ט.שוקולד 500 גרם', 'chocolate-spread', g(500)), 'g')) assert.equal(v.ok, false);
+  for (const v of both(item('מיקס חטיפי מיני מארז 400 גר', 'chocolate-bar-snack', g(400)), item('חטיף שוקולד חלב 400 גר', 'chocolate-bar-snack', g(400)), 'g')) assert.equal(v.ok, false);
+  assert.equal(both(item('בונבוניירת מרסי מבחר טעמים 250 גרם', 'chocolate-gift-box', g(250)), item('בונבוניירה אסורטי 250 גרם', 'chocolate-gift-box', g(250)), 'g')[1].ok, true, 'מבחר and אסורטי are one word');
+  assert.equal(both(item('מגבת מטבח מיקס צבעים', 'towel-kitchen', { value: 1, unit: 'unit', count: 1 }), item('מגבת מטבח', 'towel-kitchen', { value: 1, unit: 'unit', count: 1 }), 'unit')[1].ok, true, 'outside food a colour assortment is no variant');
+  for (const v of both(item('מיץ תפוז גזר 1 ליטר', 'juice-orange', ml(1000)), item('מיץ תפוזים סחוט 1 ליטר', 'juice-orange', ml(1000)), 'ml')) assert.equal(v.ok, false);
+  for (const v of both(item('מיץ תפוגזר 1 ליטר', 'juice-orange', ml(1000)), item('מיץ תפוזים סחוט 1 ליטר', 'juice-orange', ml(1000)), 'ml')) assert.equal(v.ok, false);
+});
+
+test('salt: what it is is the kind, the grain an axis', () => {
+  const s = (n) => item(n, 'salt', g(1000));
+  for (const v of both(s('מלח ים יבש 1 ק"ג'), s('מלח שולחן 1 ק"ג'), 'g')) assert.equal(v.ok, false);
+  assert.equal(both(s('מלח הימלאיה גס 1 ק"ג'), s('מלח הימלאיה דק 1 ק"ג'), 'g')[1].reason, 'variant');
+  assert.equal(both(s('מלח הימלאיה 1 ק"ג'), s('מלח הימלאיה דק 1 ק"ג'), 'g')[1].ok, true, 'an unstated grain passes');
+  assert.equal(both(s('מלח גורמה טוסקנה 1 ק"ג'), s('מלח דק 1 ק"ג'), 'g')[0].ok, false, 'seasoned');
+  assert.equal(both(s('מלח הארץ מופחת נתרן 1 ק"ג'), s('מלח שולחן 1 ק"ג'), 'g')[0].ok, false, 'low-sodium');
+  assert.equal(both(s('מלח הימלאיה דק תבליני מיימון 1 ק"ג'), s('מלח הימלאיה דק 1 ק"ג'), 'g')[1].ok, true, 'a maker is no seasoning');
+});
+
+test('spirits: an age statement; deodorant: a stated gender takes a silent candidate only as assumed on a missing line', () => {
+  const w = (n) => item(n, 'whiskey', ml(700));
+  for (const v of both(w('וויסקי סקוטי 12 שנה'), w('וויסקי סקוטי'), 'ml')) assert.equal(v.ok, false);
+  assert.equal(both(w('וויסקי סקוטי 12 שנה'), w('וויסקי סקוטי 18 שנה'), 'ml')[1].reason, 'variant');
+  assert.equal(both(w('וויסקי סקוטי'), w('וויסקי סקוטי 12 שנה'), 'ml')[1].ok, true, 'a line stating no age takes any');
+  const d = (n) => item(n, 'deodorant', ml(150), 'טיפוח ויופי');
+  const [missing, cheaper] = both(d('דאו ספריי לאישה 150 מל'), d('דאו ספריי apollo 150 מל'), 'ml');
+  assert.deepEqual([missing.ok, missing.assumed, cheaper.ok], [true, true, false]);
 });

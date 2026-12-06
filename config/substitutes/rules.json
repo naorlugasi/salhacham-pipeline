@@ -1144,6 +1144,12 @@
   "_doc": "Flavours, fillings and kinds that make two products of one concept different things for the customer. Both names must carry the same set. Read on top of the 'בטעם X / במילוי X' phrases that src/catalog/concepts.js already strips. 'words' apply to every concept and hold only true flavours (fruit, nut, spice, sweet); 'concepts' adds words for one concept where a kind is the identity - the filling of a boureka, the species of a kebab, the colour of a grape, oil vs brine in a tuna can. A generic head noun (גבינה, צהובה, בקר) must never be global: one chain writes it and the next omits it, and that blocked gouda for gouda (audit 22.9).",
   "words": [
    "וניל",
+   "מיקס",
+   "מבחר",
+   "אסורטי",
+   "mix",
+   "חרובימ",
+   "חרוב",
    "מאצה",
    "matcha",
    "שוקולד",
@@ -1249,6 +1255,16 @@
   ],
   "fold": {
    "_doc": "One flavour written several ways (20.11, receipt audit). Key = the canonical word the signature carries; value = the other spellings, each read like a listed word. Chocolate petit-beurre: one chain writes שוקו, the catalogue שוקולד, a third קקאו - three signatures, and the same biscuit of another brand was refused on variant. Singular and plural of one fruit or nut are one flavour. The two-word chocolates (שוקולד לבן, שוקולד מריר) are flavours of their own and are read whole, before the plain שוקולד. A fold none of whose spellings is in words (תפוא / תפוח אדמה) is not a global flavour: it only brings a concept's own kind-words (variant.concepts) to one spelling.",
+   "_חרובימ": "6.12.2026 (main session, ruling 8's measurement: a carob spread offered for a chocolate spread, live on the missing route): carob is a taste of its own in every concept - spreads, wafers, cookies, bars.",
+   "_מיקס": "6.12.2026 (main session, ruling 8's measurement: a 400 g pack of mini Mars, Snickers and Twix offered as a single 40 g Crunch bar, live on the missing route as ten bars): an assortment is the variant \"mix\" of its concept, in every concept - a mix answers a mix, never one of its parts. Exempt where the concept is itself a mix (variant.exempt: nuts, mushrooms, salad, juice, seasoning mixes...).",
+   "מיקס": [
+    "מבחר",
+    "אסורטי",
+    "mix"
+   ],
+   "חרובימ": [
+    "חרוב"
+   ],
    "ביסקוויט": [
     "ביסקויט"
    ],
@@ -1417,7 +1433,8 @@
     "מלוח"
    ],
    "seasoning-mix-chicken": [
-    "גריל"
+    "גריל",
+    "מיקס"
    ],
    "wafers": [
     "ממולא"
@@ -1456,8 +1473,10 @@
     "אספרסו"
    ],
    "_juices_0612": "6.12.2026 (the measurement of ruling 8's fill-only form): grape juice's own grapes are the product, not a flavour - \"מיץ ענבים אדום\" refused \"תירוש אדום\"; its colour is an axis (variant.axes.juice-grape). Not the other single-fruit juices: dropping their fruit let an orange-carrot \"תפוגזר\" and a beet-and-apple juice through as plain orange and apple (the other fruit is not in the vocabulary), measured the same day.",
-  "juice-grape": ["ענבימ"],
-  "soda-lemon-lime": [
+   "juice-grape": [
+    "ענבימ"
+   ],
+   "soda-lemon-lime": [
     "לימונ",
     "ליימ",
     "למונ"
@@ -1497,21 +1516,978 @@
     "ממולא"
    ],
    "liquid-hand-soap-general": [
-    "ממולא"
+    "ממולא",
+    "מיקס"
    ],
    "hand-soap": [
-    "ממולא"
+    "ממולא",
+    "מיקס"
    ],
    "body-wash": [
-    "ממולא"
+    "ממולא",
+    "מיקס"
    ],
    "dish-soap": [
-    "ממולא"
+    "ממולא",
+    "מיקס"
    ],
    "face-wash": [
-    "ממולא"
+    "ממולא",
+    "מיקס"
    ],
-   "_doc_0612": "6.12.2026: in the soap and wash concepts (liquid-hand-soap-general, hand-soap, body-wash, dish-soap, face-wash) מילוי is a refill pouch, never a filling - the container axis reads it."
+   "_doc_0612": "6.12.2026: in the soap and wash concepts (liquid-hand-soap-general, hand-soap, body-wash, dish-soap, face-wash) מילוי is a refill pouch, never a filling - the container axis reads it.",
+   "nuts-cranberry-mix": [
+    "מיקס"
+   ],
+   "crispbread-mixed-grain": [
+    "מיקס"
+   ],
+   "spice-mix": [
+    "מיקס"
+   ],
+   "nuts-mix": [
+    "מיקס"
+   ],
+   "four-cheese-blend-shredded": [
+    "מיקס"
+   ],
+   "mushroom-mix": [
+    "מיקס"
+   ],
+   "salad-mix": [
+    "מיקס"
+   ],
+   "juice-mixed": [
+    "מיקס"
+   ],
+   "bubble-drink-mix": [
+    "מיקס"
+   ],
+   "alcoholic-mixed-drink": [
+    "מיקס"
+   ],
+   "fruit-veg-blend": [
+    "מיקס"
+   ],
+   "dried-fruit-mix": [
+    "מיקס"
+   ],
+   "health-mix": [
+    "מיקס"
+   ],
+   "baking-mix": [
+    "מיקס"
+   ],
+   "pickled-vegetables-mix": [
+    "מיקס"
+   ],
+   "seasoning-mix-beef": [
+    "מיקס"
+   ],
+   "seasoning-mix-fish": [
+    "מיקס"
+   ],
+   "legumes-mix": [
+    "מיקס"
+   ],
+   "seasoning-mix-meatballs": [
+    "מיקס"
+   ],
+   "seasoning-mix-steak": [
+    "מיקס"
+   ],
+   "seasoning-mix-shawarma": [
+    "מיקס"
+   ],
+   "seasoning-mix-rice": [
+    "מיקס"
+   ],
+   "frozen-fruit": [
+    "מיקס"
+   ],
+   "frozen-vegetables": [
+    "מיקס"
+   ],
+   "_mix_0612": "6.12.2026: concepts that are themselves a mix read no \"מיקס\" (variant.fold._מיקס), and neither does any concept outside the food departments and בעלי חיים (generated from the concept definitions: there \"מיקס\" is a colour assortment - towels, bowls, balloons - or a brand, Mix & Wash).",
+   "lip-stick": [
+    "מיקס"
+   ],
+   "lip-stick-liquid": [
+    "מיקס"
+   ],
+   "lip-pencil": [
+    "מיקס"
+   ],
+   "lip-gloss": [
+    "מיקס"
+   ],
+   "lip-balm": [
+    "מיקס"
+   ],
+   "eye-pencil": [
+    "מיקס"
+   ],
+   "brow-pencil": [
+    "מיקס"
+   ],
+   "eye-liner": [
+    "מיקס"
+   ],
+   "eye-shadow": [
+    "מיקס"
+   ],
+   "mascara": [
+    "מיקס"
+   ],
+   "concealer": [
+    "מיקס"
+   ],
+   "face-powder": [
+    "מיקס"
+   ],
+   "bronzer": [
+    "מיקס"
+   ],
+   "blush-liquid": [
+    "מיקס"
+   ],
+   "nail-polish": [
+    "מיקס"
+   ],
+   "nail-polish-gel": [
+    "מיקס"
+   ],
+   "makeup-primer": [
+    "מיקס"
+   ],
+   "makeup-remover": [
+    "מיקס"
+   ],
+   "makeup-brush": [
+    "מיקס"
+   ],
+   "makeup-sponge": [
+    "מיקס"
+   ],
+   "contact-lens-colored": [
+    "מיקס"
+   ],
+   "contact-lens-clear": [
+    "מיקס"
+   ],
+   "hair-color": [
+    "מיקס"
+   ],
+   "hair-color-spray": [
+    "מיקס"
+   ],
+   "hair-cream": [
+    "מיקס"
+   ],
+   "hair-glaze": [
+    "מיקס"
+   ],
+   "hair-serum": [
+    "מיקס"
+   ],
+   "skin-face-cream": [
+    "מיקס"
+   ],
+   "skin-eye-cream": [
+    "מיקס"
+   ],
+   "skin-hand-cream": [
+    "מיקס"
+   ],
+   "skin-face-serum": [
+    "מיקס"
+   ],
+   "skin-face-mask": [
+    "מיקס"
+   ],
+   "foundation": [
+    "מיקס"
+   ],
+   "highlighter": [
+    "מיקס"
+   ],
+   "toner": [
+    "מיקס"
+   ],
+   "skin-tint": [
+    "מיקס"
+   ],
+   "hair-color-excellence": [
+    "מיקס"
+   ],
+   "beauty-tweezers": [
+    "מיקס"
+   ],
+   "nail-file": [
+    "מיקס"
+   ],
+   "nail-clipper": [
+    "מיקס"
+   ],
+   "pedicure-tool": [
+    "מיקס"
+   ],
+   "body-mist-brazilian": [
+    "מיקס"
+   ],
+   "hair-clipper": [
+    "מיקס"
+   ],
+   "hair-brush": [
+    "מיקס"
+   ],
+   "perfume": [
+    "מיקס"
+   ],
+   "body-mist": [
+    "מיקס"
+   ],
+   "baby-formula-stage-1": [
+    "מיקס"
+   ],
+   "baby-formula-stage-2": [
+    "מיקס"
+   ],
+   "baby-formula-stage-3": [
+    "מיקס"
+   ],
+   "baby-formula": [
+    "מיקס"
+   ],
+   "baby-food-puree": [
+    "מיקס"
+   ],
+   "disposable-cups": [
+    "מיקס"
+   ],
+   "disposable-plates": [
+    "מיקס"
+   ],
+   "aluminum-foil": [
+    "מיקס"
+   ],
+   "baking-paper": [
+    "מיקס"
+   ],
+   "baking-cups": [
+    "מיקס"
+   ],
+   "plastic-wrap": [
+    "מיקס"
+   ],
+   "food-storage-bags": [
+    "מיקס"
+   ],
+   "disposable-cutlery": [
+    "מיקס"
+   ],
+   "disposable-bowls": [
+    "מיקס"
+   ],
+   "nail-polish-remover": [
+    "מיקס"
+   ],
+   "band-aids": [
+    "מיקס"
+   ],
+   "disposable-aluminum-trays": [
+    "מיקס"
+   ],
+   "party-balloons": [
+    "מיקס"
+   ],
+   "party-streamers": [
+    "מיקס"
+   ],
+   "baking-tray-paper": [
+    "מיקס"
+   ],
+   "elastic-cover": [
+    "מיקס"
+   ],
+   "tablecloth-reusable": [
+    "מיקס"
+   ],
+   "tablecloth-disposable": [
+    "מיקס"
+   ],
+   "pacifier": [
+    "מיקס"
+   ],
+   "cooler-bag": [
+    "מיקס"
+   ],
+   "reading-glasses": [
+    "מיקס"
+   ],
+   "cotton-swabs-picks": [
+    "מיקס"
+   ],
+   "dental-picks": [
+    "מיקס"
+   ],
+   "storage-container": [
+    "מיקס"
+   ],
+   "boxer-shorts": [
+    "מיקס"
+   ],
+   "mens-underwear": [
+    "מיקס"
+   ],
+   "kids-underwear": [
+    "מיקס"
+   ],
+   "baby-bottle-nipple": [
+    "מיקס"
+   ],
+   "vacuum-cleaner": [
+    "מיקס"
+   ],
+   "wet-dry-vacuum": [
+    "מיקס"
+   ],
+   "air-conditioner-split": [
+    "מיקס"
+   ],
+   "air-conditioner-portable": [
+    "מיקס"
+   ],
+   "slushie-machine": [
+    "מיקס"
+   ],
+   "ice-maker": [
+    "מיקס"
+   ],
+   "sewing-machine": [
+    "מיקס"
+   ],
+   "pressure-washer": [
+    "מיקס"
+   ],
+   "cigarettes-pall-mall": [
+    "מיקס"
+   ],
+   "cigarettes-winston": [
+    "מיקס"
+   ],
+   "cigarettes-lm": [
+    "מיקס"
+   ],
+   "cigarettes-ld": [
+    "מיקס"
+   ],
+   "cigarettes-marlboro": [
+    "מיקס"
+   ],
+   "cigarettes-parliament": [
+    "מיקס"
+   ],
+   "cigarettes-next": [
+    "מיקס"
+   ],
+   "feeding-bottle": [
+    "מיקס"
+   ],
+   "feeding-training-cup": [
+    "מיקס"
+   ],
+   "diaper-rash-cream": [
+    "מיקס"
+   ],
+   "babycare-body-oil": [
+    "מיקס"
+   ],
+   "babycare-talc": [
+    "מיקס"
+   ],
+   "baby-cereal": [
+    "מיקס"
+   ],
+   "feeding-spoon": [
+    "מיקס"
+   ],
+   "feeding-bib": [
+    "מיקס"
+   ],
+   "changing-pad": [
+    "מיקס"
+   ],
+   "plate-melamine": [
+    "מיקס"
+   ],
+   "plate-glass": [
+    "מיקס"
+   ],
+   "cup-glass": [
+    "מיקס"
+   ],
+   "mug": [
+    "מיקס"
+   ],
+   "tray-oval": [
+    "מיקס"
+   ],
+   "tray-rect": [
+    "מיקס"
+   ],
+   "tray-round": [
+    "מיקס"
+   ],
+   "tray-square": [
+    "מיקס"
+   ],
+   "tray-reusable": [
+    "מיקס"
+   ],
+   "pot-cast-iron": [
+    "מיקס"
+   ],
+   "pot-stainless": [
+    "מיקס"
+   ],
+   "pot-air-fryer": [
+    "מיקס"
+   ],
+   "pan-cast-iron": [
+    "מיקס"
+   ],
+   "pan-stainless": [
+    "מיקס"
+   ],
+   "knife-utility": [
+    "מיקס"
+   ],
+   "knife-chef": [
+    "מיקס"
+   ],
+   "bowl-mixing": [
+    "מיקס"
+   ],
+   "bowl-melamine": [
+    "מיקס"
+   ],
+   "bowl-set": [
+    "מיקס"
+   ],
+   "spoon-serving": [
+    "מיקס"
+   ],
+   "spoon-slotted": [
+    "מיקס"
+   ],
+   "spoon-cooking": [
+    "מיקס"
+   ],
+   "storage-box-set": [
+    "מיקס"
+   ],
+   "bottle-opener-set": [
+    "מיקס"
+   ],
+   "water-bottle": [
+    "מיקס"
+   ],
+   "kettle-electric": [
+    "מיקס"
+   ],
+   "grill-bbq": [
+    "מיקס"
+   ],
+   "blender-immersion": [
+    "מיקס"
+   ],
+   "tongs-kitchen": [
+    "מיקס"
+   ],
+   "scissors-nail": [
+    "מיקס"
+   ],
+   "scissors-general": [
+    "מיקס"
+   ],
+   "kiddush-cup": [
+    "מיקס"
+   ],
+   "towel-bath": [
+    "מיקס"
+   ],
+   "bed-sheet": [
+    "מיקס"
+   ],
+   "pillow": [
+    "מיקס"
+   ],
+   "blanket": [
+    "מיקס"
+   ],
+   "heating-pad": [
+    "מיקס"
+   ],
+   "water-distilled": [
+    "מיקס"
+   ],
+   "toilet-paper": [
+    "מיקס"
+   ],
+   "paper-towel": [
+    "מיקס"
+   ],
+   "napkins": [
+    "מיקס"
+   ],
+   "dishwasher-tablets": [
+    "מיקס"
+   ],
+   "dishwasher-gel": [
+    "מיקס"
+   ],
+   "dishwasher-salt": [
+    "מיקס"
+   ],
+   "dishwasher-rinse": [
+    "מיקס"
+   ],
+   "dishwasher-cleaner": [
+    "מיקס"
+   ],
+   "dishwasher-freshener": [
+    "מיקס"
+   ],
+   "laundry-detergent-powder": [
+    "מיקס"
+   ],
+   "laundry-detergent-liquid": [
+    "מיקס"
+   ],
+   "laundry-detergent-pods": [
+    "מיקס"
+   ],
+   "fabric-softener": [
+    "מיקס"
+   ],
+   "dryer-sheets": [
+    "מיקס"
+   ],
+   "bleach": [
+    "מיקס"
+   ],
+   "all-purpose-cleaner": [
+    "מיקס"
+   ],
+   "metal-polish": [
+    "מיקס"
+   ],
+   "floor-cleaner": [
+    "מיקס"
+   ],
+   "toilet-cleaner": [
+    "מיקס"
+   ],
+   "toilet-cleaner-block": [
+    "מיקס"
+   ],
+   "toilet-cleaner-tablet": [
+    "מיקס"
+   ],
+   "bathroom-cleaner": [
+    "מיקס"
+   ],
+   "descaler": [
+    "מיקס"
+   ],
+   "stain-remover": [
+    "מיקס"
+   ],
+   "washing-machine-cleaner": [
+    "מיקס"
+   ],
+   "air-freshener": [
+    "מיקס"
+   ],
+   "disinfectant-spray": [
+    "מיקס"
+   ],
+   "shampoo": [
+    "מיקס"
+   ],
+   "shampoo-antidandruff": [
+    "מיקס"
+   ],
+   "shampoo-kids": [
+    "מיקס"
+   ],
+   "shampoo-dry": [
+    "מיקס"
+   ],
+   "shampoo-silver": [
+    "מיקס"
+   ],
+   "shampoo-conditioner-2in1": [
+    "מיקס"
+   ],
+   "conditioner-hair": [
+    "מיקס"
+   ],
+   "toothpaste": [
+    "מיקס"
+   ],
+   "mouthwash": [
+    "מיקס"
+   ],
+   "dental-floss": [
+    "מיקס"
+   ],
+   "deodorant": [
+    "מיקס"
+   ],
+   "diapers": [
+    "מיקס"
+   ],
+   "bedwetting-pants-kids": [
+    "מיקס"
+   ],
+   "baby-wipes": [
+    "מיקס"
+   ],
+   "baby-teether": [
+    "מיקס"
+   ],
+   "cleaning-wipes": [
+    "מיקס"
+   ],
+   "sanitary-pads": [
+    "מיקס"
+   ],
+   "panty-liners": [
+    "מיקס"
+   ],
+   "tampons": [
+    "מיקס"
+   ],
+   "trash-bags": [
+    "מיקס"
+   ],
+   "sunscreen": [
+    "מיקס"
+   ],
+   "body-lotion": [
+    "מיקס"
+   ],
+   "cotton-pads": [
+    "מיקס"
+   ],
+   "toothbrush": [
+    "מיקס"
+   ],
+   "toothbrush-electric": [
+    "מיקס"
+   ],
+   "toothbrush-head": [
+    "מיקס"
+   ],
+   "interdental-brush": [
+    "מיקס"
+   ],
+   "cleaning-brush": [
+    "מיקס"
+   ],
+   "toilet-brush": [
+    "מיקס"
+   ],
+   "dish-brush": [
+    "מיקס"
+   ],
+   "sponge": [
+    "מיקס"
+   ],
+   "dish-sponge": [
+    "מיקס"
+   ],
+   "sponge-magic": [
+    "מיקס"
+   ],
+   "steel-wool": [
+    "מיקס"
+   ],
+   "shoe-sponge": [
+    "מיקס"
+   ],
+   "facial-tissue": [
+    "מיקס"
+   ],
+   "candle": [
+    "מיקס"
+   ],
+   "general-remover-spray": [
+    "מיקס"
+   ],
+   "glass-cleaner": [
+    "מיקס"
+   ],
+   "furniture-polish": [
+    "מיקס"
+   ],
+   "broom": [
+    "מיקס"
+   ],
+   "clothespins": [
+    "מיקס"
+   ],
+   "hair-mask": [
+    "מיקס"
+   ],
+   "scouring-pad": [
+    "מיקס"
+   ],
+   "squeegee": [
+    "מיקס"
+   ],
+   "drain-opener": [
+    "מיקס"
+   ],
+   "plate-disposable-small": [
+    "מיקס"
+   ],
+   "plate-disposable-large": [
+    "מיקס"
+   ],
+   "plate-disposable-medium": [
+    "מיקס"
+   ],
+   "plate-disposable-xl": [
+    "מיקס"
+   ],
+   "plate-disposable-soup": [
+    "מיקס"
+   ],
+   "plate-disposable-dessert": [
+    "מיקס"
+   ],
+   "plate-disposable-square": [
+    "מיקס"
+   ],
+   "plate-disposable-eco": [
+    "מיקס"
+   ],
+   "gloves-disposable": [
+    "מיקס"
+   ],
+   "gloves-household": [
+    "מיקס"
+   ],
+   "candle-tealight": [
+    "מיקס"
+   ],
+   "candle-shabbat": [
+    "מיקס"
+   ],
+   "candle-hanukkah": [
+    "מיקס"
+   ],
+   "candle-party": [
+    "מיקס"
+   ],
+   "cloth-floor": [
+    "מיקס"
+   ],
+   "cloth-general": [
+    "מיקס"
+   ],
+   "cloth-disinfect": [
+    "מיקס"
+   ],
+   "soap-bar": [
+    "מיקס"
+   ],
+   "soap-liquid": [
+    "מיקס"
+   ],
+   "bath-foam": [
+    "מיקס"
+   ],
+   "shaving-gel": [
+    "מיקס"
+   ],
+   "razor-blades": [
+    "מיקס"
+   ],
+   "pine-gel-cleaner": [
+    "מיקס"
+   ],
+   "kitchen-cleaner": [
+    "מיקס"
+   ],
+   "insect-killer": [
+    "מיקס"
+   ],
+   "mosquito-repellent": [
+    "מיקס"
+   ],
+   "moth-repellent": [
+    "מיקס"
+   ],
+   "matches": [
+    "מיקס"
+   ],
+   "charcoal-lighter": [
+    "מיקס"
+   ],
+   "charcoal": [
+    "מיקס"
+   ],
+   "bamboo-skewers": [
+    "מיקס"
+   ],
+   "roasting-bags": [
+    "מיקס"
+   ],
+   "battery-aa": [
+    "מיקס"
+   ],
+   "battery-aaa": [
+    "מיקס"
+   ],
+   "battery-c": [
+    "מיקס"
+   ],
+   "battery-d": [
+    "מיקס"
+   ],
+   "battery-9v": [
+    "מיקס"
+   ],
+   "battery-button": [
+    "מיקס"
+   ],
+   "battery-lithium-coin": [
+    "מיקס"
+   ],
+   "laundry-scent-beads": [
+    "מיקס"
+   ],
+   "color-catcher": [
+    "מיקס"
+   ],
+   "dryer-spray": [
+    "מיקס"
+   ],
+   "makeup-remover-pads": [
+    "מיקס"
+   ],
+   "waxing-strips": [
+    "מיקס"
+   ],
+   "hair-removal-cream": [
+    "מיקס"
+   ],
+   "shaving-foam": [
+    "מיקס"
+   ],
+   "aftershave": [
+    "מיקס"
+   ],
+   "hand-sanitizer-gel": [
+    "מיקס"
+   ],
+   "hair-styling-gel": [
+    "מיקס"
+   ],
+   "hair-mousse": [
+    "מיקס"
+   ],
+   "hair-spray": [
+    "מיקס"
+   ],
+   "hair-wax": [
+    "מיקס"
+   ],
+   "dustpan": [
+    "מיקס"
+   ],
+   "bucket": [
+    "מיקס"
+   ],
+   "lighter": [
+    "מיקס"
+   ],
+   "drinking-straws": [
+    "מיקס"
+   ],
+   "carpet-cleaner": [
+    "מיקס"
+   ],
+   "toilet-wipes": [
+    "מיקס"
+   ],
+   "towel-kitchen": [
+    "מיקס"
+   ],
+   "intimate-wash": [
+    "מיקס"
+   ],
+   "vitamin-c": [
+    "מיקס"
+   ],
+   "vitamin-d": [
+    "מיקס"
+   ],
+   "vitamin-b12": [
+    "מיקס"
+   ],
+   "vitamin-e": [
+    "מיקס"
+   ],
+   "vitamin-multi": [
+    "מיקס"
+   ],
+   "magnesium": [
+    "מיקס"
+   ],
+   "zinc": [
+    "מיקס"
+   ],
+   "calcium": [
+    "מיקס"
+   ],
+   "omega-3": [
+    "מיקס"
+   ],
+   "probiotic": [
+    "מיקס"
+   ],
+   "protein-powder": [
+    "מיקס"
+   ],
+   "creatine": [
+    "מיקס"
+   ],
+   "bandage-elastic": [
+    "מיקס"
+   ],
+   "gauze": [
+    "מיקס"
+   ],
+   "thermometer": [
+    "מיקס"
+   ],
+   "blood-pressure-monitor": [
+    "מיקס"
+   ],
+   "inhaler-device": [
+    "מיקס"
+   ],
+   "energy-gel": [
+    "מיקס"
+   ],
+   "incontinence-underwear": [
+    "מיקס"
+   ]
   },
   "onlyAlone": [
    "_3.12.2026: a flavour word that adds nothing when the next word (after עם / בטעם / בטעמי / טעמי / קרם) is a flavour the name states - ממולא, in every surface form the fold reads (ממולא, ממולאת, ממולאים, מילוי, במילוי): \"בורקס במילוי גבינה\" is the cheese boureka, \"קרמוגית ממולא שוקו\" the chocolate one. Naming no filling (\"שוקולד חלב ממולא\", \"תמרים ממולאים\", \"שוקולד מריר עם מילוי\") it stays. Read by readVariant in src/pricing/substituteRules.js.",
@@ -1806,71 +2782,71 @@
     "טיובימ"
    ],
    "_pet_0612": "6.12.2026 (the measurement of ruling 8's fill-only form: a Gourmet tuna offered a Gourmet turkey): the generic cat and dog food concepts read the same proteins as the wet food and treats.",
-  "pet-food-cat": [
-   "עופות",
-   "עופ",
-   "בקר",
-   "הודו",
-   "סלמונ",
-   "טונה",
-   "דגימ",
-   "דג",
-   "כבד",
-   "ברווז",
-   "כבש",
-   "טלה",
-   "ארנב",
-   "אווז"
-  ],
-  "pet-food-dog": [
-   "עופות",
-   "עופ",
-   "בקר",
-   "הודו",
-   "סלמונ",
-   "טונה",
-   "דגימ",
-   "דג",
-   "כבד",
-   "ברווז",
-   "כבש",
-   "טלה",
-   "ארנב",
-   "אווז"
-  ],
-  "dog-food-dry": [
-   "עופות",
-   "עופ",
-   "בקר",
-   "הודו",
-   "סלמונ",
-   "טונה",
-   "דגימ",
-   "דג",
-   "כבד",
-   "ברווז",
-   "כבש",
-   "טלה",
-   "ארנב",
-   "אווז"
-  ],
-  "cat-food-dry": [
-   "עופות",
-   "עופ",
-   "בקר",
-   "הודו",
-   "סלמונ",
-   "טונה",
-   "דגימ",
-   "דג",
-   "כבד",
-   "ברווז",
-   "כבש",
-   "טלה",
-   "ארנב",
-   "אווז"
-  ],
-  "cat-food-wet": [
+   "pet-food-cat": [
+    "עופות",
+    "עופ",
+    "בקר",
+    "הודו",
+    "סלמונ",
+    "טונה",
+    "דגימ",
+    "דג",
+    "כבד",
+    "ברווז",
+    "כבש",
+    "טלה",
+    "ארנב",
+    "אווז"
+   ],
+   "pet-food-dog": [
+    "עופות",
+    "עופ",
+    "בקר",
+    "הודו",
+    "סלמונ",
+    "טונה",
+    "דגימ",
+    "דג",
+    "כבד",
+    "ברווז",
+    "כבש",
+    "טלה",
+    "ארנב",
+    "אווז"
+   ],
+   "dog-food-dry": [
+    "עופות",
+    "עופ",
+    "בקר",
+    "הודו",
+    "סלמונ",
+    "טונה",
+    "דגימ",
+    "דג",
+    "כבד",
+    "ברווז",
+    "כבש",
+    "טלה",
+    "ארנב",
+    "אווז"
+   ],
+   "cat-food-dry": [
+    "עופות",
+    "עופ",
+    "בקר",
+    "הודו",
+    "סלמונ",
+    "טונה",
+    "דגימ",
+    "דג",
+    "כבד",
+    "ברווז",
+    "כבש",
+    "טלה",
+    "ארנב",
+    "אווז"
+   ],
+   "cat-food-wet": [
     "עופות",
     "עופ",
     "בקר",
@@ -2147,7 +3123,48 @@
    "sausage-tea": [
     "מפולפל",
     "פלפל"
-   ]
+   ],
+   "juice-orange": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-apple": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-grape": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-pineapple": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-pomegranate": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-cherry": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-plum": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "juice-lemon": [
+    "גזר",
+    "תפוגזר",
+    "סלק"
+   ],
+   "_juices_0612": "6.12.2026 (main session, ruling 8's measurement: an orange-carrot juice read as plain orange juice, live on the missing route): a vegetable blended into a single-fruit juice - carrot (\"תפוגזר\"), beet - is a kind-word of that juice, never the plain one. Only in the single-fruit juices: elsewhere carrot and beet are products (carrot, chard = עלי סלק) or a scent (שמן גזר)."
   },
   "groups": {
    "baby-wipes": {
@@ -6768,30 +7785,33 @@
     "grinder": [
      "מטחנ"
     ],
-    "himalaya-coarse": [
-     "הי?מא?לא?י?ה.*((?<![א-ת])גס(?![א-ת])|גבישי|סלעימ)",
-     "((?<![א-ת])גס(?![א-ת])|גבישי).*הי?מא?לא?י?ה",
-     "הי?מא?לא?י?ה ג(?![א-ת])"
+    "seasoned": [
+     "טוסקנה",
+     "גורמה",
+     "תבלינימ",
+     "ספייסי",
+     "חריפ",
+     "(?<![א-ת])פלפל",
+     "סוונטי",
+     "(?<![א-ת])שומ(?![א-ת])",
+     "עשבי"
     ],
-    "himalaya-fine": [
-     "הי?מא?לא?י?ה.*((?<![א-ת])דק(?![א-ת])|עדינ)",
-     "((?<![א-ת])דק(?![א-ת])|עדינ).*הי?מא?לא?י?ה",
-     "הי?מא?לא?י?ה ד(?![א-ת])"
+    "low-sodium": [
+     "מופחת נתרנ",
+     "דל נתרנ",
+     "(?<![א-ת])לייט(?![א-ת])"
     ],
     "himalaya": [
      "הי?מא?לא?י?ה"
     ],
     "atlantic": [
-     "אטלנטי"
+     "אטלנטי",
+     "קלטי",
+     "(?<![א-ת])אפור(?![א-ת])"
     ],
-    "coarse": [
-     "(?<![א-ת])גס(?![א-ת])",
-     "גבישי"
-    ],
-    "fine": [
-     "(?<![א-ת])דק(?![א-ת])",
-     "עדינ",
-     "שולחנ"
+    "sea": [
+     "מלח ימ(?![א-ת])",
+     "(?<![א-ת])ימ במטחנה"
     ]
    },
    "cookies-savory": {
@@ -7383,7 +8403,7 @@
     ],
     "lamb": [
      "(?<![א-ת])[בוע]?כבש(?![א-ת])",
-    "(?<!מעדני ה?)(?<![א-ת])[בוע]?טלה(?![א-ת])"
+     "(?<!מעדני ה?)(?<![א-ת])[בוע]?טלה(?![א-ת])"
     ],
     "vegetables": [
      "ברוקולי",
@@ -7396,12 +8416,12 @@
     ]
    },
    "chocolate-spread": {
-   "white": [
-    "(?<![א-ת])[ו]?לבנ(?![א-ת])",
-    "(?<![a-z])white(?![a-z])"
-   ]
-  },
-  "beef-cuts": {
+    "white": [
+     "(?<![א-ת])[ו]?לבנ(?![א-ת])",
+     "(?<![a-z])white(?![a-z])"
+    ]
+   },
+   "beef-cuts": {
     "fat": [
      "(?<![א-ת])שומנ(?![א-ת])"
     ],
@@ -7567,37 +8587,150 @@
     }
    },
    "juice-grape": {
-   "_doc": "6.12.2026 (the measurement of ruling 8's fill-only form: a white grape juice was offered a red one): the colour, stated or not. A stated other colour is refused; unstated passes on either side.",
-   "colour": {
-    "_unknown": "pass",
-    "white": [
-     "(?<![א-ת])[ו]?לבנ(?![א-ת])"
-    ],
-    "red": [
-     "(?<![א-ת])[ו]?אדומ(?![א-ת])"
-    ],
-    "rose": [
-     "(?<![א-ת])רוזה(?![א-ת])"
-    ]
-   }
-  },
-  "deodorant": {
-   "_doc": "6.12.2026 (the same measurement: a men's Axe spray was offered a women's one): men's or women's, stated or not. A stated other one is refused; unstated passes on either side.",
-   "gender": {
-    "_unknown": "pass",
-    "men": [
-     "(?<![א-ת])ל?גבר(?:ימ)?(?![א-ת])",
-     "גברי",
-     "(?<![a-z])(?:for )?men(?![a-z])"
-    ],
-    "women": [
-     "(?<![א-ת])ל?(?:אישה|אשה)(?![א-ת])",
-     "(?<![א-ת])ל?נשימ(?![א-ת])",
-     "(?<![a-z])women(?![a-z])"
-    ]
-   }
-  },
-  "toothbrush": {
+    "_doc": "6.12.2026 (the measurement of ruling 8's fill-only form: a white grape juice was offered a red one): the colour, stated or not. A stated other colour is refused; unstated passes on either side.",
+    "colour": {
+     "_unknown": "pass",
+     "white": [
+      "(?<![א-ת])[ו]?לבנ(?![א-ת])"
+     ],
+     "red": [
+      "(?<![א-ת])[ו]?אדומ(?![א-ת])"
+     ],
+     "rose": [
+      "(?<![א-ת])רוזה(?![א-ת])"
+     ]
+    }
+   },
+   "deodorant": {
+    "_doc": "6.12.2026 (the same measurement: a men's Axe spray was offered a women's one): men's or women's, stated or not. A stated other one is refused; unstated passes on either side. Main session 6.12.2026 (on ruling 8's measurement: a women's Nivea spray offered Axe Apollo, whose name states no gender): a line that states men's or women's takes a candidate stating none only as  on a missing line (confirm-only, ranked after the stated ones) and never as a cheaper offer; never by the brand (a brand is never a product word). A line that states none takes any.",
+    "gender": {
+     "_unknown": "pass",
+     "_candidateUnknown": "assumed",
+     "men": [
+      "(?<![א-ת])ל?גבר(?:ימ)?(?![א-ת])",
+      "גברי",
+      "(?<![a-z])(?:for )?men(?![a-z])"
+     ],
+     "women": [
+      "(?<![א-ת])ל?(?:אישה|אשה)(?![א-ת])",
+      "(?<![א-ת])ל?נשימ(?![א-ת])",
+      "(?<![a-z])women(?![a-z])"
+     ]
+    }
+   },
+   "salt": {
+    "_doc": "6.12.2026 (main session, ruling 8's measurement: a sea salt offered table salt, live on the missing route): what the salt is - Himalayan, Atlantic/Celtic, sea (\"מלח ים\"; \"מהים האדום\" is the ordinary table salt), low-sodium, seasoned (Tuscan, spicy, pepper salt) - is its kind (variant.groups.salt; plain table salt states none), and the grain is this axis: a stated other grain is refused, unstated passes on either side. Until then the kinds were origin and grain in one (himalaya-coarse, fine).",
+    "grain": {
+     "_unknown": "pass",
+     "coarse": [
+      "(?<![א-ת])גס(?![א-ת])",
+      "גבישי",
+      "סלעימ",
+      "(?<=\\s)ג$"
+     ],
+     "fine": [
+      "(?<![א-ת])דק(?![א-ת])",
+      "עדינ",
+      "(?<=\\s)ד$",
+      "שולחנ"
+     ]
+    }
+   },
+   "whiskey": {
+    "_doc": "6.12.2026 (main session, ruling 8's measurement: a Chivas 12 offered a Johnnie Walker Black, live on the missing route): an age statement (12 שנה, 12 years) is part of what the spirit is - a stated age refuses another age and a candidate that states none; a line that states none takes any. Not the brand lines (Black / Gold Label): a brand name is never a product word.",
+    "age": {
+     "y3": [
+      "(?<![\\d.])3 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y5": [
+      "(?<![\\d.])5 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y6": [
+      "(?<![\\d.])6 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y7": [
+      "(?<![\\d.])7 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y8": [
+      "(?<![\\d.])8 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y10": [
+      "(?<![\\d.])10 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y12": [
+      "(?<![\\d.])12 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y14": [
+      "(?<![\\d.])14 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y15": [
+      "(?<![\\d.])15 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y16": [
+      "(?<![\\d.])16 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y18": [
+      "(?<![\\d.])18 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y21": [
+      "(?<![\\d.])21 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y25": [
+      "(?<![\\d.])25 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y30": [
+      "(?<![\\d.])30 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ]
+    }
+   },
+   "brandy": {
+    "_doc": "6.12.2026 (main session, ruling 8's measurement: a Chivas 12 offered a Johnnie Walker Black, live on the missing route): an age statement (12 שנה, 12 years) is part of what the spirit is - a stated age refuses another age and a candidate that states none; a line that states none takes any. Not the brand lines (Black / Gold Label): a brand name is never a product word.",
+    "age": {
+     "y3": [
+      "(?<![\\d.])3 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y5": [
+      "(?<![\\d.])5 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y6": [
+      "(?<![\\d.])6 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y7": [
+      "(?<![\\d.])7 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y8": [
+      "(?<![\\d.])8 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y10": [
+      "(?<![\\d.])10 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y12": [
+      "(?<![\\d.])12 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y14": [
+      "(?<![\\d.])14 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y15": [
+      "(?<![\\d.])15 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y16": [
+      "(?<![\\d.])16 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y18": [
+      "(?<![\\d.])18 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y21": [
+      "(?<![\\d.])21 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y25": [
+      "(?<![\\d.])25 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ],
+     "y30": [
+      "(?<![\\d.])30 ?(?:שנ|year|yo(?![a-z])|y(?![a-z]))"
+     ]
+    }
+   },
+   "toothbrush": {
     "_doc": "The age band of a kids' brush is the head size (confirmed 208: a 2-5 brush for a 6+ one). Names are normalized, so '6+' reads '6' and '2-5' reads '2 5'. A band that straddles two (4-8, 2+) states nothing.",
     "age": {
      "_unknown": "pass",

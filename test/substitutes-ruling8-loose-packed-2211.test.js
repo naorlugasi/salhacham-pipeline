@@ -124,7 +124,7 @@ test('ruling 8: a weighed line at a chain with boxes only is offered the boxes, 
   const shopper = { id: '2000000000001', gtin: '2000000000001', name: 'עגבניות שרי', conceptId: 'tomato-cherry', category: PRODUCE, size: null, unit: 'ק"ג', isWeighted: true, aliases: [], privateLabelOf: null, brand: null, basePrice: 21.9 };
   const p = (id, name, size, brand) => ({ id, gtin: id, name, conceptId: 'tomato-cherry', category: PRODUCE, size, unit: "יח'", isWeighted: false, aliases: [], privateLabelOf: null, brand });
   const big = p('7290012086113', 'עגבניות שרי אשכולות', g(460), 'קטיף');
-  const small = p('7290016334890', 'עגבניות שרי מיקס', g(250), 'מיה');
+  const small = p('7290016334890', 'עגבניות שרי מארז', g(250), 'מיה'); // (6.12.2026: 'שרי מיקס' is the mixed-colour assortment now, variant.fold._מיקס)
   const unsized = p('7290018443835', 'עגבניות שרי מארז', null, 'תלמים');
   const row = (q, price) => ({ storeItemId: `S_${q.id}`, gtin: q.gtin, code: q.gtin, name: q.name, price, isWeighted: false, unit: "יח'", inStock: true, promotions: [] });
   const mapping = new MappingEngine({ products: [shopper, big, small, unsized], catalogs: { chain: { items: [row(big, 9.9), row(small, 7), row(unsized, 5)] } }, strictGtin: true });
