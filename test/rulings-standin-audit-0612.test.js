@@ -161,3 +161,12 @@ test('6.12 ruling 4: percent-unconfirmed stacks with no counter offer and no siz
   assert.equal(run(napoleon, it('גבינת שמנת', 'cream-cheese', null, { isWeighted: true })).reason, 'percent');
   assert.deepEqual(run(napoleon, it('גבינת שמנת 25%', 'cream-cheese', null, { isWeighted: true })).caveats, ['other-form-of-sale']);
 });
+
+// The ruling-4 measurement (6.12.2026): a matcha Oatly was offered for a plain Alpro oat drink - matcha is a flavour
+// (rules.json variant.words), in drinks, chocolate and oats alike.
+test('matcha is a flavour word: never a stand-in for the plain product', () => {
+  const it = (n) => ({ name: n, conceptId: 'oat-milk-drink', category: 'חלב וביצים', isWeighted: false, size: { value: 1000, unit: 'ml', count: 1 } });
+  const run = (a, b) => compatible({ product: it(a), candidate: it(b), requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 });
+  assert.equal(run('אלפרו שיבולת שועל 1 ל', 'אוטלי משקה מאצה שיבולת שועל 1 ליטר').reason, 'variant');
+  assert.equal(run('אוטלי משקה מאצה שיבולת שועל 1 ליטר', 'משקה שיבולת שועל מאצה 1 ליטר').ok, true);
+});
