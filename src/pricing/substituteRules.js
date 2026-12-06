@@ -2142,7 +2142,9 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   let tasteDiffers = false;
   for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste, noneAs, listOnly, mismatchCaveat } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
     if (listOnly) continue;
-    const fromChains = new Set(fill && !candidateReads.some((v) => v.axes[id]) ? [] : others.map((v) => v.axes[id]).filter(Boolean));
+    // (a filled value is held against a silent candidate where the axis itself says how one is judged - `_candidateUnknown:
+    // assumed`, deodorant gender: main session 6.12.2026, a stated gender never takes a silent candidate as a cheaper offer)
+    const fromChains = new Set(fill && !unknownAssumed && !candidateReads.some((v) => v.axes[id]) ? [] : others.map((v) => v.axes[id]).filter(Boolean));
     const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : (noneAs && (!fromChains.size || fill) ? noneAs : null));
     const stated = taste
       ? new Set([[...new Set(candidateReads.flatMap((v) => (v.axes[id] ? v.axes[id].split('+') : [])))].sort().join('+')].filter(Boolean))

@@ -237,3 +237,17 @@ test('a weighed amount: whole packs up to 3% short cover it; counted units are u
   const v = compatible({ product: parmesan, candidate: pack, requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 0.202 });
   if (v.ok) assert.equal(v.packs, 1);
 });
+
+// The fill and the gender rule (main session 6.12.2026): a gender the chains' names fill is held against a silent candidate
+// as a stated one is - the axis says so (_candidateUnknown: assumed); a filled value elsewhere never refuses a silent one.
+test('ruling 8 fill-only: a filled gender refuses a silent candidate as a cheaper offer', async () => {
+  const { compileRules, RULES_FILE } = await import('../src/pricing/substituteRules.js');
+  const { readFileSync } = await import('node:fs');
+  const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+  const on = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: true } });
+  const d = (name, names) => ({ name, conceptId: 'deodorant', category: 'טיפוח ויופי', isWeighted: false, size: { value: 150, unit: 'ml', count: 1 }, names });
+  const axe = d('אקס דאודורנט ספריי בלאק 150 מל', ['ספריי אקס לגבר בלאק 150 מל']);
+  const run = (c) => compatible({ product: axe, candidate: c, requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 }, on);
+  assert.equal(run(d('קרליין דאודורנט ספריי 150 מל')).ok, false);
+  assert.equal(run(d('דאודורנט ספריי לגבר 150 מל')).ok, true);
+});
