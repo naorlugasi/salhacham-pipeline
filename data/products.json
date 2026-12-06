@@ -42811,7 +42811,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112481146",
-  "basePrice": 9.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🏠",
   "chains": 1,
@@ -42890,7 +42890,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011969035",
-  "basePrice": 9.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🏠",
   "chains": 1,
@@ -75844,6 +75844,11 @@
     "price": 79.9
    },
    {
+    "chain": "osherad",
+    "name": "בשר מס' 9 אסאדו עם ע",
+    "price": 79.9
+   },
+   {
     "chain": "ybitan",
     "name": "אסאדו עגל כשר ארוז ט",
     "price": 79.9
@@ -75859,11 +75864,6 @@
     "price": 87.9
    },
    {
-    "chain": "osherad",
-    "name": "אסאדו עם עצם טרי עטר",
-    "price": 89.9
-   },
-   {
     "chain": "shukcity",
     "name": "אסאדו ע\"ע חלק טרי",
     "price": 99.9
@@ -75873,8 +75873,8 @@
    "g7290000009390",
    "g7290000009604",
    "g7290000385074",
-   "g7290000902357",
    "g7290000911236",
+   "g7290002292470",
    "g7290003458011",
    "g7290004329969",
    "g7290113461734"
@@ -75933,13 +75933,13 @@
    },
    {
     "chain": "osherad",
-    "name": "אסאדו פרוס קפוא קהיל",
-    "price": 89.9
+    "name": "בשר אסאדו פרוס קפוא",
+    "price": 79.9
    }
   ],
   "formerIds": [
    "g7290000972756",
-   "g7290002336983"
+   "g7290002292814"
   ]
  },
  {
@@ -76321,6 +76321,71 @@
   "verified": false,
   "attrs": {
    "state": "fresh"
+  }
+ },
+ {
+  "id": "g7290000902357",
+  "name": "אסאדו עם עצם טרי עטר",
+  "category": "בשר ועוף",
+  "brand": "עטרה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000902357",
+  "basePrice": 89.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-asado",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עטרה",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "fresh",
+   "brand": "עטרה"
+  }
+ },
+ {
+  "id": "g7290002336983",
+  "name": "אסאדו פרוס קפוא קהיל",
+  "category": "בשר ועוף",
+  "brand": "קופאיאן",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002336983",
+  "basePrice": 89.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-asado-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "קופאיאן",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "frozen",
+   "form": "sliced",
+   "brand": "קופאיאן"
   }
  },
  {
@@ -77721,39 +77786,6 @@
   "verified": false,
   "attrs": {
    "brand": "בשר"
-  }
- },
- {
-  "id": "g7290002292814",
-  "name": "בשר אסאדו פרוס קפוא",
-  "category": "בשר ועוף",
-  "brand": "סירסיל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002292814",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-asado-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סירסיל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "frozen",
-   "form": "sliced",
-   "brand": "סירסיל"
   }
  },
  {
@@ -79694,14 +79726,14 @@
   }
  },
  {
-  "id": "g7290001131077",
-  "name": "בשר מס 8 שריר קפוא ט",
+  "id": "g7290008761758",
+  "name": "בשר מס 8 שריר קפוא ע",
   "category": "בשר ועוף",
-  "brand": "פריגוצ'אקו",
+  "brand": "עטרה",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001131077",
-  "basePrice": 44.9,
+  "gtin": "7290008761758",
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -79717,7 +79749,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "פריגוצ'אקו",
+  "manufacturer": "עטרה",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -79728,7 +79760,7 @@
      "value": "8"
     }
    ],
-   "brand": "פריגוצ אקו"
+   "brand": "עטרה"
   }
  },
  {
@@ -80063,43 +80095,6 @@
     {
      "kind": "shade",
      "value": "8"
-    }
-   ],
-   "brand": "סירסיל"
-  }
- },
- {
-  "id": "g7290002292470",
-  "name": "בשר מס' 9 אסאדו עם ע",
-  "category": "בשר ועוף",
-  "brand": "סירסיל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002292470",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-asado",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סירסיל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "code": [
-    {
-     "kind": "shade",
-     "value": "9"
     }
    ],
    "brand": "סירסיל"
@@ -81188,38 +81183,6 @@
   "attrs": {
    "state": "frozen",
    "brand": "פריגוצ אקו"
-  }
- },
- {
-  "id": "g7290002386711",
-  "name": "בשר ראש קפוא קהילות",
-  "category": "בשר ועוף",
-  "brand": "קופאיאן",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002386711",
-  "basePrice": 119.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-head-meat-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קופאיאן",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "frozen",
-   "brand": "קופאיאן"
   }
  },
  {
@@ -82535,7 +82498,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321297",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -82727,7 +82690,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020085191",
-  "basePrice": 7.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -87563,14 +87526,14 @@
     "price": 29.9
    },
    {
+    "chain": "osherad",
+    "name": "חזה עוף קפוא פרימה",
+    "price": 29.9
+   },
+   {
     "chain": "mck",
     "name": "פטם חזה פרוס קפוא במגש עוף קלאסיק",
     "price": 34.9
-   },
-   {
-    "chain": "osherad",
-    "name": "חזה עוף קפוא דליקטסו",
-    "price": 36.9
    },
    {
     "chain": "shufersal",
@@ -87611,7 +87574,7 @@
   "formerIds": [
    "g7290000194239",
    "g7290001303207",
-   "g7290002804765",
+   "g7290002069256",
    "g7290003485123",
    "g7290004194239"
   ]
@@ -87808,7 +87771,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002292616",
-  "basePrice": 19.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -88103,7 +88066,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002939108",
-  "basePrice": 39.9,
+  "basePrice": 41.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -88321,6 +88284,38 @@
   }
  },
  {
+  "id": "g7290002804765",
+  "name": "חזה עוף קפוא דליקטסו",
+  "category": "בשר ועוף",
+  "brand": "יסכה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002804765",
+  "basePrice": 36.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-breast-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "יסכה",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "frozen",
+   "brand": "יסכה"
+  }
+ },
+ {
   "id": "g7290004093129",
   "name": "חזה עוף קפוא עוף הכפ",
   "category": "בשר ועוף",
@@ -88414,38 +88409,6 @@
   "attrs": {
    "state": "frozen",
    "brand": "עטרה"
-  }
- },
- {
-  "id": "g7290002069256",
-  "name": "חזה עוף קפוא פרימה",
-  "category": "בשר ועוף",
-  "brand": "עוף טוב",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002069256",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-breast-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "frozen",
-   "brand": "עוף טוב"
   }
  },
  {
@@ -91836,7 +91799,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 9.9,
+  "basePrice": 8.9,
   "aliases": [
    "כנפיים עוף קפוא",
    "כנף עוף קפוא"
@@ -91866,6 +91829,11 @@
     "price": 7.9
    },
    {
+    "chain": "osherad",
+    "name": "כנפיים עוף קפוא פרימ",
+    "price": 7.9
+   },
+   {
     "chain": "yochananof",
     "name": "כנפיים עוף קפוא עוף",
     "price": 7.9
@@ -91879,11 +91847,6 @@
     "chain": "mck",
     "name": "כנפיים עוף ארוז קפוא שופרא.",
     "price": 8.9
-   },
-   {
-    "chain": "osherad",
-    "name": "כנפיים עוף קפוא פרימ",
-    "price": 9.9
    },
    {
     "chain": "shufersal",
@@ -92207,7 +92170,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290008631594",
-  "basePrice": 16.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -94490,7 +94453,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 39.9,
+  "basePrice": 44.9,
   "aliases": [
    "לשון בקר קפוא"
   ],
@@ -94534,11 +94497,6 @@
     "price": 39.9
    },
    {
-    "chain": "osherad",
-    "name": "לשון בקר קפוא עטרה",
-    "price": 39.9
-   },
-   {
     "chain": "tivtaam",
     "name": "לשון בקר קפוא",
     "price": 39.9
@@ -94567,15 +94525,20 @@
     "chain": "shukcity",
     "name": "לשון בקר קפוא חלק בלדי",
     "price": 49.9
+   },
+   {
+    "chain": "osherad",
+    "name": "לשון בקר קפוא טאק טו",
+    "price": 59.9
    }
   ],
   "formerIds": [
    "g7290000551197",
    "g7290000840616",
    "g7290000980881",
+   "g7290001131121",
    "g7290001206881",
    "g7290002628309",
-   "g7290002939542",
    "g7290005358241",
    "g7290008618809",
    "g7290121875530"
@@ -94771,38 +94734,6 @@
   }
  },
  {
-  "id": "g7290001131121",
-  "name": "לשון בקר קפוא טאק טו",
-  "category": "בשר ועוף",
-  "brand": "פריגוצ'אקו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001131121",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-tongue-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פריגוצ'אקו",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "frozen",
-   "brand": "פריגוצ אקו"
-  }
- },
- {
   "id": "g7290005703409",
   "name": "לשון בקר קפוא מוכשר פיקו",
   "category": "בשר ועוף",
@@ -94831,6 +94762,38 @@
   "verified": false,
   "attrs": {
    "state": "frozen"
+  }
+ },
+ {
+  "id": "g7290002939542",
+  "name": "לשון בקר קפוא עטרה",
+  "category": "בשר ועוף",
+  "brand": "עטרה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002939542",
+  "basePrice": 69.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 3,
+  "conceptId": "beef-tongue-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עטרה",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "frozen",
+   "brand": "עטרה"
   }
  },
  {
@@ -101466,6 +101429,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "פילה סלמון נורווגי ב",
+    "price": 69.9
+   },
+   {
     "chain": "yochananof",
     "name": "פילה סלמון נורבגי.",
     "price": 69.9
@@ -101484,11 +101452,6 @@
     "chain": "hazihinam",
     "name": "סטייק סלמון טרי",
     "price": 79
-   },
-   {
-    "chain": "osherad",
-    "name": "פילה סלמון נורווגי ב",
-    "price": 79.9
    },
    {
     "chain": "ramilevy",
@@ -103686,14 +103649,14 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 29.9,
+  "basePrice": 27.9,
   "aliases": [
    "פילה אמנון",
    "פילה דג אמנון",
    "פילה אמנון טרי"
   ],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "amnon-fillet",
   "conceptFamily": {
    "id": "amnon",
@@ -103711,6 +103674,11 @@
   "kind": "concept",
   "verified": false,
   "sources": [
+   {
+    "chain": "osherad",
+    "name": "פילה אמנון תומר עם ע",
+    "price": 14.9
+   },
    {
     "chain": "ramilevy",
     "name": "פילה אמנון ללא עור",
@@ -103743,12 +103711,12 @@
    }
   ],
   "formerIds": [
-   "g7290000350273",
    "g7290000455494",
    "g7290001127162",
    "g7290001934739",
    "g7290006672896",
-   "g7290008255523"
+   "g7290008255523",
+   "g7290008545990"
   ]
  },
  {
@@ -103784,11 +103752,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "פילה אמנון 5-7 בסט פ",
-    "price": 9.9
-   },
-   {
     "chain": "ramilevy",
     "name": "פילה אמנון 5-7 קפוא בד\"ץ",
     "price": 11.7
@@ -103797,6 +103760,11 @@
     "chain": "hazihinam",
     "name": "פילה דג אמנון קפוא עם עור",
     "price": 13.9
+   },
+   {
+    "chain": "osherad",
+    "name": "פילה אמנון תומר עם ע",
+    "price": 14.9
    },
    {
     "chain": "victory",
@@ -104203,7 +104171,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001132951",
-  "basePrice": 9.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -104225,6 +104193,38 @@
   "attrs": {
    "form": "fillet",
    "brand": "דלידג"
+  }
+ },
+ {
+  "id": "g7290000350273",
+  "name": "פילה אמנון טרי",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000350273",
+  "basePrice": 84.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "amnon-fillet",
+  "conceptFamily": {
+   "id": "amnon",
+   "name": "אמנון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "state": "fresh",
+   "form": "fillet"
   }
  },
  {
@@ -104811,38 +104811,6 @@
   "attrs": {
    "state": "frozen",
    "form": "fillet"
-  }
- },
- {
-  "id": "g7290008545990",
-  "name": "פילה אמנון תומר עם ע",
-  "category": "בשר ועוף",
-  "brand": "גולדן ספרינג",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008545990",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "amnon-fillet",
-  "conceptFamily": {
-   "id": "amnon",
-   "name": "אמנון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "גולדן ספרינג",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "form": "fillet",
-   "brand": "גולדן ספרינג"
   }
  },
  {
@@ -108059,7 +108027,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001690260",
-  "basePrice": 59.9,
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -108283,7 +108251,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001900024",
-  "basePrice": 59.9,
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -108415,7 +108383,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002603740",
-  "basePrice": 59.9,
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -108610,7 +108578,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001934258",
-  "basePrice": 79.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -110951,8 +110919,8 @@
   "sources": [
    {
     "chain": "osherad",
-    "name": "בשר מס' 10 צוואר בקר",
-    "price": 34.9
+    "name": "בשר מס 10 צוואר בקר",
+    "price": 39.9
    },
    {
     "chain": "hazihinam",
@@ -112276,7 +112244,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 54.9,
+  "basePrice": 49.9,
   "aliases": [
    "צלעות קפוא",
    "צלע קפוא"
@@ -112301,6 +112269,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "בשר מס 2 צלעות קפוא",
+    "price": 39.9
+   },
+   {
     "chain": "victory",
     "name": "בשר מס 2 צלעות קפוא מוביל חלק אשפ",
     "price": 45.9
@@ -112323,11 +112296,6 @@
    {
     "chain": "mck",
     "name": "צלעות קפוא עטרה",
-    "price": 54.9
-   },
-   {
-    "chain": "osherad",
-    "name": "בשר מס 2 צלעות קפוא",
     "price": 54.9
    },
    {
@@ -118569,7 +118537,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290008350006",
-  "basePrice": 49.9,
+  "basePrice": 54.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -119873,7 +119841,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290008631723",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -120103,7 +120071,7 @@
    },
    {
     "chain": "osherad",
-    "name": "שוקיים עוף קפוא קהיל",
+    "name": "שוקיים עוף קפוא עטרה",
     "price": 29.9
    },
    {
@@ -123070,7 +123038,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001209363",
-  "basePrice": 44.9,
+  "basePrice": 46.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -124077,7 +124045,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 42.9,
+  "basePrice": 44.9,
   "aliases": [
    "שריר בקר קפוא",
    "שריר הזרוע קפוא",
@@ -124113,11 +124081,6 @@
     "price": 37.7
    },
    {
-    "chain": "osherad",
-    "name": "בשר מס 8 שריר קפוא ע",
-    "price": 39.9
-   },
-   {
     "chain": "yochananof",
     "name": "בשר מס 8 חלק קפוא",
     "price": 42.9
@@ -124125,6 +124088,11 @@
    {
     "chain": "mck",
     "name": "שריר בקר מס8 מוצפי קפוא.",
+    "price": 44.9
+   },
+   {
+    "chain": "osherad",
+    "name": "בשר מס 8 שריר קפוא ט",
     "price": 44.9
    },
    {
@@ -124145,11 +124113,11 @@
   ],
   "formerIds": [
    "g7290000917702",
+   "g7290001131077",
    "g7290002266389",
    "g7290003329366",
    "g7290005358883",
    "g7290008469760",
-   "g7290008761758",
    "g7290012982262",
    "g7290121361903"
   ]
@@ -124544,7 +124512,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002939498",
-  "basePrice": 49.9,
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 2,
@@ -198739,7 +198707,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020080226",
-  "basePrice": 22.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -206541,6 +206509,41 @@
   }
  },
  {
+  "id": "g7290123630267",
+  "name": "מארז עוגיות אוראו בט",
+  "category": "חטיפים וממתקים",
+  "brand": "מונדליז",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290123630267",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "cookies-oreo",
+  "conceptFamily": {
+   "id": "cookies",
+   "name": "עוגיות"
+  },
+  "conceptGroup": {
+   "id": "cookies-biscuits",
+   "name": "עוגיות, ביסקוויטים ווופלים"
+  },
+  "size": {
+   "value": 528,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מונדליז",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "מונדליז"
+  }
+ },
+ {
   "id": "g7290123630281",
   "name": "מארז עוגיות אוראו בט",
   "category": "חטיפים וממתקים",
@@ -206563,41 +206566,6 @@
   },
   "size": {
    "value": 462,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מונדליז",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מונדליז"
-  }
- },
- {
-  "id": "g7290123630267",
-  "name": "מארז עוגיות אוראו בט",
-  "category": "חטיפים וממתקים",
-  "brand": "מונדליז",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290123630267",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "cookies-oreo",
-  "conceptFamily": {
-   "id": "cookies",
-   "name": "עוגיות"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 528,
    "unit": "g",
    "count": 1
   },
@@ -206653,7 +206621,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290123630274",
-  "basePrice": 29.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -206728,7 +206696,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290101554240",
-  "basePrice": 17.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -206803,7 +206771,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290101554233",
-  "basePrice": 17.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -206838,7 +206806,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290110576271",
-  "basePrice": 17.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -213577,7 +213545,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8901848183905",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -213693,7 +213661,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8901848183844",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -213722,7 +213690,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8901848183837",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -213751,7 +213719,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8901848183899",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -213780,7 +213748,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8901848183851",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -213812,7 +213780,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8901848183868",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -247605,7 +247573,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000436340",
-  "basePrice": 14.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -266431,7 +266399,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000436326",
-  "basePrice": 14.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -269129,7 +269097,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321440",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -280329,7 +280297,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020396648",
-  "basePrice": 24.9,
+  "basePrice": 26.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -281223,41 +281191,6 @@
   }
  },
  {
-  "id": "g7290020396655",
-  "name": "ציפס קלאסי אינדירה 2",
-  "category": "חטיפים וממתקים",
-  "brand": "פריניר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290020396655",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "potato-chip-seasoned",
-  "conceptFamily": {
-   "id": "potato-chip-snack",
-   "name": "צ'יפס/תפוצ'יפס"
-  },
-  "conceptGroup": {
-   "id": "salty-snacks",
-   "name": "חטיפים מלוחים"
-  },
-  "size": {
-   "value": 2500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "פריניר",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "פריניר"
-  }
- },
- {
   "id": "g7290019981077",
   "name": "ציפס קלאסי אינדירה 2",
   "category": "חטיפים וממתקים",
@@ -281290,6 +281223,41 @@
   "verified": false,
   "attrs": {
    "brand": "אקופרוסט"
+  }
+ },
+ {
+  "id": "g7290020396655",
+  "name": "ציפס קלאסי אינדירה 2",
+  "category": "חטיפים וממתקים",
+  "brand": "פריניר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020396655",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "potato-chip-seasoned",
+  "conceptFamily": {
+   "id": "potato-chip-snack",
+   "name": "צ'יפס/תפוצ'יפס"
+  },
+  "conceptGroup": {
+   "id": "salty-snacks",
+   "name": "חטיפים מלוחים"
+  },
+  "size": {
+   "value": 2500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פריניר",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "פריניר"
   }
  },
  {
@@ -307739,7 +307707,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013358035",
-  "basePrice": 11.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -315485,7 +315453,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011499730",
-  "basePrice": 27.2,
+  "basePrice": 27.7,
   "aliases": [],
   "icon": "🥛",
   "chains": 2,
@@ -324734,41 +324702,6 @@
   }
  },
  {
-  "id": "g7290019635345",
-  "name": "גבינה בולגרית מעודנת",
-  "category": "חלב וביצים",
-  "brand": "מחלבות גד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019635345",
-  "basePrice": 21.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "bulgarian-cheese",
-  "conceptFamily": {
-   "id": "bulgarian-cheese",
-   "name": "בולגרית"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 250,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מחלבות גד",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מחלבות גד"
-  }
- },
- {
   "id": "g7290014890688",
   "name": "גבינה בולגרית מעודנת",
   "category": "חלב וביצים",
@@ -324801,6 +324734,41 @@
   "verified": false,
   "attrs": {
    "brand": "גבינות משק יעקבס"
+  }
+ },
+ {
+  "id": "g7290019635345",
+  "name": "גבינה בולגרית מעודנת",
+  "category": "חלב וביצים",
+  "brand": "מחלבות גד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019635345",
+  "basePrice": 27.7,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "bulgarian-cheese",
+  "conceptFamily": {
+   "id": "bulgarian-cheese",
+   "name": "בולגרית"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מחלבות גד",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "מחלבות גד"
   }
  },
  {
@@ -335219,7 +335187,7 @@
   "id": "g7290014890848",
   "name": "גבינת גאודה עיזים יע",
   "category": "חלב וביצים",
-  "brand": "גבינות משק יעקבס",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014890848",
@@ -335236,21 +335204,16 @@
    "id": "cheeses",
    "name": "גבינות"
   },
-  "size": {
-   "value": 160,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "גבינות משק יעקבס",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "diet": [
     "goat-milk"
-   ],
-   "brand": "גבינות משק יעקבס"
+   ]
   }
  },
  {
@@ -346334,7 +346297,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012359606",
-  "basePrice": 24.9,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🥛",
   "chains": 1,
@@ -364821,7 +364784,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014761254",
-  "basePrice": 15.9,
+  "basePrice": 17.5,
   "aliases": [],
   "icon": "🥛",
   "chains": 1,
@@ -385508,7 +385471,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013771216",
-  "basePrice": 17.9,
+  "basePrice": 18.5,
   "aliases": [],
   "icon": "🥛",
   "chains": 9,
@@ -388504,42 +388467,6 @@
   }
  },
  {
-  "id": "g651219207287",
-  "name": "פרוסות גבינת גאודה 2",
-  "category": "חלב וביצים",
-  "brand": "אנדרסון אינטנשיונל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "651219207287",
-  "basePrice": 2.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "gouda-cheese",
-  "conceptFamily": {
-   "id": "gouda-cheese",
-   "name": "גאודה"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 453,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "אנדרסון אינטנשיונל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "form": "sliced",
-   "brand": "אנדרסון אינטנשיונל"
-  }
- },
- {
   "id": "g651219201162",
   "name": "פרוסות גבינת גאודה 2",
   "category": "חלב וביצים",
@@ -388562,6 +388489,42 @@
   },
   "size": {
    "value": 170,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אנדרסון אינטנשיונל",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "form": "sliced",
+   "brand": "אנדרסון אינטנשיונל"
+  }
+ },
+ {
+  "id": "g651219207287",
+  "name": "פרוסות גבינת גאודה 2",
+  "category": "חלב וביצים",
+  "brand": "אנדרסון אינטנשיונל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "651219207287",
+  "basePrice": 36.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "gouda-cheese",
+  "conceptFamily": {
+   "id": "gouda-cheese",
+   "name": "גאודה"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 453,
    "unit": "g",
    "count": 1
   },
@@ -531383,7 +531346,7 @@
   "id": "g7290015309639",
   "name": "אננס חתוך",
   "category": "ירקות ופירות",
-  "brand": "א. אדמה",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015309639",
@@ -531394,22 +531357,17 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 250,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "א. אדמה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "form": "chopped",
    "flavour": [
     "אננס"
-   ],
-   "brand": "א אדמה"
+   ]
   }
  },
  {
@@ -534225,7 +534183,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321396",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -553166,7 +553124,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290009011586",
-  "basePrice": 14.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -553201,7 +553159,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290009011524",
-  "basePrice": 14.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -557042,7 +557000,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321273",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -557542,8 +557500,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "בוסתן עשבי תיבול",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "brand": "ארץ נגב"
@@ -557988,7 +557946,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290009011500",
-  "basePrice": 13.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -570827,7 +570785,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321389",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -587138,7 +587096,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321419",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -602406,7 +602364,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020085078",
-  "basePrice": 19.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 2,
@@ -638162,7 +638120,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112006554",
-  "basePrice": 64.9,
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -679992,7 +679950,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4001702092269",
-  "basePrice": 99.9,
+  "basePrice": 149.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -680188,7 +680146,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108358582",
-  "basePrice": 14.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -680490,7 +680448,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117389850",
-  "basePrice": 19.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -680540,7 +680498,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290114602150",
-  "basePrice": 34.9,
+  "basePrice": 47.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -680565,7 +680523,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290107971720",
-  "basePrice": 19.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -731077,7 +731035,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290009069259",
-  "basePrice": 38,
+  "basePrice": 25,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -742795,6 +742753,32 @@
    ],
    "brand": "גבינות משק יעקבס"
   }
+ },
+ {
+  "id": "g7290014309128",
+  "name": "קצח",
+  "category": "כללי",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014309128",
+  "basePrice": 16.1,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 120,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
  },
  {
   "id": "g7290006214553",
@@ -759600,7 +759584,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "693493089685",
-  "basePrice": 39.9,
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🛒",
   "chains": 1,
@@ -778556,7 +778540,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "897580000595",
-  "basePrice": 39.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -816876,7 +816860,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003187263",
-  "basePrice": 27.9,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -817258,7 +817242,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117268865",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -817465,7 +817449,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117268872",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍞",
   "chains": 1,
@@ -840481,7 +840465,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290121227230",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -853887,7 +853871,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003072842",
-  "basePrice": 31.9,
+  "basePrice": 33.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 6,
@@ -855843,41 +855827,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290016370348",
-  "name": "חציל קלוי על האש בני",
-  "category": "מעדנייה",
-  "brand": "KOSAT",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290016370348",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "eggplant-salad",
-  "conceptFamily": {
-   "id": "eggplant-salad",
-   "name": "סלט חצילים"
-  },
-  "conceptGroup": {
-   "id": "deli-salads",
-   "name": "סלטים וממרחים"
-  },
-  "size": {
-   "value": 530,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "KOSAT",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "KOSAT"
-  }
  },
  {
   "id": "g7290016370959",
@@ -864672,7 +864621,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013906335",
-  "basePrice": 32.9,
+  "basePrice": 34.7,
   "aliases": [],
   "icon": "🧀",
   "chains": 2,
@@ -872717,7 +872666,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001209189",
-  "basePrice": 8.9,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 3,
@@ -875465,44 +875414,6 @@
   }
  },
  {
-  "id": "g7290003354016",
-  "name": "נקניקיות עוף פיקנטיו",
-  "category": "מעדנייה",
-  "brand": "קהילות",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003354016",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "chicken-sausage",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "קהילות",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "עופ"
-   ],
-   "brand": "קהילות"
-  }
- },
- {
   "id": "g7290002292999",
   "name": "נקניקיות עוף פיקנטיו",
   "category": "מעדנייה",
@@ -875510,7 +875421,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002292999",
-  "basePrice": 12.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -875538,6 +875449,44 @@
     "עופ"
    ],
    "brand": "אייזן"
+  }
+ },
+ {
+  "id": "g7290003354016",
+  "name": "נקניקיות עוף פיקנטיו",
+  "category": "מעדנייה",
+  "brand": "קהילות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003354016",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": "chicken-sausage",
+  "conceptFamily": {
+   "id": "sausage",
+   "name": "נקניקיות"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קהילות",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "עופ"
+   ],
+   "brand": "קהילות"
   }
  },
  {
@@ -875664,7 +875613,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002296812",
-  "basePrice": 8.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -892257,7 +892206,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002292784",
-  "basePrice": 49.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -905546,7 +905495,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020396662",
-  "basePrice": 24.9,
+  "basePrice": 26.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -905888,7 +905837,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "751503161797",
-  "basePrice": 14.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 2,
@@ -906586,7 +906535,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013906601",
-  "basePrice": 32.9,
+  "basePrice": 34.7,
   "aliases": [],
   "icon": "🧀",
   "chains": 2,
@@ -916654,7 +916603,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014749849",
-  "basePrice": 42.9,
+  "basePrice": 44.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 11,
@@ -916872,7 +916821,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014749887",
-  "basePrice": 42.9,
+  "basePrice": 44.9,
   "aliases": [
    "שניצל דק ענק קריספי קלאסי עוף טוב 720 גרם"
   ],
@@ -919765,7 +919714,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020396891",
-  "basePrice": 12.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -943791,37 +943740,6 @@
   }
  },
  {
-  "id": "g633824151346",
-  "name": "וודקה ואן גוך מתובלת",
-  "category": "משקאות",
-  "brand": "Van Gogh",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "633824151346",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 1,
-  "conceptId": "vodka",
-  "conceptFamily": {
-   "id": "vodka",
-   "name": "וודקה"
-  },
-  "conceptGroup": {
-   "id": "drinks-spirits",
-   "name": "משקאות חריפים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מזקקת קוימאנס טילבור",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "Van Gogh"
-  }
- },
- {
   "id": "g633824151117",
   "name": "וודקה ואן גוך מתובלת",
   "category": "משקאות",
@@ -943829,7 +943747,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "633824151117",
-  "basePrice": 119.9,
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -943864,7 +943782,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "633824151124",
-  "basePrice": 119.9,
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -943889,6 +943807,37 @@
   "verified": false,
   "attrs": {
    "brand": "מזקקת קוימאנס טילבור"
+  }
+ },
+ {
+  "id": "g633824151346",
+  "name": "וודקה ואן גוך מתובלת",
+  "category": "משקאות",
+  "brand": "Van Gogh",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "633824151346",
+  "basePrice": 99.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "vodka",
+  "conceptFamily": {
+   "id": "vodka",
+   "name": "וודקה"
+  },
+  "conceptGroup": {
+   "id": "drinks-spirits",
+   "name": "משקאות חריפים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מזקקת קוימאנס טילבור",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "Van Gogh"
   }
  },
  {
@@ -947115,7 +947064,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5000267013602",
-  "basePrice": 99.6,
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 2,
@@ -948414,7 +948363,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5000267114293",
-  "basePrice": 549.9,
+  "basePrice": 599,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -948433,37 +948382,6 @@
    "count": 1
   },
   "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ג'וני ווקר",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "ג וני ווקר"
-  }
- },
- {
-  "id": "g5000267199443",
-  "name": "ויסקי ג'וני ווקר גרי",
-  "category": "משקאות",
-  "brand": "ג'וני ווקר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5000267199443",
-  "basePrice": 159.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 1,
-  "conceptId": "whiskey",
-  "conceptFamily": {
-   "id": "whiskey",
-   "name": "וויסקי"
-  },
-  "conceptGroup": {
-   "id": "drinks-spirits",
-   "name": "משקאות חריפים"
-  },
-  "size": null,
-  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "ג'וני ווקר",
   "manufacturerKnown": true,
@@ -948498,6 +948416,37 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "ג וני ווקר"
+  }
+ },
+ {
+  "id": "g5000267199443",
+  "name": "ויסקי ג'וני ווקר גרי",
+  "category": "משקאות",
+  "brand": "ג'וני ווקר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5000267199443",
+  "basePrice": 189.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "whiskey",
+  "conceptFamily": {
+   "id": "whiskey",
+   "name": "וויסקי"
+  },
+  "conceptGroup": {
+   "id": "drinks-spirits",
+   "name": "משקאות חריפים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "ג'וני ווקר",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "brand": "ג וני ווקר"
@@ -948643,7 +948592,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5000299295021",
-  "basePrice": 179.9,
+  "basePrice": 249.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -948678,7 +948627,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5000299609354",
-  "basePrice": 119.9,
+  "basePrice": 129.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -948783,7 +948732,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5010494990997",
-  "basePrice": 139.9,
+  "basePrice": 114.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -949049,7 +948998,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "82184090442",
-  "basePrice": 119.9,
+  "basePrice": 114.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 2,
@@ -954922,7 +954871,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112128386",
-  "basePrice": 999,
+  "basePrice": 499,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -955292,7 +955241,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "850014275099",
-  "basePrice": 649.9,
+  "basePrice": 799,
   "aliases": [],
   "icon": "🥤",
   "chains": 2,
@@ -962922,7 +962871,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020329561",
-  "basePrice": 89.9,
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -962978,7 +962927,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020329516",
-  "basePrice": 89.9,
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -963232,7 +963181,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019398936",
-  "basePrice": 74.9,
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 2,
@@ -978577,7 +978526,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "87752035740",
-  "basePrice": 29.9,
+  "basePrice": 53.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -981934,7 +981883,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7350041950165",
-  "basePrice": 9.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -1007805,7 +1007754,7 @@
   "basePrice": 9.5,
   "aliases": [],
   "icon": "🥤",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "tonic-water",
   "conceptFamily": {
    "id": "tonic-water",
@@ -1007822,7 +1007771,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "נורדיק מיסט",
+  "manufacturer": "החברה המרכזית לייצור משק",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -1031597,7 +1031546,7 @@
   "id": "g7290110119287",
   "name": "קוקה קולה 2 ליטר בודד",
   "category": "משקאות",
-  "brand": "קוקה קולה",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290110119287",
@@ -1031621,12 +1031570,9 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קוקה קולה",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "קוקה קולה"
-  }
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
  },
  {
   "id": "g7290001594155",
@@ -1036379,7 +1036325,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119386291",
-  "basePrice": 13.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 7,
@@ -1049909,7 +1049855,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "851621000050",
-  "basePrice": 44.9,
+  "basePrice": 45.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 10,
@@ -1050717,7 +1050663,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000135557",
-  "basePrice": 38.3,
+  "basePrice": 37.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 10,
@@ -1073341,7 +1073287,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112006615",
-  "basePrice": 39.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1073377,7 +1073323,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112006622",
-  "basePrice": 39.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1090811,10 +1090757,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "6001087364652",
-  "basePrice": 10.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "deodorant",
   "conceptFamily": {
    "id": "deodorant",
@@ -1090831,8 +1090777,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "יוניליוור",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "container": "spray",
@@ -1101117,7 +1101063,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -1113611,10 +1113557,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012116674",
-  "basePrice": 13.9,
+  "basePrice": 25.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "deodorant",
   "conceptFamily": {
    "id": "deodorant",
@@ -1113631,7 +1113577,7 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "סנו",
+  "manufacturer": "קוסמופארם",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -1113678,7 +1113624,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117387351",
-  "basePrice": 29.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 2,
@@ -1124413,7 +1124359,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8006540968499",
-  "basePrice": 29.5,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 3,
@@ -1126756,7 +1126702,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112006004",
-  "basePrice": 44.9,
+  "basePrice": 46.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 5,
@@ -1126792,7 +1126738,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112001733",
-  "basePrice": 44.9,
+  "basePrice": 46.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 3,
@@ -1136081,7 +1136027,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112489739",
-  "basePrice": 4.9,
+  "basePrice": 7.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1150173,13 +1150119,13 @@
   }
  },
  {
-  "id": "g835811003137",
+  "id": "g835811000808",
   "name": "כפיות איכותיות שקוף",
   "category": "ניקיון וטואלטיקה",
   "brand": "מיקרו",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "835811003137",
+  "gtin": "835811000808",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧴",
@@ -1150204,13 +1150150,13 @@
   }
  },
  {
-  "id": "g835811000808",
+  "id": "g835811003137",
   "name": "כפיות איכותיות שקוף",
   "category": "ניקיון וטואלטיקה",
   "brand": "מיקרו",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "835811000808",
+  "gtin": "835811003137",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧴",
@@ -1152721,32 +1152667,6 @@
   }
  },
  {
-  "id": "g96619408405",
-  "name": "כפפות ללא אבקה S קיר",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "בלו ליין קפיטל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "96619408405",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "בלו ליין קפיטל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "form": "powder",
-   "brand": "בלו ליין קפיטל"
-  }
- },
- {
   "id": "g196633836410",
   "name": "כפפות ללא אבקה S קיר",
   "category": "ניקיון וטואלטיקה",
@@ -1152776,6 +1152696,32 @@
   "attrs": {
    "form": "powder",
    "brand": "בלו ליין קפיטל"
+  }
+ },
+ {
+  "id": "g96619408405",
+  "name": "כפפות ללא אבקה S קיר",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "96619408405",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "form": "powder",
+   "brand": "ללא"
   }
  },
  {
@@ -1155478,37 +1155424,6 @@
   }
  },
  {
-  "id": "g7290112488435",
-  "name": "כפפות ניטריל S פאלאס",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "שרי גלובס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290112488435",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "gloves-disposable",
-  "conceptFamily": {
-   "id": "gloves",
-   "name": "כפפות"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "שרי גלובס",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "שרי גלובס"
-  }
- },
- {
   "id": "g7290101828792",
   "name": "כפפות ניטריל S פאלאס",
   "category": "ניקיון וטואלטיקה",
@@ -1155568,6 +1155483,37 @@
   "verified": false,
   "attrs": {
    "brand": "פאלאס"
+  }
+ },
+ {
+  "id": "g7290112488435",
+  "name": "כפפות ניטריל S פאלאס",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "שרי גלובס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112488435",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "gloves-disposable",
+  "conceptFamily": {
+   "id": "gloves",
+   "name": "כפפות"
+  },
+  "conceptGroup": {
+   "id": "cleaning-tools",
+   "name": "אביזרי ניקיון"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "שרי גלובס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "שרי גלובס"
   }
  },
  {
@@ -1163674,7 +1163620,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112126764",
-  "basePrice": 7.9,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1166354,7 +1166300,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122632255",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1166390,7 +1166336,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122632279",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1166462,7 +1166408,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122632286",
-  "basePrice": 29.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 3,
@@ -1169049,7 +1168995,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112489999",
-  "basePrice": 19.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1169074,7 +1169020,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112489982",
-  "basePrice": 29.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1183533,7 +1183479,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290120320857",
-  "basePrice": 19.9,
+  "basePrice": 23.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1195675,14 +1195621,14 @@
   "verified": false
  },
  {
-  "id": "g7290020188939",
+  "id": "g7290020188946",
   "name": "מטליות לחות לניקוי כ",
   "category": "ניקיון וטואלטיקה",
   "brand": "סאסאטק",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290020188939",
-  "basePrice": 9.9,
+  "gtin": "7290020188946",
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1195706,13 +1195652,13 @@
   }
  },
  {
-  "id": "g7290020188946",
+  "id": "g7290020188939",
   "name": "מטליות לחות לניקוי כ",
   "category": "ניקיון וטואלטיקה",
   "brand": "סאסאטק",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290020188946",
+  "gtin": "7290020188939",
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🧴",
@@ -1218874,7 +1218820,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "fabric-softener",
   "conceptFamily": {
    "id": "fabric-softener",
@@ -1218891,7 +1218837,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סנו",
+  "manufacturer": "סנו מפעלי ברונוס בע",
   "manufacturerKnown": true,
   "verified": true,
   "attrs": {
@@ -1249346,7 +1249292,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "966192087338",
-  "basePrice": 79.9,
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1253301,7 +1253247,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108358865",
-  "basePrice": 29.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1295381,7 +1295327,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112001641",
-  "basePrice": 18.9,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1310927,7 +1310873,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290116853642",
-  "basePrice": 4.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1313664,7 +1313610,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011969691",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1313695,7 +1313641,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112484826",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1313726,7 +1313672,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112489524",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1314229,7 +1314175,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290103153830",
-  "basePrice": 24.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1315823,7 +1315769,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011969714",
-  "basePrice": 16.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1315854,7 +1315800,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112489548",
-  "basePrice": 16.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1315888,7 +1315834,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290103153847",
-  "basePrice": 16.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1315919,7 +1315865,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112484840",
-  "basePrice": 16.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1317637,7 +1317583,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112487896",
-  "basePrice": 29.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1319839,7 +1319785,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290103153823",
-  "basePrice": 16.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1319901,7 +1319847,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112484819",
-  "basePrice": 16.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1326376,7 +1326322,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112487902",
-  "basePrice": 19.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1334991,12 +1334937,8 @@
    "id": "cleaning-paper",
    "name": "מוצרי נייר"
   },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 64
-  },
-  "sizeSource": "web",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -1357411,7 +1357353,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017068718",
-  "basePrice": 14.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1360082,7 +1360024,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8006530399548",
-  "basePrice": 28.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1392654,7 +1392596,7 @@
   "basePrice": 35.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -1415446,7 +1415388,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "693493193122",
-  "basePrice": 89,
+  "basePrice": 69,
   "aliases": [],
   "icon": "💊",
   "chains": 1,
@@ -1419141,7 +1419083,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290009068825",
-  "basePrice": 79,
+  "basePrice": 70,
   "aliases": [],
   "icon": "🥜",
   "chains": 1,
@@ -1420413,7 +1420355,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117909447",
-  "basePrice": 29.9,
+  "basePrice": 44.9,
   "aliases": [],
   "icon": "🥜",
   "chains": 1,
@@ -1437101,7 +1437043,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290009069310",
-  "basePrice": 19,
+  "basePrice": 30,
   "aliases": [],
   "icon": "🥜",
   "chains": 1,
@@ -1442208,7 +1442150,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117909454",
-  "basePrice": 29.9,
+  "basePrice": 44.9,
   "aliases": [],
   "icon": "🥜",
   "chains": 1,
@@ -1448695,7 +1448637,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321426",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1450705,7 +1450647,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012309366",
-  "basePrice": 49.4,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 3,
@@ -1451582,7 +1451524,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117909645",
-  "basePrice": 14.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1451620,7 +1451562,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290008597906",
-  "basePrice": 39.5,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 3,
@@ -1453884,7 +1453826,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010328178",
-  "basePrice": 10.7,
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 4,
@@ -1462614,7 +1462556,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "noodles",
   "conceptFamily": {
    "id": "noodles",
@@ -1503378,7 +1503320,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321228",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1503991,7 +1503933,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321365",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1506824,7 +1506766,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321341",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1506859,7 +1506801,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321358",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1529967,7 +1529909,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321457",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1530521,7 +1530463,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006429506",
-  "basePrice": 9.7,
+  "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 3,
@@ -1533426,7 +1533368,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321402",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1536208,7 +1536150,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321204",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1536464,7 +1536406,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011091088",
-  "basePrice": 34.9,
+  "basePrice": 33.2,
   "aliases": [],
   "icon": "🥫",
   "chains": 2,
@@ -1539144,7 +1539086,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020080561",
-  "basePrice": 19.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1545045,7 +1544987,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117767870",
-  "basePrice": 11.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1545080,7 +1545022,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117767894",
-  "basePrice": 11.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1577794,7 +1577736,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321235",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1604143,7 +1604085,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020449375",
-  "basePrice": 7.9,
+  "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1614891,7 +1614833,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "6902412100375",
-  "basePrice": 21.9,
+  "basePrice": 23.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1636315,7 +1636257,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020449399",
-  "basePrice": 7.9,
+  "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1637544,7 +1637486,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020449382",
-  "basePrice": 7.9,
+  "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1642788,7 +1642730,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321198",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1644830,7 +1644772,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003078639",
-  "basePrice": 34.9,
+  "basePrice": 33.2,
   "aliases": [],
   "icon": "🥫",
   "chains": 2,
@@ -1644868,7 +1644810,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321167",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1645955,7 +1645897,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321174",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1645993,7 +1645935,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011091057",
-  "basePrice": 34.9,
+  "basePrice": 33.2,
   "aliases": [],
   "icon": "🥫",
   "chains": 2,
@@ -1653436,7 +1653378,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321280",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1668157,7 +1668099,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "835811001621",
-  "basePrice": 19.9,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1668505,7 +1668447,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "835811006909",
-  "basePrice": 19.9,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1669731,7 +1669673,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321242",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1688001,7 +1687943,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321433",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1720656,7 +1720598,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000267425",
-  "basePrice": 34.9,
+  "basePrice": 37.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 3,
@@ -1735954,7 +1735896,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321327",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1736212,7 +1736154,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321303",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1736815,7 +1736757,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321310",
-  "basePrice": 21.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1738288,41 +1738230,6 @@
     "קינמונ"
    ],
    "brand": "תבליני מימון"
-  }
- },
- {
-  "id": "g7290014309128",
-  "name": "תבלין קצח פרג 120 גר",
-  "category": "שימורים",
-  "brand": "תבליני הדור השלישי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290014309128",
-  "basePrice": 16.1,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 2,
-  "conceptId": "spice-nigella",
-  "conceptFamily": {
-   "id": "spice",
-   "name": "תבלינים"
-  },
-  "conceptGroup": {
-   "id": "pantry-spices",
-   "name": "תבלינים ומלח"
-  },
-  "size": {
-   "value": 120,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תבליני הדור השלישי",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "תבליני הדור השלישי"
   }
  },
  {
