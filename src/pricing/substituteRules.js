@@ -2452,16 +2452,19 @@ function lastResortForm(product, cNames, r) {
 }
 
 /**
- * compatibleCore with the mark the backend needs for ruling 8's fill-only form (main session 6.12.2026): a cheaper offer that
- * passes only because a chain name of the shopper's barcode filled a flavour, kind or axis value - with the fill off it is
- * refused - carries `filled: true`; the backend makes it confirm-only (caveat 'chain-name'), never plain, never applied.
+ * compatibleCore with ruling 8's fill-only form (main session 6.12.2026) kept purely additive on the cheaper route: what the
+ * catalogue name alone accepts gets exactly that verdict - a value the chains' names fill never refuses it (Victory: other
+ * chains' "green tea" refused a cucumber spray the catalogue name accepts, 12.90 -> 18.90) and never re-ranks it; what only
+ * the fill accepts carries `filled: true`, which the backend makes confirm-only (caveat 'chain-name'), never plain, never
+ * applied. With the switch on, the only change is offers added and marked.
  */
 export function compatible(args, r = rules()) {
-  const verdict = compatibleCore(args, r);
-  if (!verdict.ok || !r?.shopperNamesFill || r.shopperNamesOnCheaper || (args.purpose ?? 'cheaper') === 'missing') return verdict;
+  if (!r?.shopperNamesFill || r.shopperNamesOnCheaper || (args.purpose ?? 'cheaper') === 'missing') return compatibleCore(args, r);
   const off = (r._fillOff ??= { ...r, shopperNamesFill: false });
-  if (!compatibleCore(args, off).ok) verdict.filled = true;
-  return verdict;
+  const alone = compatibleCore(args, off);
+  if (alone.ok) return alone;
+  const filled = compatibleCore(args, r);
+  return filled.ok ? { ...filled, filled: true } : alone;
 }
 
 function compatibleCore({ product, candidate, requireSize, sizeUnit = null, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper', qty = null }, r = rules()) {
