@@ -142,6 +142,14 @@ export function compileRules(raw) {
   // and nothing else is read. For wipes the identity is scented vs unscented, however the chain spells it.
   const variantGroupsByConcept = new Map();
   for (const [conceptId, groups] of Object.entries(raw.variant?.groups ?? {})) if (!conceptId.startsWith('_')) variantGroupsByConcept.set(conceptId, compileGroups(groups, `variant.groups.${conceptId}`));
+  // A fresh and a frozen twin (X or X-fresh / X-frozen) are one product in two states (ruling 6, Naor 6.12.2026): the twin
+  // that lists no kinds reads its pair's, so a frozen line judges entrecote against a plain burger as the fresh one does
+  // (main session, 6.12.2026: the state is the one difference).
+  for (const [conceptId, groups] of [...variantGroupsByConcept]) {
+    const base = conceptId.replace(/-(?:frozen|fresh)$/, '');
+    const twins = conceptId.endsWith('-frozen') ? [base, `${base}-fresh`] : [`${base}-frozen`];
+    for (const twin of twins) if (!variantGroupsByConcept.has(twin) && !raw.variant?.groups?.[twin]) variantGroupsByConcept.set(twin, groups);
+  }
   // `variant.axes` (20.11, receipt audit): an attribute of a concept that its names state only sometimes - the lid
   // of an aluminium tray, the age band of a kids' toothbrush, the log shape of a goat cheese, long or short
   // pasta, a packed fresh herb. { conceptId: { axisId: { valueId: [patterns] } } }; inside one axis the values are

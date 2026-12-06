@@ -170,3 +170,20 @@ test('matcha is a flavour word: never a stand-in for the plain product', () => {
   assert.equal(run('אלפרו שיבולת שועל 1 ל', 'אוטלי משקה מאצה שיבולת שועל 1 ליטר').reason, 'variant');
   assert.equal(run('אוטלי משקה מאצה שיבולת שועל 1 ליטר', 'משקה שיבולת שועל מאצה 1 ליטר').ok, true);
 });
+
+// Main session 6.12.2026, on ruling 6's sample (a plain beef burger answered by a frozen entrecote burger): the state is
+// the one difference - the kinds are judged inside the twin, and a twin with no kinds of its own reads its pair's.
+test('6.12 ruling 6: kinds are judged across the fresh/frozen twin; burgers, beef cuts and numbered cuts have kinds', () => {
+  const b = (n, c) => ({ name: n, conceptId: c, category: 'בשר ועוף', isWeighted: false, size: { value: 400, unit: 'g', count: 1 } });
+  const run = (a, ca, c, cc, purpose = 'missing') => compatible({ product: b(a, ca), candidate: b(c, cc), requireSize: true, sizeUnit: 'g', purpose, qty: 1 });
+  assert.equal(run('המבורגר מסעדות 400 גרם בלדי', 'burger-beef', 'אנטריקוט בורגר מנתח מובחר קפוא 400 גרם', 'burger-beef-frozen').reason, 'variant');
+  assert.deepEqual(run('המבורגר מסעדות 400 גרם בלדי', 'burger-beef', 'המבורגר בלדי קפוא 400 גרם', 'burger-beef-frozen').caveats, ['frozen-not-fresh']);
+  assert.deepEqual(run('המבורגר אנטריקוט 400 גרם', 'burger-beef', 'אנטריקוט בורגר מנתח מובחר קפוא 400 גרם', 'burger-beef-frozen').caveats, ['frozen-not-fresh']);
+  assert.equal(run('המבורגר בקר 400 גרם', 'burger-beef', 'המבורגר אנגוס 400 גרם', 'burger-beef', 'cheaper').reason, 'variant');
+  assert.equal(run('מיני המבורגר עם כבש 400 גרם', 'burger-beef', 'המבורגר בקר 400 גרם', 'burger-beef').reason, 'variant');
+  assert.equal(run('המבורגר מסעדות 500 גר מעדני הטלה', 'burger-beef', 'המבורגר בקר 400 גרם', 'burger-beef').ok, true, 'a brand, not lamb');
+  assert.equal(run('אונטר ריב בקר טרי', 'beef-cuts', 'טבעות בקר קפוא ארוז', 'beef-cuts-frozen').reason, 'variant');
+  assert.deepEqual(run('אונטר ריב בקר טרי', 'beef-cuts', 'מכסה הצלע בקר קפוא חלק', 'beef-cuts-frozen').caveats, ['frozen-not-fresh']);
+  assert.equal(run('בשר מס 6 חלק', 'beef-cut-numbered', 'בשר מס 88 חלק קפוא', 'beef-cut-numbered-frozen').reason, 'variant');
+  assert.equal(run('שניצל עוף קפוא 400 גרם', 'schnitzel-chicken-frozen', 'שניצל עוף ותירס 400 גרם', 'schnitzel-chicken').reason, 'variant', 'the frozen twin reads the fresh kinds');
+});
