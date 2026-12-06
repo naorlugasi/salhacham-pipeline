@@ -81,3 +81,14 @@ test('deli and cheese: the counter row for a packed line, a tray for a weighed o
   const yellow = (name, more) => ({ name, conceptId: 'yellow-cheese-block', category: 'חלב וביצים', ...more });
   assert.equal(compatible({ product: yellow('גבינה חצי קשה, 22%', { isWeighted: false, size: { value: 400, unit: 'g', count: 1 } }), candidate: yellow('גבינה צהובה נעם 28%', { isWeighted: true, size: null }), requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 1 }).reason, 'percent');
 });
+
+// backend, after 77adb70: in an otherLine concept a missing line may take another line in another size - the one
+// exception to one difference at a time, so the line is never left with a dearer fill; never as a cheaper offer.
+test('otherLine on a missing line stacks with another size only', () => {
+  const tp = (name, ml, brand) => ({ name, conceptId: 'toothpaste', category: 'ניקיון וטואלטיקה', isWeighted: false, size: { value: ml, unit: 'ml', count: 1 }, brand });
+  const shopper = tp('משחת שיניים לילדים בטעם ענבים טום וג\'רי 50 מ"ל', 50, 'טום וג\'רי');
+  const tube = tp('משחת שיניים לילדים בטעם תות אורביטול 145 מ"ל', 145, 'אורביטול');
+  const v = compatible({ product: shopper, candidate: tube, requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty: 1 });
+  assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-size', 'other-line'], true]);
+  assert.equal(compatible({ product: shopper, candidate: tube, requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 }).ok, false);
+});

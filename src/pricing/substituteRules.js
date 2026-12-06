@@ -2788,7 +2788,11 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // (rules.json otherLine, Naor 6.12.2026: in these concepts another line of the same kind - shampoo "שמן מרוקאי משקם"
     // for "קרטין מחזק" - is the caveat 'other-line', confirm-only, on both routes; the one difference: no other caveat
     // with it, never across a family, never a kind, a kind-word or another percent)
-    if (r.otherLine?.has(product.conceptId) && variant !== 'kind' && variant !== 'kindword' && !family && percentGap === null && !caveats.length) {
+    // (on a line the chain cannot fill it may stand beside another size - the one exception to one difference at a time,
+    // so a line is never left with a dearer fill than before (backend, 6.12.2026: a kids' toothpaste of another line in a
+    // bigger tube); ranked after every single-caveat entry, confirm-only. Never with another form, percent or flavour.)
+    const otherLineWith = caveats.length === 0 || (missing && caveats.length === 1 && caveats[0] === 'other-size');
+    if (r.otherLine?.has(product.conceptId) && variant !== 'kind' && variant !== 'kindword' && !family && percentGap === null && otherLineWith) {
       caveats.push('other-line');
       otherLineOffer = true;
     } else {
