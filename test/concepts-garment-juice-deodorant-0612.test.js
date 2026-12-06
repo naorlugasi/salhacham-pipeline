@@ -71,3 +71,9 @@ test('spirits: an age statement; deodorant: a stated gender takes a silent candi
   const [missing, cheaper] = both(d('דאו ספריי לאישה 150 מל'), d('דאו ספריי apollo 150 מל'), 'ml');
   assert.deepEqual([missing.ok, missing.assumed, cheaper.ok], [true, true, false]);
 });
+
+test('the coined coconut ice-cream names read as coconut (backend, ruling 8\'s narrow measurement)', () => {
+  const ic = (n) => item(n, 'icecream-tub', ml(1400));
+  for (const v of both(ic("גלידה ל'קרמריה קוקילידה 1.4 ליטר"), ic('בליסימו וניל צרפתי 1.4 ליטר'), 'ml')) assert.equal(v.ok, false);
+  assert.equal(both(ic('גלידה קוקולידה 1.4 ליטר'), ic('גלידה בטעם קוקוס 1.4 ליטר'), 'ml')[1].ok, true);
+});
