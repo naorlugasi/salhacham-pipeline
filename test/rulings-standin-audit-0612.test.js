@@ -128,14 +128,17 @@ test('6.12 rulings 2-7: beyond the span, the counter on a sold line, a fat perce
   assert.equal(run(f('מטרנה שלב 1 700 גרם', 700), f('סימילאק שלב 1 900 גרם', 900), 'missing').reason, 'size');
 });
 
-test('6.12 ruling 8 ships off: the cheaper route reads the chains\' names only once rules.json turns it on', async () => {
+test('6.12 ruling 8, the full form, ships off: the cheaper route reads the chains\' names only once rules.json turns it on', async () => {
   const { compileRules, RULES_FILE, rules } = await import('../src/pricing/substituteRules.js');
   const { readFileSync } = await import('node:fs');
   assert.equal(rules().shopperNamesOnCheaper, false);
+  // (the narrow form ships on since 6.12.2026, Naor; "off" here is neither form)
+  const shipped = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+  const off = compileRules({ ...shipped, variant: { ...shipped.variant, shopperNamesFillOnCheaper: false } });
   const on = compileRules({ ...JSON.parse(readFileSync(RULES_FILE, 'utf8')), variant: { ...JSON.parse(readFileSync(RULES_FILE, 'utf8')).variant, shopperNamesOnCheaper: true } });
   const spread = (name, brand, names) => ({ name, conceptId: 'chocolate-spread', category: 'שימורים', isWeighted: false, size: { value: 500, unit: 'g', count: 1 }, brand, names });
   const args = { product: spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד חלבי 500 גר']), candidate: spread('ממרח בטעם שוקולד פרה', 'פרה'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 };
-  assert.equal(compatible(args).ok, false, 'off: X403/X502 as before');
+  assert.equal(compatible(args, off).ok, false, 'off: X403/X502 as before');
   assert.equal(compatible(args, on).ok, true, 'on: the chain\'s "שוקולד" speaks');
 });
 
@@ -190,17 +193,18 @@ test('6.12 ruling 6: kinds are judged across the fresh/frozen twin; burgers, bee
 
 // Main session 6.12.2026, the narrow form of ruling 8 (variant.shopperNamesFillOnCheaper): on the cheaper route the
 // chains' names fill a flavour the catalogue name leaves unstated - never contradict it, never a second value.
-test('6.12 ruling 8, the fill-only form: ships off; on, the chains\' names fill an unstated flavour only', async () => {
+test('6.12 ruling 8, the fill-only form: ships on (Naor 6.12.2026, after the backend\'s gate); the chains\' names fill an unstated flavour only', async () => {
   const { compileRules, RULES_FILE, rules } = await import('../src/pricing/substituteRules.js');
   const { readFileSync } = await import('node:fs');
-  assert.equal(rules().shopperNamesFill, false);
+  assert.equal(rules().shopperNamesFill, true);
   const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
   const on = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: true } });
+  const off = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: false } });
   const spread = (name, brand, names) => ({ name, conceptId: 'chocolate-spread', category: 'שימורים', isWeighted: false, size: { value: 500, unit: 'g', count: 1 }, brand, names });
   const run = (p, c, r) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }, r);
   const parah = spread('ממרח בטעם שוקולד פרה', 'פרה');
   // X403's class: the catalogue name states no flavour, the chain's does - it fills
-  assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah).ok, false, 'off: as before');
+  assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah, off).ok, false, 'off: as before');
   assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah, on).ok, true, 'on: filled');
   // never contradicts what the catalogue name states
   assert.equal(run(spread('ממרח השחר לוז 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah, on).ok, false);
@@ -214,11 +218,11 @@ test('6.12 ruling 8, the fill-only form: ships off; on, the chains\' names fill 
   const same = pack('cookies-sandwich-filled', "עוגיות שוקוצ'יפס במילוי שוקולד 176 גרם", 176, { brand: 'אסם' });
   const vanilla = pack('cookies-sandwich-filled', 'עוגיות סנדביץ במילוי וניל 176 גרם', 176, { brand: 'רמי לוי' });
   const silent = pack('cookies-sandwich-filled', "צ'וקולטה עוגיות סנדביץ 176גר רמי לוי", 176, { brand: 'רמי לוי' });
-  assert.equal(run(milka, same).ok, false, 'off: as before');
+  assert.equal(run(milka, same, off).ok, false, 'off: as before');
   assert.equal(run(milka, same, on).ok, true, 'on: filled, the same flavour');
   assert.equal(run(milka, vanilla, on).ok, false, 'on: another flavour');
   // a filled value never refuses a candidate that states nothing on it: judged as before
-  assert.equal(run(milka, silent, on).ok, run(milka, silent).ok);
+  assert.equal(run(milka, silent, on).ok, run(milka, silent, off).ok);
 });
 
 // Main session 6.12.2026 (QA R5: 0.202 kg of Parmesan priced as two 200 g packs, 50.60): whole packs short of a weighed
@@ -266,8 +270,10 @@ test('ruling 8 fill-only: a verdict that passes only through the fill is marked 
   const on = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: true } });
   const sp = (name, brand, names) => ({ name, conceptId: 'chocolate-spread', category: 'שימורים', isWeighted: false, size: { value: 500, unit: 'g', count: 1 }, brand, names });
   const args = { product: sp('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), candidate: sp('ממרח בטעם שוקולד פרה', 'פרה'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 };
+  const off = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: false } });
   assert.deepEqual(compatible(args, on), { ok: true, packs: 1, filled: true });
-  assert.equal(compatible(args).filled, undefined, 'off: never marked');
+  assert.deepEqual(compatible(args), compatible(args, on), 'the shipped rules have it on (Naor 6.12.2026)');
+  assert.equal(compatible(args, off).filled, undefined, 'off: never marked');
   assert.equal(compatible({ ...args, candidate: sp('ממרח השחר 500 גרם', 'השחר') }, on).filled, undefined, 'passes anyway: not marked');
   assert.equal(compatible({ ...args, purpose: 'missing' }, on).filled, undefined, 'the missing route always read the chains\' names');
 });
