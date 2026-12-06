@@ -906,7 +906,20 @@
    "_doc_2711_produce": "27.11.2026 (r4-en-produce-unit-offers, ruling 8 follow-through, Naor approved 22.11.2026 \"כן, כולן\"): a department key is read for every concept of the department. In ירקות ופירות a concept that is not frozen by definition holds fresh products only - the frozen ones are their own twin concepts (frozen-vegetables, herbs-frozen-*) - so 'טרי' on a name there says nothing: 'בצל ירוק בשקית חסלט כפרי טרי' refused every green onion at yochananof on form, its own Hasalat bag ('בצל ירוק חסלט') among them. Only that word goes: a candidate whose name says frozen is still another form, and in a frozen-by-definition concept of the department the word is kept (there it names the fresh twin). Meat, fish, dairy and the deli keep 'fresh' as a form (X105, X177: an unmarked fillet is never offered for a fresh one). Review fix 27.11.2026: a department key drops the word from what the NAMES say only - a catalogue attribute (attrs.state dried / frozen, either side) keeps its conflict, and there a candidate silent on the axis is the department's default (fresh), so a product the catalogue knows is dried or frozen is never offered a silent or an attrs-fresh one (a dried shiitake took a fresh pack).",
    "ירקות ופירות": [
     "fresh"
-   ]
+   ],
+   "chicken-nuggets": [
+    "wafer"
+   ],
+   "veggie-nuggets": [
+    "wafer"
+   ],
+   "schnitzel-chicken": [
+    "wafer"
+   ],
+   "schnitzel-chicken-frozen": [
+    "wafer"
+   ],
+   "_doc_0612_fingers": "6.12.2026 (Naor: \"נגיסי עוף זה כן\"): in the nugget and schnitzel concepts \"אצבעות\" is the finger shape of a mini schnitzel (\"אצבעות שניצל\"), not the wafer form - chicken nuggets and schnitzel fingers stand in for one another."
   }
  },
  "diet": {
@@ -3968,6 +3981,9 @@
     "spicy": [
      "צילי",
      "חריפ"
+    ],
+    "tofu": [
+     "טופו"
     ]
    },
    "lettuce": {
@@ -7170,6 +7186,24 @@
      "(?<![א-ת])לקפה(?![א-ת])",
      "מושלמ לקפה",
      "להקצפה"
+    ]
+   },
+   "schnitzel-chicken": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: \"תירס זה לא תחליף, נגיסי עוף זה כן\"): a chicken schnitzel made with corn (\"שניצל עוף ותירס\") is a kind against the plain chicken schnitzel. The vegetarian corn schnitzel is another concept (schnitzel-corn, department טבעוני) and never meets this one.",
+    "corn": [
+     "תירס"
+    ]
+   },
+   "veggie-nuggets": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: \"תירס זה לא תחליף, נגיסי עוף זה כן\"): vegetarian nuggets, schnitzelonim and crispy sticks are their own concept (department טבעוני), never chicken-nuggets. Corn, tofu and vegetable ones are kinds against the plain plant-based nugget.",
+    "corn": [
+     "תירס"
+    ],
+    "tofu": [
+     "טופו"
+    ],
+    "vegetables": [
+     "ירקות"
     ]
    }
   },

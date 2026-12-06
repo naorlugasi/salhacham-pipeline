@@ -100,7 +100,8 @@ test('bass-fillet now captures the באס spelling variant', () => {
 test('new synonym forms resolve for a sample of the 30 concepts this round de-thinned', () => {
   const byId = Object.fromEntries(concepts.map((c) => [c.id, c]));
   const has = (id, phrase) => (byId[id].synonyms ?? []).includes(phrase);
-  assert.ok(has('schnitzel-chicken', 'אצבעות שניצל עוף'));
+  // 6.12.2026 (Naor: nuggets are the stand-in of mini schnitzels): schnitzel fingers are a mini schnitzel, so chicken-nuggets
+  assert.ok(has('chicken-nuggets', 'אצבעות שניצל עוף'));
   assert.ok(has('chicken-sausage', 'נקניק עוף'));
   assert.ok(has('shawarma-meat', 'שוארמה'));
   assert.ok(has('chicken-wings', 'כנף עוף'));

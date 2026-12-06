@@ -18,12 +18,13 @@ const isNot = (name, id) => assert.notEqual(assignConcept(name, concepts), id, `
 // --- new leaves -----------------------------------------------------------------------------------
 
 // Opus review 11.10: plain שניצלונים are chicken-nuggets (that leaf was dead for them: kind fresh); this leaf is shapes only.
-test('chicken-nugget-shapes: fun-shaped breaded chicken bites leave no-concept; bare "אצבעות שניצל" stays schnitzel-chicken\'s (its own synonym)', () => {
+test('chicken-nugget-shapes: fun-shaped breaded chicken bites leave no-concept; "אצבעות שניצל" are a mini schnitzel (chicken-nuggets since 6.12)', () => {
   is('שניצלונים עוף טוב 600 גרם', 'chicken-nuggets');
   is('כוכבי עוף בציפוי מעודן מאמא עוף 700 גרם', 'chicken-nugget-shapes');
   is("קראנצ'ים שומשום מאמא עוף 600 גרם", 'chicken-nugget-shapes');
   isNot('אצבעות שניצל ללא גלוטן מאמא עוף 600 גרם', 'chicken-nugget-shapes');
-  is('אצבעות שניצל ללא גלוטן מאמא עוף 600 גרם', 'schnitzel-chicken');
+  // 6.12.2026 (Naor: nuggets are the stand-in of mini schnitzels): fingers sit with the nuggets, not the full schnitzel
+  is('אצבעות שניצל ללא גלוטן מאמא עוף 600 גרם', 'chicken-nuggets');
   // a plain "שניצל" word (not "שניצלוני") stays schnitzel-chicken's, even with a fun-shape brand name
   is('שניצל עוף דינוזאור ר.טבעיים "עוף טוב" 600 גרם', 'schnitzel-chicken');
   isNot('שניצל עוף דינוזאור ר.טבעיים "עוף טוב" 600 גרם', 'chicken-nugget-shapes');

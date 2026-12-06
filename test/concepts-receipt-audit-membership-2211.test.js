@@ -58,6 +58,8 @@ test('chicken-nuggets: the names chains publish for the Panko sticks are nuggets
 });
 
 test('chicken-nuggets: "קריספי סטיקס" (breaded chicken sticks) sit with the schnitzelonim; corn nuggets and snacks do not', () => {
-  for (const name of ['קריספי סטיקס תירס', 'קריספי סטיקס שומשום', 'קריספי סטיקס פנקו עוף טוב', 'שניצלונים שומשום עוף טוב 600 גרם']) is(name, 'chicken-nuggets');
+  for (const name of ['קריספי סטיקס שומשום', 'קריספי סטיקס פנקו עוף טוב', 'שניצלונים שומשום עוף טוב 600 גרם']) is(name, 'chicken-nuggets');
   for (const name of ['נגיסי תירס רמי לוי 750 גרם', 'שניצלוני תירס צמחוני 650', 'קבנוס סטיקס זוגלובק', 'עוגיות סטיקס שוקו מן', 'טבעול קראנץ\' סטיקס לבנים']) isNot(name, 'chicken-nuggets');
+  // 6.12.2026 (Naor: "תירס זה לא תחליף"): corn sticks with no word of chicken are the vegetarian nuggets
+  is('קריספי סטיקס תירס', 'veggie-nuggets');
 });
