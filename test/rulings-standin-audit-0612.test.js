@@ -38,11 +38,30 @@ test('barista and "for coffee" milk is a kind; "מושלם לקפה" is no coffe
   assert.equal(compatible({ product: milk('משקה COW FREE יטבתה 1 ליטר'), candidate: milk('החלב החדש מושלם לקפה 1 ליטר'), requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty: 1 }).reason, 'variant');
 });
 
-test('a liquid soap refill for a pump bottle: the caveat refill-no-pump, confirm-only, on both routes', () => {
+test('a liquid soap refill for a pump bottle: the caveat refill, confirm-only, on both routes', () => {
   const soap = (name) => ({ name, conceptId: 'liquid-hand-soap-general', category: 'ניקיון וטואלטיקה', isWeighted: false, size: { value: 1000, unit: 'ml', count: 1 } });
   assert.deepEqual(variantSignature('כיף שקית מילוי 1 ליטר אל סבון קטיפתי אצות ים', undefined, 'liquid-hand-soap-general'), [], 'מילוי is no filling here');
   for (const purpose of ['missing', 'cheaper']) {
     const v = compatible({ product: soap('אל סבון ארומטי משאבה 1 ליטר'), candidate: soap('כיף שקית מילוי 1 ליטר אל סבון'), requireSize: true, sizeUnit: 'ml', purpose, qty: 1 });
-    assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['refill-no-pump'], true], purpose);
+    assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['refill'], true], purpose);
   }
+});
+
+test('otherLine: another line of the same kind is the caveat other-line, confirm-only - a kind or a stated purpose stays hard', () => {
+  const item = (name, conceptId, brand) => ({ name, conceptId, category: 'ניקיון וטואלטיקה', isWeighted: false, size: { value: 500, unit: 'ml', count: 1 }, brand });
+  for (const purpose of ['cheaper', 'missing']) {
+    const v = compatible({ product: item('שמפו פנטן קוקוס 500 מל', 'shampoo', 'פנטן'), candidate: item('שמפו הוואי אצות ים 500 מל', 'shampoo', 'הוואי'), requireSize: true, sizeUnit: 'ml', purpose, qty: 1 });
+    assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-line'], true], purpose);
+  }
+  assert.equal(compatible({ product: item('שמפו פנטן שמן מרוקאי משקם 500 מל', 'shampoo', 'פנטן'), candidate: item('שמפו הוואי קרטין מחזק 500 מל', 'shampoo', 'הוואי'), requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 }).reason, 'variant', 'a stated purpose kind');
+  const yogurt = (name, brand) => ({ name, conceptId: 'yogurt-fruit', category: 'חלב וביצים', isWeighted: false, size: { value: 150, unit: 'g', count: 1 }, brand });
+  assert.equal(compatible({ product: yogurt('יוגורט אפרסק 150 גרם', 'דנונה'), candidate: yogurt('יוגורט תות 150 גרם', 'יופלה'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }).ok, false, 'outside the list nothing changes');
+});
+
+test("QA's 6.12 gaps: canned legumes are cooked, a size-band offer is judged per unit", () => {
+  const p = (name, conceptId, category, grams, more = {}) => ({ name, conceptId, category, isWeighted: false, size: { value: grams, unit: 'g', count: 1 }, ...more });
+  const ok = (a, b, more = {}) => compatible({ product: a, candidate: b, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1, ...more }).ok;
+  assert.equal(ok(p('יכין גרגירי חומוס מושרים ומבושלים', 'chickpeas-canned', 'שימורים', 550, { brand: 'יכין', attrs: { state: 'cooked', form: 'whole' } }), p('גרגירי חומוס שלמים במי מלח ויליפוד', 'chickpeas-canned', 'שימורים', 550, { brand: 'ויליפוד', attrs: { form: 'whole' } })), true);
+  const v = compatible({ product: p('בייגלה שמיניות קטנות אסם 80 גרם', 'pretzels', 'חטיפים וממתקים', 80), candidate: p('בייגלה שמיניות מלח 400 גר מאיר בייגל', 'pretzels', 'חטיפים וממתקים', 400), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 4, referencePrice: 3.3, candidatePrice: 8.1 });
+  assert.deepEqual([v.ok, v.sizeBand, v.muchCheaper, v.confirmOnly], [true, true, true, true], 'one 400 g bag at 8.10 for four 80 g at 3.30');
 });

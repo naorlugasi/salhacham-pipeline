@@ -393,8 +393,9 @@ test('"בניחוח ק" is the classic one when another name of the same product
   const dove = wash('דאב תחליב רחצה 700 מ"ל', { brand: 'דאב' });
   const pinuk = wash('תחליב רחצה פינוק קלאסי 700 מ"ל', { brand: 'פינוק' });
   assert.deepEqual(missing(dove, pinuk, { candidateName: 'תחליב פינוק בניחוח ק' }), { ok: true });
-  // With nothing to settle it, the cut scent refuses the candidate even where an unstated scent would pass.
-  assert.equal(missing(dove, wash('תחליב פינוק בניחוח ק', { brand: 'פינוק' })).reason, 'variant');
+  // With nothing to settle it, the cut scent is at worst another line: body wash is in rules.json otherLine since
+  // 6.12.2026, so it is 'other-line', confirm-only (refused before)
+  assert.deepEqual(missing(dove, wash('תחליב פינוק בניחוח ק', { brand: 'פינוק' })), { ok: true, caveats: ['other-line'], confirmOnly: true });
   // The flavour that settles it may sit behind an attached letter ("יסמין ולבנדר" for "בניחוח ל").
   const soap = (name, more = {}) => ({ name, conceptId: 'liquid-hand-soap-general', category: CLEANING, isWeighted: false, size: ml(1000), ...more });
   assert.deepEqual(missing(soap('אל סבון 1 ליטר'), soap('אל סבון יסמין ולבנדר'), { candidateName: 'אל סבון כיף בניחוח ל' }), { ok: true, assumed: true });

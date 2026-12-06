@@ -633,7 +633,31 @@
   "lip-gloss": "none",
   "lip-pencil": "none",
   "eye-shadow": "none",
-  "blush-liquid": "none"
+  "blush-liquid": "none",
+  "_doc_0612": "6.12.2026 (Naor, other line confirm-only): diapers join panty-liners as none + confirmOnly (the confirm policy: every offer, the cheaper route included, needs the shopper's confirmation); another line inside them carries the caveat other-line (otherLine)."
+ },
+ "otherLine": {
+  "_doc": "Naor 6.12.2026 (QA stand-in audit, rulings 2-3, 5, 10, 11: \"כן, לאישור בלבד\"; relayed by the main session): in these concepts another line or brand of the same kind - what only line, scent or flavour words tell apart (a coconut shampoo for a seaweed one) - is offered with the caveat other-line, confirm-only, on both routes. Stated kinds and hard axes stay hard (men/women, kids, a stated purpose, beer style, alcohol-free, diaper size and time), as do diet, a stated percent, a family and the pack rules. Read by compatible() in src/pricing/substituteRules.js; the backend lets it through its exact gate at the same size (±15%).",
+  "concepts": [
+   "shampoo",
+   "shampoo-antidandruff",
+   "shampoo-kids",
+   "shampoo-dry",
+   "shampoo-silver",
+   "shampoo-conditioner-2in1",
+   "conditioner-hair",
+   "body-wash",
+   "toothpaste",
+   "toothbrush",
+   "beer",
+   "beer-nonalc",
+   "beer-fruit",
+   "beer-stout",
+   "beer-wheat",
+   "beer-ale",
+   "diapers",
+   "panty-liners"
+  ]
  },
  "confirmOnly": {
   "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules). A stand-in must be the same kind exactly and is always an offer the shopper confirms, never filled in on its own under any apply mode: offered for a line the chain cannot fill (never a cheaper offer), from the concept itself (never its family). Wine: colour is the concept, type and sweetness are variant.groups (cooler / fortified / sparkling / moscato-style dessert / semi-sweet / semi-dry / sweet; a name that states none is a still wine; since the review of 27.11.2026 sweetness is also variant.axes sweetness, so a candidate that states no sweetness is refused for a shopper whose wine states one), grape stays a kind. Capsules: machine system is variant.axes system (both sides must state the same system), decaf a variant.groups kind. Every concept listed here keeps conceptPolicy 'none', so an engine that predates this key offers nothing. Panty liners and sanitary pads joined on 27.11.2026, owner ruling 11 (Naor approved, receipt audit r7-en-ruling11-16-policies): the same policy as wine and capsules - an offer of the exact same kind only (variant.groups panty-liners / sanitary-pads: incontinence, postpartum, night, and since that day the shape - long, thong - with the scent inside it), the pack count is the size class (rulings 2 and 3), never added to the chain total by itself. Tampons are not covered (the ruling names liners and pads). Arak, cider, baby formula and the rest of the 'none' list are not covered. Sparkling wine joined on 28.11.2026 (ruling 7, Naor approved 22.11.2026; receipt audit round 9, step r9-en-ruling-gaps): it is a wine, and it was in neither list, so its stand-ins arrived without confirmOnly and an apply-all took them (ramilevy's 'קאווה צ'ילינג חצי יבש מבעבע' for 'יין לבן חצי יבש מבעבע גוטה דה מרוויה'); its kinds are variant.groups wine-sparkling (gift set, alcohol-free, grape juice, cooler, rosé lambrusco, lambrusco, rosé moscato, moscato, rosé) and its sweetness variant.axes wine-sparkling sweetness. The other concepts of config/concepts/drinks.json were checked that day: vermouth is an aromatised fortified drink filed on the spirits shelf and is not covered (a question for Naor), and arak, cider, whiskey, liqueur, brandy, cognac, gin, rum, vodka, tequila, ouzo, beer, kvass and alcoholic-mixed-drink are not wine; juice-grape (tirosh) is a juice.",
@@ -643,7 +667,8 @@
   "wine-sparkling": true,
   "coffee-capsules": true,
   "panty-liners": true,
-  "sanitary-pads": true
+  "sanitary-pads": true,
+  "diapers": true
  },
  "form": {
   "_doc": "Physical form of a food. Both names must carry the same set - grated is not sliced, frozen is not fresh. Applied to food categories only (a 'dry hair' shampoo is not dried).",
@@ -906,7 +931,20 @@
    "_doc_2711_produce": "27.11.2026 (r4-en-produce-unit-offers, ruling 8 follow-through, Naor approved 22.11.2026 \"כן, כולן\"): a department key is read for every concept of the department. In ירקות ופירות a concept that is not frozen by definition holds fresh products only - the frozen ones are their own twin concepts (frozen-vegetables, herbs-frozen-*) - so 'טרי' on a name there says nothing: 'בצל ירוק בשקית חסלט כפרי טרי' refused every green onion at yochananof on form, its own Hasalat bag ('בצל ירוק חסלט') among them. Only that word goes: a candidate whose name says frozen is still another form, and in a frozen-by-definition concept of the department the word is kept (there it names the fresh twin). Meat, fish, dairy and the deli keep 'fresh' as a form (X105, X177: an unmarked fillet is never offered for a fresh one). Review fix 27.11.2026: a department key drops the word from what the NAMES say only - a catalogue attribute (attrs.state dried / frozen, either side) keeps its conflict, and there a candidate silent on the axis is the department's default (fresh), so a product the catalogue knows is dried or frozen is never offered a silent or an attrs-fresh one (a dried shiitake took a fresh pack).",
    "ירקות ופירות": [
     "fresh"
-   ]
+   ],
+   "chickpeas-canned": [
+    "cooked"
+   ],
+   "peas-canned": [
+    "cooked"
+   ],
+   "corn-canned": [
+    "cooked"
+   ],
+   "fava-beans-canned": [
+    "cooked"
+   ],
+   "_doc_0612": "6.12.2026 (QA stand-in audit): a canned legume or corn is cooked by definition - \"גרגירי חומוס מושרים ומבושלים\" is the same chickpeas as one in brine (chickpeas-canned, peas-canned, corn-canned, fava-beans-canned)."
   }
  },
  "diet": {
@@ -8144,9 +8182,9 @@
    },
    "liquid-hand-soap-general": {
     "container": {
-     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
      "_unknown": "pass",
-     "_mismatchCaveat": "refill-no-pump",
+     "_mismatchCaveat": "refill",
      "refill": [
       "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
       "ריפיל",
@@ -8162,9 +8200,9 @@
    },
    "hand-soap": {
     "container": {
-     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
      "_unknown": "pass",
-     "_mismatchCaveat": "refill-no-pump",
+     "_mismatchCaveat": "refill",
      "refill": [
       "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
       "ריפיל",
@@ -8180,9 +8218,9 @@
    },
    "body-wash": {
     "container": {
-     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
      "_unknown": "pass",
-     "_mismatchCaveat": "refill-no-pump",
+     "_mismatchCaveat": "refill",
      "refill": [
       "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
       "ריפיל",
@@ -8198,9 +8236,9 @@
    },
    "dish-soap": {
     "container": {
-     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
      "_unknown": "pass",
-     "_mismatchCaveat": "refill-no-pump",
+     "_mismatchCaveat": "refill",
      "refill": [
       "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
       "ריפיל",
@@ -8216,9 +8254,9 @@
    },
    "face-wash": {
     "container": {
-     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
      "_unknown": "pass",
-     "_mismatchCaveat": "refill-no-pump",
+     "_mismatchCaveat": "refill",
      "refill": [
       "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
       "ריפיל",

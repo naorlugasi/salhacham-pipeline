@@ -120,7 +120,8 @@ test('compatible in a concept counted in pieces: two stated lengths are compared
   // sizeBand six 10 m rolls covering the 60 m line are an offer of another size, elsewhere still refused
   assert.equal(rolls(long, foil('נייר אלומיניום 10 מטר', m(10)), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 14 }).reason, 'size');
   const inBand = (f) => ({ ...f, category: 'ניקיון וטואלטיקה' });
-  const shorter = rolls(inBand(long), inBand(foil('נייר אלומיניום 10 מטר', m(10))), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 14 });
+  // (a 10 m roll at 3 is under the 60 m roll's price per metre; at 14 it is far dearer per metre and refused on price-band)
+  const shorter = rolls(inBand(long), inBand(foil('נייר אלומיניום 10 מטר', m(10))), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 3 });
   assert.deepEqual([shorter.caveats, shorter.sizeBand, shorter.confirmOnly], [['other-size'], true, true]);
   // inside the size tolerance the same size; twice the length another size, in whole rolls
   assert.deepEqual(rolls(short, foil('נייר אלומיניום 8 מטר', m(8))), { ok: true });

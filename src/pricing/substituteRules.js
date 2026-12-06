@@ -668,6 +668,10 @@ export function compileRules(raw) {
     // rules.json `sizeIs` (3.12.2026, written by the products session): { conceptId: "capacity" | "dimension" } - a concept
     // whose size is no amount of product (a kettle's litres, a pot's diameter). The size band never applies there.
     sizeIs: compileSizeIs(raw.sizeIs),
+    // rules.json `otherLine` (Naor 6.12.2026, "כן, לאישור בלבד"): concepts where another line of the same kind - the
+    // words of a line, a scent or a flavour, never a kind, an axis, a diet or a percent - is offered with the caveat
+    // 'other-line', confirm-only, on both routes.
+    otherLine: new Set((raw.otherLine?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
   };
 }
 
@@ -2380,6 +2384,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // (a bigger pack offered as a cheaper offer on a line the chain sells, receipt audit 403: offer only, confirmed)
   let biggerPack = false;
   let inSizeBand = false;
+  let otherLineOffer = false;
   let lineAmountRatio = null;
   // The size band applies in the shopper's department only (rules.json sizeBand.departments, main 3.12.2026).
   // In a non-food concept counted in pieces a weight or a volume is one piece's - a cat toy's 200 g, a water bottle's or a
@@ -2774,6 +2779,13 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // offers and filled them with tahini cookies for Oreo, guava nectar for orange juice, cinnamon for paprika.
     // Another percent is the one difference of a nearest-percent offer: no other flavour on top of it.
     // In a concept whose flavours are kinds (`variant.flavourIsKind`, ruling 5) another flavour is another kind.
+    // (rules.json otherLine, Naor 6.12.2026: in these concepts another line of the same kind - shampoo "שמן מרוקאי משקם"
+    // for "קרטין מחזק" - is the caveat 'other-line', confirm-only, on both routes; the one difference: no other caveat
+    // with it, never across a family, never a kind, a kind-word or another percent)
+    if (r.otherLine?.has(product.conceptId) && variant !== 'kind' && variant !== 'kindword' && !family && percentGap === null && !caveats.length) {
+      caveats.push('other-line');
+      otherLineOffer = true;
+    } else {
     if (variant === 'kind' || family || !missing || percentGap !== null || r.flavourIsKind?.has(product.conceptId)) return { ok: false, reason: 'variant' };
     // One softening at a time (11.10, from the 100-basket run): a different flavour AND a different pack is no
     // longer the shopper's product - a 4x90 g cucumber Dove was offered a 6-pack of cucumber-and-green-tea, a
@@ -2802,6 +2814,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // The same brand keeps the softening it had before 22.11.2026 (minus the kind-words above).
     if (!sameBrand(product.brand, candidate.brand) && (caveats.length || variant === 'open' || variant === 'kindword' || unstatedExcept(product.conceptId, r) || !r.crossBrandFlavour?.has(product.conceptId))) return { ok: false, reason: 'variant' };
     caveats.push('other-flavour');
+    }
   }
   if (percentGap !== null) caveats.push('other-percent');
 
@@ -2819,12 +2832,16 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     const perKilo = crossWeight ? weightEquivalent(product, candidate, candidatePrice, 1, 1) : null;
     const measured = bothWeighed || !measures(shopperSize, candidateSize) ? null : sizeRatio(shopperSize, candidateSize);
     const perUnit = measured > 0 ? candidatePrice / measured : null;
-    if (crossWeight ? outside(perKilo) : outside(candidatePrice) && (perUnit === null || outside(perUnit))) {
+    // (an offer inside rules.json sizeBand is another size by design - its pack price is meant to differ: the band reads
+    // the price per unit of measure only, and far cheaper per unit is the confirm-only 'much cheaper' of ruling 15 - one
+    // 400 g bag at 8.10 for four 80 g at 3.30 is under half a gram's price, not "dearer by the pack"; QA 6.12.2026)
+    const bandPerUnit = inSizeBand && perUnit !== null;
+    if (crossWeight ? outside(perKilo) : bandPerUnit ? outside(perUnit) : outside(candidatePrice) && (perUnit === null || outside(perUnit))) {
       // Owner ruling 15 (Naor 27.11.2026): the lower side alone is no refusal - the pack price under the band and,
       // where the sizes measure, the price per unit of measure under it too (ruling 4 reads both). A pack under the
       // band whose price per unit is ABOVE it (a tiny pack dear per gram), or the other way round, is outside on the
       // upper side and stays refused, as is everything above the band.
-      const lower = crossWeight ? below(perKilo) : below(candidatePrice) && (perUnit === null || below(perUnit));
+      const lower = crossWeight ? below(perKilo) : bandPerUnit ? below(perUnit) : below(candidatePrice) && (perUnit === null || below(perUnit));
       if (pieceOfferBelowBand({ product, candidate, family, crossWeight, missing, requireSize, sizeUnit, caveats, referencePrice, candidatePrice }, r)) {
         offerOnly = true;
         cheaperPiece = pieceAppliesItself({ product, candidate, candidateName, referencePrice, candidatePrice }, r);
@@ -2839,7 +2856,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
   if (offerOnly || biggerPack) verdict.offerOnly = true;
   if (cheaperPiece) verdict.cheaperPiece = true;
-  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm) verdict.confirmOnly = true;
+  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm || otherLineOffer) verdict.confirmOnly = true;
   if (countUnknown) verdict.countUnknown = true;
   if (bagForm && missing && !family) verdict.bagFallback = true;
   if (weighedForm && missing && !family) verdict.weighedFallback = true;

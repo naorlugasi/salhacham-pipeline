@@ -44,7 +44,9 @@ const quick = product('8431876253894', 'ניילון נצמד 60 מ X 2', 'plast
 const nicole = product('7290000197753', 'ניקול זוג ניילון נצמד 30 מטר', 'plastic-wrap', HOME, m(30, 2), { brand: 'ניקול' });
 const single = product('7290000000001', 'ניילון נצמד 60 מטר', 'plastic-wrap', HOME, m(60, 1), { brand: 'ניקול' });
 const short = product('7290000000002', 'ניילון נצמד 15 מטר זוג', 'plastic-wrap', HOME, m(15, 2), { brand: 'ניקול' });
-const bigger = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, lineAmountRatio: 2, packs: 1 };
+// (6.12.2026: a size-band offer is judged per unit of measure, and 120 m at 8.90 for 60 m at 11.20 is under half the price per
+// metre - ruling 15's much-cheaper, confirm-only)
+const bigger = { ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, muchCheaper: true, sizeBand: true, lineAmountRatio: 2, packs: 1 };
 
 test('403: compatible() accepts a bigger pack as a cheaper offer - other-size, offer only, confirmed; never a smaller one', () => {
   assert.deepEqual(judge(sano, quick, { candidateName: 'ניילון נצמד 60 מ X 2', referencePrice: 11.2, candidatePrice: 8.9, qty: 1 }), bigger);
@@ -56,7 +58,7 @@ test('403: compatible() accepts a bigger pack as a cheaper offer - other-size, o
   const band = (lineAmountRatio) => ({ ok: true, caveats: ['other-size'], offerOnly: true, confirmOnly: true, sizeBand: true, lineAmountRatio });
   assert.deepEqual(judge(sano, short, { referencePrice: 11.2, candidatePrice: 5 }), band(1));
   assert.deepEqual(judge(sano, single, { referencePrice: 11.2, candidatePrice: 8 }), band(1));
-  assert.deepEqual(judge(sano, { ...single, size: m(120, 1) }, { referencePrice: 11.2, candidatePrice: 8 }), band(2));
+  assert.deepEqual(judge(sano, { ...single, size: m(120, 1) }, { referencePrice: 11.2, candidatePrice: 8 }), { ...band(2), muchCheaper: true }, '120 m at 8 is under half the price per metre');
   // beyond the band (200 m for 60), and across a family, as before
   assert.equal(judge(sano, { ...quick, size: m(100, 2) }, { referencePrice: 11.2, candidatePrice: 8.9 }).reason, 'size');
   assert.equal(judge(sano, { ...quick, conceptId: 'aluminum-foil' }, { referencePrice: 11.2, candidatePrice: 8.9, sameSizeUnit: true }).reason, 'size');
@@ -73,7 +75,7 @@ test('403: findSubstitute offers the bigger pack only when it is cheaper at the 
   const all = [sano, quick, nicole];
   const offer = cheaper(at(all, [row(sano, 11.2, 'סנו סושי פלסטיק נצמד'), row(quick, 8.9)]), sano, 11.2);
   assert.equal(offer?.product.id, quick.id);
-  assert.deepEqual([offer.caveats, offer.confirmOnly, offer.offerOnly, offer.lineTotal], [['other-size'], true, true, 8.9]);
+  assert.deepEqual([offer.caveats, offer.confirmOnly, offer.offerOnly, offer.lineTotal], [['other-size', 'much-cheaper'], true, true, 8.9]);
   // dearer at the till but half the price per metre: offered since 3.12.2026 (sizeBand - judged per unit of measure,
   // at least 10% cheaper); at 21 (12.5% cheaper per metre than 120 m at 22.4) too, at 21.5 (4% cheaper) not
   assert.equal(cheaper(at(all, [row(sano, 11.2), row(quick, 11.9)]), sano, 11.2)?.product.id, quick.id);
@@ -92,7 +94,7 @@ test('403: compareCart shows the bigger pack as the cheaper offer, confirmOnly w
     const line = result.rows[0].lines[0];
     assert.equal(line.status, 'ok', apply);
     assert.equal(line.usedProductId ?? line.productId, sano.id, apply);
-    assert.deepEqual({ id: line.alternative?.productId, caveats: line.alternative?.caveats, confirmOnly: line.alternative?.confirmOnly, packs: line.alternative?.packs, total: line.alternative?.lineTotal }, { id: quick.id, caveats: ['other-size'], confirmOnly: true, packs: 1, total: 8.9 }, apply);
+    assert.deepEqual({ id: line.alternative?.productId, caveats: line.alternative?.caveats, confirmOnly: line.alternative?.confirmOnly, packs: line.alternative?.packs, total: line.alternative?.lineTotal }, { id: quick.id, caveats: ['other-size', 'much-cheaper'], confirmOnly: true, packs: 1, total: 8.9 }, apply);
   }
   // owner ruling 22 (Naor 30.11.2026): the default policy offers every brand - another brand's bigger pack is the offer
   // there too, confirmOnly, never applied; an explicit 'privateLabel' still offers the chain's own brand only

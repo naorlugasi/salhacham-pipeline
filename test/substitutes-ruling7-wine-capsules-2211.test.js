@@ -66,7 +66,9 @@ test('rules.json: wine and capsules are confirmOnly and kept at "none" in the fi
     assert.equal(conceptPolicy(id, r), 'confirm', id);
   }
   // (panty liners and sanitary pads joined confirmOnly on 27.11.2026, owner ruling 11: substitutes-ruling11-liners-pads-2711.test.js)
-  for (const id of ['arak', 'cider', 'tampons', 'baby-formula', 'diapers', 'perfume']) assert.equal(conceptPolicy(id, r), 'none', id);
+  for (const id of ['arak', 'cider', 'tampons', 'baby-formula', 'perfume']) assert.equal(conceptPolicy(id, r), 'none', id);
+  // (diapers: none + confirmOnly since 6.12.2026, Naor - another line, confirm-only)
+  assert.equal(conceptPolicy('diapers', r), 'confirm');
   assert.equal(raw.families.wine.substitutes, false, 'the wine family stays switched off');
 });
 

@@ -70,12 +70,11 @@ test('the flavour softening itself is unchanged: same kind, same brand, another 
   // kind (rules.json variant.flavourIsKind), refused from the same brand too
   assert.equal(missing(tea('תה נענע ויסוצקי 25 יחידות'), tea('תה ארל גריי ויסוצקי 25 יחידות')).reason, 'variant');
   const wash = (name) => pack('body-wash', 'ניקיון וטואלטיקה', name, { value: 750, unit: 'ml', count: 1 }, { brand: 'פלמוליב' });
-  // ruling X547
-  assert.deepEqual(missing(wash('סבון גוף פלמוליב לומינוס פלומריה וקוקוס 750 מל'), wash('פלמוליב סבון גוף לומינוס בניחוח קרמל פיסטוק')), { ok: true, caveats: ['other-flavour'] });
-  // and another brand: refused until 22.11.2026, the last-resort offer under rulings 5 and 6 (the one difference)
-  // review 27.11.2026 (rulings 5 and 6): another brand's other flavour is offered only in a variant.crossBrandFlavour concept
-  assert.equal(missing(wash('סבון גוף פלמוליב לומינוס פלומריה וקוקוס 750 מל'), { ...wash('קיף סבון גוף קוקוס וניל'), brand: 'קיף' }).reason, 'variant');
-  assert.equal(cheaper(wash('סבון גוף פלמוליב לומינוס פלומריה וקוקוס 750 מל'), { ...wash('קיף סבון גוף קוקוס וניל'), brand: 'קיף' }).reason, 'variant');
+  // ruling X547; since 6.12.2026 body wash is in rules.json otherLine (Naor: another line or brand, "לאישור בלבד"):
+  // another scent of the same kind is 'other-line', confirm-only, from the same brand and another, on both routes
+  assert.deepEqual(missing(wash('סבון גוף פלמוליב לומינוס פלומריה וקוקוס 750 מל'), wash('פלמוליב סבון גוף לומינוס בניחוח קרמל פיסטוק')), { ok: true, caveats: ['other-line'], confirmOnly: true });
+  assert.deepEqual(missing(wash('סבון גוף פלמוליב לומינוס פלומריה וקוקוס 750 מל'), { ...wash('קיף סבון גוף קוקוס וניל'), brand: 'קיף' }), { ok: true, caveats: ['other-line'], confirmOnly: true });
+  assert.deepEqual(cheaper(wash('סבון גוף פלמוליב לומינוס פלומריה וקוקוס 750 מל'), { ...wash('קיף סבון גוף קוקוס וניל'), brand: 'קיף' }), { ok: true, caveats: ['other-line'], confirmOnly: true });
 });
 
 test('kindIsFlavour: where the kinds are tastes a kind mismatch stays a flavour mismatch (ruling 5, 22.11.2026)', () => {
