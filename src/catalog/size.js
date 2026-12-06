@@ -309,7 +309,32 @@ const packOfPacks = (count, perPack) => ({ value: 1, unit: 'unit', count, perPac
  * cut count words ("100 יחי", "24 י") from being read. A name that states its unit in full reads the same with
  * any option.
  */
-export function parseSize(name, { unitHint = null, bareUnit = unitHint, cuts = unitHint !== 'g' && unitHint !== 'ml', countFirst = false } = {}) {
+// A double roll is two regular rolls, a triple three (Naor 6.12.2026, QA's stand-in audit: "גליל כפול = 2 רגילים"): the roll
+// word beside "כפול" / "משולש" (never "עובי משולש", the ply), in the size and the price per roll. A name that states the
+// regular count itself ("36=18 גלילים") gives it.
+const ROLL_WORD = String.raw`(?:ב|ה)?(?:גליל|גלילימ|גלילי|רול|רולימ)`;
+const DOUBLE_ROLL_RE = new RegExp(String.raw`(?<![א-ת])${ROLL_WORD} +(?:[^ ]+ +)?(?:כפול|כפולימ|דאבל)(?![א-ת])|(?<![א-ת])(?:כפול|כפולימ|דאבל) +${ROLL_WORD}(?![א-ת])|(?<![a-z])double roll`, 'u');
+const TRIPLE_ROLL_RE = new RegExp(String.raw`(?<![א-ת])${ROLL_WORD} +(?:משולש|משולשימ|טריפל)(?![א-ת])|(?<![א-ת])(?<!עובי )(?:משולש|טריפל) +${ROLL_WORD}(?![א-ת])|(?<![a-z])triple roll`, 'u');
+const FINALS = { 'ם': 'מ', 'ן': 'נ', 'ץ': 'צ', 'ף': 'פ', 'ך': 'כ' };
+const normalizeName = (name) => String(name ?? '').toLowerCase().replace(/[םןץףך]/gu, (c) => FINALS[c]).replace(/["'`״׳.,()\-]/gu, ' ').replace(/\s+/gu, ' ').trim();
+const ROLL_EQUALS_RE = /(?<![\d.,])(\d{1,3}) ?= ?(\d{1,3})(?![\d.,])/u;
+export function regularRolls(name, size) {
+  if (!size || size.unit !== 'unit' || size.perPack) return size;
+  const text = normalizeName(name);
+  const eq = ROLL_EQUALS_RE.exec(text);
+  if (eq && new RegExp(ROLL_WORD).test(text)) {
+    const [a, b] = [Number(eq[1]), Number(eq[2])];
+    if ((size.count ?? 1) === Math.min(a, b)) return { ...size, count: Math.max(a, b) };
+  }
+  const factor = TRIPLE_ROLL_RE.test(text) ? 3 : DOUBLE_ROLL_RE.test(text) ? 2 : 1;
+  return factor > 1 ? { ...size, count: (size.count ?? 1) * factor } : size;
+}
+
+export function parseSize(name, opts = {}) {
+  return regularRolls(name, parseSizeOf(name, opts));
+}
+
+function parseSizeOf(name, { unitHint = null, bareUnit = unitHint, cuts = unitHint !== 'g' && unitHint !== 'ml', countFirst = false } = {}) {
   let text = narrowLitreReading(String(name ?? ''));
   if (!text.trim()) return null;
   // Eggs are never sold by volume: "12 ביצים חופש L" is egg size L, not 12 litres (3.11.2026).

@@ -63,15 +63,16 @@ test('percent.unconfirmed is read from rules.json: the cocoa concepts, nothing i
   assert.deepEqual(judge(pere, elite, {}, compileRules(raw)), { ok: true });
 });
 
-test('224: a dark bar whose names state no cocoa share is offered percent-unconfirmed, confirmOnly - never a cheaper offer', () => {
+test('224: a dark bar whose names state no cocoa share is offered percent-unconfirmed, confirmOnly - since 6.12.2026 as a cheaper offer too', () => {
   assert.deepEqual(judge(pere, elite, { candidateName: 'שוקולד פרה מריר', referencePrice: 12.9, candidatePrice: 9.9 }), unconfirmed);
-  assert.equal(judge(pere, elite, { purpose: 'cheaper', referencePrice: 12.9, candidatePrice: 9.9 }).reason, 'percent');
+  // a cheaper offer too since 6.12.2026 (Naor, QA's stand-in audit: "לאישור בלבד"), confirm-only with the caveat
+  assert.deepEqual(judge(pere, elite, { purpose: 'cheaper', referencePrice: 12.9, candidatePrice: 9.9 }), { ok: true, caveats: ['percent-unconfirmed'], confirmOnly: true });
   // the same share stated in the chain's name is the same product
   assert.deepEqual(judge(pere, elite, { candidateName: 'שוקולד מריר 60% 100ג' }), { ok: true });
   // another stated share is refused, as everywhere outside the fat departments
   assert.equal(judge(pere, { ...elite, name: 'שוקולד מריר 70% 100 גרם' }).reason, 'percent');
-  // unknown passes on the shopper's side only: a bar that states no share takes a 70% one
-  assert.deepEqual(judge({ ...elite, brand: 'פרה' }, { ...pere, id: 'x' }), { ok: true });
+  // since 6.12.2026 in either direction: a bar that states no share takes a 60% one only confirm-only
+  assert.deepEqual(judge({ ...elite, brand: 'פרה' }, { ...pere, id: 'x' }), { ok: true, caveats: ['percent-unconfirmed'], confirmOnly: true });
   // never across a family, and no other softening with it: another flavour that the names state is refused
   assert.equal(judge(pere, { ...elite, conceptId: 'chocolate-bar-milk' }, { sameSizeUnit: true }).reason, 'percent');
   assert.equal(judge(pere, { ...elite, brand: 'פרה', name: 'שוקולד מריר בטעם תפוז 100 גרם' }).reason, 'variant');

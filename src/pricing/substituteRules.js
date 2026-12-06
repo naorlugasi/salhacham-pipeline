@@ -216,7 +216,10 @@ export function compileRules(raw) {
       // `_listOnly: true` (3.12.2026): an axis read for a consumer's own list (the backend's closest list) that this
       // engine never applies - the wine type and style axes, where ruling 7's kind groups already decide stand-ins.
       const listOnly = values?._listOnly === true;
-      return { id: axisId, ...(listOnly ? { listOnly } : {}), ...(conflict ? { hard: true } : {}), ...(noneAs ? { noneAs } : {}), unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compiledValues };
+      // `_mismatchCaveat: "<caveat>"` (6.12.2026): two stated values that differ are no refusal but this caveat, confirm-only
+      // (a refill pouch for a pump bottle of the same soap, Naor "לאישור בלבד"). An unstated side passes as `_unknown` says.
+      const mismatchCaveat = typeof values?._mismatchCaveat === 'string' ? values._mismatchCaveat : null;
+      return { id: axisId, ...(listOnly ? { listOnly } : {}), ...(mismatchCaveat ? { mismatchCaveat } : {}), ...(conflict ? { hard: true } : {}), ...(noneAs ? { noneAs } : {}), unknownPasses: unknown === 'pass', ...(candidateUnknown ? { unknownAssumed: true } : {}), shopperUnknownRefused: shopperUnknown === 'refuse', more: more !== null, taste: mismatch !== null, ...(asKind ? { asKind } : {}), values: compiledValues };
     });
     if (list.length) variantAxesByConcept.set(conceptId, list);
   }
@@ -2047,7 +2050,7 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   // short name states fewer than the catalogue's, never another product; a stated conflict is a flavour difference,
   // noted here and returned after the kind-words, so a kind difference still wins)
   let tasteDiffers = false;
-  for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste, noneAs, listOnly } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
+  for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste, noneAs, listOnly, mismatchCaveat } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
     if (listOnly) continue;
     const fromChains = new Set(others.map((v) => v.axes[id]).filter(Boolean));
     const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : (noneAs && !fromChains.size ? noneAs : null));
@@ -2073,6 +2076,7 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
     if (stated.size === 0 && unknownPasses) continue;
     if (stated.size !== 1 || !stated.has(wanted)) {
       if (taste) { tasteDiffers = true; continue; }
+      if (mismatchCaveat && stated.size === 1) { if (out) (out.caveatsAxis ??= []).push(mismatchCaveat); continue; }
       return 'kind';
     }
   }
@@ -2724,9 +2728,12 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // 'percent-unconfirmed', `confirmOnly` (shown, entered only when the shopper picks it) and ranked after every
   // candidate that states the percent (the callers); never a cheaper offer, never across a family, and the one
   // difference: no other softening with it (below). Another stated percent is refused above, as before.
-  const percentUnknown = pctP !== null && pctC === null && !fatPercent && !!r.percentUnconfirmed?.has(product.conceptId);
+  // 6.12.2026 (Naor, QA's stand-in audit: Para dark 60% against a dark bar that states none - "לאישור בלבד"): either side
+  // stating the percent and the other none, and a cheaper offer too - always confirm-only, never across a family. Two
+  // stated percents that differ stay refused (above).
+  const percentUnknown = (pctP === null) !== (pctC === null) && !fatPercent && !!r.percentUnconfirmed?.has(product.conceptId);
   if (percentUnknown) {
-    if (!missing || family) return { ok: false, reason: 'percent' };
+    if (family) return { ok: false, reason: 'percent' };
     caveats.push('percent-unconfirmed');
   }
 
@@ -2744,7 +2751,9 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // `_asKind`) is the last resort of a line the chain cannot fill, with the visible caveat 'other-kind' - the ONE
   // difference: with another size, form of sale or an unconfirmed size it is refused. It and a candidate whose names
   // state no kind (`confirm`) are offered only, never applied on their own (`confirmOnly`).
-  const confirmOnly = !!axisNote.confirm && variant === 'assumed';
+  // (an axis whose two stated values differ by `_mismatchCaveat`: the caveat, confirm-only)
+  for (const c of axisNote.caveatsAxis ?? []) if (!caveats.includes(c)) caveats.push(c);
+  const confirmOnly = (!!axisNote.confirm && variant === 'assumed') || !!axisNote.caveatsAxis?.length;
   // (refused on 'variant', not 'form': the refusal keeps the engine's order, backend REFUSAL_DEPTH)
   if (formWaived && !(axisNote.otherKind && variant === 'assumed')) return { ok: false, reason: 'variant' };
   if (axisNote.otherKind && variant === 'assumed') {

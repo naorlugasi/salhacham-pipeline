@@ -31,7 +31,7 @@ import { isGtin, gtinCheckDigitOk } from '../src/catalog/priceXml.js';
 import { concepts as defaultConcepts, assignConcept, readConcepts, conceptRefines, conceptById, conceptFiles, typeWords, hasFlavourMarker, resolveFamily, stripManufacturer, isUsableManufacturer, cleanManufacturerName, CONCEPTS_DIR, INDEX_FILE, TYPE_WORDS_FILE } from '../src/catalog/concepts.js';
 import { verifiedRecord, applyVerified } from '../src/catalog/verified.js';
 import { conceptAssignment } from '../src/catalog/conceptAssignments.js';
-import { parseSize, describeSize, statesSinglePiece, packWordCount, sizeUnitsConfig, sizeUnitsTableForChain, sizeFromChainFields, resolveChainFieldSize } from '../src/catalog/size.js';
+import { parseSize, describeSize, statesSinglePiece, packWordCount, regularRolls, sizeUnitsConfig, sizeUnitsTableForChain, sizeFromChainFields, resolveChainFieldSize } from '../src/catalog/size.js';
 import { loadSalIsraelConfig } from '../src/basket/salIsraelConfig.js';
 import { extractAttrs, buildBrandLexicon, setBrandLexicon, computeAttrsVersion } from '../src/catalog/attrs.js';
 import { inheritPerIdRecords } from '../src/catalog/identity.js';
@@ -1045,6 +1045,47 @@ export function bareTrailingNumber(name) {
  * millilitre against the median of the same concept's products sized by a chain's name or fields (`minPeers` or
  * more, same unit). Further than `ratio` times either way, or too few peers to tell, and the size goes (a shade or
  * a slice count read as grams: "גבינת גאודה פרוסה 40" at 15.90). */
+/**
+ * A pack word beside a weight or a volume ("לחם פרנה רביעייה 550 גרם", "שישיית 330 מ"ל") is read as that many pieces of
+ * the figure. For drinks it mostly is; for bread and snacks the figure is often the whole pack - the frena 4-pack is
+ * 550 g, not 2.2 kg (QA's stand-in audit, 6.12.2026). Where the chains' fields do not settle it (reconcileWithChainFields),
+ * the product's own price does: when the per-piece reading puts its price per measure `ratio` times or more off its
+ * concept's median and the whole-pack reading lands within `near` of it, the figure is the pack's total (a six-pack of
+ * 1.5 L water is far cheaper a litre than one bottle, but read as 1.5 L in all it would be far dearer: it stays six bottles) - kept as the same count of
+ * pieces of figure / count. Returns the products changed (their size is changed in place). Needs `minPeers` peers sized
+ * by a name or by chain fields.
+ */
+export function packWordTotals(products, { ratio = 3, near = 1.5, minPeers = 5 } = {}) {
+  const perMeasure = (p, size) => p.basePrice / (size.value * (size.count || 1));
+  const peers = new Map();
+  for (const p of products) {
+    if (!p.conceptId || p.isWeighted || !p.size || !(p.basePrice > 0) || !(p.sizeSource === 'name' || p.sizeSource === 'chain')) continue;
+    if (p.size.unit !== 'g' && p.size.unit !== 'ml') continue;
+    const k = `${p.conceptId}|${p.size.unit}`;
+    (peers.get(k) ?? peers.set(k, []).get(k)).push(perMeasure(p, p.size));
+  }
+  const changed = [];
+  for (const p of products) {
+    const z = p.size;
+    // (grams in a food department only: a drinks multipack is per bottle - a six-pack of water is far cheaper a litre than
+    // one bottle and still six bottles - and outside food a pack's price says too little)
+    if (!z || p.isWeighted || p.sizeSource !== 'name' || !(p.basePrice > 0) || !(z.count > 1) || z.unit !== 'g' || !FOOD_CATEGORIES.has(p.category)) continue;
+    if (packWordCount(p.name) !== z.count || /\d\s*[*xX×]\s*\d/.test(p.name)) continue;
+    const list = peers.get(`${p.conceptId}|${z.unit}`);
+    if (!list || list.length < minPeers) continue;
+    const mid = median(list);
+    const off = (v) => Math.max(v / mid, mid / v);
+    const asPieces = perMeasure(p, z);
+    const asTotal = p.basePrice / z.value;
+    if (off(asPieces) >= ratio && off(asTotal) <= near) {
+      const before = { ...z };
+      p.size = { value: Math.round((z.value / z.count) * 100) / 100, unit: z.unit, count: z.count };
+      changed.push({ id: p.id, name: p.name, before, after: p.size });
+    }
+  }
+  return changed;
+}
+
 export function implausibleBareSizes(products, info, { ratio = 3, minPeers = 5 } = {}) {
   const perMeasure = (p) => (p.size && p.basePrice > 0 && p.size.value > 0 ? p.basePrice / (p.size.value * (p.size.count || 1)) : null);
   const peers = new Map();
@@ -1514,6 +1555,12 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     const chainSize = pickSizeFromChainFields(g.chainFields);
     if (chainSize) { size = chainSize; sizeSource = 'chain'; }
   }
+  // A double or triple roll in a count the chains' fields gave (Naor 6.12.2026: "גליל כפול = 2 רגילים"; a name-read count
+  // is already in regular rolls, size.js regularRolls)
+  if (size && sizeSource === 'chain' && size.unit === 'unit') {
+    const rolls = g.named.map((x) => regularRolls(x.name, size)).find((z) => z !== size);
+    if (rolls) size = rolls;
+  }
   // A concept whose pack size is a COUNT (rules.json `nearest`: a disposable cup) names a volume that is the
   // piece's measure, not the pack's ('כוסות נייר 240 מ"ל' is fifty 240 ml cups). When the name states only that
   // volume and the chains' own fields state a pack count, the count is the size (receipt audit 897, 29.11).
@@ -1710,6 +1757,8 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
     if (report) report.oddWebSizes = oddWebSizes;
   }
   // A size read from a bare number is dropped when the product's price disagrees with it, or when too few peers can say.
+  const packTotals = packWordTotals(products);
+  if (report && packTotals.length) report.packTotals = packTotals;
   const bare = implausibleBareSizes(products, sizeInfo);
   for (const p of products) if (bare.dropped.has(p.id)) { p.size = null; p.sizeSource = null; }
   if (report) report.bareSizes = { kept: bare.kept, dropped: bare.dropped.size };
@@ -2539,6 +2588,7 @@ if (isMain) {
   // A web-tier size its own price contradicts (implausibleWebSizes): buildProducts already dropped it; this is the warn line, never an abort.
   const sizeFixes = report.sizeFixes ?? [];
   if (sizeFixes.length) console.log(`sizes checked against the chains' fields: ${['total-as-each', 'missing-count', 'contradicted'].map((k) => `${sizeFixes.filter((r) => r.kind === k).length} ${k}`).join(', ')} (${sizeFixes.slice(0, 4).map((r) => `${r.id} ${r.name}: ${describeSize(r.from)} -> ${describeSize(r.size)}`).join('; ')})`);
+  if (report.packTotals?.length) console.log(`pack-word sizes read as the pack's total by their price: ${report.packTotals.length} (${report.packTotals.slice(0, 4).map((r) => `${r.id} ${r.name}: ${describeSize(r.before)} -> ${describeSize(r.after)}`).join('; ')})`);
   if (report.bareSizes) console.log(`bare-number sizes: ${report.bareSizes.kept.length} kept, ${report.bareSizes.dropped} dropped by their price (${report.bareSizes.kept.slice(0, 4).map((r) => `${r.id} ${r.name}`).join('; ')})`);
   const oddWebSizes = report.oddWebSizes ?? [];
   if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure and were DROPPED (the product has no size) - fix or remove the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);

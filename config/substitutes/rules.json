@@ -1289,7 +1289,10 @@
    "לא חריפ",
    "לא חריפה",
    "לא חריפימ",
-   "לא חריפות"
+   "לא חריפות",
+   "מושלמ לקפה",
+   "חלב לקפה",
+   "לקפה"
   ],
   "_neutral": "neutral: phrases that hold a flavour word and are not a flavour (20.11). תפוח אדמה is a potato, not an apple; מוצקי קקאו describes the chocolate itself; אגוז מוסקט is nutmeg, not a nut. Blanked before the global words are read - a concept's own words (variant.concepts) are read first, so the potato filling of a boureka, a kreplach, a gnocchi or a deli salad stays its kind. A taste a name denies is not that taste (20.11 review): \"פלפלים כבושים לא חריפים\" is the not-hot jar - read with the word, it matched the hot ones once the plural became a spelling of חריף.",
   "exempt": {
@@ -1386,7 +1389,23 @@
    "_doc_0312": "3.12.2026 (backend from QA's cheaper-offer audit: Victory's \"בורקס במילוי גבינה\" was refused against \"בורקס גבינה\"): \"במילוי X\" / \"ממולא X\" names the filling X and adds nothing beside it (variant.onlyAlone). A bare ממולא / \"עם מילוי\" naming no filling is still a kind where a product may be filled or not (olives, dates, chocolate, toffee); in the concepts filled by definition it is exempt here: bourekas-frozen, cookies-sandwich-filled, stuffed-grape-leaves, stuffed-zucchini, stuffed-eggplant, stuffed-pepper, gyoza-dimsum, candy-filled, kishke, ferrero-rocher, kreplach.",
    "kreplach": [
     "ממולא"
-   ]
+   ],
+   "liquid-hand-soap-general": [
+    "ממולא"
+   ],
+   "hand-soap": [
+    "ממולא"
+   ],
+   "body-wash": [
+    "ממולא"
+   ],
+   "dish-soap": [
+    "ממולא"
+   ],
+   "face-wash": [
+    "ממולא"
+   ],
+   "_doc_0612": "6.12.2026: in the soap and wash concepts (liquid-hand-soap-general, hand-soap, body-wash, dish-soap, face-wash) מילוי is a refill pouch, never a filling - the container axis reads it."
   },
   "onlyAlone": [
    "_3.12.2026: a flavour word that adds nothing when the next word (after עם / בטעם / בטעמי / טעמי / קרם) is a flavour the name states - ממולא, in every surface form the fold reads (ממולא, ממולאת, ממולאים, מילוי, במילוי): \"בורקס במילוי גבינה\" is the cheese boureka, \"קרמוגית ממולא שוקו\" the chocolate one. Naming no filling (\"שוקולד חלב ממולא\", \"תמרים ממולאים\", \"שוקולד מריר עם מילוי\") it stays. Read by readVariant in src/pricing/substituteRules.js.",
@@ -2756,12 +2775,20 @@
    },
    "oat-milk-drink": {
     "barista": [
-     "בריסטה"
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
     ]
    },
    "soy-milk-drink": {
     "barista": [
-     "בריסטה"
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
     ]
    },
    "celery": {
@@ -3668,7 +3695,11 @@
    "almond-milk": {
     "barista": [
      "בריסטה",
-     "barista"
+     "barista",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
     ],
     "rice-blend": [
      "אורז"
@@ -7080,6 +7111,66 @@
      "אישית",
      "משולש"
     ]
+   },
+   "milk-3": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: Barista against regular Cow Free 3% - \"לא\"): milk and milk alternatives made for coffee - בריסטה / barista / לקפה / להקצפה - are a kind of their own, never the regular drink.",
+    "barista": [
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
+    ]
+   },
+   "milk-1": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: Barista against regular Cow Free 3% - \"לא\"): milk and milk alternatives made for coffee - בריסטה / barista / לקפה / להקצפה - are a kind of their own, never the regular drink.",
+    "barista": [
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
+    ]
+   },
+   "milk-uht": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: Barista against regular Cow Free 3% - \"לא\"): milk and milk alternatives made for coffee - בריסטה / barista / לקפה / להקצפה - are a kind of their own, never the regular drink.",
+    "barista": [
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
+    ]
+   },
+   "milk-lactose-free": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: Barista against regular Cow Free 3% - \"לא\"): milk and milk alternatives made for coffee - בריסטה / barista / לקפה / להקצפה - are a kind of their own, never the regular drink.",
+    "barista": [
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
+    ]
+   },
+   "milk-drink-flavored": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: Barista against regular Cow Free 3% - \"לא\"): milk and milk alternatives made for coffee - בריסטה / barista / לקפה / להקצפה - are a kind of their own, never the regular drink.",
+    "barista": [
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
+    ]
+   },
+   "animal-free-milk": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: Barista against regular Cow Free 3% - \"לא\"): milk and milk alternatives made for coffee - בריסטה / barista / לקפה / להקצפה - are a kind of their own, never the regular drink.",
+    "barista": [
+     "בריסטה",
+     "(?<![a-z])barista",
+     "(?<![א-ת])לקפה(?![א-ת])",
+     "מושלמ לקפה",
+     "להקצפה"
+    ]
    }
   },
   "axes": {
@@ -8050,6 +8141,96 @@
       "נוזל"
      ]
     }
+   },
+   "liquid-hand-soap-general": {
+    "container": {
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_unknown": "pass",
+     "_mismatchCaveat": "refill-no-pump",
+     "refill": [
+      "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
+      "ריפיל",
+      "(?<![a-z])refill",
+      "רי ?פיל"
+     ],
+     "pump": [
+      "משאבה",
+      "פמפ(?![א-ת])",
+      "(?<![a-z])pump"
+     ]
+    }
+   },
+   "hand-soap": {
+    "container": {
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_unknown": "pass",
+     "_mismatchCaveat": "refill-no-pump",
+     "refill": [
+      "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
+      "ריפיל",
+      "(?<![a-z])refill",
+      "רי ?פיל"
+     ],
+     "pump": [
+      "משאבה",
+      "פמפ(?![א-ת])",
+      "(?<![a-z])pump"
+     ]
+    }
+   },
+   "body-wash": {
+    "container": {
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_unknown": "pass",
+     "_mismatchCaveat": "refill-no-pump",
+     "refill": [
+      "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
+      "ריפיל",
+      "(?<![a-z])refill",
+      "רי ?פיל"
+     ],
+     "pump": [
+      "משאבה",
+      "פמפ(?![א-ת])",
+      "(?<![a-z])pump"
+     ]
+    }
+   },
+   "dish-soap": {
+    "container": {
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_unknown": "pass",
+     "_mismatchCaveat": "refill-no-pump",
+     "refill": [
+      "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
+      "ריפיל",
+      "(?<![a-z])refill",
+      "רי ?פיל"
+     ],
+     "pump": [
+      "משאבה",
+      "פמפ(?![א-ת])",
+      "(?<![a-z])pump"
+     ]
+    }
+   },
+   "face-wash": {
+    "container": {
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill-no-pump, confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_unknown": "pass",
+     "_mismatchCaveat": "refill-no-pump",
+     "refill": [
+      "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
+      "ריפיל",
+      "(?<![a-z])refill",
+      "רי ?פיל"
+     ],
+     "pump": [
+      "משאבה",
+      "פמפ(?![א-ת])",
+      "(?<![a-z])pump"
+     ]
+    }
    }
   },
   "orderAxes": {
@@ -8264,7 +8445,8 @@
    "wine-red",
    "wine-rose",
    "wine-sparkling"
-  ]
+  ],
+  "_neutral_0612": "6.12.2026 (QA stand-in audit): \"מושלם לקפה\" / \"לקפה\" is what a milk is for, not the coffee flavour (\"החלב החדש מושלם לקפה\" read as coffee); a plain קפה is still the flavour. The barista kind reads the same words (variant.groups, the milk concepts)."
  },
  "nearest": {
   "_doc": "A measure the names of a concept state that is not its pack size (a disposable cup's volume; its size is the count). Read by statedMeasure / measureGap in src/pricing/substituteRules.js. It never changes a price, and a distance between two stated measures never refuses a candidate; but when the shopper's product states its measure (a name, or a millilitre size, which in such a concept is the volume of one piece) a candidate that states none is unknown on the candidate's side and is refused on 'size' (26.11.2026, receipt audit X537, compatible()). Beyond that, between two candidates of a missing line that are level on price per unit, private label and caveats, the one whose stated measure is nearest the shopper's comes first, and one that states none comes after one that does (receipt audit 20.11, ruling 539: at 9.90 a 9 oz cup answers a 10 oz line before an 8 oz one). Each entry: pattern (against normalizeText(name), first capture group = the number) and factor (to the common unit, millilitres for cups: 1 oz = 29.57), and optionally max (in the stated unit; a larger number is not read - 27.11.2026: 'כוסות קרטון 506 OZ' is fifty 6 oz cups run together, not one of 14,962 ml, so an ounce reading stops at 32 oz). A number followed by a bare מ at the very end of a name is a chain's name cut short ('50כוסות נייר בינוני 240מ') and reads as millilitres. 27.11.2026 (receipt audit 896/1053/1055/1223): on a missing line the pack COUNT of such a concept is read from every name of the barcode when the size is no count (a number beside יח, else one bare number that is not the cup's volume once these patterns are taken out: '50' in 'כוסות קרטון 50 10O' sized 300 ml), and counts are compared with the size tolerance while the two volumes compare as two ml sizes did (statedCount / pieceCounts).",

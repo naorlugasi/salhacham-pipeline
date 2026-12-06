@@ -89,7 +89,8 @@ test('ruling 6, narrowed after review (27.11.2026): only the bare "שוקולד"
   assert.ok(!r.variantExempt.get('chocolate-bar-dark').has('שוקולד מריר'));
   const gonz = product('8', 'גונץ שוקולד מריר 100 גרם כשל"פ', 'chocolate-bar-dark', SNACKS, g(100), { brand: 'גונץ' });
   assert.deepEqual(variantSignature('שוקולד מריר 60% קקאו', r, 'chocolate-bar-dark'), ['שוקולד מריר']);
-  assert.deepEqual(missing(gonz, product('9', 'שוקולד מריר 60% קקאו', 'chocolate-bar-dark', SNACKS, g(100), { brand: 'עלית' })), { ok: true });
+  // (6.12.2026, Naor: a percent stated on one side only is confirm-only, in either direction)
+  assert.deepEqual(missing(gonz, product('9', 'שוקולד מריר 60% קקאו', 'chocolate-bar-dark', SNACKS, g(100), { brand: 'עלית' })), { ok: true, caveats: ['percent-unconfirmed'], confirmOnly: true });
   for (const [name, brand] of [['לינדט שוקולד אקסלנס אורנגי 100 גרם', 'לינדט'], ['שוקולד קמיל בלוך גין מריר 100 גר', 'קמיל בלוך'], ['שוקולד קמיל בלוך מוס מריר 100 גר', 'קמיל בלוך'], ['המלט- שוקוליס דפדפי שוקולד 57% 125 גר', 'המלט']]) {
     assert.equal(missing(gonz, product('10', name, 'chocolate-bar-dark', SNACKS, g(100), { brand })).reason, 'variant', name);
   }

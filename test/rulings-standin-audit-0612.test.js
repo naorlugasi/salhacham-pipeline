@@ -1,0 +1,48 @@
+// Naor's rulings of 6.12.2026 on QA's stand-in audit (relayed by the main session), the pipeline's parts. Every name is a
+// chain's or the catalogue's own.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseSize, regularRolls } from '../src/catalog/size.js';
+import { compatible, variantSignature } from '../src/pricing/substituteRules.js';
+import { packWordTotals } from '../scripts/build-products.mjs';
+
+const rollHint = { unitHint: 'unit', bareUnit: 'unit', cuts: true, countFirst: true };
+
+test('"גליל כפול = 2 רגילים": a double roll is two regular rolls, a triple three - never the ply', () => {
+  assert.equal(parseSize('6מגבות נייר גליל כפול LU', rollHint).count, 12);
+  assert.equal(parseSize('מגבות הפלא בגליל כפול, 6 גלילים במארז', rollHint).count, 12);
+  assert.equal(parseSize('נייר טואלט גליל כפול 24 יח רמי לוי', rollHint).count, 48);
+  assert.equal(parseSize("נייר טואלט ג'מבו גליל כפול 36=18 גלילים", rollHint).count, 36, 'the stated regular count');
+  assert.equal(parseSize('לילי לבן מגה רול נייר טואלט 18 גלילים', rollHint).count, 18);
+  assert.equal(parseSize('מגבות נייר כפול 6 יח רמילוי', rollHint).count, 6, 'no roll word: may be the ply');
+  assert.deepEqual(regularRolls('נייר מגבת פרימיום 12 גליל עובי משולש', { value: 1, unit: 'unit', count: 12 }).count, 12, 'triple ply is no triple roll');
+  assert.equal(regularRolls('טואלט גליל כפול פרח סגול', { value: 1, unit: 'unit', count: 24 }).count, 48, 'a count from the chains\' fields too');
+});
+
+test('a pack word beside a weight is the pack\'s total when the product\'s price says so (the frena 4-pack is 550 g)', () => {
+  const peer = (i) => ({ id: `p${i}`, name: `לחם פרנה ${i}`, conceptId: 'bread-frena', category: 'מאפים ולחם', isWeighted: false, size: { value: 400, unit: 'g', count: 1 }, sizeSource: 'name', basePrice: 12 + i * 0.5 });
+  const frena = { id: 'f', name: 'לחם פרנה רביעייה 550 גרם', conceptId: 'bread-frena', category: 'מאפים ולחם', isWeighted: false, size: { value: 550, unit: 'g', count: 4 }, sizeSource: 'name', basePrice: 14.9 };
+  const water = { id: 'w', name: 'שישיית מים 1.5 ליטר', conceptId: 'bread-frena', category: 'משקאות', isWeighted: false, size: { value: 1500, unit: 'ml', count: 6 }, sizeSource: 'name', basePrice: 14.9 };
+  const list = [...Array.from({ length: 6 }, (_, i) => peer(i)), frena, water];
+  const changed = packWordTotals(list);
+  assert.deepEqual(changed.map((c) => c.id), ['f']);
+  assert.deepEqual(frena.size, { value: 137.5, unit: 'g', count: 4 });
+  assert.deepEqual(water.size, { value: 1500, unit: 'ml', count: 6 }, 'a drinks multipack stays per bottle');
+});
+
+test('barista and "for coffee" milk is a kind; "מושלם לקפה" is no coffee flavour', () => {
+  assert.deepEqual(variantSignature('החלב החדש מושלם לקפה', undefined, 'animal-free-milk'), ['kind:barista']);
+  assert.deepEqual(variantSignature('משקה COW FREE יטבתה 1 ליטר', undefined, 'animal-free-milk'), []);
+  assert.deepEqual(variantSignature('משקה חלב בטעם קפה', undefined, 'milk-drink-flavored'), ['קפה'], 'a coffee taste is still a taste');
+  const milk = (name) => ({ name, conceptId: 'animal-free-milk', category: 'חלב וביצים', isWeighted: false, size: { value: 1000, unit: 'ml', count: 1 } });
+  assert.equal(compatible({ product: milk('משקה COW FREE יטבתה 1 ליטר'), candidate: milk('החלב החדש מושלם לקפה 1 ליטר'), requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty: 1 }).reason, 'variant');
+});
+
+test('a liquid soap refill for a pump bottle: the caveat refill-no-pump, confirm-only, on both routes', () => {
+  const soap = (name) => ({ name, conceptId: 'liquid-hand-soap-general', category: 'ניקיון וטואלטיקה', isWeighted: false, size: { value: 1000, unit: 'ml', count: 1 } });
+  assert.deepEqual(variantSignature('כיף שקית מילוי 1 ליטר אל סבון קטיפתי אצות ים', undefined, 'liquid-hand-soap-general'), [], 'מילוי is no filling here');
+  for (const purpose of ['missing', 'cheaper']) {
+    const v = compatible({ product: soap('אל סבון ארומטי משאבה 1 ליטר'), candidate: soap('כיף שקית מילוי 1 ליטר אל סבון'), requireSize: true, sizeUnit: 'ml', purpose, qty: 1 });
+    assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['refill-no-pump'], true], purpose);
+  }
+});
