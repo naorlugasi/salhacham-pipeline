@@ -932,6 +932,19 @@
    "ירקות ופירות": [
     "fresh"
    ],
+   "chicken-nuggets": [
+    "wafer"
+   ],
+   "veggie-nuggets": [
+    "wafer"
+   ],
+   "schnitzel-chicken": [
+    "wafer"
+   ],
+   "schnitzel-chicken-frozen": [
+    "wafer"
+   ],
+   "_doc_0612_fingers": "6.12.2026 (Naor: \"נגיסי עוף זה כן\"): in the nugget and schnitzel concepts \"אצבעות\" is the finger shape of a mini schnitzel (\"אצבעות שניצל\"), not the wafer form - chicken nuggets and schnitzel fingers stand in for one another.",
    "chickpeas-canned": [
     "cooked"
    ],
@@ -4006,6 +4019,9 @@
     "spicy": [
      "צילי",
      "חריפ"
+    ],
+    "tofu": [
+     "טופו"
     ]
    },
    "lettuce": {
@@ -7208,6 +7224,24 @@
      "(?<![א-ת])לקפה(?![א-ת])",
      "מושלמ לקפה",
      "להקצפה"
+    ]
+   },
+   "schnitzel-chicken": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: \"תירס זה לא תחליף, נגיסי עוף זה כן\"): a chicken schnitzel made with corn (\"שניצל עוף ותירס\") is a kind against the plain chicken schnitzel. The vegetarian corn schnitzel is another concept (schnitzel-corn, department טבעוני) and never meets this one.",
+    "corn": [
+     "תירס"
+    ]
+   },
+   "veggie-nuggets": {
+    "_doc": "6.12.2026 (Naor, QA stand-in audit: \"תירס זה לא תחליף, נגיסי עוף זה כן\"): vegetarian nuggets, schnitzelonim and crispy sticks are their own concept (department טבעוני), never chicken-nuggets. Corn, tofu and vegetable ones are kinds against the plain plant-based nugget.",
+    "corn": [
+     "תירס"
+    ],
+    "tofu": [
+     "טופו"
+    ],
+    "vegetables": [
+     "ירקות"
     ]
    }
   },
