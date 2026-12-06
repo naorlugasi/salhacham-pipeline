@@ -196,7 +196,12 @@ export function loadTypeWords(dir = CONCEPTS_DIR) {
   const scopeConcepts = new Set(scope.concepts ?? []);
   const scopeExempt = new Set(scope.exempt ?? []);
   const _inVeganScope = (c) => !scopeExempt.has(c.id) && (scopeCategories.has(c.category) || scopeConcepts.has(c.id));
-  return { processed, fresh, pet, vegan, _processed: compile(processed, `${TYPE_WORDS_FILE} processed`), _fresh: compile(fresh, `${TYPE_WORDS_FILE} fresh`), _pet, _vegan, _inVeganScope };
+  // A garment is in no food department (6.12.2026: waffle-knit pyjamas in the wafers concept): `garmentScope`.
+  const garment = raw.garment ?? [];
+  compile(garment, `${TYPE_WORDS_FILE} garment`);
+  const _garment = garment.length ? new RegExp(garment.map((p) => `(?:${p})`).join('|'), 'iu') : null;
+  const _garmentScope = new Set(raw.garmentScope?.categories ?? []);
+  return { processed, fresh, pet, vegan, _processed: compile(processed, `${TYPE_WORDS_FILE} processed`), _fresh: compile(fresh, `${TYPE_WORDS_FILE} fresh`), _pet, _vegan, _inVeganScope, _garment, _garmentScope };
 }
 
 let typeWordsCached = null;
@@ -360,8 +365,9 @@ export function readConcepts(name, list = concepts()) {
   const core = withoutFlavourPhrases(text);
   // A product for an animal belongs to no concept outside בעלי חיים (config/concepts/type-words.json `pet`).
   // Tested once here; per concept it is then a boolean, which is why this replaced 3,685 per-concept copies.
-  const { _pet, _vegan, _inVeganScope } = typeWords();
+  const { _pet, _vegan, _inVeganScope, _garment, _garmentScope } = typeWords();
   const forAnimal = !!_pet && _pet.test(text);
+  const isGarment = !!_garment && _garment.test(text);
   // A vegan product is a product of its own (Naor, 28.9), even when it is sold as the substitute for one.
   const isVegan = !!_vegan && _vegan.test(text);
   // For a few concepts the flavour IS the identity - a peach-flavoured water is flavoured water, a
@@ -377,7 +383,7 @@ export function readConcepts(name, list = concepts()) {
     // names, which is what pushed products:build from 15 seconds in September to nine minutes as the
     // concept count went from 369 to 724 (found 27.9 after the runner lost a day to a 14-hour build).
     if (!c._all.every((re) => re.test(positive)) || (c._any.length && !c._any.some((re) => re.test(positive)))) continue;
-    const outOfScope = (forAnimal && c.category !== 'בעלי חיים') || (isVegan && _inVeganScope(c));
+    const outOfScope = (forAnimal && c.category !== 'בעלי חיים') || (isVegan && _inVeganScope(c)) || (isGarment && _garmentScope.has(c.category));
     if (!outOfScope && passesKindGuard(c, positive) && !c._none.some((re) => re.test(text))) { hits.push(c); continue; }
     refused.push(c);
     if (outOfScope) scoped.push(c);

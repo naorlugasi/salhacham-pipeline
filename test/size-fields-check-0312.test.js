@@ -39,3 +39,24 @@ test('the names against the total two or more chain families state', () => {
   assert.equal(reconcileWithChainFields({ value: 1, unit: 'unit', count: 6 }, fields(678)), null);
   assert.equal(reconcileWithChainFields({ value: 275, unit: 'g', count: 1 }, fields(550), { names: ['זית חרוזית שחור יבנה 275 גרם'] }), null);
 });
+
+// Backend 6.12.2026: "תרסיס מסיר אבנית 750" (7290001246108) against two chains' fields of 75 - centilitres - read 75 ml and
+// lost its same-size offers. A promotion of the barcode that states the name's total with a unit keeps the name.
+test('a contradiction yields to the barcode\'s own promotion text stating the name\'s total', () => {
+  const names = ['תרסיס מסיר אבנית 750'];
+  assert.equal(reconcileWithChainFields({ value: 750, unit: 'ml', count: 1 }, fields(75, 2, 'ml'), { names, promos: ['תרסיס לניקוי טאץ 750מ"ל ב11.90ש'] }), null);
+  assert.equal(reconcileWithChainFields({ value: 750, unit: 'ml', count: 1 }, fields(75, 2, 'ml'), { names }).kind, 'contradicted', 'no promotion: as before');
+  // a promotion stating another figure confirms nothing (the protein yogurt keeps its cup)
+  assert.equal(reconcileWithChainFields({ value: 20, unit: 'g', count: 1 }, fields(200), { names: ['יוגורט GO 20 גרם חלבון'], promos: ['יוגורט GO 200 גרם'] }).kind, 'contradicted');
+});
+
+// Backend 6.12.2026: a duvet's cut dimensions were read as packs (priced as 440 duvets), an 18-pack of 200 ml cartons as
+// one carton. Measured over every chain name: these two classes change 3 + 2 names and nothing else.
+test('a textile\'s bare "N*M" is its sides; a volume after a count is one unit\'s', async () => {
+  const { parseSize } = await import('../src/catalog/size.js');
+  assert.equal(parseSize('שמיכת פוך זוגי 220*2', { unitHint: 'unit' }), null);
+  assert.deepEqual(parseSize('מגבוני בייביסיטר מבושמים 60*8', { unitHint: 'unit' }), { value: 1, unit: 'unit', count: 8, perPack: 60 }, 'wipes stay packs');
+  assert.deepEqual(parseSize('משקה קל בטעם ענבים קש 18 יח\' 200 מ"ל', { unitHint: 'ml' }), { value: 200, unit: 'ml', count: 18 });
+  assert.deepEqual(parseSize('מים מינרלים טבעיים 12 יח 500 מ"ל', { unitHint: 'ml' }), { value: 500, unit: 'ml', count: 12 });
+  assert.deepEqual(parseSize('פיתות 10 יח\' 800 גרם', { unitHint: 'g' })?.count ?? 1, 1, 'a weight after a count stays the total');
+});

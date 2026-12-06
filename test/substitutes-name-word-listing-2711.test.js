@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { MappingEngine } from '../src/catalog/mapping.js';
 import { findSubstitute, findSubstitutes, _setConceptLookup } from '../src/pricing/substitutes.js';
+import { _setRules, RULES_FILE } from '../src/pricing/substituteRules.js';
+import { readFileSync } from 'node:fs';
 
 /**
  * 27.11.2026 - one listed place for the candidate that carries the shopper's distinguishing name word (receipt audit
@@ -125,14 +127,17 @@ test('a limit of one is the single offer, untouched', () => {
 /**
  * r6 review fix (27.11.2026, phase2/r6-en-name-word-listing.review.md): a second domain, and the places the reservation
  * never takes. A women's spray deodorant at a chain whose listed sprays are all men's; the names are made up in the
- * chains' manner (the deodorant concept has no gender axis in rules.json: list membership only).
+ * chains' manner (the deodorant concept had no gender axis in rules.json: list membership only).
+ * 6.12.2026: it has one now (rules.json variant.axes.deodorant.gender - a men's spray is no longer offered for a women's),
+ * so these tests of the reservation itself run on the rules without that axis.
  */
 const ml = (value) => ({ value, unit: 'ml', count: 1 });
 const deo = (id, name, size, more = {}) => ({ id, gtin: id, name, conceptId: 'deodorant', category: 'ניקיון וטואלטיקה', size, unit: 'מל', isWeighted: false, aliases: [], privateLabelOf: null, brand: null, ...more });
 const woman = deo('7290000000901', 'דאודורנט ספריי לאישה פרש 150 מל', ml(150), { basePrice: 14.9 });
 const men = ['ספורט', 'אקטיב', 'מאסק', 'אושן', 'וודי'].map((w, i) => deo(`72900000010${i}0`, `דאודורנט ספריי לגבר ${w} 150 מל`, ml(150)));
 const womens = deo('7290000001600', 'דאודורנט ספריי לאישה 150 מל', ml(150));
-const sprays = (products, items, shopperP = woman, limit = 5) => listAt(products, items, shopperP, { limit });
+const withoutGender = (fn) => { const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8')); delete raw.variant.axes.deodorant; _setRules(raw); try { return fn(); } finally { _setRules(null); } };
+const sprays = (products, items, shopperP = woman, limit = 5) => withoutGender(() => listAt(products, items, shopperP, { limit }));
 
 test('second domain: the women\'s spray below five men\'s takes the last place; the four above it stay', () => {
   const products = [woman, ...men, womens];

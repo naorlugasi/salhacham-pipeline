@@ -625,6 +625,9 @@ export function categorize(name, conceptId = null, id = null) {
   //    as a second net for names written in forms the vocabulary does not carry.
   const { _pet } = typeWords();
   if (_pet && _pet.test(normalizeText(name))) return 'בעלי חיים';
+  // A garment is never in a food department (type-words.json `garment`, 6.12.2026: "פיגמה וופל" read as a wafer).
+  const { _garment, _garmentScope } = typeWords();
+  const garment = !!_garment && _garment.test(normalizeText(name));
   // 29.9: חסלט is a fresh-produce brand - washed, cut and bagged vegetables, herbs and lettuce - and the chains shelve
   // every one of its 38 products under fruit and vegetables, its cut coleslaw included. Its name defeats the keyword
   // rules twice over: it contains "סלט" (read as a prepared salad and as processed) and its packs say "חתוך" and
@@ -635,6 +638,7 @@ export function categorize(name, conceptId = null, id = null) {
     if (exclude?.(name)) continue;
     if (category === 'ירקות ופירות' && (PROCESSED.test(freshProduceForm(name)) || NON_FOOD_SIGNAL.test(name) || NOT_FRESH_PRODUCE_OBJECT.test(name))) continue;
     if (DEPARTMENT_GUARDS.contradiction(name, category)) continue;
+    if (garment && _garmentScope.has(category)) continue;
     return category;
   }
   return 'כללי';

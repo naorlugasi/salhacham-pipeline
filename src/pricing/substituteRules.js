@@ -1958,16 +1958,23 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   const fill = !missing && !r.shopperNamesOnCheaper && !!r.shopperNamesFill;
   const [own, ...others] = read([product.name, ...(missing || r.shopperNamesOnCheaper || fill ? product.names ?? [] : [])].filter(Boolean), product, candidate);
   const mine = merge([own ?? readVariant('', r, conceptId), ...(fill ? [] : others)]);
+  // (a filled value is never held against a candidate that states nothing on it: that one is judged as before -
+  // the chains' names make the shopper's product known, not the candidate's silence a difference. Measured on
+  // 6.12.2026: read strictly, the fill refused 20,000 offers - a dry merlot against a merlot whose name says no
+  // sweetness, a scented shampoo against one whose name states no scent)
+  let filledFlavours = false;
   if (fill && !mine.flavours.size && !mine.open.size) {
     const stating = others.filter((v) => v.flavours.size && !v.cut.size);
     const one = (v) => [...v.flavours].map(canonical).sort().join('|');
-    if (stating.length && new Set(stating.map(one)).size === 1) for (const w of stating[0].flavours) mine.flavours.add(canonical(w));
+    if (stating.length && new Set(stating.map(one)).size === 1) { for (const w of stating[0].flavours) mine.flavours.add(canonical(w)); filledFlavours = true; }
   }
   // The shopper's kind is its catalogue name's. Only when that names none do the chains' names speak, and only
   // when they agree: two chains reading two kinds off their own spellings is no knowledge at all.
   const chainKinds = new Set(others.map((v) => v.kind).filter(Boolean));
   mine.kinds = new Set(own?.kind ? [own.kind] : chainKinds.size === 1 ? [...chainKinds] : []);
   const theirs = merge(read(cNames, candidate, product));
+  if (filledFlavours && !theirs.flavours.size) mine.flavours.clear();
+  if (fill && !own?.kind && !theirs.kinds.size) mine.kinds.clear();
   // The candidate's kind is also what its catalogue attribute states (rules.json variant.groups.<concept>._attr,
   // 28.11.2026, receipt audit 422), read with its names as one set: attrs.js reads every chain name of the barcode, the
   // engine only two. A Huggies pack the names here call aloe (a scented word) is "ללא בישום" at a third chain: with a
@@ -2048,7 +2055,7 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   const candidateReads = read(cNames, candidate, product);
   let cutKind = null;
   for (const { id, asKind } of ((conceptId && r.variantAxesByConcept?.get(conceptId)) || []).filter((a) => a.asKind)) {
-    const fromChains = new Set(others.map((v) => v.axes[id]).filter(Boolean));
+    const fromChains = new Set(fill && !candidateReads.some((v) => v.axes[id]) ? [] : others.map((v) => v.axes[id]).filter(Boolean));
     const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : null);
     const within = (kinds) => kinds.size <= 1 && [...kinds].every((k) => asKind.kinds.has(k));
     if (wanted !== asKind.value || !within(mine.kinds)) continue;
@@ -2117,8 +2124,8 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   let tasteDiffers = false;
   for (const { id, unknownPasses, unknownAssumed, shopperUnknownRefused, more, taste, noneAs, listOnly, mismatchCaveat } of (conceptId && r.variantAxesByConcept?.get(conceptId)) || []) {
     if (listOnly) continue;
-    const fromChains = new Set(others.map((v) => v.axes[id]).filter(Boolean));
-    const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : (noneAs && !fromChains.size ? noneAs : null));
+    const fromChains = new Set(fill && !candidateReads.some((v) => v.axes[id]) ? [] : others.map((v) => v.axes[id]).filter(Boolean));
+    const wanted = own?.axes[id] ?? (fromChains.size === 1 ? [...fromChains][0] : (noneAs && (!fromChains.size || fill) ? noneAs : null));
     const stated = taste
       ? new Set([[...new Set(candidateReads.flatMap((v) => (v.axes[id] ? v.axes[id].split('+') : [])))].sort().join('+')].filter(Boolean))
       : new Set(candidateReads.map((v) => v.axes[id]).filter(Boolean));

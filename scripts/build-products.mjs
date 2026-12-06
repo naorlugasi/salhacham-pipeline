@@ -505,9 +505,12 @@ const chainFieldConsensus = (chainFields, config = sizeUnitsConfig()) => {
  *                     state a whole multiple of it, 2 to 24, and one of the `names` states that number (a protein
  *                     yogurt's "20 גרם חלבון" against a 200 g cup is not ten portions).
  *   'contradicted'  - three times or more apart any other way (a protein weight, "4 מ"ל" for a 4 x 330 ml pack,
- *                     "A2.5 גר" for an 800 g tin): the chains' total is the size.
+ *                     "A2.5 גר" for an 800 g tin): the chains' total is the size - unless one of the barcode's own promotion
+ *                     texts (`promos`, any promotion of the barcode: it repeats the figure, never supplies one) states the name's total with a unit: "תרסיס מסיר אבנית
+ *                     750" against fields of 75 (centilitres) and a promotion "תרסיס לניקוי טאץ 750מ"ל" is 750 ml (backend,
+ *                     6.12.2026). A deal text counts here: it repeats the figure the name already gives, it does not supply one.
  */
-export function reconcileWithChainFields(nameSize, fields, { minFamilies = 2, names = [] } = {}) {
+export function reconcileWithChainFields(nameSize, fields, { minFamilies = 2, names = [], promos = [] } = {}) {
   if (!nameSize || !fields || fields.families < minFamilies) return null;
   const gml = (u) => u === 'g' || u === 'ml';
   const f = fields.size;
@@ -526,7 +529,10 @@ export function reconcileWithChainFields(nameSize, fields, { minFamilies = 2, na
     const n = Math.round(k);
     if (n >= 2 && n <= 24 && Math.abs(k - n) / k <= 0.03 && statesCount(names, n)) return { kind: 'missing-count', size: { value: nameSize.value, unit: nameSize.unit, count: n } };
   }
-  if (Math.max(nt, ft) / Math.min(nt, ft) >= 3) return { kind: 'contradicted', size: { value: ft, unit: nameSize.unit, count: 1 } };
+  if (Math.max(nt, ft) / Math.min(nt, ft) >= 3) {
+    const confirmed = promos.some((t) => { const z = parseSize(String(t ?? '')); return z && gml(z.unit) && off(z.value * (z.count || 1), nt) <= 0.05; });
+    return confirmed ? null : { kind: 'contradicted', size: { value: ft, unit: nameSize.unit, count: 1 } };
+  }
   return null;
 }
 
@@ -1546,7 +1552,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   let sizeSource = nameSize ? 'name' : null;
   let promoSized = false;
   // The names' size against the total the chains' fields agree on (reconcileWithChainFields).
-  const fieldCheck = nameSize && !isWeighted ? reconcileWithChainFields(nameSize, chainFieldConsensus(g.chainFields), { names: g.named.map((x) => x.name) }) : null;
+  const fieldCheck = nameSize && !isWeighted ? reconcileWithChainFields(nameSize, chainFieldConsensus(g.chainFields), { names: g.named.map((x) => x.name), promos: g.promoTextsAll }) : null;
   if (fieldCheck) { size = fieldCheck.size; sizeSource = fieldCheck.kind === 'contradicted' ? 'chain' : 'name'; }
   // A reviewed size marked `override` (verified against the pack) beats both the name and the chain
   // fields - that is what it is for; without the flag the reviewed size stays the third tier below.
@@ -1644,7 +1650,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
  */
 export function groupItemsByGtin(chains) {
   const byGtin = new Map();
-  const seen = (gtin) => byGtin.get(gtin) ?? byGtin.set(gtin, { chains: new Set(), names: [], named: [], brands: [], prices: [], weighted: 0, plFamilies: new Map(), plByBrand: new Map(), chainFields: [], promoDescriptions: [] }).get(gtin);
+  const seen = (gtin) => byGtin.get(gtin) ?? byGtin.set(gtin, { chains: new Set(), names: [], named: [], brands: [], prices: [], weighted: 0, plFamilies: new Map(), plByBrand: new Map(), chainFields: [], promoDescriptions: [], promoTextsAll: [] }).get(gtin);
   for (const [chainId, { catalog, online }] of Object.entries(chains)) {
     // A promotion that covers several barcodes of the chain ("variety") carries one text for all of them.
     const barcodesOfPromotion = new Map();
@@ -1681,6 +1687,9 @@ export function groupItemsByGtin(chains) {
       // fields never mean anything about package size in the first place.
       if (!item.isWeighted) {
         for (const p of item.promotions ?? []) if (p.description && (p.promotionId == null || barcodesOfPromotion.get(p.promotionId)?.size === 1)) g.promoDescriptions.push(p.description);
+        // (every promotion's text, for reconcileWithChainFields: one that repeats the name's own figure confirms it, whatever
+        // else the promotion covers)
+        for (const p of item.promotions ?? []) if (p.description) g.promoTextsAll.push(p.description);
         g.chainFields.push({ chain: chainId, quantity: item.quantity, unitOfMeasure: item.unitOfMeasure, unitQty: item.unitQty, unitPrice: item.unitPrice, price: item.price });
       }
     }

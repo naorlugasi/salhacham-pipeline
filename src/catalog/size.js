@@ -81,6 +81,10 @@ const UNIT_COUNT_RE = new RegExp(String.raw`(?<!\d)(?<!\d[.,])(\d+)\s*(${UNIT_CO
  * or more bags) - "20 שקיות 34 גר" is the box. Before 1.10 the bag weight was read as the product: a 25-bag box of
  * tea weighed 1.5 g. */
 /** "4*140" with no unit on either side (2c in parseSize). Both sides integers, no unit letter after the second. */
+// A textile or bedding piece measures its sides, so a bare "N*M" in its name is centimetres even when the till cut the
+// unit and half the figure ("שמיכת פוך זוגי 220*2" is a 220 x 200 duvet, read as two packs of 220 and priced by the backend
+// as 440 duvets, 6.12.2026).
+const TEXTILE_RE = /(?<![א-ת])(?:ה|ו)?(?:שמיכ|פוכ(?![א-ת])|סדינ|ציפי|ציפה|מצעי|מגבת|מגבות(?! נייר)|שטיח|וילונ|מזרנ|כרית|כריות)/u;
 const BARE_MULT_RE = /(?<![\d.,])(\d+)\s*[*x×X]\s*(\d+)(?![.,]?\d)(?!\s*%)/gu;
 /** "5*100 יח" / "80X3 יחידות" / "3*40י": a pack of packs counted in pieces. The lone "י" is the chains' cut of יח,
  * read only glued to the number of a multiplication ("נייר טואלט לח 3*40י LU"). */
@@ -382,7 +386,10 @@ function parseSizeOf(name, { unitHint = null, bareUnit = unitHint, cuts = unitHi
     if (!cls || diaperGuarded(cls)) continue;
     const count = Math.round(toNum(m[1]));
     const each = toNum(m[3]) * cls.factor;
-    if (count > 1 && (m[2] || (cls.unit === 'g' && each <= 3 && count >= 10))) return { value: each, unit: cls.unit, count };
+    // (a volume after a count is one unit's, with or without the "*": "משקה קל קש 18 יח' 200 מ\"ל" is eighteen 200 ml
+    // cartons - no chain writes a multipack's total in millilitres; a weight after a count is often the pack's total,
+    // "פיתות 10 יח' 800 גרם" - backend, 6.12.2026)
+    if (count > 1 && (m[2] || cls.unit === 'ml' || (cls.unit === 'g' && each <= 3 && count >= 10))) return { value: each, unit: cls.unit, count };
   }
 
   // 2b'. "25ש*2ג": the same bag count and bag weight with the bag noun abbreviated to ש; the count is the number, the weight
@@ -416,7 +423,7 @@ function parseSizeOf(name, { unitHint = null, bareUnit = unitHint, cuts = unitHi
   // is the sheet's sides.
   UNIT_COUNT_RE.lastIndex = 0;
   const statesCount = (bareUnit === 'unit' || bareUnit === 'm') && UNIT_COUNT_RE.test(text);
-  if ((bareUnit === 'g' || bareUnit === 'ml' || bareUnit === 'unit' || bareUnit === 'm') && !statesCount) {
+  if ((bareUnit === 'g' || bareUnit === 'ml' || bareUnit === 'unit' || bareUnit === 'm') && !statesCount && !TEXTILE_RE.test(text)) {
     BARE_MULT_RE.lastIndex = 0;
     for (let m; (m = BARE_MULT_RE.exec(text)); ) {
       const [a, b] = [toNum(m[1]), toNum(m[2])];

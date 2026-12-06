@@ -1455,7 +1455,9 @@
     "קפה",
     "אספרסו"
    ],
-   "soda-lemon-lime": [
+   "_juices_0612": "6.12.2026 (the measurement of ruling 8's fill-only form): grape juice's own grapes are the product, not a flavour - \"מיץ ענבים אדום\" refused \"תירוש אדום\"; its colour is an axis (variant.axes.juice-grape). Not the other single-fruit juices: dropping their fruit let an orange-carrot \"תפוגזר\" and a beet-and-apple juice through as plain orange and apple (the other fruit is not in the vocabulary), measured the same day.",
+  "juice-grape": ["ענבימ"],
+  "soda-lemon-lime": [
     "לימונ",
     "ליימ",
     "למונ"
@@ -1803,7 +1805,72 @@
     "טיוב",
     "טיובימ"
    ],
-   "cat-food-wet": [
+   "_pet_0612": "6.12.2026 (the measurement of ruling 8's fill-only form: a Gourmet tuna offered a Gourmet turkey): the generic cat and dog food concepts read the same proteins as the wet food and treats.",
+  "pet-food-cat": [
+   "עופות",
+   "עופ",
+   "בקר",
+   "הודו",
+   "סלמונ",
+   "טונה",
+   "דגימ",
+   "דג",
+   "כבד",
+   "ברווז",
+   "כבש",
+   "טלה",
+   "ארנב",
+   "אווז"
+  ],
+  "pet-food-dog": [
+   "עופות",
+   "עופ",
+   "בקר",
+   "הודו",
+   "סלמונ",
+   "טונה",
+   "דגימ",
+   "דג",
+   "כבד",
+   "ברווז",
+   "כבש",
+   "טלה",
+   "ארנב",
+   "אווז"
+  ],
+  "dog-food-dry": [
+   "עופות",
+   "עופ",
+   "בקר",
+   "הודו",
+   "סלמונ",
+   "טונה",
+   "דגימ",
+   "דג",
+   "כבד",
+   "ברווז",
+   "כבש",
+   "טלה",
+   "ארנב",
+   "אווז"
+  ],
+  "cat-food-dry": [
+   "עופות",
+   "עופ",
+   "בקר",
+   "הודו",
+   "סלמונ",
+   "טונה",
+   "דגימ",
+   "דג",
+   "כבד",
+   "ברווז",
+   "כבש",
+   "טלה",
+   "ארנב",
+   "אווז"
+  ],
+  "cat-food-wet": [
     "עופות",
     "עופ",
     "בקר",
@@ -7499,7 +7566,38 @@
      ]
     }
    },
-   "toothbrush": {
+   "juice-grape": {
+   "_doc": "6.12.2026 (the measurement of ruling 8's fill-only form: a white grape juice was offered a red one): the colour, stated or not. A stated other colour is refused; unstated passes on either side.",
+   "colour": {
+    "_unknown": "pass",
+    "white": [
+     "(?<![א-ת])[ו]?לבנ(?![א-ת])"
+    ],
+    "red": [
+     "(?<![א-ת])[ו]?אדומ(?![א-ת])"
+    ],
+    "rose": [
+     "(?<![א-ת])רוזה(?![א-ת])"
+    ]
+   }
+  },
+  "deodorant": {
+   "_doc": "6.12.2026 (the same measurement: a men's Axe spray was offered a women's one): men's or women's, stated or not. A stated other one is refused; unstated passes on either side.",
+   "gender": {
+    "_unknown": "pass",
+    "men": [
+     "(?<![א-ת])ל?גבר(?:ימ)?(?![א-ת])",
+     "גברי",
+     "(?<![a-z])(?:for )?men(?![a-z])"
+    ],
+    "women": [
+     "(?<![א-ת])ל?(?:אישה|אשה)(?![א-ת])",
+     "(?<![א-ת])ל?נשימ(?![א-ת])",
+     "(?<![a-z])women(?![a-z])"
+    ]
+   }
+  },
+  "toothbrush": {
     "_doc": "The age band of a kids' brush is the head size (confirmed 208: a 2-5 brush for a 6+ one). Names are normalized, so '6+' reads '6' and '2-5' reads '2 5'. A band that straddles two (4-8, 2+) states nothing.",
     "age": {
      "_unknown": "pass",

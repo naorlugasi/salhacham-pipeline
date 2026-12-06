@@ -222,6 +222,21 @@
    "animal-free-milk"
   ]
  },
+ "_doc_garment": "A garment matches no concept in a food department, and categorize() never puts it in one (backend, 6.12.2026: 33 waffle-knit pyjamas, shirts and overalls - 'פיגמה וופל', 'חולצת וופל', 'אוברול וופל' - sat in the wafers concept and the snacks aisle; a 'מכנסים כותנה ליקרה' in liqueur). Bound to the garment's own noun forms: 'מכנסונים' (diaper pants), 'שקיות גופייה' (T-shirt trash bags) and 'פיגמנט' (eye shadow) are left out on purpose. garmentScope.categories is the food departments of config/categories/department-guards.json.",
+ "garment": [
+  "(?<![א-ת])[הו]?פיגמ(?:ה|ת|ות)(?![א-ת])",
+  "(?<![א-ת])[הו]?חולצ(?:ה|ת|ות)(?![א-ת])",
+  "(?<![א-ת])[הו]?מכנסי(?:ימ|מ)(?![א-ת])",
+  "(?<![א-ת])[הו]?חלוק(?: רחצה)?(?![א-ת])",
+  "(?<![א-ת])[הו]?שמל(?:ה|ת|ות)(?![א-ת])",
+  "(?<![א-ת])טרנינג",
+  "(?<![א-ת])סווטשירט",
+  "(?<![א-ת])קפוצונ",
+  "(?<![א-ת])[הו]?אוברול",
+  "(?<![א-ת])בגד גופ(?![א-ת])",
+  "(?<![א-ת])טייצ(?![א-ת])"
+ ],
+ "garmentScope": { "categories": ["ירקות ופירות","בשר ועוף","מעדנייה","חלב וביצים","מאפים ולחם","משקאות","שימורים","חטיפים וממתקים","פיצוחים ופירות יבשים","טבעוני"] },
  "_doc_frozenTwins": "Naor, 28.9: fresh and frozen (and thawed, מופשר) meat, poultry and fish are two products. Each concept listed here refuses `word`, and scripts/frozen-twins.mjs writes its `<id>-frozen` twin (the same rules plus `word`) to meat-fish-frozen.json. Not listed: products that come in one form only (sausages, nuggets, pâté, kreplach, dried fish) and salmon, whose frozen side already is salmon-frozen. `word` also reads a name cut off mid-word (\"פילה סלמון נורווגי ק\", \"נסיכת הנילוס קפ\" - every such meat or fish row in the files is frozen, except a kilo after a number, \"1.2 ק\", and a chilled \"מצונן ק\") and ice-glazed fish (\"מכיל 80% דג\", \"מצופה קרח\"). A size grade on a fish fillet (\"5-7\", \"7-9\") is the frozen product too: Carrefour sells \"פילה אמנון 5-7 קפוא\" and \"5-7 בד\\\"צ\" at the same 33.90. \"מעובד\" on a meat cut is the Israeli counter disclosure that the cut was frozen and thawed (Naor 11.10 round: it sits next to מופשר or a truncated \"מופש\"/\"מו\" on 40 of the 51 meat and fish names that carry it, and the same maker sells \"צלעות כבש עטרה מעובד\" next to a fresh \"שריר לא מעובד עטרה\"), so it is the frozen twin's word too; \"לא מעובד\" is not, and the same lookbehind sits on the `processed` entry, because \"not processed\" is never evidence of processed.",
  "frozenTwins": {
   "word": "(קפוא|מוקפא|מופשר|(?<!לא )מעובד|(^| )קפ$|(?<![0-9.\"]|מצוננ) ק$|80% דג|מצופה קרח|(^| )(3 5|5 7|7 9|9 11)( |$))",

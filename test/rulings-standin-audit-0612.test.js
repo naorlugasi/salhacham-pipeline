@@ -208,10 +208,15 @@ test('6.12 ruling 8, the fill-only form: ships off; on, the chains\' names fill 
   assert.equal(run(spread('ממרח שוקולד לבן 300 גרם', 'שוקולייק'), parah).reason, 'variant');
   // two chains stating two flavours fill nothing
   assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר', 'השחר ממרח לוז 500 גר']), parah, on).ok, false);
-  // X502's class: the chains' chocolate chips are Milka Sensation's flavour - a chocolate sandwich is another one
+  // X502's class: Milka Sensation's catalogue name states no flavour; the chains' say chocolate chips in a chocolate filling
   const pack = (conceptId, name, v, more) => ({ name, conceptId, category: 'חטיפים ומתוקים', isWeighted: false, size: { value: v, unit: 'g', count: 1 }, ...more });
   const milka = pack('cookies-sandwich-filled', 'עוגיות מילקה סנסיישן', 156, { brand: 'מילקה', names: ["עוגיות שוקוצ'יפס במילוי שוקולד סנסיישן"] });
-  const own = pack('cookies-sandwich-filled', "צ'וקולטה עוגיות סנדביץ 176גר רמי לוי", 176, { brand: 'רמי לוי' });
-  assert.equal(run(milka, own).ok, true, 'off: as before');
-  assert.equal(run(milka, own, on).ok, false, 'on: the filled flavour speaks');
+  const same = pack('cookies-sandwich-filled', "עוגיות שוקוצ'יפס במילוי שוקולד 176 גרם", 176, { brand: 'אסם' });
+  const vanilla = pack('cookies-sandwich-filled', 'עוגיות סנדביץ במילוי וניל 176 גרם', 176, { brand: 'רמי לוי' });
+  const silent = pack('cookies-sandwich-filled', "צ'וקולטה עוגיות סנדביץ 176גר רמי לוי", 176, { brand: 'רמי לוי' });
+  assert.equal(run(milka, same).ok, false, 'off: as before');
+  assert.equal(run(milka, same, on).ok, true, 'on: filled, the same flavour');
+  assert.equal(run(milka, vanilla, on).ok, false, 'on: another flavour');
+  // a filled value never refuses a candidate that states nothing on it: judged as before
+  assert.equal(run(milka, silent, on).ok, run(milka, silent).ok);
 });
