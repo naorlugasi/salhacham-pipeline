@@ -187,3 +187,31 @@ test('6.12 ruling 6: kinds are judged across the fresh/frozen twin; burgers, bee
   assert.equal(run('בשר מס 6 חלק', 'beef-cut-numbered', 'בשר מס 88 חלק קפוא', 'beef-cut-numbered-frozen').reason, 'variant');
   assert.equal(run('שניצל עוף קפוא 400 גרם', 'schnitzel-chicken-frozen', 'שניצל עוף ותירס 400 גרם', 'schnitzel-chicken').reason, 'variant', 'the frozen twin reads the fresh kinds');
 });
+
+// Main session 6.12.2026, the narrow form of ruling 8 (variant.shopperNamesFillOnCheaper): on the cheaper route the
+// chains' names fill a flavour the catalogue name leaves unstated - never contradict it, never a second value.
+test('6.12 ruling 8, the fill-only form: ships off; on, the chains\' names fill an unstated flavour only', async () => {
+  const { compileRules, RULES_FILE, rules } = await import('../src/pricing/substituteRules.js');
+  const { readFileSync } = await import('node:fs');
+  assert.equal(rules().shopperNamesFill, false);
+  const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));
+  const on = compileRules({ ...raw, variant: { ...raw.variant, shopperNamesFillOnCheaper: true } });
+  const spread = (name, brand, names) => ({ name, conceptId: 'chocolate-spread', category: 'שימורים', isWeighted: false, size: { value: 500, unit: 'g', count: 1 }, brand, names });
+  const run = (p, c, r) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }, r);
+  const parah = spread('ממרח בטעם שוקולד פרה', 'פרה');
+  // X403's class: the catalogue name states no flavour, the chain's does - it fills
+  assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah).ok, false, 'off: as before');
+  assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah, on).ok, true, 'on: filled');
+  // never contradicts what the catalogue name states
+  assert.equal(run(spread('ממרח השחר לוז 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר']), parah, on).ok, false);
+  // (a white chocolate spread is a kind of its own: rules.json variant.groups.chocolate-spread)
+  assert.equal(run(spread('ממרח שוקולד לבן 300 גרם', 'שוקולייק'), parah).reason, 'variant');
+  // two chains stating two flavours fill nothing
+  assert.equal(run(spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד 500 גר', 'השחר ממרח לוז 500 גר']), parah, on).ok, false);
+  // X502's class: the chains' chocolate chips are Milka Sensation's flavour - a chocolate sandwich is another one
+  const pack = (conceptId, name, v, more) => ({ name, conceptId, category: 'חטיפים ומתוקים', isWeighted: false, size: { value: v, unit: 'g', count: 1 }, ...more });
+  const milka = pack('cookies-sandwich-filled', 'עוגיות מילקה סנסיישן', 156, { brand: 'מילקה', names: ["עוגיות שוקוצ'יפס במילוי שוקולד סנסיישן"] });
+  const own = pack('cookies-sandwich-filled', "צ'וקולטה עוגיות סנדביץ 176גר רמי לוי", 176, { brand: 'רמי לוי' });
+  assert.equal(run(milka, own).ok, true, 'off: as before');
+  assert.equal(run(milka, own, on).ok, false, 'on: the filled flavour speaks');
+});

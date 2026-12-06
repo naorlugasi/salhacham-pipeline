@@ -7328,7 +7328,13 @@
      "מזרחי"
     ]
    },
-   "beef-cuts": {
+   "chocolate-spread": {
+   "white": [
+    "(?<![א-ת])[ו]?לבנ(?![א-ת])",
+    "(?<![a-z])white(?![a-z])"
+   ]
+  },
+  "beef-cuts": {
     "fat": [
      "(?<![א-ת])שומנ(?![א-ת])"
     ],
@@ -8696,6 +8702,8 @@
   ],
   "_neutral_0612": "6.12.2026 (QA stand-in audit): \"מושלם לקפה\" / \"לקפה\" is what a milk is for, not the coffee flavour (\"החלב החדש מושלם לקפה\" read as coffee); a plain קפה is still the flavour. The barista kind reads the same words (variant.groups, the milk concepts).",
   "shopperNamesOnCheaper": false,
+  "shopperNamesFillOnCheaper": false,
+  "_shopperNamesFillOnCheaper": "Main session 6.12.2026, the narrow form of ruling 8 (the full form measured by the backend: 296 offers gained, 396 lost, about 8 of 30 gained pairs wrong or doubtful - stays off): on the cheaper route the catalogue name is read alone as before; only when it states no flavour do the chains' names fill one, and only when every chain name that states a flavour states the same. The kind already follows that rule. Reference class: the chocolate spread (X403) and the Marbe cookies (X502). Ships false until the main session sees the backend's sample.",
   "_shopperNamesOnCheaper": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 8 (amends X403/X502): the cheaper route reads the chains' own names of the shopper's barcode too, as the missing route does. Shipped false: it is switched on only after the backend reports its sample to the main session."
  },
  "nearest": {

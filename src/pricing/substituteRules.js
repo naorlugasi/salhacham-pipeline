@@ -702,6 +702,10 @@ export function compileRules(raw) {
     // rules.json `variant.shopperNamesOnCheaper` (Naor 6.12.2026, ruling 8, amending X403/X502): the cheaper route reads the
     // chains' names of the shopper's barcode too. Ships off until the backend's sample is approved.
     shopperNamesOnCheaper: raw.variant?.shopperNamesOnCheaper === true,
+    // rules.json `variant.shopperNamesFillOnCheaper` (main session 6.12.2026, the narrow form of ruling 8 after the backend's
+    // measurement of the full one): on the cheaper route the chains' names only fill a flavour the catalogue name leaves
+    // unstated - never contradict it, never add a second value. Ships off until the main session sees the sample.
+    shopperNamesFill: raw.variant?.shopperNamesFillOnCheaper === true,
   };
 }
 
@@ -1947,8 +1951,18 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   // is judged as before, catalogue name against candidate: what it claims is "the same thing for less".
   // (ruling 8, Naor 6.12.2026, amending X403/X502: with rules.json variant.shopperNamesOnCheaper the cheaper route reads them
   // too - shipped off until the backend's sample is approved)
-  const [own, ...others] = read([product.name, ...(missing || r.shopperNamesOnCheaper ? product.names ?? [] : [])].filter(Boolean), product, candidate);
-  const mine = merge([own ?? readVariant('', r, conceptId), ...others]);
+  // (the narrow form, rules.json variant.shopperNamesFillOnCheaper: on the cheaper route the catalogue name is read alone,
+  // as before; only when it states no flavour do the chains' names fill one - and only when every chain name that states a
+  // flavour states the same: a chocolate spread whose catalogue name says "ממרח השחר" is the chocolate the chain writes.
+  // The kind already follows the same rule below: the catalogue name's, else the chains' when they agree.)
+  const fill = !missing && !r.shopperNamesOnCheaper && !!r.shopperNamesFill;
+  const [own, ...others] = read([product.name, ...(missing || r.shopperNamesOnCheaper || fill ? product.names ?? [] : [])].filter(Boolean), product, candidate);
+  const mine = merge([own ?? readVariant('', r, conceptId), ...(fill ? [] : others)]);
+  if (fill && !mine.flavours.size && !mine.open.size) {
+    const stating = others.filter((v) => v.flavours.size && !v.cut.size);
+    const one = (v) => [...v.flavours].map(canonical).sort().join('|');
+    if (stating.length && new Set(stating.map(one)).size === 1) for (const w of stating[0].flavours) mine.flavours.add(canonical(w));
+  }
   // The shopper's kind is its catalogue name's. Only when that names none do the chains' names speak, and only
   // when they agree: two chains reading two kinds off their own spellings is no knowledge at all.
   const chainKinds = new Set(others.map((v) => v.kind).filter(Boolean));
