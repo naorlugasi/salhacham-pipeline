@@ -103,7 +103,10 @@ test('ruling 8 does not reach outside produce: nuts and cheese stay weighed only
   const verdict = missing(nuts, bag, { requireSize: true, qty: 0.198 });
   assert.deepEqual([verdict.ok, verdict.bagFallback, verdict.confirmOnly], [true, true, true]);
   const bulgarian = { name: 'בולגרית 24%', conceptId: 'bulgarian-cheese', category: 'חלב וביצים', isWeighted: true, size: null, brand: null };
-  assert.equal(missing(bulgarian, { ...bulgarian, isWeighted: false, size: g(250), name: 'בולגרית 24% 250 גר' }, { qty: 0.3 }).reason, 'form-of-sale');
+  // (since 6.12.2026 - Naor to the main session, "צריך לסגור את כל המקרי קצה פה" - the cheese counter takes a packed tray
+  // for a weighed line the chain cannot fill, as meat does under ruling 20: confirm-only, the other form of sale)
+  const tray = missing(bulgarian, { ...bulgarian, isWeighted: false, size: g(250), name: 'בולגרית 24% 250 גר' }, { qty: 0.3 });
+  assert.deepEqual([tray.ok, tray.caveats, tray.confirmOnly], [true, ['other-form-of-sale'], true]);
 });
 
 test('ruling 8: the per-kilo measure of a weighed-against-box line', () => {

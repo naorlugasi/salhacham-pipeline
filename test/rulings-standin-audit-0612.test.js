@@ -65,3 +65,19 @@ test("QA's 6.12 gaps: canned legumes are cooked, a size-band offer is judged per
   const v = compatible({ product: p('בייגלה שמיניות קטנות אסם 80 גרם', 'pretzels', 'חטיפים וממתקים', 80), candidate: p('בייגלה שמיניות מלח 400 גר מאיר בייגל', 'pretzels', 'חטיפים וממתקים', 400), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 4, referencePrice: 3.3, candidatePrice: 8.1 });
   assert.deepEqual([v.ok, v.sizeBand, v.muchCheaper, v.confirmOnly], [true, true, true, true], 'one 400 g bag at 8.10 for four 80 g at 3.30');
 });
+
+// 6.12.2026 (Naor to the main session: "כן / צריך לסגור את כל המקרי קצה פה" - the other form of sale when it is cheaper at
+// the till): the deli and cheese counters take the weighed fallback for a packed line and a tray for a weighed one;
+// one difference at a time - another fat percent with it is refused.
+test('deli and cheese: the counter row for a packed line, a tray for a weighed one; never another percent with it', () => {
+  const cheese = (name, conceptId, more) => ({ name, conceptId, category: 'חלב וביצים', ...more });
+  const packed = cheese('בולגרית 5% מהדרין 250 גרם.', 'bulgarian-cheese-5', { isWeighted: false, size: { value: 250, unit: 'g', count: 1 } });
+  const counter = cheese('בולגרית מסורתית5% כ400 א', 'bulgarian-cheese-5', { isWeighted: true, size: null });
+  const v = compatible({ product: packed, candidate: counter, requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 1 });
+  assert.deepEqual([v.ok, v.caveats, v.confirmOnly, v.weighedFallback], [true, ['other-form-of-sale'], true, true]);
+  const tray = compatible({ product: counter, candidate: packed, requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 0.5 });
+  assert.deepEqual([tray.ok, tray.caveats, tray.confirmOnly], [true, ['other-form-of-sale'], true]);
+  assert.equal(compatible({ product: packed, candidate: counter, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }).ok, false, 'never a cheaper offer');
+  const yellow = (name, more) => ({ name, conceptId: 'yellow-cheese-block', category: 'חלב וביצים', ...more });
+  assert.equal(compatible({ product: yellow('גבינה חצי קשה, 22%', { isWeighted: false, size: { value: 400, unit: 'g', count: 1 } }), candidate: yellow('גבינה צהובה נעם 28%', { isWeighted: true, size: null }), requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 1 }).reason, 'percent');
+});

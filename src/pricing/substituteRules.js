@@ -501,7 +501,9 @@ export function compileRules(raw) {
   // nothing (weighed only against weighed there, as before) in an engine or a config without it.
   const rawTrays = raw.formOfSale?.trays;
   const trays = rawTrays && Array.isArray(rawTrays.departments)
-    ? { departments: new Set(rawTrays.departments.filter((d) => typeof d === 'string')), concepts: (rawTrays.concepts ?? []).filter((c) => typeof c === 'string' && c) }
+    ? { departments: new Set(rawTrays.departments.filter((d) => typeof d === 'string')), concepts: (rawTrays.concepts ?? []).filter((c) => typeof c === 'string' && c),
+      // `allConceptsIn` (6.12.2026, the deli and cheese counters): departments where every concept takes a tray
+      allConceptsIn: new Set((rawTrays.allConceptsIn ?? []).filter((d) => typeof d === 'string' && !d.startsWith('_'))) }
     : null;
   // `formOfSale.bags` (owner ruling 16 amended, Naor 1.12.2026: "בעניין אגוזי המלך וכדומה במידה ואין שקול אפשר להציע
   // שקית"): departments (nuts, seeds, dried fruit) where a weighed line the chain cannot fill may be offered a packed bag
@@ -1608,6 +1610,7 @@ export function traysStandIn(product, candidate, r = rules()) {
   if (!t || !product?.isWeighted || candidate?.isWeighted) return false;
   if (!t.departments.has(product.category) || candidate.category !== product.category) return false;
   const id = product.conceptId ?? candidate.conceptId ?? '';
+  if (id && t.allConceptsIn?.has(product.category)) return true;
   return !!id && t.concepts.some((c) => id === c || id.startsWith(`${c}-`));
 }
 
@@ -2725,6 +2728,9 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   if (pctP !== null && pctC !== null && Math.abs(pctP - pctC) > 1e-9) {
     if (!(missing && fatPercent) || (family && !sameBrand(product.brand, candidate.brand))) return { ok: false, reason: 'percent' };
     percentGap = Math.abs(pctP - pctC);
+    // (one difference at a time: the other form of sale and another fat percent together are two - a 22% packed cheese
+    // is not offered the 28% one at the counter, 6.12.2026)
+    if (caveats.includes('other-form-of-sale')) return { ok: false, reason: 'percent' };
   }
   // 28.11.2026 (receipt audit 224; the asymmetric rule of 20.11): in a concept of rules.json `percent.unconfirmed` (the
   // cocoa share of a chocolate) a percent the shopper's product states and the candidate's names do not is unknown on

@@ -71,7 +71,9 @@ test('ruling 20: compareCart lists the tray for the missing line and never appli
 
 test('ruling 20: rules.json formOfSale.trays covers meat and poultry concepts and no fish', () => {
   const t = r.trays;
-  assert.deepEqual([...t.departments], [MEAT]);
+  // (6.12.2026: the deli and cheese counters too, every concept there - formOfSale.trays.allConceptsIn)
+  assert.deepEqual([...t.departments], [MEAT, 'מעדנייה', 'חלב וביצים']);
+  assert.deepEqual([...t.allConceptsIn], ['מעדנייה', 'חלב וביצים']);
   const meat = concepts().filter((c) => c.category === MEAT);
   for (const prefix of t.concepts) assert.ok(meat.some((c) => c.id === prefix || c.id.startsWith(`${prefix}-`)), `${prefix} names a meat concept`);
   const covered = (id) => t.concepts.some((p) => id === p || id.startsWith(`${p}-`));

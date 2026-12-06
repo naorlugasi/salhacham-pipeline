@@ -8580,7 +8580,9 @@
   "trays": {
    "_doc": "Owner ruling 20 (Naor 30.11.2026, decided): a counter-weighed MEAT or POULTRY line (e.g. 'שיפודי פרגית' by weight) at a chain that sells only a packed tray of the same product is offered the tray, compared per kilo, with the visible caveat 'other-form-of-sale', and the tray enters the total only when the shopper confirms it (`confirmOnly`). Only for a line the chain cannot fill, only inside the concept (no family leaf), only a tray sold by the unit whose weight is known (an unsized tray stays refused, as under ruling 8); every kind and cut rule still applies first (a thigh skewer is not a breast tray). One direction only: the shopper's line is the weighed one. departments: where it holds. concepts: the concept ids, or id prefixes ('chicken' covers 'chicken-thigh-fillet'), of meat and poultry in that department - an inclusion list, so a fish concept (group meat-fish in families.json, a new one included) is never covered. Produce keeps ruling 8 (departments above, no confirmOnly); nuts and seeds stay refused (ruling 16: not listed). Read by traysStandIn() in src/pricing/substituteRules.js; an older engine ignores the key.",
    "departments": [
-    "בשר ועוף"
+    "בשר ועוף",
+    "מעדנייה",
+    "חלב וביצים"
    ],
    "concepts": [
     "chicken",
@@ -8594,6 +8596,11 @@
     "burger",
     "kishke",
     "filet-mignon"
+   ],
+   "allConceptsIn": [
+    "_6.12.2026: departments where every concept takes a packed tray for a counter-weighed line (the deli and cheese counters); meat keeps its concept list",
+    "מעדנייה",
+    "חלב וביצים"
    ]
   },
   "bags": {
@@ -8630,8 +8637,11 @@
   "weighedForPacked": {
    "_doc": "Owner ruling, Naor 1.12.2026 (the Victory salmon case, QA session: asked whether to offer the weighed fillet for a packed line, \"כן, להציע\"): the reverse of `trays` - a PACKED meat, poultry or fish line (the departments below) that the chain cannot fill, at a chain that sells the same product only by weight, is offered the weighed row, priced per kilo for the grams of the shopper's packs, caveat 'other-form-of-sale', `confirmOnly`. A fallback only: dropped when the chain has an accepted packed stand-in. Only inside the concept (fresh and frozen are separate concepts, so frozen answers frozen), never a family leaf, never a cheaper offer, and the shopper's pack must state its weight. Read by weighedForPackedStandIn() in src/pricing/substituteRules.js and evaluateSubstitutes() in src/pricing/substitutes.js; an older engine ignores the key.",
    "departments": [
-    "בשר ועוף"
-   ]
+    "בשר ועוף",
+    "מעדנייה",
+    "חלב וביצים"
+   ],
+   "_doc_0612": "6.12.2026 (Naor, to the main session: \"כן / צריך לסגור את כל המקרי קצה פה\" - the other form of sale when it is cheaper at the till): the deli and cheese counters too (מעדנייה, חלב וביצים) - a packed roast beef or Bulgarian line the chain cannot fill is offered the counter row by weight, the same fallback (other-form-of-sale, confirmOnly; the backend keeps it only cheaper at the till, listed last). Every kind rule stays: fat percent, flavour and add-ins, and sliced against a block as the form rules read it (cold cuts let an unstated side pass, a cheese named sliced does not take an unsliced block)."
   }
  },
  "unbranded": {
