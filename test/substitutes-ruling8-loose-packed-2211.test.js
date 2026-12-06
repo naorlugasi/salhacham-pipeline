@@ -131,6 +131,7 @@ test('ruling 8: a weighed line at a chain with boxes only is offered the boxes, 
   const list = findSubstitutes({ product: shopper, qty: 1.272, chainId: 'chain', mapping, policy: 'cheapest', purpose: 'missing', referencePrice: 21.9 });
   assert.deepEqual(list.map((s) => [s.product.id, s.packs, s.lineTotal, s.caveats]), [
     ['7290012086113', 3, 29.7, OTHER_FORM],
-    ['7290016334890', 6, 42, OTHER_FORM],
+    // (five 250 g boxes, 1,250 g, are 1.7% short of 1.272 kg - within rules.json weighedShortfall, main session 6.12.2026; six until then)
+    ['7290016334890', 5, 35, OTHER_FORM],
   ], 'whole boxes for 1.272 kg, 21.5 a kilo before 28; the box with no weight is not offered');
 });

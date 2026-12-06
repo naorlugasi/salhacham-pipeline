@@ -706,6 +706,9 @@ export function compileRules(raw) {
     // measurement of the full one): on the cheaper route the chains' names only fill a flavour the catalogue name leaves
     // unstated - never contradict it, never add a second value. Ships off until the main session sees the sample.
     shopperNamesFill: raw.variant?.shopperNamesFillOnCheaper === true,
+    // rules.json `weighedShortfall.tolerance` (main session 6.12.2026, an arithmetic tolerance under ruling 2): whole packs
+    // short of a weighed amount by up to this share of it cover it (packsForKilos).
+    weighedShortfall: Number.isFinite(raw.weighedShortfall?.tolerance) && raw.weighedShortfall.tolerance >= 0 && raw.weighedShortfall.tolerance < 0.5 ? raw.weighedShortfall.tolerance : 0,
   };
 }
 
@@ -1758,6 +1761,21 @@ export function wholePacks(ratio, qty) {
 }
 
 /**
+ * The whole packs of `grams` each that cover a weighed amount of `kilos` (ruling 8's arithmetic with ruling 2: never a
+ * fraction of a pack). A weighed amount off a receipt is never exact, so packs short of it by up to
+ * rules.json `weighedShortfall.tolerance` of the amount cover it (main session 6.12.2026, QA R5: 0.202 kg of Parmesan
+ * is one 200 g pack, not two at 50.60; 500 g for 0.51 kg). The line still shows the real amounts - the packs may weigh a
+ * little less than asked. Never for counted units (wholePacks).
+ */
+export function packsForKilos(kilos, grams, r = rules()) {
+  if (!(Number.isFinite(kilos) && kilos > 0) || !(Number.isFinite(grams) && grams > 0)) return null;
+  const need = kilos * 1000;
+  const n = Math.max(1, Math.ceil(need / grams - 1e-9));
+  const fewer = n - 1;
+  return fewer >= 1 && fewer * grams >= need * (1 - (r?.weighedShortfall ?? 0)) - 1e-9 ? fewer : n;
+}
+
+/**
  * The single-against-multipack exception of ruling 2 (22.11.2026): in a concept counted in pieces, a line the
  * chain cannot fill takes a pack of another piece count when whole packs of it give the shopper's pieces
  * EXACTLY (two single toothbrushes and one twin pack; one twin pack and two singles). The number of packs, or
@@ -2532,7 +2550,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // Ruling 2 (22.11.2026) with ruling 8: whole boxes covering the shopper's kilos (1.272 kg of cherry tomatoes
     // takes three 460 g boxes), or the kilos of the weighed row the shopper's boxes weigh (never a fraction of a box).
     packs = product.isWeighted
-      ? Math.max(1, Math.ceil((qty * 1000) / gramsOf(candidate.size) - 1e-9))
+      ? packsForKilos(qty, gramsOf(candidate.size), r)
       : Math.round(qty * gramsOf(product.size)) / 1000;
   }
   // Two leaves of a family whose concepts measure in different units (or one measures and the other has no size)

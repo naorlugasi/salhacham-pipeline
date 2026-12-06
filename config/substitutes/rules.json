@@ -9127,5 +9127,9 @@
   "nail-clipper": "dimension",
   "nail-file": "dimension",
   "pedicure-tool": "dimension"
+ },
+ "weighedShortfall": {
+  "_doc": "Main session 6.12.2026 (QA R5: 0.202 kg of Parmesan priced as two 200 g packs, 50.60), an arithmetic tolerance under ruling 2: whole packs short of a weighed amount by up to `tolerance` of it cover it - a weighed receipt amount is never exact (200 g for 0.202 kg, 500 g for 0.51 kg). Every weighed-to-packed count (src/pricing/substituteRules.js packsForKilos: stand-ins, the packed-form swap, band totals); never counted units. The line shows the real amounts.",
+  "tolerance": 0.03
  }
 }

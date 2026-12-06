@@ -220,3 +220,20 @@ test('6.12 ruling 8, the fill-only form: ships off; on, the chains\' names fill 
   // a filled value never refuses a candidate that states nothing on it: judged as before
   assert.equal(run(milka, silent, on).ok, run(milka, silent).ok);
 });
+
+// Main session 6.12.2026 (QA R5: 0.202 kg of Parmesan priced as two 200 g packs, 50.60): whole packs short of a weighed
+// amount by up to rules.json weighedShortfall.tolerance (3%) of it cover it. Measured over R1-R5: 11 of 48 weighed lines.
+test('a weighed amount: whole packs up to 3% short cover it; counted units are untouched', async () => {
+  const { packsForKilos, wholePacks, rules } = await import('../src/pricing/substituteRules.js');
+  assert.equal(rules().weighedShortfall, 0.03);
+  assert.equal(packsForKilos(0.202, 200), 1);
+  assert.equal(packsForKilos(0.51, 500), 1);
+  assert.equal(packsForKilos(0.21, 200), 2, '5% short is not covered');
+  assert.equal(packsForKilos(1.272, 460), 3);
+  assert.equal(packsForKilos(0.1, 200), 1);
+  assert.equal(wholePacks(1 / 2, 2.02), 5, 'counted units: no tolerance');
+  const parmesan = { name: 'גבינה קשה פרמזן', conceptId: 'parmesan-cheese', category: 'מעדנייה', isWeighted: true, size: null };
+  const pack = { name: 'גבינה פרמזן 200 גר', conceptId: 'parmesan-cheese', category: 'מעדנייה', isWeighted: false, size: { value: 200, unit: 'g', count: 1 } };
+  const v = compatible({ product: parmesan, candidate: pack, requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 0.202 });
+  if (v.ok) assert.equal(v.packs, 1);
+});
