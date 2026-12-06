@@ -2804,6 +2804,10 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const percentUnknown = (pctP === null) !== (pctC === null) && (fatPercent ? !!r.fatUnconfirmed : !!r.percentUnconfirmed?.has(product.conceptId));
   if (percentUnknown) {
     if (family) return { ok: false, reason: 'percent' };
+    // (the one difference, backend 6.12.2026: never beside another form of sale - a packed Napoleon cream cheese for
+    // the counter's "גבינת שמנת" - nor beside another size on a cheaper offer - a 400 g yellow-cheese pack in the size
+    // band for a 200 g 28% one)
+    if (caveats.includes('other-form-of-sale') || (!missing && caveats.includes('other-size'))) return { ok: false, reason: 'percent' };
     caveats.push('percent-unconfirmed');
   }
 

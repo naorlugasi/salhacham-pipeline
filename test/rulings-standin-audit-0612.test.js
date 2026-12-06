@@ -147,3 +147,17 @@ test('6.12 ruling 6: an X-fresh / X-frozen pair is a state twin too (strawberrie
   assert.equal(run(it('תות שדה 800 גרם', 'strawberry-fresh'), it('תות שדה קפוא 800 גרם', 'strawberry-frozen'), 'cheaper').ok, false);
   assert.equal(run(it('דובדבן 800 גרם', 'cherry-fresh'), it('עגבניית שרי 800 גרם', 'tomato-cherry'), 'missing').stateFallback, undefined);
 });
+
+// Backend 6.12.2026 on 54fd7ba: an unconfirmed percent is a difference of its own - never beside another form of sale,
+// never beside another size on a cheaper offer.
+test('6.12 ruling 4: percent-unconfirmed stacks with no counter offer and no size-band offer', () => {
+  const it = (name, conceptId, size, more = {}) => ({ name, conceptId, category: 'חלב וביצים', isWeighted: false, size, ...more });
+  const g = (v) => ({ value: v, unit: 'g', count: 1 });
+  const run = (a, b) => compatible({ product: a, candidate: b, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 });
+  const yellow = (n, v) => it(n, 'yellow-cheese-block', g(v));
+  assert.equal(run(yellow('גבינה צהובה פרוסה 28% 200 גרם', 200), yellow('גבינה צהובה פרוסות 400 גרם', 400)).reason, 'percent');
+  assert.deepEqual(run(yellow('גבינה צהובה פרוסה 28% 200 גרם', 200), yellow('גבינה צהובה פרוסות 200 גרם', 200)).caveats, ['percent-unconfirmed']);
+  const napoleon = it('נפוליאון גבינת שמנת מוקצפת בטעם טבעי 25% שומן', 'cream-cheese', g(180));
+  assert.equal(run(napoleon, it('גבינת שמנת', 'cream-cheese', null, { isWeighted: true })).reason, 'percent');
+  assert.deepEqual(run(napoleon, it('גבינת שמנת 25%', 'cream-cheese', null, { isWeighted: true })).caveats, ['other-form-of-sale']);
+});
