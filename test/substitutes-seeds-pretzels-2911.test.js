@@ -29,14 +29,14 @@ test('247: four 80 g bags are a 320 g line - one 400 g bag of the same pretzels 
   const big = food('pretzels', 'בייגלה שמיניות קטנות עם מלח אסם 400 גרם', g(400));
   // (`lineSpan`: inside the span of the line only - the callers rank it after every candidate inside the span of one pack)
   assert.deepEqual(missing(small, big, { qty: 4 }), { ok: true, caveats: ['other-size'], packs: 1, lineSpan: true });
-  assert.equal(missing(small, big, { qty: 1 }).reason, 'size', 'for one bag 400 g is still beyond the span');
-  assert.equal(missing(small, big).reason, 'size', 'no quantity, no line');
+  assert.equal(missing(small, big, { qty: 1 }).confirmOnly, true, 'for one bag 400 g is still beyond the span'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
+  assert.equal(missing(small, big).confirmOnly, true, 'no quantity, no line'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   assert.deepEqual(missing(small, food('pretzels', 'בייגלה שמיניות מלך 300 גרם', g(300)), { qty: 4 }), { ok: true, caveats: ['other-size'], packs: 2, lineSpan: true }, 'whole packs cover the line (ruling 2)');
   assert.deepEqual(missing(small, food('pretzels', 'בייגלה שמיניות קטנות 200 גרם', g(200)), { qty: 4 }), { ok: true, caveats: ['other-size'], packs: 2 }, 'inside the span of one pack: as before');
   // a count is no measure to add up (refuted 65: two 4-packs of trays take no 20-pack)
   const trays = (name, n) => ({ name, conceptId: 'disposable-aluminum-trays', category: 'בית וכלים', isWeighted: false, size: { value: 1, unit: 'unit', count: n } });
-  assert.equal(compatible({ product: trays('תבניות אלומיניום 4 במארז', 4), candidate: trays('תבניות אלומניום 20 יח', 20), requireSize: true, sizeUnit: 'unit', sameSizeUnit: true, referencePrice: null, candidatePrice: null, purpose: 'missing', qty: 2 }, r).reason, 'size');
-  assert.equal(missing(small, food('pretzels', 'בייגלה שמיניות 1.5 ק"ג', { value: 1500, unit: 'g', count: 1 }), { qty: 4 }).reason, 'size', 'beyond the span of the line too');
+  assert.equal(compatible({ product: trays('תבניות אלומיניום 4 במארז', 4), candidate: trays('תבניות אלומניום 20 יח', 20), requireSize: true, sizeUnit: 'unit', sameSizeUnit: true, referencePrice: null, candidatePrice: null, purpose: 'missing', qty: 2 }, r).confirmOnly, true); // (6.12.2026, Naor ruling 2: beyond the span, confirm-only)
+  assert.equal(missing(small, food('pretzels', 'בייגלה שמיניות 1.5 ק"ג', { value: 1500, unit: 'g', count: 1 }), { qty: 4 }).confirmOnly, true, 'beyond the span of the line too'); // (6.12.2026, Naor ruling 2: beyond the span, confirm-only)
   // a cheaper offer is measured on the line too since 3.12.2026 (rules.json sizeBand, Naor; the backend's R3#12): one 400 g
   // bag for four 80 g is 1.25 of the line - another size, offer-only and confirm-only
   const offer = compatible({ product: small, candidate: big, requireSize: true, sizeUnit: 'g', sameSizeUnit: true, referencePrice: null, candidatePrice: null, candidateName: big.name, purpose: 'cheaper', qty: 4 }, r);

@@ -53,7 +53,7 @@ test('otherLine: another line of the same kind is the caveat other-line, confirm
     const v = compatible({ product: item('שמפו פנטן קוקוס 500 מל', 'shampoo', 'פנטן'), candidate: item('שמפו הוואי אצות ים 500 מל', 'shampoo', 'הוואי'), requireSize: true, sizeUnit: 'ml', purpose, qty: 1 });
     assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-line'], true], purpose);
   }
-  assert.equal(compatible({ product: item('שמפו פנטן שמן מרוקאי משקם 500 מל', 'shampoo', 'פנטן'), candidate: item('שמפו הוואי קרטין מחזק 500 מל', 'shampoo', 'הוואי'), requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 }).reason, 'variant', 'a stated purpose kind');
+  assert.deepEqual(compatible({ product: item('שמפו פנטן שמן מרוקאי משקם 500 מל', 'shampoo', 'פנטן'), candidate: item('שמפו הוואי קרטין מחזק 500 מל', 'shampoo', 'הוואי'), requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 }).caveats, ['other-purpose'], 'another stated purpose: confirm-only since ruling 5 (6.12.2026)');
   const yogurt = (name, brand) => ({ name, conceptId: 'yogurt-fruit', category: 'חלב וביצים', isWeighted: false, size: { value: 150, unit: 'g', count: 1 }, brand });
   assert.equal(compatible({ product: yogurt('יוגורט אפרסק 150 גרם', 'דנונה'), candidate: yogurt('יוגורט תות 150 גרם', 'יופלה'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }).ok, false, 'outside the list nothing changes');
 });
@@ -77,7 +77,8 @@ test('deli and cheese: the counter row for a packed line, a tray for a weighed o
   assert.deepEqual([v.ok, v.caveats, v.confirmOnly, v.weighedFallback], [true, ['other-form-of-sale'], true, true]);
   const tray = compatible({ product: counter, candidate: packed, requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 0.5 });
   assert.deepEqual([tray.ok, tray.caveats, tray.confirmOnly], [true, ['other-form-of-sale'], true]);
-  assert.equal(compatible({ product: packed, candidate: counter, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }).ok, false, 'never a cheaper offer');
+  const sold = compatible({ product: packed, candidate: counter, requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 });
+  assert.deepEqual([sold.ok, sold.offerOnly, sold.confirmOnly], [true, true, true], 'a cheaper offer too since ruling 3 (6.12.2026), confirm-only');
   const yellow = (name, more) => ({ name, conceptId: 'yellow-cheese-block', category: 'חלב וביצים', ...more });
   assert.equal(compatible({ product: yellow('גבינה חצי קשה, 22%', { isWeighted: false, size: { value: 400, unit: 'g', count: 1 } }), candidate: yellow('גבינה צהובה נעם 28%', { isWeighted: true, size: null }), requireSize: true, sizeUnit: 'g', purpose: 'missing', qty: 1 }).reason, 'percent');
 });
@@ -91,4 +92,58 @@ test('otherLine on a missing line stacks with another size only', () => {
   const v = compatible({ product: shopper, candidate: tube, requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty: 1 });
   assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-size', 'other-line'], true]);
   assert.equal(compatible({ product: shopper, candidate: tube, requireSize: true, sizeUnit: 'ml', purpose: 'cheaper', qty: 1 }).ok, false);
+});
+
+// Naor's decisions of 6.12.2026 on the open rulings (to the main session, relayed): rulings 2-8, the engine's parts.
+test('6.12 rulings 2-7: beyond the span, the counter on a sold line, a fat percent on one side, another purpose, fresh for frozen, formula', () => {
+  const it = (name, conceptId, category, size, more = {}) => ({ name, conceptId, category, isWeighted: false, size, ...more });
+  const g = (v) => ({ value: v, unit: 'g', count: 1 }); const ml = (v) => ({ value: v, unit: 'ml', count: 1 });
+  const run = (a, b, purpose, unit = 'g') => compatible({ product: a, candidate: b, requireSize: true, sizeUnit: unit, purpose, qty: 1 });
+  // 2: beyond the span on a missing line, confirm-only; never a capacity concept
+  const garlic = run(it('שום קלוף 170 גרם', 'garlic-peeled', 'ירקות ופירות', g(170)), it('שום קלוף 1 ק"ג', 'garlic-peeled', 'ירקות ופירות', g(1000)), 'missing');
+  assert.deepEqual([garlic.ok, garlic.beyondSpan, garlic.confirmOnly], [true, true, true]);
+  assert.equal(run(it('שום קלוף 170 גרם', 'garlic-peeled', 'ירקות ופירות', g(170)), it('שום קלוף 1 ק"ג', 'garlic-peeled', 'ירקות ופירות', g(1000)), 'cheaper').ok, false, 'never a cheaper offer');
+  // 3: a sold packed cheese line takes the counter row as an offer
+  const counter = run(it('בולגרית 5% מהדרין 250 גרם', 'bulgarian-cheese-5', 'חלב וביצים', g(250)), it('בולגרית מסורתית 5% כ400', 'bulgarian-cheese-5', 'חלב וביצים', null, { isWeighted: true }), 'cheaper');
+  assert.deepEqual([counter.ok, counter.caveats, counter.offerOnly, counter.confirmOnly], [true, ['other-form-of-sale'], true, true]);
+  // 4: a fat percent stated on one side only; two stated percents stay refused
+  const yellow = (n) => it(n, 'yellow-cheese-block', 'חלב וביצים', g(200));
+  assert.deepEqual(run(yellow('גבינה צהובה 28% 200 גרם'), yellow('גבינה צהובה עמק 200 גרם'), 'cheaper').caveats, ['percent-unconfirmed']);
+  assert.equal(run(yellow('גבינה צהובה 28% 200 גרם'), yellow('גבינה צהובה 22% 200 גרם'), 'cheaper').reason, 'percent');
+  // 5: another purpose in shampoo; men stays hard; toothpaste purpose stays hard
+  const sh = (n) => it(n, 'shampoo', 'ניקיון וטואלטיקה', ml(500));
+  assert.deepEqual(run(sh('שמפו פנטן שמן מרוקאי משקם 500 מל'), sh('שמפו הוואי קרטין מחזק 500 מל'), 'cheaper', 'ml').caveats, ['other-purpose']);
+  assert.equal(run(sh('שמפו פנטן לגברים 500 מל'), sh('שמפו הוואי 500 מל'), 'cheaper', 'ml').reason, 'variant');
+  const tp = (n) => it(n, 'toothpaste', 'ניקיון וטואלטיקה', ml(100));
+  assert.equal(run(tp('משחת שיניים להלבנה 100 מל'), tp('משחת שיניים לחניכיים 100 מל'), 'cheaper', 'ml').reason, 'variant');
+  // 6: fresh for frozen on a missing line only, the one difference
+  const breast = (n, c) => it(n, c, 'בשר ועוף', g(1000));
+  const twin = run(breast('חזה עוף קפוא 1 ק"ג', 'chicken-breast-frozen'), breast('חזה עוף טרי 1 ק"ג', 'chicken-breast'), 'missing');
+  assert.deepEqual([twin.ok, twin.caveats, twin.confirmOnly, twin.stateFallback], [true, ['fresh-not-frozen'], true, true]);
+  assert.deepEqual(run(breast('חזה עוף טרי 1 ק"ג', 'chicken-breast'), breast('חזה עוף קפוא 1 ק"ג', 'chicken-breast-frozen'), 'missing').caveats, ['frozen-not-fresh']);
+  assert.equal(run(breast('חזה עוף קפוא 1 ק"ג', 'chicken-breast-frozen'), breast('חזה עוף טרי 1 ק"ג', 'chicken-breast'), 'cheaper').ok, false);
+  // 7: formula keeps its size
+  const f = (n, s) => it(n, 'baby-formula-stage-1', 'תינוקות', g(s));
+  assert.equal(run(f('מטרנה שלב 1 700 גרם', 700), f('סימילאק שלב 1 700 גרם', 700), 'missing').ok, true);
+  assert.equal(run(f('מטרנה שלב 1 700 גרם', 700), f('סימילאק שלב 1 900 גרם', 900), 'missing').reason, 'size');
+});
+
+test('6.12 ruling 8 ships off: the cheaper route reads the chains\' names only once rules.json turns it on', async () => {
+  const { compileRules, RULES_FILE, rules } = await import('../src/pricing/substituteRules.js');
+  const { readFileSync } = await import('node:fs');
+  assert.equal(rules().shopperNamesOnCheaper, false);
+  const on = compileRules({ ...JSON.parse(readFileSync(RULES_FILE, 'utf8')), variant: { ...JSON.parse(readFileSync(RULES_FILE, 'utf8')).variant, shopperNamesOnCheaper: true } });
+  const spread = (name, brand, names) => ({ name, conceptId: 'chocolate-spread', category: 'שימורים', isWeighted: false, size: { value: 500, unit: 'g', count: 1 }, brand, names });
+  const args = { product: spread('ממרח השחר 500 גרם', 'השחר', ['השחר ממרח שוקולד חלבי 500 גר']), candidate: spread('ממרח בטעם שוקולד פרה', 'פרה'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 };
+  assert.equal(compatible(args).ok, false, 'off: X403/X502 as before');
+  assert.equal(compatible(args, on).ok, true, 'on: the chain\'s "שוקולד" speaks');
+});
+
+test('6.12 ruling 6: an X-fresh / X-frozen pair is a state twin too (strawberries, cherries)', () => {
+  const it = (n, c) => ({ name: n, conceptId: c, category: 'ירקות ופירות', isWeighted: false, size: { value: 800, unit: 'g', count: 1 } });
+  const run = (a, b, purpose) => compatible({ product: a, candidate: b, requireSize: true, sizeUnit: 'g', purpose, qty: 1 });
+  assert.deepEqual(run(it('תות שדה קפוא 800 גרם', 'strawberry-frozen'), it('תות שדה 800 גרם', 'strawberry-fresh'), 'missing').caveats, ['fresh-not-frozen']);
+  assert.deepEqual(run(it('תות שדה 800 גרם', 'strawberry-fresh'), it('תות שדה קפוא 800 גרם', 'strawberry-frozen'), 'missing').caveats, ['frozen-not-fresh']);
+  assert.equal(run(it('תות שדה 800 גרם', 'strawberry-fresh'), it('תות שדה קפוא 800 גרם', 'strawberry-frozen'), 'cheaper').ok, false);
+  assert.equal(run(it('דובדבן 800 גרם', 'cherry-fresh'), it('עגבניית שרי 800 גרם', 'tomato-cherry'), 'missing').stateFallback, undefined);
 });

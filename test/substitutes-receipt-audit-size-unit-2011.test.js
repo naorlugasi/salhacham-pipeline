@@ -26,7 +26,7 @@ test('eggplant-salad: a bigger tub for a missing 250 g line is offered as anothe
   for (const [name, grams] of [['סלט חצילים במיונז 500 גרם', 500], ['חצילים במיונז 600 גרם מהמטבח של אמא', 600], ['חציל במיונז אסלי 400גר', 400]]) {
     assert.deepEqual(check(shamir, tub(name, grams), 'missing'), { ok: true, caveats: ['other-size'] }, `${grams} g`);
   }
-  assert.equal(check(shamir, tub('חציל במיונז שמיר 3 ק"ג', 3000), 'missing').reason, 'size', '12 times the size');
+  assert.equal(check(shamir, tub('חציל במיונז שמיר 3 ק"ג', 3000), 'missing').confirmOnly, true, '12 times the size'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   assert.equal(check(shamir, { ...tub('חציל במיונז', 0), size: null }, 'missing').reason, 'size', 'an unsized tub against a known size');
 });
 

@@ -78,13 +78,16 @@ test('hair: another stated purpose is refused; normal hair and a silent bottle a
   for (const c of ['shampoo', 'conditioner-hair']) {
     const w = c === 'shampoo' ? 'שמפו' : 'מרכך';
     const dry = bottle(c, `${w} לשיער יבש 700 מ"ל`), normal = bottle(c, `${w} לשיער רגיל 700 מ"ל`), repair = bottle(c, `${w} משקם 700 מ"ל`), silent = bottle(c, `${w} 700 מ"ל`);
-    assert.equal(offer(dry, normal).reason, 'variant', c);
-    assert.equal(offer(repair, dry).reason, 'variant', c);
+    // (6.12.2026, Naor ruling 5: in shampoo and conditioner another stated purpose - or one side stating none - is the
+    // caveat other-purpose, confirm-only; toothpaste keeps it hard)
+    const purpose = (v) => [v.ok, v.caveats, v.confirmOnly];
+    assert.deepEqual(purpose(offer(dry, normal)), [true, ['other-purpose'], true], c);
+    assert.deepEqual(purpose(offer(repair, dry)), [true, ['other-purpose'], true], c);
     assert.equal(offer(normal, silent).ok, true, c);
     assert.equal(offer(silent, normal).ok, true, c);
-    assert.equal(offer(repair, silent).reason, 'variant', `${c}: a stated purpose does not take a silent bottle`);
+    assert.deepEqual(purpose(offer(repair, silent)), [true, ['other-purpose'], true], `${c}: a stated purpose takes a silent bottle, confirm-only`);
     assert.equal(offer(dry, bottle(c, `${w} לחות מוגברת 700 מ"ל`)).ok, true, `${c}: moisture is for dry hair`);
-    assert.equal(offer(silent, dry).reason, 'variant', c);
+    assert.deepEqual(purpose(offer(silent, dry)), [true, ['other-purpose'], true], c);
   }
 });
 

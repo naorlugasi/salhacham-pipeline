@@ -84,7 +84,7 @@ test('224: outside percent.unconfirmed an unknown percent still passes, and the 
   const cottage = product('3', 'קוטג\' 5% 250 גרם', 'cottage-5', 'חלב וביצים', g(250), { brand: 'תנובה' });
   // a concept split by fat states its percent: another dairy concept's percent is the nearest-percent rule (ruling 10)
   assert.equal(compatible({ product: cottage, candidate: product('4', 'גבינה לבנה 250 גרם', 'cottage-5', 'חלב וביצים', g(250), { brand: 'תנובה' }), requireSize: true, sizeUnit: 'g', purpose: 'missing' }).ok, true, 'cottage-5 states 5% by its concept');
-  assert.equal(compatible({ product: { ...cottage, conceptId: 'cottage-other' }, candidate: product('4', 'קוטג\' 250 גרם', 'cottage-other', 'חלב וביצים', g(250)), requireSize: true, sizeUnit: 'g', purpose: 'missing' }).reason, 'percent', 'a dairy candidate stating no fat is still refused');
+  assert.equal(compatible({ product: { ...cottage, conceptId: 'cottage-other' }, candidate: product('4', 'קוטג\' 250 גרם', 'cottage-other', 'חלב וביצים', g(250)), requireSize: true, sizeUnit: 'g', purpose: 'missing' }).caveats?.[0], 'percent-unconfirmed', 'a dairy candidate stating no fat is still refused'); // (6.12.2026, Naor ruling 4: a fat percent stated on one side only is percent-unconfirmed, confirm-only)
 });
 
 test('224: the list puts every bar that states the shopper\'s share before one that does not, whatever the price', () => {

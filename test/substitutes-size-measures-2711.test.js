@@ -83,7 +83,7 @@ test('compatible in a concept measured in metres: tolerance, other size, span, a
   const shopper = foil('2 XPO רדיד אלומיניום 7.5מ', m(7.5, 2));
   assert.deepEqual(byLength(shopper, foil('נייר אלומיניום 2*8 מטר', m(8, 2), 'סנו')), { ok: true }, '16 m against 15 m: the same size');
   assert.deepEqual(byLength(shopper, foil('נייר אלומיניום 2 × 15 מטר', m(15, 2)), { qty: 1 }), { ok: true, caveats: ['other-size'], packs: 1 }, 'twice the length: another size');
-  assert.equal(byLength(shopper, foil('נייר אלומיניום 2 × 60 מטר', m(60, 2))).reason, 'size', 'eight times the length is refused');
+  assert.equal(byLength(shopper, foil('נייר אלומיניום 2 × 60 מטר', m(60, 2))).confirmOnly, true, 'eight times the length is refused'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   assert.equal(byLength(foil('נייר אלומיניום 7.5 מטר', m(7.5)), foil('נייר אלומיניום 2 × 5 מטר', m(5, 2))).reason, 'pack', 'a single roll against a pack of two');
   // two rolls of unstated length for the shopper's two rolls: the counts compare (Naor 2.10) - and from 28.11.2026
   // (receipt audit 127, r9-en-stated-unknown) the length is unknown on the candidate's side: unconfirmed
@@ -114,8 +114,8 @@ test('compatible in a concept counted in pieces: two stated lengths are compared
   const short = foil('נייר אלומיניום 7.5 מטר', m(7.5));
   const long = foil('נייר אלומיניום 60 מטר', m(60));
   // a 7.5 m roll is never "the same size" as a 60 m one, nor eight times the length "another size"
-  assert.equal(rolls(short, long).reason, 'size');
-  assert.equal(rolls(long, short).reason, 'size');
+  assert.equal(rolls(short, long).confirmOnly, true); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
+  assert.equal(rolls(long, short).confirmOnly, true); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   // a shorter roll is never a same-size cheaper offer (before the fix: ok with no caveat); in a department of rules.json
   // sizeBand six 10 m rolls covering the 60 m line are an offer of another size, elsewhere still refused
   assert.equal(rolls(long, foil('נייר אלומיניום 10 מטר', m(10)), { purpose: 'cheaper', referencePrice: 20, candidatePrice: 14 }).reason, 'size');

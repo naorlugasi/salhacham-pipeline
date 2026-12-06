@@ -659,6 +659,52 @@
    "panty-liners"
   ]
  },
+ "otherPurpose": {
+  "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 5: in shampoo and conditioner another stated purpose (or one side stating none) is offered with the caveat other-purpose, confirm-only, when the purpose is the one difference; toothpaste keeps its purpose hard, and the kinds that are no purpose (kids, men, the 3-in-1 combo, baby, leave-in) stay hard. Read by compatible() (otherPurposeOnly).",
+  "shampoo": [
+   "colored",
+   "straightened",
+   "curly",
+   "hair-loss",
+   "oily",
+   "dry-hair",
+   "blond",
+   "salt-free",
+   "anti-dandruff",
+   "damaged",
+   "sensitive",
+   "volume"
+  ],
+  "conditioner-hair": [
+   "anti-dandruff",
+   "colored",
+   "curly",
+   "straightened",
+   "oily",
+   "dry-hair",
+   "blond",
+   "silver",
+   "damaged",
+   "volume"
+  ]
+ },
+ "beyondSpan": {
+  "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 2: a missing line may take a size beyond OTHER_SIZE_SPAN (3x either way), confirm-only (verdict.beyondSpan) - the callers keep it only when it is cheaper at the till than every other stand-in (peeled garlic 170 g against a 1 kg bag). Kind, diet and flavour unchanged; an unknown size never; a capacity or dimension concept (sizeIs) never; never a family leaf.",
+  "enabled": true
+ },
+ "stateTwins": {
+  "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 6: the fresh and the frozen twin concepts (X / X-frozen) answer each other on a missing line only, confirm-only, with the caveat fresh-not-frozen (the shopper's line is frozen) or frozen-not-fresh (verdict.stateFallback); the callers use it only when the line's own state has no stand-in, and count it in the basket. A cheaper offer never crosses. With another size at most.",
+  "enabled": true
+ },
+ "sameSizeOnly": {
+  "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 7: infant formula keeps cross-brand stand-ins of the same stage and size, confirm-only (conceptPolicy none + confirmOnly) and out of the size band (sizeBand.excludeConcepts): another size is no stand-in.",
+  "concepts": [
+   "baby-formula",
+   "baby-formula-stage-1",
+   "baby-formula-stage-2",
+   "baby-formula-stage-3"
+  ]
+ },
  "confirmOnly": {
   "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules). A stand-in must be the same kind exactly and is always an offer the shopper confirms, never filled in on its own under any apply mode: offered for a line the chain cannot fill (never a cheaper offer), from the concept itself (never its family). Wine: colour is the concept, type and sweetness are variant.groups (cooler / fortified / sparkling / moscato-style dessert / semi-sweet / semi-dry / sweet; a name that states none is a still wine; since the review of 27.11.2026 sweetness is also variant.axes sweetness, so a candidate that states no sweetness is refused for a shopper whose wine states one), grape stays a kind. Capsules: machine system is variant.axes system (both sides must state the same system), decaf a variant.groups kind. Every concept listed here keeps conceptPolicy 'none', so an engine that predates this key offers nothing. Panty liners and sanitary pads joined on 27.11.2026, owner ruling 11 (Naor approved, receipt audit r7-en-ruling11-16-policies): the same policy as wine and capsules - an offer of the exact same kind only (variant.groups panty-liners / sanitary-pads: incontinence, postpartum, night, and since that day the shape - long, thong - with the scent inside it), the pack count is the size class (rulings 2 and 3), never added to the chain total by itself. Tampons are not covered (the ruling names liners and pads). Arak, cider, baby formula and the rest of the 'none' list are not covered. Sparkling wine joined on 28.11.2026 (ruling 7, Naor approved 22.11.2026; receipt audit round 9, step r9-en-ruling-gaps): it is a wine, and it was in neither list, so its stand-ins arrived without confirmOnly and an apply-all took them (ramilevy's 'קאווה צ'ילינג חצי יבש מבעבע' for 'יין לבן חצי יבש מבעבע גוטה דה מרוויה'); its kinds are variant.groups wine-sparkling (gift set, alcohol-free, grape juice, cooler, rosé lambrusco, lambrusco, rosé moscato, moscato, rosé) and its sweetness variant.axes wine-sparkling sweetness. The other concepts of config/concepts/drinks.json were checked that day: vermouth is an aromatised fortified drink filed on the spirits shelf and is not covered (a question for Naor), and arak, cider, whiskey, liqueur, brandy, cognac, gin, rum, vodka, tequila, ouzo, beer, kvass and alcoholic-mixed-drink are not wine; juice-grape (tirosh) is a juice.",
   "wine-red": true,
@@ -668,7 +714,12 @@
   "coffee-capsules": true,
   "panty-liners": true,
   "sanitary-pads": true,
-  "diapers": true
+  "diapers": true,
+  "baby-formula": true,
+  "baby-formula-stage-1": true,
+  "baby-formula-stage-2": true,
+  "baby-formula-stage-3": true,
+  "_doc_0612_formula": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 7: infant formula, cross-brand at the same stage and size, confirm-only."
  },
  "form": {
   "_doc": "Physical form of a food. Both names must carry the same set - grated is not sliced, frozen is not fresh. Applied to food categories only (a 'dry hair' shampoo is not dried).",
@@ -8518,7 +8569,9 @@
    "wine-rose",
    "wine-sparkling"
   ],
-  "_neutral_0612": "6.12.2026 (QA stand-in audit): \"מושלם לקפה\" / \"לקפה\" is what a milk is for, not the coffee flavour (\"החלב החדש מושלם לקפה\" read as coffee); a plain קפה is still the flavour. The barista kind reads the same words (variant.groups, the milk concepts)."
+  "_neutral_0612": "6.12.2026 (QA stand-in audit): \"מושלם לקפה\" / \"לקפה\" is what a milk is for, not the coffee flavour (\"החלב החדש מושלם לקפה\" read as coffee); a plain קפה is still the flavour. The barista kind reads the same words (variant.groups, the milk concepts).",
+  "shopperNamesOnCheaper": false,
+  "_shopperNamesOnCheaper": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 8 (amends X403/X502): the cheaper route reads the chains' own names of the shopper's barcode too, as the missing route does. Shipped false: it is switched on only after the backend reports its sample to the main session."
  },
  "nearest": {
   "_doc": "A measure the names of a concept state that is not its pack size (a disposable cup's volume; its size is the count). Read by statedMeasure / measureGap in src/pricing/substituteRules.js. It never changes a price, and a distance between two stated measures never refuses a candidate; but when the shopper's product states its measure (a name, or a millilitre size, which in such a concept is the volume of one piece) a candidate that states none is unknown on the candidate's side and is refused on 'size' (26.11.2026, receipt audit X537, compatible()). Beyond that, between two candidates of a missing line that are level on price per unit, private label and caveats, the one whose stated measure is nearest the shopper's comes first, and one that states none comes after one that does (receipt audit 20.11, ruling 539: at 9.90 a 9 oz cup answers a 10 oz line before an 8 oz one). Each entry: pattern (against normalizeText(name), first capture group = the number) and factor (to the common unit, millilitres for cups: 1 oz = 29.57), and optionally max (in the stated unit; a larger number is not read - 27.11.2026: 'כוסות קרטון 506 OZ' is fifty 6 oz cups run together, not one of 14,962 ml, so an ounce reading stops at 32 oz). A number followed by a bare מ at the very end of a name is a chain's name cut short ('50כוסות נייר בינוני 240מ') and reads as millilitres. 27.11.2026 (receipt audit 896/1053/1055/1223): on a missing line the pack COUNT of such a concept is read from every name of the barcode when the size is no count (a number beside יח, else one bare number that is not the cup's volume once these patterns are taken out: '50' in 'כוסות קרטון 50 10O' sized 300 ml), and counts are compared with the size tolerance while the two volumes compare as two ml sizes did (statedCount / pieceCounts).",
@@ -8641,7 +8694,12 @@
     "מעדנייה",
     "חלב וביצים"
    ],
-   "_doc_0612": "6.12.2026 (Naor, to the main session: \"כן / צריך לסגור את כל המקרי קצה פה\" - the other form of sale when it is cheaper at the till): the deli and cheese counters too (מעדנייה, חלב וביצים) - a packed roast beef or Bulgarian line the chain cannot fill is offered the counter row by weight, the same fallback (other-form-of-sale, confirmOnly; the backend keeps it only cheaper at the till, listed last). Every kind rule stays: fat percent, flavour and add-ins, and sliced against a block as the form rules read it (cold cuts let an unstated side pass, a cheese named sliced does not take an unsliced block)."
+   "_doc_0612": "6.12.2026 (Naor, to the main session: \"כן / צריך לסגור את כל המקרי קצה פה\" - the other form of sale when it is cheaper at the till): the deli and cheese counters too (מעדנייה, חלב וביצים) - a packed roast beef or Bulgarian line the chain cannot fill is offered the counter row by weight, the same fallback (other-form-of-sale, confirmOnly; the backend keeps it only cheaper at the till, listed last). Every kind rule stays: fat percent, flavour and add-ins, and sliced against a block as the form rules read it (cold cuts let an unstated side pass, a cheese named sliced does not take an unsliced block).",
+   "cheaperDepartments": [
+    "_Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 3: a sold packed line in these departments takes the same product cheaper at the counter by weight as an offer - confirm-only, other-form-of-sale, one difference at a time",
+    "מעדנייה",
+    "חלב וביצים"
+   ]
   }
  },
  "unbranded": {
@@ -8726,7 +8784,9 @@
     "chocolate-bar-milk",
     "chocolate-chips-baking"
    ]
-  }
+  },
+  "unconfirmedFat": true,
+  "_doc_0612": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 4: in the fat departments a percent stated on one side only is offered with the caveat percent-unconfirmed, confirm-only, on both routes and in both directions, as for cocoa (unconfirmedFat); two different stated percents stay refused (a missing line keeps ruling 10's nearest percent)."
  },
  "priceBand": 2,
  "sizeTolerance": 0.25,

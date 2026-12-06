@@ -35,7 +35,7 @@ test('cups per piece: a bare count beside a cut-off volume is the pack count; th
   assert.equal(judge(HANAMAL, 'כוסות נייר 300 מ"ל ה').caveats, undefined, '50 cups against 50 cups is the same size');
   const hundred = judge({ ...HANAMAL, name: 'כוסות קרטון 100 10O' }, 'כוסות נייר 300 מ"ל ה');
   assert.deepEqual([hundred.ok, hundred.caveats], [true, ['other-size']], 'another count is another size, held to the span');
-  assert.equal(judge({ ...HANAMAL, name: 'כוסות קרטון 500 10O' }, 'כוסות נייר 300 מ"ל ה').reason, 'size', 'ten times the count is beyond the span');
+  assert.equal(judge({ ...HANAMAL, name: 'כוסות קרטון 500 10O' }, 'כוסות נייר 300 מ"ל ה').confirmOnly, true, 'ten times the count is beyond the span'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
 });
 
 test('cups per piece: compared as counts, the cup volumes still compare as the two ml sizes did', () => {
@@ -125,7 +125,7 @@ test('cups per piece: two names that state different counts state none, whatever
   }
   // the cut name alone is no count of 5 against 50 either way: with no other name it is still read as 5
   const alone = cup('7290000000240', cut, { value: 240, unit: 'ml', count: 1 }, 10);
-  assert.equal(verdict(shopper, alone, cut).reason, 'size', 'a 5 no other name explains stays a count of 5');
+  assert.equal(verdict(shopper, alone, cut).confirmOnly, true, 'a 5 no other name explains stays a count of 5'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   // a count in the middle of a name is not a cut one: '5 כוסות נייר 240' against '50' still gives none
   const mid = { ...cup('7290000000240', '5 כוסות נייר 240 מ"ל', { value: 240, unit: 'ml', count: 1 }, 10), names: [whole] };
   assert.equal(verdict(shopper, mid, mid.name).reason, 'size');

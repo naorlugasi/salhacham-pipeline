@@ -96,7 +96,7 @@ test('a missing line takes a multipack against singles on the amounts, inside th
   const six = soda('סודה 6*500 מ"ל', size(500, 'ml', 6));
   const missing = (p, c, qty) => compatible({ product: p, candidate: c, requireSize: true, sizeUnit: 'ml', purpose: 'missing', qty });
   assert.deepEqual(missing(six, one, 1), { ok: true, caveats: ['other-size'], packs: 2 });
-  assert.equal(missing(one, soda('סודה 12*500 מ"ל', size(500, 'ml', 12)), 1).reason, 'size', 'four times the line');
+  assert.equal(missing(one, soda('סודה 12*500 מ"ל', size(500, 'ml', 12)), 1).reason, 'pack', 'four times the line'); // (6.12.2026: beyond the span a multipack against singles is still the pack rule's)
 });
 
 test('rules.json sizeIs: a concept whose size is a capacity or a dimension never takes the band', () => {

@@ -211,14 +211,14 @@ test('ruling 10: in dairy an unknown percent never qualifies; another percent is
   const president = pack('gouda-cheese', DAIRY, 'גבינה קשה למחצה גאודה 28.5% 160 גר` PRES', g(160), { brand: 'PRESIDENT' });
   assert.deepEqual(missing(gad, president), { ok: true, caveats: ['other-percent'], percentGap: 1.5 });
   assert.equal(cheaper(gad, president).reason, 'percent', 'never "the same for less"');
-  assert.equal(missing(gad, pack('gouda-cheese', DAIRY, 'גבינת גאודה 200 גרם.', g(200), { brand: 'הנרי ויליך' })).reason, 'percent', 'a candidate that names no fat is unknown');
-  assert.deepEqual(missing({ ...gad, name: 'משולש גאודה בקר 160 גר' }, president), { ok: true }, 'unknown passes on the shopper\'s side');
+  assert.equal(missing(gad, pack('gouda-cheese', DAIRY, 'גבינת גאודה 200 גרם.', g(200), { brand: 'הנרי ויליך' })).caveats?.[0], 'percent-unconfirmed', 'a candidate that names no fat is unknown'); // (6.12.2026, Naor ruling 4: a fat percent stated on one side only is percent-unconfirmed, confirm-only)
+  assert.deepEqual(missing({ ...gad, name: 'משולש גאודה בקר 160 גר' }, president), { ok: true, caveats: ['percent-unconfirmed'], confirmOnly: true }, 'unknown passes on the shopper\'s side'); // (6.12.2026, Naor ruling 4: a fat percent stated on one side only is percent-unconfirmed, confirm-only)
   // never stacked with another flavour; another size goes with it as with the same product
   assert.equal(missing(gad, { ...president, name: 'גבינה גאודה 28% עם שום 160 גרם' }).reason, 'variant');
   assert.deepEqual(missing(gad, { ...president, size: g(250) }), { ok: true, caveats: ['other-size', 'other-percent'], percentGap: 1.5 });
   // a weighed row known only by its name: a yellow cheese cut at "קלאסית 2" is no 28% Emek
   const emek = { ...pack('yellow-cheese-block', DAIRY, 'גבינת עמק 28%', null, { brand: 'עמק' }), isWeighted: true };
-  assert.equal(missing(emek, { ...emek, name: 'גבינה צהובה', brand: null }, { candidateName: 'גבינה צהובה קלאסית 2' }).reason, 'percent');
+  assert.equal(missing(emek, { ...emek, name: 'גבינה צהובה', brand: null }, { candidateName: 'גבינה צהובה קלאסית 2' }).caveats?.[0], 'percent-unconfirmed'); // (6.12.2026, Naor ruling 4: confirm-only now)
   // outside dairy a percent stays as it was: another refused, an unknown one passes
   const beer = (name) => pack('beer', DRINKS, name, ml(500));
   assert.equal(missing(beer('בירה 4.9% 500 מ"ל'), beer('בירה 6% 500 מ"ל')).reason, 'percent');

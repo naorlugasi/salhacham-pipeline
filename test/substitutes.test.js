@@ -812,7 +812,7 @@ test('compatible: a missing line accepts an unknown size or another flavour of t
   assert.equal(compatible({ product: unsized, candidate: sized, requireSize: true }).reason, 'size');
   assert.deepEqual(compatible({ product: unsized, candidate: sized, requireSize: true, purpose: 'missing' }), { ok: true, caveats: ['size-unconfirmed'] });
   // a KNOWN size that is far off is still a refusal, missing or not
-  assert.equal(compatible({ product: { ...sized, size: { value: 500, unit: 'g', count: 1 } }, candidate: sized, requireSize: true, purpose: 'missing' }).reason, 'size');
+  assert.equal(compatible({ product: { ...sized, size: { value: 500, unit: 'g', count: 1 } }, candidate: sized, requireSize: true, purpose: 'missing' }).confirmOnly, true); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
 });
 
 test('sizeWithin: a bag count against a measured pack of bags compares the counts; a single unit says nothing', () => {
@@ -859,7 +859,7 @@ test('compatible: a known size outside the tolerance softens to other-size on a 
   assert.equal(compatible({ product: paper(p16), candidate: paper({ ...p8, size: { value: 1, unit: 'unit', count: 64 } }), requireSize: true }).reason, 'size', 'four times the line: outside the band and the span');
   assert.deepEqual(compatible({ product: p16, candidate: p8, requireSize: true, purpose: 'missing' }), { ok: true, caveats: ['other-size'] });
   assert.deepEqual(compatible({ product: p8, candidate: p16, requireSize: true, purpose: 'missing' }), { ok: true, caveats: ['other-size'] }, 'and the other way round');
-  assert.equal(compatible({ product: p16, candidate: p4, requireSize: true, purpose: 'missing' }).reason, 'size', 'a quarter is too far');
+  assert.equal(compatible({ product: p16, candidate: p4, requireSize: true, purpose: 'missing' }).confirmOnly, true, 'a quarter is too far'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   assert.equal(compatible({ product: p16, candidate: { ...p8, size: null }, requireSize: true, purpose: 'missing' }).reason, 'size', 'an unsized candidate is still refused');
   const gram = { ...towel, name: 'מגבות נייר 500 גרם', size: { value: 500, unit: 'g', count: 1 } };
   assert.equal(compatible({ product: p16, candidate: gram, requireSize: true, purpose: 'missing' }).reason, 'size', 'a unit count against a single measured pack cannot be compared');

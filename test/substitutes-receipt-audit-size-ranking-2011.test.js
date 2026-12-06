@@ -100,7 +100,7 @@ test('a single piece against a pack of two or three pieces is still "single agai
   const pair = brush('מברשת קולגייט ילדים', units(2));
   assert.equal(judge(single, pair).reason, 'pack');
   assert.equal(judge(pair, single).reason, 'pack', 'and the other way round');
-  assert.equal(judge(single, brush('מברשות שיניים שישייה', units(6))).reason, 'size', 'six times the size is refused on size first');
+  assert.equal(judge(single, brush('מברשות שיניים שישייה', units(6))).reason, 'pack', 'six times the size is refused on size first'); // (6.12.2026: beyond the span is no longer a size refusal - the pack rule refuses it)
   // (a toothbrush's department is outside rules.json sizeBand.departments: the cheaper route is as before 3.12.2026)
   assert.equal(judge(single, pair, { purpose: 'cheaper' }).reason, 'size');
   assert.equal(judge(single, pair, { sizeUnit: undefined }).reason, 'pack', 'without the unit: the same answer');
@@ -124,9 +124,9 @@ test('a weight or a volume in a concept counted in pieces is no known count - on
   // (29.11.2026: counts read from a name with the cup inside the tolerance are the exact class, `exactPieces`)
   assert.deepEqual(judge(byVolume, byCount), { ok: true, exactPieces: true, pieceSizes: counted(50, 40) }, 'the count the name states is read first');
   assert.deepEqual(judge(byVolume, cups("כוסות שתיה חמה 8 oz 20 יח'", units(20))), { ok: true, caveats: ['other-size'], pieceSizes: counted(50, 20) }, '20 against the 50 the name states');
-  assert.equal(judge(byVolume, cups("כוסות שתיה חמה 8 oz 10 יח'", units(10))).reason, 'size', 'a fifth of the stated count');
+  assert.equal(judge(byVolume, cups("כוסות שתיה חמה 8 oz 10 יח'", units(10))).confirmOnly, true, 'a fifth of the stated count'); // (6.12.2026, Naor ruling 2: beyond the span a missing line takes it, confirm-only)
   assert.deepEqual(judge(cups('כוס שתיה חמה 400 מ"ל', ml(400), { names: ["כוס שתיה חמה 400 מ\"ל (36 יח')"] }), cups("כוסות שתיה חמה 400 מ\"ל 40 יח'", units(40))), { ok: true, exactPieces: true, pieceSizes: counted(36, 40) }, 'a chain\'s name for the shopper\'s product counts too');
-  assert.equal(judge(cups('כוס זכוכית 400 מ"ל 1 יח', ml(400)), byCount).reason, 'size', 'one stated piece is one piece');
+  assert.equal(judge(cups('כוס זכוכית 400 מ"ל 1 יח', ml(400)), byCount).reason, 'pack', 'one stated piece is one piece'); // (6.12.2026: beyond the span is no size refusal any more - one piece against a pack is the pack rule's)
   // a count beside the weight is compared as counts (Naor 2.10), the name is not read over it
   assert.equal(judge(cups("זוג כוסות 150 יחידות", g(150, 2)), cups("כוסות 200 יח'", units(200))).reason, 'size');
   // no count anywhere on the shopper's side: unknown, and unconfirmed

@@ -243,7 +243,7 @@ test('for a missing line the shopper is read from the chains\' names too (R3 row
   const euro = pack('processed-cheese', 'חלב וביצים', 'גבינה מותכת משולשים 25%', g(200), { brand: 'יורו' });
   assert.equal(missing(naama, euro).reason, 'variant');
   assert.deepEqual(missing({ ...naama, names: ['נעמה חורש משולשים 240 גרם 25%'] }, euro), { ok: true });
-  assert.equal(missing({ ...naama, names: ['נעמה חורש משולשים 240 גרם 25%'] }, { ...euro, name: 'גבינה מותכת משולשים' }).reason, 'percent');
+  assert.equal(missing({ ...naama, names: ['נעמה חורש משולשים 240 גרם 25%'] }, { ...euro, name: 'גבינה מותכת משולשים' }).caveats?.[0], 'percent-unconfirmed'); // (6.12.2026, Naor ruling 4: a fat percent stated on one side only is percent-unconfirmed, confirm-only)
 });
 
 test('a cheaper offer is judged from the catalogue name as before: the chains\' names are not read (rulings X403, X502)', () => {

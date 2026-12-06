@@ -186,11 +186,11 @@ test('goat-cheese-other: a log accepts only a log, read from the chain\'s name w
   const log = cheese('גליל גבינת עיזים מה עז משק צוריאל 180 גרם', 180);
   // R3 #126, shufersal: the 5% tub led for the log
   assert.equal(missing(log, cheese('גבינת עז מה 5% יעקבס 250 גרם', 180), { candidateName: 'גבינת עז מה 250 גרם' }).reason, 'variant');
-  assert.deepEqual(missing(log, cheese('גבינת פרומעז עיזים 22% גד 180 גרם', 180), { candidateName: 'גליל גבינת עיזים16% 180ג' }), { ok: true });
+  assert.deepEqual(missing(log, cheese('גבינת פרומעז עיזים 22% גד 180 גרם', 180), { candidateName: 'גליל גבינת עיזים16% 180ג' }), { ok: true, caveats: ['percent-unconfirmed'], confirmOnly: true }); // (6.12.2026, Naor ruling 4: a fat percent stated on one side only is percent-unconfirmed, confirm-only)
   assert.deepEqual(missing(log, cheese('גבינת עיזים מיני בושה סואניון 125 גרם', 180)), { ok: true });
   // a tub accepts a log (unknown on the shopper's side); the spread / semi-hard kinds still apply - but a 5% tub does
   // not accept a log whose names state no fat (ruling 10, 22.11.2026: an unknown percent never qualifies)
-  assert.equal(missing(cheese('גבינת עז מה 5% יעקבס 250 גרם', 250), cheese('גליל גבינת עיזים מה עז משק צוריאל 180 גרם', 250)).reason, 'percent');
+  assert.equal(missing(cheese('גבינת עז מה 5% יעקבס 250 גרם', 250), cheese('גליל גבינת עיזים מה עז משק צוריאל 180 גרם', 250)).caveats?.[0], 'percent-unconfirmed'); // (6.12.2026, Naor ruling 4: a fat percent stated on one side only is percent-unconfirmed, confirm-only)
   assert.deepEqual(missing(cheese('גבינת עז מה 250 גרם', 250), cheese('גליל גבינת עיזים מה עז משק צוריאל 180 גרם', 250)), { ok: true });
 });
 

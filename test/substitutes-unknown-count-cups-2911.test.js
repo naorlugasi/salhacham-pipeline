@@ -122,7 +122,7 @@ const popcornArgs = (shopper) => ({ product: shopper, qty: 1, chainId: 'chain', 
 test('261: with the shopper\'s 240 g known, the 200 g cinema popcorn leads; the 60 g bag is beyond the span', () => {
   const sized = { ...READY, size: g(240) };
   const list = findSubstitutes(popcornArgs(sized));
-  assert.deepEqual(list.map((s) => s.product.id), [CINEMA.id]);
+  assert.deepEqual(list.map((s) => s.product.id), [CINEMA.id, '7290115679960']); // (6.12.2026, ruling 2: the 60 g bag beyond the span is listed after, confirm-only)
   assert.equal(findSubstitute(popcornArgs(sized)).product.id, CINEMA.id);
   // the mechanism, pinned: the shopper's size unknown, the candidates' own price per gram puts the 60 g bag first
   // (ownMeasurePrices: 200 g is beyond OTHER_SIZE_SPAN of 60 g, so it has no measure and goes after) - the tree's size

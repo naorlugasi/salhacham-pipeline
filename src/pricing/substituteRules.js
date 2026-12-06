@@ -519,7 +519,9 @@ export function compileRules(raw) {
   // one). Priced per kilo for the pack's grams, caveat 'other-form-of-sale', `confirmOnly`. Read by weighedForPackedStandIn().
   const rawWfp = raw.formOfSale?.weighedForPacked;
   const weighedForPacked = rawWfp && Array.isArray(rawWfp.departments)
-    ? { departments: new Set(rawWfp.departments.filter((d) => typeof d === 'string')) }
+    ? { departments: new Set(rawWfp.departments.filter((d) => typeof d === 'string')),
+      // `cheaperDepartments` (ruling 3, Naor 6.12.2026): where a SOLD packed line takes the counter row as an offer too
+      cheaperDepartments: new Set((rawWfp.cheaperDepartments ?? []).filter((d) => typeof d === 'string' && !d.startsWith('_'))) }
     : null;
   // `formOfSale.singlePiece` (owner ruling, Naor 2.12.2026, via the main session: "ראש בודד ארוז (חסה או ברוקולי בשקית)
   // נחשב אותו מוצר כמו בתפזורת, בלי הערה?" - "כן, אותו מוצר"): concepts where one head packed in a bag is the loose
@@ -674,6 +676,24 @@ export function compileRules(raw) {
     // words of a line, a scent or a flavour, never a kind, an axis, a diet or a percent - is offered with the caveat
     // 'other-line', confirm-only, on both routes.
     otherLine: new Set((raw.otherLine?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
+    // rules.json `otherPurpose` (Naor 6.12.2026, ruling 5): { conceptId: [kind ids that are a stated purpose] } - another
+    // purpose (or one side stating none) is the caveat 'other-purpose', confirm-only; every other kind stays hard.
+    otherPurpose: new Map(Object.entries(raw.otherPurpose ?? {}).filter(([k, v]) => !k.startsWith('_') && Array.isArray(v)).map(([k, v]) => [k, new Set(v)])),
+    // rules.json `beyondSpan` (Naor 6.12.2026, ruling 2): a missing line may take a size beyond OTHER_SIZE_SPAN, confirm-only
+    // (`beyondSpan` on the verdict; the callers keep it only when cheaper at the till than every other stand-in).
+    beyondSpan: raw.beyondSpan?.enabled === true,
+    // rules.json `stateTwins` (Naor 6.12.2026, ruling 6): a missing line may take its fresh/frozen twin concept's product,
+    // confirm-only, with 'fresh-not-frozen' / 'frozen-not-fresh' (`stateFallback`; the callers use it only when the line's
+    // own state has no stand-in).
+    stateTwins: raw.stateTwins?.enabled === true,
+    // rules.json `sameSizeOnly` (Naor 6.12.2026, ruling 7): concepts whose stand-ins keep the shopper's size (formula).
+    sameSizeOnly: new Set((raw.sameSizeOnly?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
+    // rules.json `percent.unconfirmedFat` (Naor 6.12.2026, ruling 4): in the fat departments too a percent stated on one
+    // side only is 'percent-unconfirmed', confirm-only, instead of a refusal.
+    fatUnconfirmed: raw.percent?.unconfirmedFat === true,
+    // rules.json `variant.shopperNamesOnCheaper` (Naor 6.12.2026, ruling 8, amending X403/X502): the cheaper route reads the
+    // chains' names of the shopper's barcode too. Ships off until the backend's sample is approved.
+    shopperNamesOnCheaper: raw.variant?.shopperNamesOnCheaper === true,
   };
 }
 
@@ -1093,6 +1113,20 @@ export function orderAxisMatch(product, candidate, candidateName = null, r = rul
 
 /** Whether another kind of this concept is another product by an owner ruling (rules.json variant.exactKinds). */
 export const kindsAreExact = (conceptId, r = rules()) => !!(conceptId && r.exactKinds?.has(conceptId));
+
+/** Ruling 5 (rules.json otherPurpose): do the two differ only by a stated purpose of the concept (or one side stating none)? */
+function otherPurposeOnly(product, candidate, cNames, r) {
+  const list = product.conceptId && r.otherPurpose?.get(product.conceptId);
+  if (!list) return false;
+  const conceptId = product.conceptId;
+  const kindOf = (names) => { const k = new Set(names.map((n) => readVariant(n, r, conceptId).kind).filter(Boolean)); return k.size > 1 ? undefined : ([...k][0] ?? null); };
+  const pk = kindOf([product.name]); const ck = kindOf(cNames);
+  if (pk === undefined || ck === undefined || pk === ck) return false;
+  const purposeOrNone = (k) => k === null || list.has(String(k).replace(/^kind:/, ''));
+  if (!purposeOrNone(pk) || !purposeOrNone(ck)) return false;
+  const rest = (names) => [...new Set(names.flatMap((n) => variantSignature(n, r, conceptId)).filter((w) => !w.startsWith('kind:')))].sort().join('|');
+  return rest([product.name]) === rest(cNames);
+}
 
 /** The level one name states on a scale ({ id, stated: true }), else the one its `_default` words give ({ id, stated:
  * false }); null when it gives none or two. An `_axis` scale reads its axis's first value in rule order. */
@@ -1903,7 +1937,9 @@ function sameVariant({ product, candidate, cNames, missing, family }, r, out = n
   };
   // The chains' names speak for a line the chain cannot fill only. A cheaper offer on a line the chain sells
   // is judged as before, catalogue name against candidate: what it claims is "the same thing for less".
-  const [own, ...others] = read([product.name, ...(missing ? product.names ?? [] : [])].filter(Boolean), product, candidate);
+  // (ruling 8, Naor 6.12.2026, amending X403/X502: with rules.json variant.shopperNamesOnCheaper the cheaper route reads them
+  // too - shipped off until the backend's sample is approved)
+  const [own, ...others] = read([product.name, ...(missing || r.shopperNamesOnCheaper ? product.names ?? [] : [])].filter(Boolean), product, candidate);
   const mine = merge([own ?? readVariant('', r, conceptId), ...others]);
   // The shopper's kind is its catalogue name's. Only when that names none do the chains' names speak, and only
   // when they agree: two chains reading two kinds off their own spellings is no knowledge at all.
@@ -2153,9 +2189,11 @@ function formAttrs(owner, strip, r) {
  *     leave out in this department or concept (`form._unstated`). Every other group is one a name always writes - not
  *     saying grated, smoked or organic means it is not - and is refused as before.
  */
-function sameForm({ product, candidate, cNames, frozenByDefinition, lenient }, r) {
+function sameForm({ product, candidate, cNames, frozenByDefinition, lenient, stateTwin = false }, r) {
   const ignored = new Set(r.formNotAForm?.get(product.conceptId) ?? []);
   if (frozenByDefinition) ignored.add('frozen');
+  // (the fresh/frozen twin of ruling 6: the state is the caveat, never a form refusal)
+  if (stateTwin) { ignored.add('frozen'); ignored.add('fresh'); }
   // A department key of `_notAForm` (27.11.2026, r4-en-produce-unit-offers): a word no name there needs to say. In
   // produce every concept that is not frozen by definition holds fresh products only (the frozen ones are their own
   // twin concepts, frozen-vegetables, herbs-frozen-*), so 'טרי' says nothing: 'בצל ירוק בשקית חסלט כפרי טרי' refused
@@ -2367,6 +2405,12 @@ function lastResortForm(product, cNames, r) {
 export function compatible({ product, candidate, requireSize, sizeUnit = null, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper', qty = null }, r = rules()) {
   const missing = purpose === 'missing';
   const caveats = [];
+  // Ruling 6 (Naor 6.12.2026): the fresh and the frozen twin concepts (X or X-fresh / X-frozen) answer each other on a missing line,
+  // confirm-only, with a caveat naming the state the shopper gets - read as one concept from here on (rules.json stateTwins).
+  const twinIds = [product.conceptId ?? '', candidate.conceptId ?? ''];
+  const stateTwin = !!r.stateTwins && twinIds[0] !== twinIds[1] && twinIds.every(Boolean)
+    && twinIds.some((id) => id.endsWith('-frozen')) && new Set(twinIds.map((id) => id.replace(/-(?:frozen|fresh)$/, ''))).size === 1;
+  if (stateTwin && !missing) return { ok: false, reason: 'form' };
   // Set when the lower side of the price band was let pass for a produce piece (pieceOfferBelowBand): an offer, never
   // applied on its own - unless `cheaperPiece` below (owner ruling 13, Naor 27.11.2026).
   let offerOnly = false;
@@ -2388,6 +2432,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   let biggerPack = false;
   let inSizeBand = false;
   let otherLineOffer = false;
+  let beyondSpan = false;
   let lineAmountRatio = null;
   // The size band applies in the shopper's department only (rules.json sizeBand.departments, main 3.12.2026).
   // In a non-food concept counted in pieces a weight or a volume is one piece's - a cat toy's 200 g, a water bottle's or a
@@ -2406,7 +2451,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // product's own concept found nothing (the callers' tier order). It is offered with 'other-family' and is
   // otherwise held to every rule below; the softenings that let a same-concept product through with a caveat
   // (another size, an unknown size, another flavour) do not stack on it - one difference at a time.
-  const family = !!(product.conceptId && candidate.conceptId && product.conceptId !== candidate.conceptId);
+  const family = !stateTwin && !!(product.conceptId && candidate.conceptId && product.conceptId !== candidate.conceptId);
   // The form of sale (rule 4, 28.9: weighed only against weighed). Ruling 8 (Naor 22.11.2026, "כן, כולן"): in
   // produce (rules.json `formOfSale`) loose and packed forms of the same product stand in for each other - a
   // weighed row and a packed bag sold by the kilo, or a weighed line and a box of known weight - with the price
@@ -2430,7 +2475,11 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const trayForm = formP === null && crossWeight && (traysStandIn(product, candidate, r) || bagForm || weighedForm);
   const otherForm = (formP !== null && formC !== null && formP !== formC) || trayForm;
   if (crossWeight && !otherForm) return { ok: false, reason: 'form-of-sale' };
-  if (otherForm && (!missing || family || (crossWeight && !gramsOf(product.isWeighted ? candidate.size : product.size)))) return { ok: false, reason: 'form-of-sale' };
+  // Ruling 3 (Naor 6.12.2026): a sold packed deli or cheese line takes the same product cheaper at the counter by weight as
+  // an offer too - confirm-only, the other form of sale (rules.json formOfSale.weighedForPacked.cheaperDepartments)
+  const counterOffer = !missing && weighedForm && !family && !!r.weighedForPacked?.cheaperDepartments?.has(product.category);
+  if (otherForm && ((!missing && !counterOffer) || family || (crossWeight && !gramsOf(product.isWeighted ? candidate.size : product.size)))) return { ok: false, reason: 'form-of-sale' };
+  if (counterOffer) offerOnly = true;
   if (candidate.category !== product.category) return { ok: false, reason: 'category' };
   if (otherForm) caveats.push('other-form-of-sale');
   // Ruling 8 by the piece (review fix, 27.11.2026, r4-en-produce-unit-offers): two rows sold by the unit are one form
@@ -2578,7 +2627,15 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
         && !isMultipack(shopperSize) && !isMultipack(candidateSize) ? ratio / qty : null;
       // (an offer inside sizeBand is judged on the line's amount, not on one pack against OTHER_SIZE_SPAN: one 400 g bag for
       // four 80 g ones is 1.25 of the line)
-      if ((!(missing && !family) && !bigger) || ratio === null || (!band && !within(ratio) && !within(line))) return { ok: false, reason: 'size' };
+      // Ruling 2 (Naor 6.12.2026): beyond the span, a missing line may still take the size - confirm-only, and the callers keep
+      // it only when it is cheaper at the till than every other stand-in (garlic 170 g against a 1 kg bag). Never where the
+      // size is a capacity or a dimension (sizeIs), never a family leaf, never a size it cannot measure.
+      const beyond = !!r.beyondSpan && missing && !family && ratio !== null && !band && !within(ratio) && !within(line)
+        && measures(shopperSize, candidateSize) && !r.sizeIs?.has(product.conceptId);
+      if ((!(missing && !family) && !bigger) || ratio === null || (!band && !within(ratio) && !within(line) && !beyond)) return { ok: false, reason: 'size' };
+      // (ruling 7: formula keeps its size - another size is no stand-in there)
+      if (r.sameSizeOnly?.has(product.conceptId)) return { ok: false, reason: 'size' };
+      if (beyond) beyondSpan = true;
       if (!band && !within(ratio)) lineSpan = true;
       caveats.push('other-size');
       if (measures(shopperSize, candidateSize)) packs = wholePacks(ratio, qty);
@@ -2693,12 +2750,13 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // beef-entrecote-frozen are both "בקר"). With the marker dropped inside a frozen-by-definition concept, the
   // names alone could not tell them apart - so across a family the twin boundary is read from the concept ids.
   if (family && FROZEN_CONCEPT.test(candidate.conceptId) !== frozenByDefinition) return { ok: false, reason: 'form' };
+  if (stateTwin) caveats.push(frozenByDefinition ? 'fresh-not-frozen' : 'frozen-not-fresh');
   let formAssumed = false;
   // (owner ruling 12: the whole form a last-resort whole olive states is the other kind itself - waived here, and
   // refused below on 'variant' unless sameVariant does find the last resort 'other-kind')
   let formWaived = false;
   if (FOOD_CATEGORIES.has(product.category)) {
-    const verdict = sameForm({ product, candidate, cNames, frozenByDefinition, lenient: missing && !family }, r);
+    const verdict = sameForm({ product, candidate, cNames, frozenByDefinition, lenient: missing && !family, stateTwin }, r);
     if (!verdict && !(missing && !family && lastResortForm(product, cNames, r))) return { ok: false, reason: 'form' };
     formWaived = !verdict;
     formAssumed = verdict === 'assumed';
@@ -2724,7 +2782,8 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   const pctC = statedPercent(cNames, candidate.conceptId ?? product.conceptId, r);
   const fatPercent = !!r.percentDepartments?.has(product.category);
   let percentGap = null;
-  if (pctP !== null && pctC === null && fatPercent) return { ok: false, reason: 'percent' };
+  // (ruling 4, Naor 6.12.2026 - rules.json percent.unconfirmedFat: stated on one side only is 'percent-unconfirmed', below)
+  if (pctP !== null && pctC === null && fatPercent && !r.fatUnconfirmed) return { ok: false, reason: 'percent' };
   if (pctP !== null && pctC !== null && Math.abs(pctP - pctC) > 1e-9) {
     if (!(missing && fatPercent) || (family && !sameBrand(product.brand, candidate.brand))) return { ok: false, reason: 'percent' };
     percentGap = Math.abs(pctP - pctC);
@@ -2742,7 +2801,7 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
   // 6.12.2026 (Naor, QA's stand-in audit: Para dark 60% against a dark bar that states none - "לאישור בלבד"): either side
   // stating the percent and the other none, and a cheaper offer too - always confirm-only, never across a family. Two
   // stated percents that differ stay refused (above).
-  const percentUnknown = (pctP === null) !== (pctC === null) && !fatPercent && !!r.percentUnconfirmed?.has(product.conceptId);
+  const percentUnknown = (pctP === null) !== (pctC === null) && (fatPercent ? !!r.fatUnconfirmed : !!r.percentUnconfirmed?.has(product.conceptId));
   if (percentUnknown) {
     if (family) return { ok: false, reason: 'percent' };
     caveats.push('percent-unconfirmed');
@@ -2776,7 +2835,11 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
     // backend review of bb92e8d)
     if (axisNote.kindNote && headsOf(product, [product.name]) !== headsOf(candidate, [candidate.name, candidateName])) return { ok: false, reason: 'variant' };
   }
-  if (variant !== 'same' && variant !== 'assumed') {
+  // Ruling 5 (Naor 6.12.2026): in shampoo and conditioner another stated purpose (or one side stating none) is the caveat
+  // 'other-purpose', confirm-only - when the purpose is the one difference: the rest of the reading is the same.
+  let purposeOffer = false;
+  if (variant === 'kind' && !family && !caveats.length && otherPurposeOnly(product, candidate, cNames, r)) { caveats.push('other-purpose'); purposeOffer = true; otherLineOffer = true; }
+  if (!purposeOffer && variant !== 'same' && variant !== 'assumed') {
     // Another kind of the concept is never softened (20.11, receipt audit): the same brand's frozen peas are not
     // "another flavour" of its frozen white beans, nor its cauliflower of its peas. Kinds are exclusive (11.10),
     // and ruling 5 (Naor 22.11.2026) keeps it so: the last-resort softening is for a FLAVOUR difference only.
@@ -2860,13 +2923,18 @@ export function compatible({ product, candidate, requireSize, sizeUnit = null, s
       else return { ok: false, reason: 'price-band' };
     }
   }
+  // (ruling 6: the fresh/frozen twin is the one difference, with another size at most - never another form of sale,
+  // flavour, line or percent on top of it)
+  if (stateTwin && caveats.some((c) => c !== 'other-size' && c !== 'fresh-not-frozen' && c !== 'frozen-not-fresh')) return { ok: false, reason: 'form' };
   if (family) caveats.unshift('other-family');
   // `assumed`: the candidate's scent was let through because the shopper's product states none (sameVariant).
   // Not a caveat the shopper reads - the callers only rank such a candidate after every one that matches outright.
   const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
   if (offerOnly || biggerPack) verdict.offerOnly = true;
   if (cheaperPiece) verdict.cheaperPiece = true;
-  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm || otherLineOffer) verdict.confirmOnly = true;
+  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm || otherLineOffer || beyondSpan || stateTwin) verdict.confirmOnly = true;
+  if (beyondSpan) verdict.beyondSpan = true;
+  if (stateTwin) verdict.stateFallback = true;
   if (countUnknown) verdict.countUnknown = true;
   if (bagForm && missing && !family) verdict.bagFallback = true;
   if (weighedForm && missing && !family) verdict.weighedFallback = true;
