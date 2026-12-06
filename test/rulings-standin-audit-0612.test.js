@@ -277,3 +277,17 @@ test('ruling 8 fill-only: a verdict that passes only through the fill is marked 
   assert.equal(compatible({ ...args, candidate: sp('ממרח השחר 500 גרם', 'השחר') }, on).filled, undefined, 'passes anyway: not marked');
   assert.equal(compatible({ ...args, purpose: 'missing' }, on).filled, undefined, 'the missing route always read the chains\' names');
 });
+
+// Main session 6.12.2026 (QA on production, Jacobs Gold 4607001774556): on the cheaper route a kind only the chains' names
+// state, against a candidate stating none, is confirm-only with the caveat 'kind-unconfirmed' - never plain, never applied.
+test('cheaper route: a chain-known kind against a silent candidate is kind-unconfirmed, confirm-only', () => {
+  const c = (n, names) => ({ name: n, conceptId: 'coffee-instant', category: 'משקאות', isWeighted: false, size: { value: 190, unit: 'g', count: 1 }, names });
+  const jacobs = c('קפה נמס גייקובס גולד 190 גרם', ["קפה נמס ג'קובס מיובש בהקפאה 190 ג"]);
+  const run = (cand, purpose = 'cheaper') => compatible({ product: jacobs, candidate: cand, requireSize: true, sizeUnit: 'g', purpose, qty: 1 });
+  assert.deepEqual(run(c('קפה נמס 190 גרם')), { ok: true, packs: 1, caveats: ['kind-unconfirmed'], confirmOnly: true });
+  assert.equal(run(c('קפה נמס מגורען 190 גרם')).ok, false, 'a stated other kind is refused');
+  assert.equal(run(c('קפה נמס 190 גרם'), 'missing').ok, false, 'the missing route reads the chains\' names: refused as before');
+  // a shopper whose catalogue name states its kind, or whose chains disagree, is untouched
+  const stated = c('קפה נמס מיובש בהקפאה 190 גרם');
+  assert.equal(compatible({ product: stated, candidate: c('קפה נמס מיובש בהקפאה 100 גרם'), requireSize: true, sizeUnit: 'g', purpose: 'cheaper', qty: 1 }).caveats?.includes('kind-unconfirmed') ?? false, false);
+});

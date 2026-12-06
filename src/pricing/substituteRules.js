@@ -2459,12 +2459,39 @@ function lastResortForm(product, cNames, r) {
  * applied. With the switch on, the only change is offers added and marked.
  */
 export function compatible(args, r = rules()) {
-  if (!r?.shopperNamesFill || r.shopperNamesOnCheaper || (args.purpose ?? 'cheaper') === 'missing') return compatibleCore(args, r);
+  if ((args.purpose ?? 'cheaper') === 'missing') return compatibleCore(args, r);
+  return kindUnconfirmed(args, cheaperVerdict(args, r), r);
+}
+
+function cheaperVerdict(args, r) {
+  if (!r?.shopperNamesFill || r.shopperNamesOnCheaper) return compatibleCore(args, r);
   const off = (r._fillOff ??= { ...r, shopperNamesFill: false });
   const alone = compatibleCore(args, off);
   if (alone.ok) return alone;
   const filled = compatibleCore(args, r);
   return filled.ok ? { ...filled, filled: true } : alone;
+}
+
+/**
+ * Main session 6.12.2026 (QA on production: Jacobs Gold, freeze-dried by its chain names and attrs.state but not by its
+ * catalogue name, took plain granulated instant coffee as a cheaper offer at five chains - apply:auto would swap it in):
+ * on the cheaper route, a shopper whose kind only the chains' names state (they agree on one; or the catalogue attribute
+ * of `variant.groups._attr`) against a candidate stating no kind is offered with the caveat 'kind-unconfirmed' and
+ * confirm-only - never plain, never applied. Nothing is refused (a chain-name value never refuses what the catalogue
+ * name accepts); a candidate stating another kind is refused as before.
+ */
+function kindUnconfirmed({ product, candidate, candidateName = null }, verdict, r) {
+  const conceptId = product?.conceptId;
+  if (!verdict.ok || !conceptId || !r?.variantGroupsByConcept?.has(conceptId)) return verdict;
+  const kindOf = (n) => (n ? variantSignature(n, r, conceptId).find((w) => w.startsWith('kind:')) ?? null : null);
+  if (kindOf(product.name)) return verdict;
+  const known = new Set((product.names ?? []).map(kindOf).filter(Boolean));
+  const attrKey = r.variantGroupAttr?.get(conceptId);
+  const attr = attrKey ? product.attrs?.[attrKey] : null;
+  if (typeof attr === 'string' && (r.variantGroupsByConcept.get(conceptId) ?? []).some((g) => g.id === attr)) known.add(`kind:${attr}`);
+  if (known.size !== 1) return verdict;
+  if ([candidate?.name, ...(candidate?.names ?? []), candidateName].some(kindOf)) return verdict;
+  return { ...verdict, caveats: [...(verdict.caveats ?? []), 'kind-unconfirmed'], confirmOnly: true };
 }
 
 function compatibleCore({ product, candidate, requireSize, sizeUnit = null, sameSizeUnit = true, referencePrice = null, candidatePrice = null, candidateName = null, purpose = 'cheaper', qty = null }, r = rules()) {
