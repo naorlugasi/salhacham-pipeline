@@ -8628,7 +8628,21 @@
      "נוגט"
     ]
    },
-   "_doc_0612_format": "6.12.2026 (main session, from the backend's ruling-8 sample: a toilet block offered soap balls; chocolate formats): soap balls (כדוריות) are a form of their own beside the solid rim block; a chocolate bar's format - a bonbonnière or pralines, coins, a nougat bar - is a kind of the bar concepts, read from the words only (Toblerone's names do not say nougat, and a brand is never a product word)."
+   "_doc_0612_format": "6.12.2026 (main session, from the backend's ruling-8 sample: a toilet block offered soap balls; chocolate formats): soap balls (כדוריות) are a form of their own beside the solid rim block; a chocolate bar's format - a bonbonnière or pralines, coins, a nougat bar - is a kind of the bar concepts, read from the words only (Toblerone's names do not say nougat, and a brand is never a product word).",
+   "bread-frena": {
+    "garlic": [
+     "(?<![א-ת])שומ(?![א-ת])"
+    ],
+    "onion": [
+     "בצל"
+    ],
+    "zaatar": [
+     "זעתר"
+    ],
+    "flavoured": [
+     "בטעמימ"
+    ]
+   }
   },
   "axes": {
    "_doc": "An attribute of a concept that its names state only sometimes (receipt audit 20.11, r1-en-kind-groups). { conceptId: { axisId: { valueId: [patterns] } } }, patterns as in `groups` (normalized text, no final letters); inside an axis the first value that matches is the name's value. The difference from a kind (`groups`): there a name that states nothing IS the plain product of the concept and never matches a named kind; here it is UNKNOWN. Unknown passes on the shopper's side only: a product that states a value (its catalogue name, or the chains' names for a line no chain fills, when they agree) accepts only a candidate whose names state the same value; a product that states none accepts every candidate. An axis with `_unknown: pass` also accepts a candidate that states nothing and refuses only a stated conflict. A mismatch is reported as `variant` and is never softened into other-flavour. Use an axis where most names are silent (a tray's lid, an age band), a kind where the plain product is a product of its own (baked jachnun against the raw one). A `_mismatch: other-flavour` axis (27.11.2026, ruling 5) is the exception: its values are tastes, every value a name states is read as one set, and a stated conflict is a flavour difference - refused as a cheaper offer, offered as other-flavour for a missing line under the flavour rules (same brand only outside crossBrandFlavour); it needs `_unknown: pass`.",

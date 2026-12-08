@@ -131,14 +131,14 @@ test('near-miss: sesame seeds stay sesame seeds', () => {
   for (const name of ['שומשום', 'שומשום מלא 200 גרם', 'שומשום קלוי']) is(name, 'sesame-seeds');
 });
 
-test('bread-frena: the Moroccan loaf has a concept; frena rolls stay rolls', () => {
+test('bread-frena: the Moroccan loaf has a concept; frena rolls are frena (8.12.2026: the shape is a size, QA round 4)', () => {
   // 7290011142315 "לחם מרוקאי מסורתי 550 גר" had no concept, so six chains offered nothing.
   for (const name of ['פרנה 550 גר', 'לחם מרוקאי מסורתי(פרנה)', 'לחם מרוקאי מסורתי 550 גר קונדיטוריה דואט', 'פרנות 4 בשקית', 'לחם פרנה 400 גרם', 'פרנה מרוקאית 4 יח 50']) is(name, 'bread-frena');
-  for (const name of ['לחמניה פרנה 4 יחידות', 'מארז 4לחמניות פרנה', 'מארז לחמניות פרנה ביס 10 יח\'']) is(name, 'bread-rolls');
+  for (const name of ['לחמניה פרנה 4 יחידות', 'מארז 4לחמניות פרנה', 'מארז לחמניות פרנה ביס 10 יח\'']) is(name, 'bread-frena');
 });
 
-test('near-miss: Fahrenheit perfume, a frena-style pastry and the frena sandwich pack are not the loaf', () => {
-  for (const name of ['פרנהייט א.ד.ט לגבר 100מל', 'מארז 4 יח מאפה בסגנון מרוקאי- פרנה', 'סנדוויץ פרנה 4 יח', "מארז פרנה 150גר'*4 י", 'עוגיות מיני מרוקאיות']) isNot(name, 'bread-frena');
+test('near-miss: Fahrenheit perfume and the frena sandwich pack are not the loaf', () => {
+  for (const name of ['פרנהייט א.ד.ט לגבר 100מל', 'סנדוויץ פרנה 4 יח', 'עוגיות מיני מרוקאיות']) isNot(name, 'bread-frena');
 });
 
 // --- the department guard -------------------------------------------------------------------------------------
