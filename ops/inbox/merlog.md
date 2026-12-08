@@ -636,3 +636,36 @@
   שני ברקודי השום בשופרסל: `7290017291949` שום קלוף 170 גרם, 9.9 ש"ח, 219 מתוך 276 סניפים; `7296073612193` שום קלוף 500 גרם, 15.9 ש"ח, 177 מתוך 276.
   **לשים לב:** keshet (4,854 פריטים ל-22 סניפים) ו-shukcity (2,237 ל-18) גבוהים בהרבה משאר הרשתות; ייתכן שקובץ האונליין שלהן קטן ולכן כמעט כל הסניף "מושמט".
   וכמה פריטים בשופרסל חוזרים עם אותו שם ומחיר בברקודים שונים (למשל אוכמניות 125 גרם 16.9 שלוש פעמים).
+
+## 8.12.2026 - תוצרת ארוזה-שקילה של שופרסל שחסרה בקטלוג
+
+- [ ] **בדיקה לקריאה בלבד, אחרי `git pull`: בלי בנייה, בלי commit של `data/`** — ביקש: סשן הבדיקות (QA), דרך סשן הצינור. נאור לסשן הבדיקות, מילה במילה: "שלח למרלוג הודעה".
+  ```bash
+  cd ~/Projects/SalHacham/pipeline && git pull
+  # (1) האם הברקודים בקובץ האונליין של היום (שופרסל 413), ואם כן - האם הבנייה מפילה אותם
+  for g in 7296073754848 7296073753117 7296073753100 7296073751786 7296073751212 7296073750116; do printf "%s PriceFull.xml:%s catalog.full.json:%s published:%s\n" $g "$(grep -c "$g" data/prices/shufersal/PriceFull.xml)" "$(grep -c "$g" data/prices/shufersal/catalog.full.json)" "$(grep -c "$g" data/catalogs/shufersal.json)"; done
+  ls -la data/prices/shufersal/PriceFull.xml
+  # (2) ב-DB של כל הסניפים: כמה סניפים רגילים מכרו כל ברקוד ב-7 הימים האחרונים, במחיר חציוני, וכמה מהשורות שקילות
+  duckdb data/pipeline/prices.duckdb -c "
+    select p.gtin, any_value(p.name) as name,
+           count(distinct p.store_id) as stores,
+           count(distinct p.store_id) filter (where cast(s.store_type as varchar) = '1' and cast(s.city as varchar) <> '2600') as regular_stores,
+           median(p.price) as median_price,
+           sum(case when p.is_weighted then 1 else 0 end) as weighed_rows, count(*) as rows,
+           min(p.run_date) as first_seen, max(p.run_date) as last_seen
+    from prices_current p join stores s on s.chain_id = p.chain_id and s.store_id = p.store_id
+    where p.chain_id = 'shufersal' and p.run_date >= current_date - 7
+      and p.gtin in ('7296073754848','7296073753117','7296073753100','7296073751786','7296073751212','7296073750116')
+    group by p.gtin order by p.gtin"
+  duckdb data/pipeline/prices.duckdb -c "select count(distinct store_id) as regular_shufersal_stores from stores where chain_id = 'shufersal' and cast(store_type as varchar) = '1' and cast(city as varchar) <> '2600'"
+  ```
+  למה: באתר של שופרסל (קריאה בלבד, 8.12) נמכרים 6 מוצרי ירקות ארוזים שנמכרים במשקל, והם חסרים ב-`data/catalogs/shufersal.json` (סניף 413, 8.12):
+  גזר ארוז (קטיף, כ-1.3 ק"ג, 4.90 לק"ג), תפוח אדמה לבן ארוז, תפוח אדמה אדום ארוז, מארז עגבניות שרי מיקס, מלפפון בייבי באריזה מוגדלת, בצל ירוק.
+  כולם קודים חדשים של שופרסל בטווח 729607375xxxx. QA השווה 58 מוצרי ירקות ב-9 חיפושים, ורק השישה האלה חסרים. התוצאה בסל: גזר בשופרסל
+  (קבלה R4, `carrot`) חוזר חסר עם `noAlternativeReason: "price-band"` ושורה ריקה, כי הגזר היחיד שנשאר בקובץ הוא האורגני (7290000099941, 12.90 לק"ג).
+  תפוח אדמה לבן ארוז חסר מאותה סיבה.
+  ההשערה: `config/branch-fill.json` ממלא "packed goods only: a weighed row is never filled", ולכן פריט ארוז שנמכר במשקל ושקובץ האונליין משמיט
+  לא מגיע אלינו מהסניפים. **לא הוחלט:** הרחבת המילוי מהסניפים לאריזות שקילות (חציון לק"ג) היא שינוי כלל, והיא צריכה את המילה של נאור
+  ישירות לסשן הצינור. הבדיקה כאן רק מודדת.
+  מה לדווח כאן: שש שורות ה-grep (מספר ההופעות בכל קובץ) ותאריך `PriceFull.xml`, את טבלת ה-duckdb כפי שהיא (כולל `weighed_rows` מול `rows`),
+  ואת מספר הסניפים הרגילים של שופרסל. אם הברקודים כן ב-`PriceFull.xml` ולא ב-`catalog.full.json`, הם נופלים בבנייה, וזה באג של הצינור ולא כלל.
