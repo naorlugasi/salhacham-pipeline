@@ -91,8 +91,11 @@ test('compatible in a concept measured in metres: tolerance, other size, span, a
   // a shopper's roll that states no length is unknown on the shopper's side: any length passes, unconfirmed
   assert.deepEqual(byLength(foil('נייר אלומיניום', units(1)), foil('נייר אלומיניום 7.5 מטר', m(7.5))), { ok: true, caveats: ['size-unconfirmed'] });
   assert.deepEqual(byLength(foil('נייר אלומיניום', null), foil('נייר אלומיניום 7.5 מטר', m(7.5))), { ok: true, caveats: ['size-unconfirmed'] });
-  // the mirror stays refused: a candidate with no length against a known one
-  assert.equal(byLength(foil('נייר אלומיניום 7.5 מטר', m(7.5)), foil('נייר אלומיניום', units(1))).reason, 'size');
+  // the mirror is unknown on the candidate's side: a candidate that states only a count against a known length is the
+  // shopper's pick (8.12.2026, QA R4 issue 5; Naor 2.12 size-unknown) - never applied, never priced into a total
+  assert.deepEqual(byLength(foil('נייר אלומיניום 7.5 מטר', m(7.5)), foil('נייר אלומיניום', units(1))), { ok: true, caveats: ['size-unknown'], confirmOnly: true, countUnknown: true });
+  assert.equal(byLength(foil('נייר אלומיניום 7.5 מטר', m(7.5)), foil('נייר אלומיניום', units(1)), { purpose: 'cheaper' }).reason, 'size', 'never a cheaper offer');
+  // a candidate with no size at all stays refused here (the backend's size-unknown list takes it)
   assert.equal(byLength(foil('נייר אלומיניום 7.5 מטר', m(7.5)), foil('נייר אלומיניום', null)).reason, 'size');
   // the price band reads the price per metre (ruling 4): a 15 m roll at 2.4 times a 7.5 m roll's price
   assert.deepEqual(byLength(foil('נייר אלומיניום 7.5 מטר', m(7.5)), foil('נייר אלומיניום 15 מטר', m(15)), { referencePrice: 5, candidatePrice: 12 }), { ok: true, caveats: ['other-size'] });
@@ -134,4 +137,20 @@ test('compatible in a concept counted in pieces: two stated lengths are compared
   }
   // and the ranking agrees with the verdict: the per-metre price divides by the metre ratio
   near(packRatio(m(7.5), m(15)), 2);
+});
+
+test('a pack that states only a count against a measured line is the shopper\'s pick (8.12.2026, QA R4 issue 5)', () => {
+  const frena = { gtin: '7290011142315', name: 'לחם מרוקאי מסורתי 550 גר', conceptId: 'bread-frena', size: { value: 550, unit: 'g', count: 1 } };
+  const rolls = { gtin: '7290105547378', name: 'מארז לחמניות פרנה 4 יח', conceptId: 'bread-frena', size: { value: 1, unit: 'unit', count: 4 } };
+  const args = { product: frena, candidate: rolls, requireSize: true, sizeUnit: 'g', sameSizeUnit: true, qty: 3 };
+  const v = compatible({ ...args, purpose: 'missing' });
+  assert.equal(v.ok, true);
+  assert.deepEqual(v.caveats, ['size-unknown'], 'the pack rule does not refuse it: its count is all it states');
+  assert.equal(v.confirmOnly, true);
+  assert.equal(v.countUnknown, true);
+  assert.equal(compatible({ ...args, purpose: 'cheaper' }).reason, 'size', 'never a cheaper offer');
+  assert.equal(compatible({ ...args, candidate: { ...rolls, conceptId: 'bread-rolls' }, purpose: 'missing' }).ok, false, 'never a family stand-in');
+  // a count beside a measure is a measure: 4 × 125 g is compared as before
+  const measured = compatible({ ...args, candidate: { ...rolls, size: { value: 125, unit: 'g', count: 4 } }, purpose: 'missing' });
+  assert.equal(measured.caveats?.includes('size-unknown') ?? false, false);
 });

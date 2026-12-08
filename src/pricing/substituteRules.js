@@ -2537,6 +2537,7 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
     && !r.sizeIs?.has(product.conceptId) && !r.sizeBand.excludeConcepts?.has(product.conceptId);
   // (a cup whose pack count is unknown, offered for a missing line only: unknownCountCup, 29.11.2026)
   let countUnknown = false;
+  let countOnlyPack = false;
   // (a pack inside OTHER_SIZE_SPAN of the shopper's whole line only, not of one pack: receipt audit 247, 29.11.2026)
   let lineSpan = false;
   // A stand-in from another concept of the family (12.10): only ever looked for on a missing line, after the
@@ -2679,6 +2680,20 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
       caveats.push('size-unconfirmed');
       countUnknown = true;
     }
+    // A pack that states only a count (8.12.2026, QA R4 issue 5: Hazi Hinam "מארז לחמניות פרנה 4 יח", no grams in any
+    // name, chain field or web source) against a shopper's pack of a measure, in a concept measured in grams,
+    // millilitres or metres: how much the pack holds is unknown on the CANDIDATE's side - the 2.12.2026 size-unknown
+    // case (Naor: the shopper picks, the catalogue cannot say), not a far-off size. For a line the chain cannot fill
+    // only, it passes with caveat 'size-unknown', `countUnknown` and `confirmOnly`: never applied, never in a basket
+    // total (the callers drop 'size-unknown' choices from every total), ranked after every candidate whose size is
+    // known, no price per unit. A cheaper offer or a family stand-in still refuses it, and the kind, flavour and brand
+    // rules below still judge it. (A count beside a measure, "4 × 125 גרם", is a measure and is compared as before.)
+    else if (missing && !family && !perPiece && MEASURED_UNITS.has(sizeUnit) && !candidate.isWeighted && ratio === null
+      && !!shopperSize && MEASURED_UNITS.has(shopperSize.unit) && candidateSize?.unit === 'unit') {
+      caveats.push('size-unknown');
+      countUnknown = true;
+      countOnlyPack = true;
+    }
     else {
       // Both sizes known and apart (11.10): for a missing line a pack up to OTHER_SIZE_SPAN times bigger or
       // smaller is offered as 'other-size'; a family stand-in, or anything further off, is still refused.
@@ -2789,7 +2804,8 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
   if (perPiece && myPiece !== null && theirPiece === null) {
     return { ok: false, reason: 'size' };
   }
-  if (!crossWeight && !inSizeBand && packMismatch(shopperSize, candidateSize, packUnit)) {
+  // (a count-only pack, 'size-unknown' above, has no measure to hold to the pack rule: its count is all it says)
+  if (!crossWeight && !inSizeBand && !countOnlyPack && packMismatch(shopperSize, candidateSize, packUnit)) {
     // Ruling 2 (22.11.2026): what a pack of two costs for a quantity of two is now the price ruling's answer -
     // one twin pack. Only on a line the chain cannot fill, only another size already accepted above, and only
     // where whole packs give the shopper's pieces exactly; everything else is refused on 'pack' as before.
