@@ -145,7 +145,7 @@ test('a pack that states only a count against a measured line is the shopper\'s 
   const args = { product: frena, candidate: rolls, requireSize: true, sizeUnit: 'g', sameSizeUnit: true, qty: 3 };
   const v = compatible({ ...args, purpose: 'missing' });
   assert.equal(v.ok, true);
-  assert.deepEqual(v.caveats, ['size-unknown'], 'the pack rule does not refuse it: its count is all it states');
+  assert.deepEqual(v.caveats, ['size-unknown', 'rolls-for-loaf'], 'the pack rule does not refuse it: its count is all it states (and rolls for a loaf say so, 9.12)');
   assert.equal(v.confirmOnly, true);
   assert.equal(v.countUnknown, true);
   assert.equal(compatible({ ...args, purpose: 'cheaper' }).reason, 'size', 'never a cheaper offer');
@@ -153,4 +153,21 @@ test('a pack that states only a count against a measured line is the shopper\'s 
   // a count beside a measure is a measure: 4 × 125 g is compared as before
   const measured = compatible({ ...args, candidate: { ...rolls, size: { value: 125, unit: 'g', count: 4 } }, purpose: 'missing' });
   assert.equal(measured.caveats?.includes('size-unknown') ?? false, false);
+});
+
+test('rolls and a loaf of one bread concept stand in for each other only with the shopper\'s approval, both ways (Naor 9.12.2026)', () => {
+  const loaf = { gtin: '7290011142315', name: 'לחם מרוקאי מסורתי 550 גר', conceptId: 'bread-frena', category: 'מאפים ולחם', size: { value: 550, unit: 'g', count: 1 } };
+  const rolls = { gtin: '7290016302042', name: 'פרנה בייקרי- אובלי125*4ג', conceptId: 'bread-frena', category: 'מאפים ולחם', size: { value: 125, unit: 'g', count: 4 } };
+  const base = { requireSize: true, sizeUnit: 'g', sameSizeUnit: true, qty: 1 };
+  for (const purpose of ['missing', 'cheaper']) {
+    const a = compatible({ ...base, product: rolls, candidate: loaf, purpose });
+    assert.equal(a.ok, true); assert.equal(a.confirmOnly, true, `${purpose}: a loaf for rolls is confirm-only`);
+    assert.ok(a.caveats.includes('loaf-for-rolls'));
+    const b = compatible({ ...base, product: loaf, candidate: rolls, purpose });
+    assert.equal(b.ok, true); assert.equal(b.confirmOnly, true, `${purpose}: rolls for a loaf are confirm-only`);
+    assert.ok(b.caveats.includes('rolls-for-loaf'));
+  }
+  // two loaves, or two packs of rolls, are one form: no such caveat
+  const other = compatible({ ...base, product: loaf, candidate: { ...loaf, gtin: 'x', name: 'לחם פרנה 500 ג', size: { value: 500, unit: 'g', count: 1 } }, purpose: 'missing' });
+  assert.equal((other.caveats ?? []).some((c) => c.endsWith('-for-rolls') || c.endsWith('-for-loaf')), false);
 });

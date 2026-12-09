@@ -705,6 +705,26 @@
    "baby-formula-stage-3"
   ]
  },
+ "breadForm": {
+  "_doc": "QA R5 issue 3, Naor 9.12.2026 (\"כן, בשני הכיוונים\"): in a bread concept a pack of rolls (more than one piece, each at most rollMaxGrams, or a bare count of pieces) and a loaf (one piece heavier than rollMaxGrams) are two forms of the same bread. Either one standing in for the other carries the caveat 'loaf-for-rolls' (the candidate is a loaf, the shopper's line rolls) or 'rolls-for-loaf', and is confirmOnly on both routes: never applied, offered for the shopper's approval only.",
+  "rollMaxGrams": 200,
+  "concepts": [
+   "bread-white-sliced",
+   "bread-whole-wheat",
+   "bread-rye",
+   "bread-spelt",
+   "bread-frena",
+   "challah",
+   "baguette",
+   "bread-sourdough",
+   "bread-multigrain",
+   "bread-gluten-free",
+   "bread-rustic",
+   "bread-flax",
+   "bread-brioche",
+   "bread-borodinsky"
+  ]
+ },
  "confirmOnly": {
   "_doc": "22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules). A stand-in must be the same kind exactly and is always an offer the shopper confirms, never filled in on its own under any apply mode: offered for a line the chain cannot fill (never a cheaper offer), from the concept itself (never its family). Wine: colour is the concept, type and sweetness are variant.groups (cooler / fortified / sparkling / moscato-style dessert / semi-sweet / semi-dry / sweet; a name that states none is a still wine; since the review of 27.11.2026 sweetness is also variant.axes sweetness, so a candidate that states no sweetness is refused for a shopper whose wine states one), grape stays a kind. Capsules: machine system is variant.axes system (both sides must state the same system), decaf a variant.groups kind. Every concept listed here keeps conceptPolicy 'none', so an engine that predates this key offers nothing. Panty liners and sanitary pads joined on 27.11.2026, owner ruling 11 (Naor approved, receipt audit r7-en-ruling11-16-policies): the same policy as wine and capsules - an offer of the exact same kind only (variant.groups panty-liners / sanitary-pads: incontinence, postpartum, night, and since that day the shape - long, thong - with the scent inside it), the pack count is the size class (rulings 2 and 3), never added to the chain total by itself. Tampons are not covered (the ruling names liners and pads). Arak, cider, baby formula and the rest of the 'none' list are not covered. Sparkling wine joined on 28.11.2026 (ruling 7, Naor approved 22.11.2026; receipt audit round 9, step r9-en-ruling-gaps): it is a wine, and it was in neither list, so its stand-ins arrived without confirmOnly and an apply-all took them (ramilevy's 'קאווה צ'ילינג חצי יבש מבעבע' for 'יין לבן חצי יבש מבעבע גוטה דה מרוויה'); its kinds are variant.groups wine-sparkling (gift set, alcohol-free, grape juice, cooler, rosé lambrusco, lambrusco, rosé moscato, moscato, rosé) and its sweetness variant.axes wine-sparkling sweetness. The other concepts of config/concepts/drinks.json were checked that day: vermouth is an aromatised fortified drink filed on the spirits shelf and is not covered (a question for Naor), and arak, cider, whiskey, liqueur, brandy, cognac, gin, rum, vodka, tequila, ouzo, beer, kvass and alcoholic-mixed-drink are not wine; juice-grape (tirosh) is a juice.",
   "wine-red": true,

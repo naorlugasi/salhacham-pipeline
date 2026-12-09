@@ -695,6 +695,8 @@ export function compileRules(raw) {
     // own state has no stand-in).
     stateTwins: raw.stateTwins?.enabled === true,
     // rules.json `sameSizeOnly` (Naor 6.12.2026, ruling 7): concepts whose stand-ins keep the shopper's size (formula).
+    // rules.json `breadForm` (Naor 9.12.2026, QA R5 issue 3): rolls and a loaf of one bread concept are two forms of it.
+    breadForm: { concepts: new Set((raw.breadForm?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))), rollMaxGrams: Number(raw.breadForm?.rollMaxGrams) || 200 },
     sameSizeOnly: new Set((raw.sameSizeOnly?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
     // rules.json `percent.unconfirmedFat` (Naor 6.12.2026, ruling 4): in the fat departments too a percent stated on one
     // side only is 'percent-unconfirmed', confirm-only, instead of a refusal.
@@ -2480,6 +2482,25 @@ function cheaperVerdict(args, r) {
  * confirm-only - never plain, never applied. Nothing is refused (a chain-name value never refuses what the catalogue
  * name accepts); a candidate stating another kind is refused as before.
  */
+/** 'loaf-for-rolls' / 'rolls-for-loaf' when one side is a pack of rolls and the other a loaf of a bread concept (rules.json breadForm), else null. */
+function breadFormSwap(product, candidate, r) {
+  const bf = r?.breadForm;
+  if (!bf?.concepts?.size || !bf.concepts.has(product.conceptId) || !bf.concepts.has(candidate.conceptId)) return null;
+  const form = (s) => {
+    if (!s) return null;
+    const n = s.count ?? 1;
+    if (s.unit === 'unit') return n > 1 || (s.value ?? 1) > 1 ? 'rolls' : null;
+    if (s.unit !== 'g') return null;
+    if (n > 1 && s.value <= bf.rollMaxGrams) return 'rolls';
+    if (n === 1 && s.value > bf.rollMaxGrams) return 'loaf';
+    return null;
+  };
+  const mine = form(product.size), theirs = form(candidate.size);
+  if (mine === 'rolls' && theirs === 'loaf') return 'loaf-for-rolls';
+  if (mine === 'loaf' && theirs === 'rolls') return 'rolls-for-loaf';
+  return null;
+}
+
 function kindUnconfirmed({ product, candidate, candidateName = null }, verdict, r) {
   const conceptId = product?.conceptId;
   if (!verdict.ok || !conceptId || !r?.variantGroupsByConcept?.has(conceptId)) return verdict;
@@ -3038,13 +3059,20 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
   // (ruling 6: the fresh/frozen twin is the one difference, with another size at most - never another form of sale,
   // flavour, line or percent on top of it)
   if (stateTwin && caveats.some((c) => c !== 'other-size' && c !== 'fresh-not-frozen' && c !== 'frozen-not-fresh')) return { ok: false, reason: 'form' };
+  // Rolls and a loaf (Naor 9.12.2026, "כן, בשני הכיוונים"; QA R5 issue 3: Victory filled a 4 x 125 g frena line with a
+  // 550 g loaf, plain): in a bread concept (rules.json breadForm) a pack of rolls - more than one piece, each at most
+  // rollMaxGrams, or a bare count of pieces - and a loaf - one piece heavier than that - are two forms of the same bread.
+  // Either standing in for the other says so ('loaf-for-rolls': the candidate is the loaf) and is confirmOnly on both
+  // routes: offered for the shopper's approval, never applied, never in a total until confirmed.
+  const breadForm = breadFormSwap(product, candidate, r);
+  if (breadForm) caveats.push(breadForm);
   if (family) caveats.unshift('other-family');
   // `assumed`: the candidate's scent was let through because the shopper's product states none (sameVariant).
   // Not a caveat the shopper reads - the callers only rank such a candidate after every one that matches outright.
   const verdict = caveats.length ? { ok: true, caveats } : { ok: true };
   if (offerOnly || biggerPack) verdict.offerOnly = true;
   if (cheaperPiece) verdict.cheaperPiece = true;
-  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm || otherLineOffer || beyondSpan || stateTwin) verdict.confirmOnly = true;
+  if (confirmOnly || muchCheaper || percentUnknown || biggerPack || countUnknown || trayForm || otherLineOffer || beyondSpan || stateTwin || breadForm) verdict.confirmOnly = true;
   if (beyondSpan) verdict.beyondSpan = true;
   if (stateTwin) verdict.stateFallback = true;
   if (countUnknown) verdict.countUnknown = true;
