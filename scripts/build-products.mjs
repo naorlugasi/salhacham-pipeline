@@ -279,7 +279,9 @@ export function sizeConflictsOf(texts, size, hint = {}) {
  * like the display name. A tie goes to the size in the name the shopper reads (one chain's "15 קג" typo tied
  * with "1.5 ק"ג" and won on being the longer name), then to the longest name. Inside the winning total, the
  * spelling most names use. */
-const pickSize = (names, shownName = null, hint = {}, extraTexts = []) => {
+export /** Readings of one barcode further apart than this are different sizes (the review queue's size-disagreement bound). */
+const SIZE_TIE_RATIO = 1.15;
+const pickSize = (names, shownName = null, hint = {}, extraTexts = [], info = {}) => {
   // A pack of packs counted in pieces ({ count: 2, perPack: 150 }) votes with the pieces it holds, so it agrees with
   // the chain that wrote "300 יח" - `value` is 1 on it (src/catalog/size.js).
   const totalKey = (s) => `${(s.perPack ?? s.value) * (s.count || 1)}|${s.unit}`;
@@ -384,6 +386,17 @@ const pickSize = (names, shownName = null, hint = {}, extraTexts = []) => {
   }
   const shown = shownName ? parseSize(shownName, hint) : null;
   const shownKey = shown ? totalKey(shown) : null;
+  // No majority, no size (Naor 9.12.2026, "כן, גודל ריק"): when the readings with the most votes are measured in one unit
+  // and stand more than 15% apart ("215 גרם" at two chains, "340 גרם" at two others), which of them is the pack is not
+  // known - the shown name and the longest name settled it, right as often as wrong (143 of 292 ties took the older
+  // chain record). The names then give no size (`info.tie`); the chains' fields and a reviewed size may still give one,
+  // a bare number at the end of a name may not. Readings within 15%, a count of pieces and "88 גרם" / "88 מ"ל" are no tie.
+  {
+    const top = Math.max(...[...byTotal.values()].map((e) => e.votes));
+    const tied = [...byTotal.entries()].filter(([, e]) => e.votes === top).map(([k]) => { const [t, unit] = k.split('|'); return { t: Number(t), unit }; });
+    const measuredTie = tied.length >= 2 && tied.every((x) => x.unit === tied[0].unit && x.unit !== 'unit' && x.t > 0);
+    if (measuredTie && Math.max(...tied.map((x) => x.t)) / Math.min(...tied.map((x) => x.t)) > SIZE_TIE_RATIO) { info.tie = true; return null; }
+  }
   const [, win] = [...byTotal.entries()].sort(([ka, a], [kb, b]) => b.votes - a.votes || (kb === shownKey) - (ka === shownKey) || b.longest - a.longest)[0];
   // Inside the winning total: the spelling most names use; among counts of pieces the one that keeps the pack
   // structure ("2*150 יחידות" over "300 יח"); then the longest name.
@@ -1547,7 +1560,8 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   const hint = sizeHint(picked, heuristicCategory, list);
   const promoTexts = promoSizeTexts(g.promoDescriptions);
   // A jarred or tinned product's names may state its net weight or its drained weight (pickSize, `netOverDrained`).
-  const nameSize = isWeighted ? null : pickSize(familyVotes(g.named), manualName ?? commonName, { ...hint, netOverDrained: heuristicCategory === 'שימורים' }, promoTexts);
+  const sizeVote = {};
+  const nameSize = isWeighted ? null : pickSize(familyVotes(g.named), manualName ?? commonName, { ...hint, netOverDrained: heuristicCategory === 'שימורים' }, promoTexts, sizeVote);
   let size = nameSize;
   let sizeSource = nameSize ? 'name' : null;
   let promoSized = false;
@@ -1589,7 +1603,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // טדי טינט20", "לק 255", "מחבת קוטר 26"). Every name that ends in such a number must state the same one. Kept only
   // when the product's own price agrees (implausibleBareSizes, after every product is projected).
   let bareSized = false;
-  if (!size && !isWeighted && FOOD_CATEGORIES.has(heuristicCategory)) {
+  if (!size && !isWeighted && !sizeVote.tie && FOOD_CATEGORIES.has(heuristicCategory)) {
     // the concept the rules picked, or the reviewed assignment that fills the gap below
     const unitConcept = picked ?? conceptAssignment(`g${gtin}`);
     const unit = unitConcept ? conceptById(unitConcept, list)?.sizeUnit : null;

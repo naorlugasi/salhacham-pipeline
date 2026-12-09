@@ -127,10 +127,16 @@ test('a name that itself multiplies is never rewritten by the pack-word rule: fi
   assert.deepEqual(p.size, { value: 200, unit: 'g', count: 2 });
 });
 
-test('jars: two competing net weights and a 2-2 tie are left to the vote, as before', () => {
+test('jars: a tie between readings more than 15% apart gives no size from the names (Naor 9.12.2026, "כן, גודל ריק")', () => {
+  // 2-2-2 between 550, 560 and 335: no majority, and the tied readings stand more than 15% apart
   const two = productOf('7290000271117', ['מלפפון במלח 550 גרם', 'מלפפון במלח 550 גר', 'מלפפונים במלח 560ג', 'מלפפונים במלח 560 גרם', 'מלפפונים במלח 335 גרם', 'מלפפונים במלח 335 גר']);
-  assert.notEqual(two.size?.value, 335);
-  assert.ok([550, 560].includes(two.size?.value), 'the vote between the two net weights decides, the drained 335 does not give the larger one both');
+  assert.equal(two.size, null);
   const tie = productOf('7290000271118', ['מלפפון במלח 340 גרם', 'מלפפון במלח 340 גר', 'מלפפונים במלח 215ג', 'מלפפונים במלח 215 גרם']);
-  assert.deepEqual(tie.size, { value: 215, unit: 'g', count: 1 }, 'a 2-2 tie between net and drained is not turned into the larger');
+  assert.equal(tie.size, null, 'a 2-2 tie between 340 and 215 is not a coin toss');
+  // a majority still decides
+  const three = productOf('7290000271119', ['מלפפון במלח 340 גרם', 'מלפפון במלח 340 גר', 'מלפפונים במלח 340ג', 'מלפפונים במלח 215 גרם']);
+  assert.equal(three.size?.value, 340);
+  // a tie within 15% is the same size: the vote's tie-break still gives one
+  const close = productOf('7290000271120', ['מלפפון במלח 550 גרם', 'מלפפון במלח 550 גר', 'מלפפונים במלח 560ג', 'מלפפונים במלח 560 גרם']);
+  assert.ok([550, 560].includes(close.size?.value));
 });
