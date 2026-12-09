@@ -23,6 +23,7 @@ import { fileURLToPath } from 'node:url';
 import { generateCatalog } from '../src/catalog/seedCatalogs.js';
 import { privateLabelSignal, WEAK_OWN_LABEL } from '../src/catalog/privateLabel.js';
 import { isCodeBrand } from '../src/catalog/brands.js';
+import { brandsFromNames } from '../src/catalog/brandFromName.js';
 import { categorize, CATEGORIES, ICONS, DEPARTMENT_SLUGS, OTHER_DEPARTMENT_SLUG, OTHER_DEPARTMENT_NAME, departmentSlug, FOOD_CATEGORIES } from '../src/catalog/categorize.js';
 import { categoryLabel, displayName } from '../src/catalog/categoryLabels.js';
 export { categorize, CATEGORY_RULES, DEPARTMENT_SLUGS, OTHER_DEPARTMENT_SLUG, OTHER_DEPARTMENT_NAME, departmentSlug } from '../src/catalog/categorize.js';
@@ -952,6 +953,12 @@ export function loadReviewedBrands(filePath = BRANDS_PATH) {
   const j = JSON.parse(readFileSync(filePath, 'utf8'));
   return new Map(Object.entries(j.brands ?? {}).filter(([g, v]) => /^\d{8,14}$/.test(g) && v?.brand).map(([g, v]) => [g, v.brand]));
 }
+const BRAND_FROM_NAME_PATH = path.join(ROOT, 'config', 'products', 'brand-from-name.json');
+/** Brand names that are also an everyday word (config/products/brand-from-name.json): never read from a name. */
+export function loadNotBrandWords(filePath = BRAND_FROM_NAME_PATH) {
+  if (!existsSync(filePath)) return [];
+  return (JSON.parse(readFileSync(filePath, 'utf8')).notBrands ?? []).filter((w) => typeof w === 'string' && w.trim());
+}
 let reviewedBrands = null;
 const reviewedBrand = (gtin) => (reviewedBrands ??= loadReviewedBrands()).get(gtin) ?? null;
 
@@ -1785,6 +1792,12 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
   const bare = implausibleBareSizes(products, sizeInfo);
   for (const p of products) if (bare.dropped.has(p.id)) { p.size = null; p.sizeSource = null; }
   if (report) report.bareSizes = { kept: bare.kept, dropped: bare.dropped.size };
+  // A barcode no chain gave a brand takes the brand its own name states, when the catalogue already knows that
+  // brand (src/catalog/brandFromName.js, Naor 9.12.2026). After every reviewed and field brand is in place, and
+  // `brand` only: nothing that reads config/products/brands.json sees it.
+  const namedBrands = brandsFromNames(products, { notBrands: loadNotBrandWords() });
+  for (const p of products) { const b = namedBrands.get(p.id); if (b && !p.brand) p.brand = b; }
+  if (report) report.brandsFromNames = { filled: namedBrands.size, sample: products.filter((p) => namedBrands.has(p.id)).slice(0, 4).map((p) => `${p.id} ${p.name} -> ${p.brand}`) };
   // Concept products (weighted goods with no GTIN) are added on top, like private-label extras: they
   // never compete for the --max cap since they aren't in `entries`/`shared` at all.
   // The cards are priced from rows, and a barcoded row takes its fresh/frozen side from its product (rowConcept):
@@ -2612,6 +2625,7 @@ if (isMain) {
   const sizeFixes = report.sizeFixes ?? [];
   if (sizeFixes.length) console.log(`sizes checked against the chains' fields: ${['total-as-each', 'missing-count', 'contradicted'].map((k) => `${sizeFixes.filter((r) => r.kind === k).length} ${k}`).join(', ')} (${sizeFixes.slice(0, 4).map((r) => `${r.id} ${r.name}: ${describeSize(r.from)} -> ${describeSize(r.size)}`).join('; ')})`);
   if (report.packTotals?.length) console.log(`pack-word sizes read as the pack's total by their price: ${report.packTotals.length} (${report.packTotals.slice(0, 4).map((r) => `${r.id} ${r.name}: ${describeSize(r.before)} -> ${describeSize(r.after)}`).join('; ')})`);
+  if (report.brandsFromNames) console.log(`brands read from names: ${report.brandsFromNames.filled} products (${report.brandsFromNames.sample.join('; ')})`);
   if (report.bareSizes) console.log(`bare-number sizes: ${report.bareSizes.kept.length} kept, ${report.bareSizes.dropped} dropped by their price (${report.bareSizes.kept.slice(0, 4).map((r) => `${r.id} ${r.name}`).join('; ')})`);
   const oddWebSizes = report.oddWebSizes ?? [];
   if (oddWebSizes.length) console.error(`warn: ${oddWebSizes.length} reviewed size(s) in config/products/sizes.json are far from their concept's price per measure and were DROPPED (the product has no size) - fix or remove the entry: ${oddWebSizes.slice(0, 8).map((r) => `${r.id} ${r.name} (${r.timesTheConcept}x)`).join('; ')}${oddWebSizes.length > 8 ? ' ...' : ''}`);
