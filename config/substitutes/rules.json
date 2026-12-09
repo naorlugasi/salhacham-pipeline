@@ -553,7 +553,13 @@
    "substitutes": false,
    "why": "22.11.2026, ruling 10, approved by Naor (\"כן, כולן\"): a vegetable family is no substitute source - another vegetable is never offered (yellow and red onions)"
   },
-  "_doc_2211_r10": "Ruling 10 (Naor 22.11.2026, \"כן, כולן\"): a vegetable family or a fat-percent neighbour is not a substitute source across kinds. The nine vegetable families of ירקות ופירות are switched off (above); the fruit families (grapes, pear, melon, apple, plum) are not vegetables and keep their family stand-in. The fat-percent leaves (cottage-3/5/9/12, white-cheese-5/9, bulgarian-cheese-5/16/24, cheese-pirassos-5/9/16, milk-1/3) keep their families, but across them the engine accepts another percent only from the same brand, and only the nearest one (rules.json percent, compatible())."
+  "_doc_2211_r10": "Ruling 10 (Naor 22.11.2026, \"כן, כולן\"): a vegetable family or a fat-percent neighbour is not a substitute source across kinds. The nine vegetable families of ירקות ופירות are switched off (above); the fruit families (grapes, pear, melon, apple, plum) are not vegetables and keep their family stand-in. The fat-percent leaves (cottage-3/5/9/12, white-cheese-5/9, bulgarian-cheese-5/16/24, cheese-pirassos-5/9/16, milk-1/3) keep their families, but across them the engine accepts another percent only from the same brand, and only the nearest one (rules.json percent, compatible()).",
+  "shampoo": {
+   "without": [
+    "shampoo-kids"
+   ],
+   "why": "Naor 9.12.2026 (\"שמפו ילדים זה לא שמפו רגיל\", relayed by the main session; confirmed to this session): kids and baby shampoo never stands in for regular shampoo across the family, nor the reverse. Inside the shampoo concept the kids kind (variant.groups.shampoo.kids) already refuses it."
+  }
  },
  "conceptPolicy": {
   "_doc": "full (default): offered both as 'cheaper' on an available line and for a missing line. missingOnly: the concept is a shelf, not a product (96 cookies from 33 brands) - offered only when the line is missing at the chain. none: never offered (incompatible systems, sizes the name carries, personal/medical). confirmOnly (below) turns a 'none' concept into 'confirm' in an engine that knows it: 22.11.2026, ruling 7 (Naor approved, receipt audit r2-en-policy-wine-capsules).",
@@ -9866,6 +9872,38 @@
       "(?<![a-z])pump"
      ]
     }
+   },
+   "health-mix": {
+    "mix": {
+     "_doc": "Naor 9.12.2026 (\"כן תעשה\", relayed by the main session; confirmed to this session): a mix is its own kind for a mix line. List-only: the backend's closest list reads it (a candidate that states no mix word is other-kind, so another mix ranks before a single nut); compatible() ignores it, so no stand-in is taken away (as groups it refused 914 family stand-ins, measured 9.12).",
+     "_listOnly": true,
+     "mix": [
+      "תערובת",
+      "תערובות",
+      "(?<![א-ת])מיקס",
+      "מבחר",
+      "אסורטי",
+      "(?<![a-z])mix",
+      "מעורב",
+      "(?<![א-ת])פיצוחי? מיקס"
+     ]
+    }
+   },
+   "nuts-mix": {
+    "mix": {
+     "_doc": "Naor 9.12.2026 (\"כן תעשה\", relayed by the main session; confirmed to this session): a mix is its own kind for a mix line. List-only: the backend's closest list reads it (a candidate that states no mix word is other-kind, so another mix ranks before a single nut); compatible() ignores it, so no stand-in is taken away (as groups it refused 914 family stand-ins, measured 9.12).",
+     "_listOnly": true,
+     "mix": [
+      "תערובת",
+      "תערובות",
+      "(?<![א-ת])מיקס",
+      "מבחר",
+      "אסורטי",
+      "(?<![a-z])mix",
+      "מעורב",
+      "(?<![א-ת])פיצוחי? מיקס"
+     ]
+    }
    }
   },
   "orderAxes": {
@@ -10414,5 +10452,20 @@
  "weighedShortfall": {
   "_doc": "Main session 6.12.2026 (QA R5: 0.202 kg of Parmesan priced as two 200 g packs, 50.60), an arithmetic tolerance under ruling 2: whole packs short of a weighed amount by up to `tolerance` of it cover it - a weighed receipt amount is never exact (200 g for 0.202 kg, 500 g for 0.51 kg). Every weighed-to-packed count (src/pricing/substituteRules.js packsForKilos: stand-ins, the packed-form swap, band totals); never counted units. The line shows the real amounts.",
   "tolerance": 0.03
+ },
+ "otherBrandConfirm": {
+  "_doc": "Naor 9.12.2026 (\"כן\", relayed by the main session; confirmed to this session): spirits across brands are confirm-only, like beer. In these concepts a candidate whose brand is not the shopper's (sameBrand; an unknown brand on either side is not the same) carries the caveat other-line (\"סדרה או מותג אחר\") and is confirmOnly on both routes. Same brand, another size or line, is judged as before.",
+  "concepts": [
+   "whiskey",
+   "vodka",
+   "liqueur",
+   "cognac",
+   "brandy",
+   "tequila",
+   "gin",
+   "rum",
+   "ouzo",
+   "arak"
+  ]
  }
 }

@@ -683,6 +683,8 @@ export function compileRules(raw) {
     // rules.json `otherLine` (Naor 6.12.2026, "כן, לאישור בלבד"): concepts where another line of the same kind - the
     // words of a line, a scent or a flavour, never a kind, an axis, a diet or a percent - is offered with the caveat
     // 'other-line', confirm-only, on both routes.
+    // rules.json `otherBrandConfirm` (Naor 9.12.2026): spirits across brands are confirm-only, like beer.
+    otherBrandConfirm: new Set((raw.otherBrandConfirm?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
     otherLine: new Set((raw.otherLine?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
     // rules.json `otherPurpose` (Naor 6.12.2026, ruling 5): { conceptId: [kind ids that are a stated purpose] } - another
     // purpose (or one side stating none) is the caveat 'other-purpose', confirm-only; every other kind stays hard.
@@ -3065,6 +3067,13 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
   // Either standing in for the other says so ('loaf-for-rolls': the candidate is the loaf) and is confirmOnly on both
   // routes: offered for the shopper's approval, never applied, never in a total until confirmed.
   const breadForm = breadFormSwap(product, candidate, r);
+  // Spirits across brands (Naor 9.12.2026, "כן": like beer, only with the shopper's approval; rules.json otherBrandConfirm):
+  // a candidate whose brand is not the shopper's - or either brand unknown - says so ('other-line', "סדרה או מותג אחר")
+  // and is confirmOnly on both routes.
+  if (r.otherBrandConfirm?.has(product.conceptId) && !family && !sameBrand(product.brand, candidate.brand)) {
+    if (!caveats.includes('other-line')) caveats.push('other-line');
+    otherLineOffer = true;
+  }
   if (breadForm) caveats.push(breadForm);
   if (family) caveats.unshift('other-family');
   // `assumed`: the candidate's scent was let through because the shopper's product states none (sameVariant).
