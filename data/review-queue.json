@@ -1,16 +1,16 @@
 {
  "version": 1,
- "generatedAt": "2026-12-10T04:15:57.767Z",
- "count": 1999,
+ "generatedAt": "2026-12-10T04:43:34.215Z",
+ "count": 1996,
  "byRule": {
   "label-vs-rules": 499,
   "concept-category": 141,
   "name-disagreement": 543,
-  "size-disagreement": 851,
+  "size-disagreement": 849,
   "truncated-name": 16,
   "type-word": 29,
   "department-contradiction": 7,
-  "attrs-conflict": 39
+  "attrs-conflict": 38
  },
  "items": [
   {
@@ -15336,27 +15336,6 @@
    ]
   },
   {
-   "id": "g4008400170428",
-   "name": "בונבוניירה באריזת לב פררו רושה",
-   "category": "חטיפים וממתקים",
-   "conceptId": "ferrero-rocher",
-   "chains": 4,
-   "names": [
-    "hazihinam: פררו רושה לב Ferrero Rocher",
-    "ramilevy: בונבוניירה באריזת לב פררו רושה",
-    "shufersal: בונבונ.לב פררו רושה100ג",
-    "victory: פררו רושה לב 125 גר`"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 100g (\"בונבונ.לב פררו רושה100ג\") / 125g (\"פררו רושה לב 125 גר`\"); נבחר 100g",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
    "id": "g7296073746713",
    "name": "בייגל שמניותXL+שומשום250",
    "category": "חטיפים וממתקים",
@@ -21645,18 +21624,19 @@
    "name": "טבעול שניצל תירס פרו פייבר 6*525גרם",
    "category": "טבעוני",
    "conceptId": "schnitzel-corn",
-   "chains": 4,
+   "chains": 5,
    "names": [
     "hazihinam: טבעול שניצל תירס פרו פייבר 6*525גרם",
     "mck: טבעול שניצל תירס פרו 525גגר",
     "ramilevy: שניצל תירס פרו פייבר 525 ג",
+    "victory: שניצל תירס פרו פייבר 525 גר`טבעול",
     "yochananof: שניצל תירס פרו פייבר"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 3150g (\"טבעול שניצל תירס פרו פייבר 6*525גרם\") / 525g (\"שניצל תירס פרו פייבר 525 ג\"); נבחר 525g",
+     "detail": "גדלים שונים מהשמות: 3150g (\"טבעול שניצל תירס פרו פייבר 6*525גרם\") / 525g (\"שניצל תירס פרו פייבר 525 גר`טבעול\"); נבחר 525g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -22986,29 +22966,6 @@
      "priority": "low",
      "detail": "התווית ירקות ופירות, מילות המפתח אומרות תינוקות",
      "suggestion": "לאשר או לתקן את התווית"
-    }
-   ]
-  },
-  {
-   "id": "g7290003996742",
-   "name": "עלי תרד שטופים ללא חרקים",
-   "category": "ירקות ופירות",
-   "conceptId": "spinach",
-   "chains": 6,
-   "names": [
-    "hazihinam: עלי תרד שטופים ללא חרקים",
-    "osherad: עלי תרד שטופים 200 ג",
-    "ramilevy: עלי תרד מגשית חסלט",
-    "shufersal: עלי תרד חסלט-מהדרין (ק)",
-    "victory: תרד קצוץ 300 גרם חסלט",
-    "yochananof: תרד שלם 200 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 200g (\"תרד שלם 200 גרם\") / 300g (\"תרד קצוץ 300 גרם חסלט\"); נבחר 200g",
-     "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
   },
@@ -38343,7 +38300,7 @@
     "ramilevy: ממתיק סוכרזית 1200 טבליות",
     "shukcity: ממתק סוכרזית קנקן 200 טבליות",
     "tivtaam: סוכרזית קנקן 1200 טבליות",
-    "victory: סוכרזית קלאסי) (1200",
+    "victory: סוכרזית קלאסי (1200)",
     "yochananof_b: סוכרזית קנקן"
    ],
    "checks": [
@@ -43766,29 +43723,6 @@
      "priority": "low",
      "detail": "form: \"sliced\" (shukcity) מול \"block\" (shukcity)",
      "suggestion": "attrs.form = \"sliced\""
-    }
-   ]
-  },
-  {
-   "id": "g7290003996742",
-   "name": "עלי תרד שטופים ללא חרקים",
-   "category": "ירקות ופירות",
-   "conceptId": "spinach",
-   "chains": 6,
-   "names": [
-    "hazihinam: עלי תרד שטופים ללא חרקים",
-    "osherad: עלי תרד שטופים 200 ג",
-    "ramilevy: עלי תרד מגשית חסלט",
-    "shufersal: עלי תרד חסלט-מהדרין (ק)",
-    "victory: תרד קצוץ 300 גרם חסלט",
-    "yochananof: תרד שלם 200 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "attrs-conflict",
-     "priority": "low",
-     "detail": "form: \"chopped\" (victory) מול \"whole\" (yochananof)",
-     "suggestion": "attrs.form = \"chopped\""
     }
    ]
   },
