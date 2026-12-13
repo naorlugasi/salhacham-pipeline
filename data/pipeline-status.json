@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T06:36:12+02:00",
+  "runAt": "2026-12-13T07:33:26+02:00",
   "chains": {
     "shufersal": {
       "status": "ok",
@@ -117,12 +117,12 @@
       }
     },
     "mck": {
-      "status": "failed",
-      "sourceDate": "2026-12-12T04:18:42+02:00",
-      "fetchedAt": "2026-12-12T05:56:40+02:00",
-      "failedSince": "2026-12-13T05:57:24+02:00",
-      "attempts": 8,
-      "error": "mck: no PriceFull published yet for store 097 (portal listed 143 files, newest Stores7290661400001-000-20261213060100-060100.gz)",
+      "status": "ok",
+      "sourceDate": "2026-12-13T05:04:35+02:00",
+      "fetchedAt": "2026-12-13T07:30:12+02:00",
+      "failedSince": null,
+      "attempts": 0,
+      "error": null,
       "everyStore": {
         "runDate": "2026-12-12",
         "stores": 65,
@@ -160,8 +160,8 @@
       "sourceDate": "2026-12-12T08:00:20+02:00",
       "fetchedAt": "2026-12-12T08:00:10+02:00",
       "failedSince": "2026-12-13T05:57:24+02:00",
-      "attempts": 8,
-      "error": "osherad: no PriceFull published yet for any store (portal listed 0 files, newest none)",
+      "attempts": 16,
+      "error": "osherad: stand-in stores 026, 023 have not published today's file yet - keeping the last good file of store 023 (2026-12-12T08:00:20+02:00); a retry takes today's once it is listed",
       "everyStore": {
         "runDate": "2026-12-12",
         "stores": 2,
