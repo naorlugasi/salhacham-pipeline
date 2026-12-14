@@ -67,7 +67,8 @@ const SIZE_TOKEN_RE = new RegExp(String.raw`(\d+(?:[.,]\d+)?)(?:\s*-\s*(\d+(?:[.
 const rangeValue = (m) => (m[2] && toNum(m[2]) > 3 * toNum(m[1]) ? toNum(m[2]) : toNum(m[1]));
 
 /** "330 מ"ל x6" / "500 גרם *4" - unit sits right after the first (per-unit) number. */
-const MULT_MID_RE = new RegExp(String.raw`(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\p{L}])\s*[*x×X]\s*(\d+)`, 'gu');
+// (14.12.2026: a geresh or a period after the unit - Carrefour "150גר'*4 י" - is still the per-unit number's unit)
+const MULT_MID_RE = new RegExp(String.raw`(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\p{L}])['׳.]?\s*[*x×X]\s*(\d+)`, 'gu');
 
 /** "6*330 מ"ל" / "108x4 גר" - unit sits after both numbers; magnitude decides which is the count. */
 const MULT_END_RE = new RegExp(String.raw`(\d+(?:[.,]\d+)?)\s*[*x×X]\s*(\d+(?:[.,]\d+)?)\s*(${UNIT_ALT})(?![\p{L}])`, 'gu');
