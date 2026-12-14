@@ -130,7 +130,8 @@ test('water-still widened: bare נביעות (no מים word) is still still-wat
 });
 
 test('flavored-syrup widened: a bare תרכיז fruit concentrate joins the concept; tomato paste and cleaning concentrates are guarded out', () => {
-  is('תרכיז תפוחים פרי קטיף 1 ל', 'flavored-syrup');
+  // 14.12.2026 (concept-less sweep): a pure apple / pomegranate / grape concentrate is juice-concentrate
+  is('תרכיז תפוחים פרי קטיף 1 ל', 'juice-concentrate');
   is('תרכיז מנגו פרי קטיף 1 ליטר', 'flavored-syrup');
   isNot('תרכיז עגבניות בשפופרת בלה איטליה 28%', 'flavored-syrup');
   isNot('פנטסטיק תרכיז ניקוי כללי יסמין סיף 4 ליטר', 'flavored-syrup');

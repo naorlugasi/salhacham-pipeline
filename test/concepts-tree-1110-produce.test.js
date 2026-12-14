@@ -93,7 +93,8 @@ test('raspberry-frozen: plain frozen raspberry, split from the chocolate-coated 
   assert.deepEqual(idsOf('פטל שחור אורגני מוקפא 300 גר'), ['blackberry-frozen']);
   assert.deepEqual(idsOf('פטל שחור קפוא 500 גרם'), ['blackberry-frozen']);
   // chocolate-coated frozen raspberry is a different (dessert/snack) product, not this leaf
-  assert.deepEqual(idsOf('פטל מצופה שוקולד חלב 150 גר מוקפא'), []);
+  // 14.12.2026 (concept-less sweep): it now has its own concept
+  assert.deepEqual(idsOf('פטל מצופה שוקולד חלב 150 גר מוקפא'), ['chocolate-coated-frozen-fruit']);
   // "פטל" is one of the catalog's most common flavour words (soda, candy, cosmetics) - without the
   // frozen marker it must not pick up raspberry-frozen (which drinks.json leaf takes it is that file's call)
   assert.ok(!idsOf('ויטמינצ\'יק בטעם פטל').includes('raspberry-frozen'));
@@ -103,7 +104,7 @@ test('cherry-frozen: plain frozen cherry, split from the chocolate-coated snack 
   assert.deepEqual(idsOf('דובדבן קפוא 500 גר'), ['cherry-frozen']);
   assert.deepEqual(idsOf('דובדבן קפוא ללא חרצן'), ['cherry-frozen']);
   // chocolate-coated frozen cherry is the dessert/snack variant, not this leaf
-  assert.deepEqual(idsOf('דובדבן קפוא בציפוי שוקולד חלב 140 גרם'), []);
+  assert.deepEqual(idsOf('דובדבן קפוא בציפוי שוקולד חלב 140 גרם'), ['chocolate-coated-frozen-fruit']);
   // a blintz whose filling is cherry is the pastry (blintz), not frozen cherry fruit
   assert.deepEqual(idsOf('בלינצס במילוי דובדבן מוקפא 360 גרם'), ['blintz']);
   // fresh cherry (no frozen marker) is the existing cherry-fresh leaf, unaffected

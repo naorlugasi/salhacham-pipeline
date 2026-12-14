@@ -94,7 +94,8 @@ test('kreplach widened to כיסונים (any filling); a meat-filled כיסונ
 
 test('meat-filled-pastry (flavourIsIdentity): "בשר" after "במילוי" still counts, since here the filling IS the identity', () => {
   is('כיסונים במילוי בשר וכבש קווקזי קפוא1 קג', 'meat-filled-pastry');
-  is('קובה אדום במילוי בשר 800 גר', 'meat-filled-pastry');
+  // 14.12.2026 (concept-less sweep): kubbeh is its own concept, not a dumpling
+  is('קובה אדום במילוי בשר 800 גר', 'kubbeh');
 });
 
 test('sausage-servelat widened: בסגנון סרוולד without the word נקניק still counts', () => {

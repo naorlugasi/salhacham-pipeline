@@ -21,7 +21,8 @@
      "אוכל",
      "(חטיפ|שלוק|מקל|סטיק|רצוע|ביסקוו|נגיס|לעיס)"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "cat-food-wet",
@@ -53,9 +54,11 @@
      "מזונ",
      "אוכל",
      "חתלתול|קיטנ( |$)",
-     "דנטל"
+     "דנטל",
+     "(^| )\\d+([.,]\\d+)? ?קג"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "cat-food-dry",
@@ -73,15 +76,20 @@
     ],
     "any": [
      "כריות",
-     "יבש"
+     "יבש",
+     "(^| )\\d+([.,]\\d+)? ?קג",
+     "סטרילי?יז"
     ],
     "none": [
      "מזונ",
      "אוכל",
      "חתלתול|קיטנ( |$)",
-     "דנטל"
+     "דנטל",
+     "(^| )חול( |$)",
+     "קולר"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "dog-food-wet",
@@ -109,7 +117,8 @@
      "אוכל",
      "דנטל"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "dog-food-dry",
@@ -132,7 +141,8 @@
      "דנטל",
      "חתלתול|קיטנ( |$)"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "dog-treats",
@@ -166,7 +176,8 @@
      "דנטל",
      "חטיפ לכלב"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "cat-treats",
@@ -202,7 +213,8 @@
      "דנטל",
      "לשונות חתול"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "dog-dental",
@@ -226,7 +238,8 @@
      "מזונ",
      "אוכל"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "cat-dental",
@@ -250,7 +263,8 @@
      "אוכל",
      "חתלתול|קיטנ( |$)"
     ]
-   }
+   },
+   "flavourIsIdentity": true
   },
   {
    "id": "cat-litter",

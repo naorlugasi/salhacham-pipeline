@@ -92,7 +92,7 @@ const CASES = [
   { "name": "סלסולי כתף בקר 120 ג", "expected": null },
   { "name": "חזה בקר דק דק יחיעם", "expected": null },
   { "name": "סייטן שווארמה", "expected": null },
-  { "name": "צאנק- סטייק מן המצומח ארוז 5/226", "expected": null },
+  { "name": "צאנק- סטייק מן המצומח ארוז 5/226", "expected": "veggie-meat-chunks" },
   { "name": "בוריקיטס 6יח - חלבי א", "expected": null },
   { "name": "קציצות דג אמנון 450", "expected": null },
   { "name": "כרע עוף", "expected": "chicken-leg" },
