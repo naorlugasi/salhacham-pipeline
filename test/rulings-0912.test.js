@@ -93,3 +93,15 @@ test('14.12: sweet sodas across brand are confirm-only; challah flour is another
     }
   }
 });
+
+test('14.12: milk-fed veal ("עגל חלב") against plain beef is another kind, confirm-only; "עגל" alone is plain beef', async () => {
+  const { compatible, rules } = await import('../src/pricing/substituteRules.js');
+  const beef = (name) => ({ name, brand: null, conceptId: 'beef-osso-buco', category: 'בשר ועוף', isWeighted: true, size: null });
+  const veal = beef('אוסובוקו עגל חלב טרי'), calf = beef('אוסבוקו עגלה טרי'), plain = beef('אוסובוקו בקר טרי');
+  for (const purpose of ['missing', 'cheaper']) {
+    const v = compatible({ product: calf, candidate: veal, requireSize: false, purpose, candidateName: veal.name }, rules());
+    assert.equal(v.ok, true); assert.equal(v.confirmOnly, true); assert.ok(v.caveats.includes('other-kind'));
+    const p = compatible({ product: calf, candidate: plain, requireSize: false, purpose, candidateName: plain.name }, rules());
+    assert.equal(p.ok, true); assert.ok(!p.confirmOnly, purpose);
+  }
+});

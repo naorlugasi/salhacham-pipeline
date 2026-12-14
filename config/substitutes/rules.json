@@ -4078,6 +4078,12 @@
    "beef-ground": {
     "veal": [
      "עגל"
+    ],
+    "milk-veal": [
+     "עגל חלב"
+    ],
+    "_otherKindNote": [
+     "milk-veal"
     ]
    },
    "oat-milk-drink": {
@@ -8674,6 +8680,12 @@
     ],
     "cubes": [
      "קוביות"
+    ],
+    "milk-veal": [
+     "עגל חלב"
+    ],
+    "_otherKindNote": [
+     "milk-veal"
     ]
    },
    "beef-cut-numbered": {
@@ -8739,6 +8751,12 @@
     ],
     "no-88": [
      "מס\\.? ?88(?!\\d)"
+    ],
+    "milk-veal": [
+     "עגל חלב"
+    ],
+    "_otherKindNote": [
+     "milk-veal"
     ]
    },
    "meat-filled-pastry": {
@@ -9020,7 +9038,24 @@
     "egg": [
      "ביצימ"
     ]
-   }
+   },
+   "beef-osso-buco": {
+    "milk-veal": [
+     "עגל חלב"
+    ],
+    "_otherKindNote": [
+     "milk-veal"
+    ]
+   },
+   "beef-shoulder-roast": {
+    "milk-veal": [
+     "עגל חלב"
+    ],
+    "_otherKindNote": [
+     "milk-veal"
+    ]
+   },
+   "_doc_1412_milk_veal": "14.12.2026 (main session, deciding for Naor, on the pipeline's fact): \"עגל חלב\" (milk-fed veal) is a kind of the beef concepts that carry a kinds block or a milk-veal product, and against the plain kind it is the caveat other-kind (\"סוג אחר\"), confirm-only (_otherKindNote). \"עגל\" / \"עגלה\" alone is the ordinary retail word for fresh local beef (45 of 383 beef products on 14.12) and stays plain. A beef concept with no kinds block gets none here: adding one changes how its names are read (measured: frozen ground beef pairs went from refused to plain)."
   },
   "axes": {
    "_doc": "An attribute of a concept that its names state only sometimes (receipt audit 20.11, r1-en-kind-groups). { conceptId: { axisId: { valueId: [patterns] } } }, patterns as in `groups` (normalized text, no final letters); inside an axis the first value that matches is the name's value. The difference from a kind (`groups`): there a name that states nothing IS the plain product of the concept and never matches a named kind; here it is UNKNOWN. Unknown passes on the shopper's side only: a product that states a value (its catalogue name, or the chains' names for a line no chain fills, when they agree) accepts only a candidate whose names state the same value; a product that states none accepts every candidate. An axis with `_unknown: pass` also accepts a candidate that states nothing and refuses only a stated conflict. A mismatch is reported as `variant` and is never softened into other-flavour. Use an axis where most names are silent (a tray's lid, an age band), a kind where the plain product is a product of its own (baked jachnun against the raw one). A `_mismatch: other-flavour` axis (27.11.2026, ruling 5) is the exception: its values are tastes, every value a name states is read as one set, and a stated conflict is a flavour difference - refused as a cheaper offer, offered as other-flavour for a missing line under the flavour rules (same brand only outside crossBrandFlavour); it needs `_unknown: pass`.",
