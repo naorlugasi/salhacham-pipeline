@@ -23,3 +23,9 @@ test('a filling, a flavour or a pet line is not the product', () => {
   not('זפיר קפה אקסטרה 280 גרם', 'coffee-roasted-other');
   not('קלוגס חטיף דגני אורז רייס קריספיס 360 גר', 'rice-chip-snack');
 });
+
+test('a treat for a kitten is a cat treat, not kitten food', () => {
+  is('פרמיו סטיק עוף לחתלתול 30 גר', 'cat-treats');
+  is('פרמיו חטיף לחתלתול במרקם קרם נוזלי טונה - 4 יחידות', 'cat-treats');
+  is('לה קט חתלתולים 2.85 ק"ג', 'cat-food-kitten');
+});
