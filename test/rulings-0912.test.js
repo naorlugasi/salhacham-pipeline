@@ -65,3 +65,14 @@ test('kids against adult is a kind in every brush concept; a character brush is 
   assert.equal(compatible({ ...args, product: adult, candidate: frozen }).ok, false, 'a character is a kids brush');
   assert.equal(compatible({ ...args, product: kids, candidate: frozen }).ok, true, 'kids for kids');
 });
+
+test('14.12: brush heads and electric brushes of another brand are confirm-only (Naor "Yes, all of them")', async () => {
+  const { compatible, rules } = await import('../src/pricing/substituteRules.js');
+  const a = { name: '4 ראש אורל בי ראש חשמלי סנסיטיב', brand: 'אורל בי', conceptId: 'toothbrush-head', category: 'ניקיון וטואלטיקה', size: { value: 4, unit: 'unit', count: 4 } };
+  const b = { name: "אורביטול ראשי מברשת חשמלית פרו אקטיב 4 יח' שחור", brand: 'אורביטול', conceptId: 'toothbrush-head', category: 'ניקיון וטואלטיקה', size: { value: 4, unit: 'unit', count: 4 } };
+  for (const purpose of ['missing', 'cheaper']) {
+    const v = compatible({ product: a, candidate: b, requireSize: false, purpose, candidateName: b.name }, rules());
+    assert.equal(v.ok, true);
+    assert.equal(v.confirmOnly, true);
+  }
+});
