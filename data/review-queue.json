@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generatedAt": "2026-12-14T04:45:43.260Z",
- "count": 2104,
+ "generatedAt": "2026-12-14T06:10:09.895Z",
+ "count": 2105,
  "byRule": {
   "label-vs-rules": 493,
   "concept-category": 141,
   "name-disagreement": 595,
-  "size-disagreement": 879,
+  "size-disagreement": 880,
   "truncated-name": 35,
   "type-word": 29,
   "department-contradiction": 9,
@@ -3222,12 +3222,11 @@
    "name": "מסטיק אורביט רפרשרס בטעם אבטיח ופטל ללא סוכר",
    "category": "חטיפים וממתקים",
    "conceptId": "gum",
-   "chains": 11,
+   "chains": 10,
    "names": [
     "hazihinam: מסטיק אורביט רפרשרס בטעם אבטיח ופטל ללא סוכר",
     "keshet: אורביט רפרשרס אבטיח",
     "mck: מסטיק אורביט רפרשרס אבטיח ופטל",
-    "osherad: מסטיק אורביט רפרשרס",
     "ramilevy: מסטיק אורביט רפרשרס אבטיח פטל 67גר",
     "shufersal: אורביט רפרשרס אבטיח 67 ג",
     "shukcity: אורביט רפרשרס אבטיח ופטל בקבוקון 67 גרם",
@@ -42050,6 +42049,25 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 400g (\"עדשים חומות יכין 200 גר*2 יח\") / 2unit (\"עדשים חומות יכין זוג\") / 230g (\"עדשים חומות זוג 115גר יכין\"); נבחר 400g",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
+   "id": "g6902412100184",
+   "name": "עלי גפן במי מלח 350 גר לירון",
+   "category": "שימורים",
+   "conceptId": "stuffed-grape-leaves",
+   "chains": 2,
+   "names": [
+    "osherad: עלי גפן לירון 680 גר",
+    "ramilevy: עלי גפן במי מלח 350 גר לירון"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 680g (\"עלי גפן לירון 680 גר\") / 350g (\"עלי גפן במי מלח 350 גר לירון\"); נבחר ללא",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]

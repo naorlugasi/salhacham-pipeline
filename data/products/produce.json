@@ -10845,11 +10845,6 @@
     "price": 7.9
    },
    {
-    "chain": "osherad",
-    "name": "קישוא זוקיני ירוק",
-    "price": 8.9
-   },
-   {
     "chain": "tivtaam",
     "name": "קישוא זוקיני",
     "price": 8.9
@@ -10867,6 +10862,11 @@
    {
     "chain": "hazihinam",
     "name": "קישוא זוקיני",
+    "price": 9.9
+   },
+   {
+    "chain": "osherad",
+    "name": "קישוא זוקיני ירוק",
     "price": 9.9
    },
    {
@@ -14587,17 +14587,17 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "חציל",
-    "price": 4.9
-   },
-   {
     "chain": "yochananof",
     "name": "חציל",
     "price": 4.9
    },
    {
     "chain": "hazihinam",
+    "name": "חציל",
+    "price": 5.9
+   },
+   {
+    "chain": "osherad",
     "name": "חציל",
     "price": 5.9
    },
@@ -16479,7 +16479,7 @@
   "id": "g7290018192542",
   "name": "כוסברה מהדרין מרינה",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018192542",
@@ -17763,17 +17763,17 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "כרוב לבן",
-    "price": 2.9
-   },
-   {
     "chain": "yochananof",
     "name": "כרוב לבן",
     "price": 2.9
    },
    {
     "chain": "mck",
+    "name": "כרוב לבן",
+    "price": 3.9
+   },
+   {
+    "chain": "osherad",
     "name": "כרוב לבן",
     "price": 3.9
    },
@@ -23415,7 +23415,7 @@
   "id": "g5213010520146",
   "name": "מארז קיווי ירוק",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "אראל תוצרת חקלאית בע",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5213010520146",
@@ -23432,11 +23432,15 @@
    "id": "produce-fruits",
    "name": "פירות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אראל תוצרת חקלאית בע",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -26774,7 +26778,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290009011500",
-  "basePrice": 9.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -35815,7 +35819,7 @@
   "id": "g7290020174116",
   "name": "עלי חסה פאקצוי מרינה",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020174116",
@@ -35847,7 +35851,7 @@
   "id": "g7290018192429",
   "name": "עלי חסה רומית מרינה",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018192429",
@@ -40528,7 +40532,7 @@
   "id": "g7290020174475",
   "name": "פטריות שיטאקי טרי יח' (מותג מרינה)",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020174475",
@@ -47590,14 +47594,14 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "קישוא",
-    "price": 6.9
-   },
-   {
     "chain": "yochananof",
     "name": "קישואים",
     "price": 6.9
+   },
+   {
+    "chain": "osherad",
+    "name": "קישוא",
+    "price": 8.9
    },
    {
     "chain": "yochananof_b",
@@ -48170,14 +48174,14 @@
     "price": 4.9
    },
    {
-    "chain": "osherad",
-    "name": "קלמנטינה",
-    "price": 5.9
-   },
-   {
     "chain": "yochananof",
     "name": "קלמנטינה מיכל",
     "price": 5.9
+   },
+   {
+    "chain": "osherad",
+    "name": "קלמנטינה",
+    "price": 6.9
    },
    {
     "chain": "victory",
@@ -50186,7 +50190,7 @@
   "id": "g7290112017864",
   "name": "שום קונפי 170 גר`מרינה",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112017864",
@@ -55063,7 +55067,7 @@
   "id": "g7290108279474",
   "name": "תות שדה יחידה מרינה",
   "category": "ירקות ופירות",
-  "brand": "אראל תוצרת חקלאית בע",
+  "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108279474",
@@ -55080,15 +55084,11 @@
    "id": "produce-fruits",
    "name": "פירות"
   },
-  "size": {
-   "value": 250,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "אראל תוצרת חקלאית בע",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -55416,32 +55416,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "גרין האוס",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290016370188",
-  "name": "תחתיות ארטישוק בני ד",
-  "category": "ירקות ופירות",
-  "brand": "בני דרום",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290016370188",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 430,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "בני דרום",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -56476,14 +56450,14 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "תפוז",
+    "price": 2.9
+   },
+   {
     "chain": "hazihinam",
     "name": "תפוז ארוז",
     "price": 3.9
-   },
-   {
-    "chain": "osherad",
-    "name": "תפוז ברשת",
-    "price": 4.9
    },
    {
     "chain": "yochananof",
