@@ -20,7 +20,7 @@ test('tubes, macaroni and rigatoni are three shapes', () => {
 });
 
 test('small shells (coquillettes) are apart from shells', () => {
-  is('פסטה צדפים גדולים אסם 500 גרם', 'pasta-shells');
+  is('פסטה צדפים גדולים אסם 500 גרם', 'pasta-shells-large'); // QA recheck 14.12 (8): large shells are for stuffing
   is('ברילה קונצילה ריגטה 500 גרם', 'pasta-shells');
   is('פסטה קוקילט 500 גרם', 'pasta-shells-small');
   is('פסטה צדפים קטנים אסם 500 גרם', 'pasta-shells-small');
