@@ -2484,6 +2484,19 @@ function cheaperVerdict(args, r) {
  * confirm-only - never plain, never applied. Nothing is refused (a chain-name value never refuses what the catalogue
  * name accepts); a candidate stating another kind is refused as before.
  */
+/** The words that name a spirit's line: its name without the brand's words, numbers, units and pack words (14.12.2026). */
+const SPIRIT_FILLER = new Set(['מל', 'מ', 'ל', 'ליטר', 'ליטרימ', 'cl', 'ml', 'l', 'סמ', 'בקבוק', 'כשר', 'לפסח', 'כשל', 'פ']);
+function spiritLineWords(p) {
+  const brand = new Set(normalizeText(String(p.brand ?? '')).split(/\s+/).filter(Boolean));
+  return new Set(normalizeText(String(p.name ?? '')).replace(/[0-9.,*×%]+/g, ' ').split(/\s+/)
+    .filter((w) => w.length > 1 && !brand.has(w) && !SPIRIT_FILLER.has(w)));
+}
+/** Same brand and the same line words: another size of the shopper's own spirit (14.12.2026). */
+function sameSpiritLine(product, candidate) {
+  const [x, y] = [spiritLineWords(product), spiritLineWords(candidate)];
+  return x.size > 0 && x.size === y.size && [...x].every((w) => y.has(w));
+}
+
 /** 'loaf-for-rolls' / 'rolls-for-loaf' when one side is a pack of rolls and the other a loaf of a bread concept (rules.json breadForm), else null. */
 function breadFormSwap(product, candidate, r) {
   const bf = r?.breadForm;
@@ -3070,7 +3083,10 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
   // Spirits across brands (Naor 9.12.2026, "כן": like beer, only with the shopper's approval; rules.json otherBrandConfirm):
   // a candidate whose brand is not the shopper's - or either brand unknown - says so ('other-line', "סדרה או מותג אחר")
   // and is confirmOnly on both routes.
-  if (r.otherBrandConfirm?.has(product.conceptId) && !family && !sameBrand(product.brand, candidate.brand)) {
+  // 14.12.2026 (Naor, "Yes, approval too"): another line of the same brand too - Johnnie Walker Red for Black. Only the
+  // same line in another size (the two names, without the brand, the size and the unit words, are the same words) is
+  // judged as before.
+  if (r.otherBrandConfirm?.has(product.conceptId) && !family && (!sameBrand(product.brand, candidate.brand) || !sameSpiritLine(product, candidate))) {
     if (!caveats.includes('other-line')) caveats.push('other-line');
     otherLineOffer = true;
   }

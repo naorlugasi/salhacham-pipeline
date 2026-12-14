@@ -29,3 +29,15 @@ test('a mix is a list-only kind of a mix line; kids shampoo is out of the shampo
   const raw = JSON.parse(readFileSync(new URL('../config/substitutes/rules.json', import.meta.url), 'utf8'));
   assert.ok(raw.families.shampoo.without.includes('shampoo-kids'));
 });
+
+test('another line of the same spirits brand needs approval too; the same line in another size does not (Naor 14.12.2026)', () => {
+  const black = whisky('3', 'ג\'וני ווקר בלאק לייבל ויסקי סקוטי 700 מ"ל', 'ג\'וני ווקר');
+  const red = whisky('4', 'ג\'וני ווקר רד לייבל ויסקי סקוטי 700 מ"ל', 'ג\'וני ווקר');
+  const v = compatible({ ...base, product: black, candidate: red, purpose: 'missing' });
+  assert.equal(v.ok && v.confirmOnly, true);
+  assert.ok(v.caveats.includes('other-line'));
+  const litre = { ...black, gtin: '5', name: 'ג\'וני ווקר בלאק לייבל ויסקי סקוטי 1 ליטר', size: { value: 1000, unit: 'ml', count: 1 } };
+  const s = compatible({ ...base, product: black, candidate: litre, purpose: 'missing' });
+  assert.equal(s.ok, true);
+  assert.equal((s.caveats ?? []).includes('other-line'), false, 'the same line in another size is judged as before');
+});
