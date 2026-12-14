@@ -76,3 +76,20 @@ test('14.12: brush heads and electric brushes of another brand are confirm-only 
     assert.equal(v.confirmOnly, true);
   }
 });
+
+test('14.12: sweet sodas across brand are confirm-only; challah flour is another purpose (Naor "Yes, as recommended")', async () => {
+  const { compatible, rules } = await import('../src/pricing/substituteRules.js');
+  const cat = 'משקאות';
+  const coke = { name: 'קוקה קולה זירו 1.5 ליטר', brand: 'קוקה קולה', conceptId: 'soda-cola-diet', category: cat, size: { value: 1500, unit: 'ml' } };
+  const pepsi = { name: 'פפסי מקס 1.5 ליטר', brand: 'פפסי', conceptId: 'soda-cola-diet', category: cat, size: { value: 1500, unit: 'ml' } };
+  const fc = 'אפייה ובישול';
+  const challah = { name: 'קמח חלה נפלאות 1 ק"ג', brand: 'נפלאות', conceptId: 'flour-white', category: fc, size: { value: 1000, unit: 'g' } };
+  const plain = { name: 'קמח חיטה לבן מנופה 1 ק"ג', brand: 'נפלאות', conceptId: 'flour-white', category: fc, size: { value: 1000, unit: 'g' } };
+  for (const purpose of ['missing', 'cheaper']) {
+    for (const [a, b] of [[coke, pepsi], [challah, plain]]) {
+      const v = compatible({ product: a, candidate: b, requireSize: false, purpose, candidateName: b.name }, rules());
+      assert.equal(v.ok, true, `${a.name} → ${b.name} ${purpose}`);
+      assert.equal(v.confirmOnly, true, `${a.name} → ${b.name} ${purpose}`);
+    }
+  }
+});

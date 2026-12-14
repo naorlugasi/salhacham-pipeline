@@ -180,7 +180,9 @@ test('ruling 3 with ruling 6 (review 26.11): a dear exact size of the shopper br
 test('ruling 6: the brand is never a refusal - another brand of the same kind passes compatible() on a missing line', () => {
   const shopper = product('7290013585387', 'קוקה קולה זירו 1 ליטר', 'soda-cola-diet', DRINKS, ml(1000), { brand: 'קוקה קולה' });
   const pepsi = product('7290000136158', 'פפסי זירו 1 ליטר', 'soda-cola-diet', DRINKS, ml(1000), { brand: 'Pepsi' });
-  assert.deepEqual(compatible({ product: shopper, candidate: pepsi, requireSize: true, sizeUnit: 'ml', purpose: 'missing' }), { ok: true });
+  // still never a refusal; since 14.12.2026 (Naor, "Yes, as recommended") another brand of a sweet soft drink is
+  // offered for the shopper's approval ('other-line', confirm-only), QA OA10
+  assert.deepEqual(compatible({ product: shopper, candidate: pepsi, requireSize: true, sizeUnit: 'ml', purpose: 'missing' }), { ok: true, caveats: ['other-line'], confirmOnly: true });
 });
 
 // Owner ruling 22 (Naor 30.11.2026): the cheaper offer may be of any brand, and ruling 6's order holds there too - the

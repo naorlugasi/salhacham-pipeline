@@ -563,6 +563,8 @@ function toSubstituteResult(entry, tier, family) {
  * fat percent; and from 27.11.2026 (owner ruling 12) another kind - a whole olive for a cracked one, the last resort
  * after every same-kind candidate. Another size is the same product in another pack. */
 const SOFTENED = new Set(['other-flavour', 'other-percent', 'other-kind']);
+/** Caveats that say nothing about the candidate's size (isExactSize, 14.12.2026). */
+const SIZE_SILENT = new Set(['other-line', 'other-purpose']);
 
 /** Same product as the customer's: same leaf, same kinds, same flavour signature - size may differ
  * (Naor, 14.10: "אפשר 5, אבל חייב להיות אותו מוצר"). An 'other-flavour' or 'other-percent' candidate answers the
@@ -822,7 +824,9 @@ function isExactSize(entry, product) {
   // (a softened last-resort entry, lastResortOrder: another flavour or percent says nothing about its size; nor does
   // the loose or packed form of two rows sold by the piece, ruling 8 by the piece - r4-en-produce-unit-offers
   // review fix, 27.11.2026: the bunch is still the bag's one piece)
-  if (entry.caveats?.some((c) => !SOFTENED.has(c) && !(c === 'other-form-of-sale' && !product.isWeighted && !entry.candidate.isWeighted))) return false;
+  // (14.12.2026: nor does another brand or line, 'other-line', or another stated purpose, 'other-purpose' - the same size
+  // of Schweppes for Sprite is the shopper's size class, ranked after the same maker's Zero, not as another size)
+  if (entry.caveats?.some((c) => !SOFTENED.has(c) && !SIZE_SILENT.has(c) && !(c === 'other-form-of-sale' && !product.isWeighted && !entry.candidate.isWeighted))) return false;
   if (product.isWeighted && entry.candidate.isWeighted) return true;
   // a pack of N of the shopper's own piece for a quantity N divides (ruling 2, compatible() `exactPieces`, 27.11.2026):
   // a twin pack of the 125 ml tube for two tubes is the shopper's exact size

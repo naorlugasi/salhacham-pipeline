@@ -685,6 +685,9 @@ export function compileRules(raw) {
     // 'other-line', confirm-only, on both routes.
     // rules.json `otherBrandConfirm` (Naor 9.12.2026): spirits across brands are confirm-only, like beer.
     otherBrandConfirm: new Set((raw.otherBrandConfirm?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
+    // 14.12.2026 (Naor, "Yes, as recommended"): sweet soft drinks are confirm-only across brands only - another line of
+    // the same brand (Sprite Zero for diet Sprite) is judged as before.
+    otherBrandOnly: new Set((raw.otherBrandConfirm?.brandOnly ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
     otherLine: new Set((raw.otherLine?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))),
     // rules.json `otherPurpose` (Naor 6.12.2026, ruling 5): { conceptId: [kind ids that are a stated purpose] } - another
     // purpose (or one side stating none) is the caveat 'other-purpose', confirm-only; every other kind stays hard.
@@ -3099,7 +3102,12 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
   // 14.12.2026 (Naor, "Yes, approval too"): another line of the same brand too - Johnnie Walker Red for Black. Only the
   // same line in another size (the two names, without the brand, the size and the unit words, are the same words) is
   // judged as before.
-  if (r.otherBrandConfirm?.has(product.conceptId) && !family && (!sameBrand(product.brand, candidate.brand) || !sameSpiritLine(product, candidate))) {
+  // 14.12.2026: the same brand in two scripts (Sprite / ספרייט, sameBrandOtherScript) is the same brand; in the
+  // brand-only concepts (otherBrandConfirm.brandOnly, sweet soft drinks) another line of the same brand is not asked about.
+  const confirmBrand = (r.otherBrandConfirm?.has(product.conceptId) || r.otherBrandOnly?.has(product.conceptId)) && !family
+    && (sameBrand(product.brand, candidate.brand) || sameBrandOtherScript(product.brand, [product.name], candidate.brand, cNames));
+  if ((r.otherBrandConfirm?.has(product.conceptId) || r.otherBrandOnly?.has(product.conceptId)) && !family
+    && (!confirmBrand || (!r.otherBrandOnly?.has(product.conceptId) && !sameSpiritLine(product, candidate)))) {
     if (!caveats.includes('other-line')) caveats.push('other-line');
     otherLineOffer = true;
   }

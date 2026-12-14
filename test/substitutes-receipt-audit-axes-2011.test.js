@@ -86,7 +86,8 @@ test('kindIsFlavour: where the kinds are tastes a kind mismatch stays a flavour 
     assert.deepEqual(missing(mango, soda(other)), { ok: true, caveats: ['other-flavour'] }, other);
     // never "the same for less"; from another brand the last-resort offer too (rulings 5 and 6, 22.11.2026)
     assert.equal(cheaper(mango, soda(other)).reason, 'variant', other);
-    assert.deepEqual(missing(mango, soda(other, 'פריגת')), { ok: true, caveats: ['other-flavour'] }, other);
+    // (14.12.2026, Naor "Yes, as recommended": another brand of a sweet soft drink is also 'other-line', confirm-only)
+    assert.deepEqual(missing(mango, soda(other, 'פריגת')), { ok: true, caveats: ['other-flavour', 'other-line'], confirmOnly: true }, other);
   }
   // a taste against a name that states none is a flavour mismatch as well (constructed name)
   assert.deepEqual(missing(mango, soda("ג'אמפ משקה קל 1.5 ליטר")), { ok: true, caveats: ['other-flavour'] });

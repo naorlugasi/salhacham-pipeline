@@ -57,7 +57,8 @@ test('variant.joined: a run-together lemon-mint is lemon and mint, never lemon-l
   const spaced = lemonade('7290110114916', 'פריגת סחוט לימון נענע 400 מ"ל', 'פריגת');
   // the run-together word reads the two tastes, as the spaced one does
   assert.equal(sharedTastes(spaced, lemonMint, null, r), 2);
-  assert.deepEqual(missing(spaced, lemonMint), { ok: true });
+  // (another brand: 'other-line', confirm-only since 14.12.2026 - Naor, sweet soft drinks across brands)
+  assert.deepEqual(missing(spaced, lemonMint), { ok: true, caveats: ['other-line'], confirmOnly: true });
   // and the compound never lifts it to lemon-lime: another flavour, not a caveat-free stand-in
   assert.notDeepEqual(missing(lemonLime, lemonMint), { ok: true });
   // prefixed, too ("ולימונענע")

@@ -685,7 +685,7 @@
   ]
  },
  "otherPurpose": {
-  "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 5: in shampoo and conditioner another stated purpose (or one side stating none) is offered with the caveat other-purpose, confirm-only, when the purpose is the one difference; toothpaste keeps its purpose hard, and the kinds that are no purpose (kids, men, the 3-in-1 combo, baby, leave-in) stay hard. Read by compatible() (otherPurposeOnly).",
+  "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 5: in shampoo and conditioner another stated purpose (or one side stating none) is offered with the caveat other-purpose, confirm-only, when the purpose is the one difference; toothpaste keeps its purpose hard, and the kinds that are no purpose (kids, men, the 3-in-1 combo, baby, leave-in) stay hard. Read by compatible() (otherPurposeOnly). 14.12.2026 (Naor, directly to this session: \"Yes, as recommended\"; QA OA6 challah flour for white flour): flour-white - challah and pizza flour are a stated purpose: against plain flour or each other, other-purpose, confirm-only; plain white flour across brands is unchanged.",
   "shampoo": [
    "colored",
    "straightened",
@@ -723,6 +723,10 @@
    "silver",
    "damaged",
    "volume"
+  ],
+  "flour-white": [
+   "challah",
+   "pizza"
   ]
  },
  "beyondSpan": {
@@ -3983,6 +3987,12 @@
     ],
     "self-rising": [
      "תופח"
+    ],
+    "challah": [
+     "(?<![א-ת])ל?חל(?:ה|ות)(?![א-ת])"
+    ],
+    "pizza": [
+     "(?<![א-ת])ל?פיצה(?![א-ת])"
     ]
    },
    "rice-white": {
@@ -10771,7 +10781,7 @@
   "tolerance": 0.03
  },
  "otherBrandConfirm": {
-  "_doc": "Naor 9.12.2026 (\"כן\", relayed by the main session; confirmed to this session): spirits across brands are confirm-only, like beer. In these concepts a candidate whose brand is not the shopper's (sameBrand; an unknown brand on either side is not the same) carries the caveat other-line (\"סדרה או מותג אחר\") and is confirmOnly on both routes. Same brand, another size or line, is judged as before. 14.12.2026 (Naor, directly to this session: \"Yes, approval too\"): another line of the same brand too (Johnnie Walker Red for Black); only the same line in another size - the same name words once the brand, numbers, units and pack words are taken out - is judged as before. 14.12.2026 (Naor, directly to this session: \"Yes, all of them\", after QA asked him: \"כן, להוסיף\"): brush heads and electric toothbrushes too - another brand or series is confirm-only. Measured: all 878 same-concept plain pairs (heads 194, electric 684) become confirm-only, the same model in another colour included (chains spell the brand inconsistently); none refused.",
+  "_doc": "Naor 9.12.2026 (\"כן\", relayed by the main session; confirmed to this session): spirits across brands are confirm-only, like beer. In these concepts a candidate whose brand is not the shopper's (sameBrand; an unknown brand on either side is not the same) carries the caveat other-line (\"סדרה או מותג אחר\") and is confirmOnly on both routes. Same brand, another size or line, is judged as before. 14.12.2026 (Naor, directly to this session: \"Yes, approval too\"): another line of the same brand too (Johnnie Walker Red for Black); only the same line in another size - the same name words once the brand, numbers, units and pack words are taken out - is judged as before. 14.12.2026 (Naor, directly to this session: \"Yes, all of them\", after QA asked him: \"כן, להוסיף\"): brush heads and electric toothbrushes too - another brand or series is confirm-only. Measured: all 878 same-concept plain pairs (heads 194, electric 684) become confirm-only, the same model in another colour included (chains spell the brand inconsistently); none refused. 14.12.2026 (Naor, directly to this session: \"Yes, as recommended\", after QA receipts asked him about Coke Zero for Pepsi Zero: \"המשתמש צריך לאשר\"): sweet soft drinks too, listed in brandOnly (cola, diet cola, orange, lemon-lime, fruit-flavoured, lemonade): another brand only - another line of the same brand is judged as before. In every concept here the same brand in two scripts (Sprite / ספרייט) is the same brand; soda water stays as before - another brand of soda water is nearly the same product.",
   "concepts": [
    "whiskey",
    "vodka",
@@ -10785,6 +10795,14 @@
    "arak",
    "toothbrush-head",
    "toothbrush-electric"
+  ],
+  "brandOnly": [
+   "cola",
+   "soda-cola-diet",
+   "soda-orange",
+   "soda-lemon-lime",
+   "soda-fruit-flavored",
+   "soda-lemonade"
   ]
  }
 }
