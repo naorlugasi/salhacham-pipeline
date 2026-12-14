@@ -21,7 +21,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { generateCatalog } from '../src/catalog/seedCatalogs.js';
-import { privateLabelSignal, WEAK_OWN_LABEL } from '../src/catalog/privateLabel.js';
+import { privateLabelSignal, WEAK_OWN_LABEL, withoutChainNames } from '../src/catalog/privateLabel.js';
 import { isCodeBrand } from '../src/catalog/brands.js';
 import { brandsFromNames } from '../src/catalog/brandFromName.js';
 import { categorize, CATEGORIES, ICONS, DEPARTMENT_SLUGS, OTHER_DEPARTMENT_SLUG, OTHER_DEPARTMENT_NAME, departmentSlug, FOOD_CATEGORIES } from '../src/catalog/categorize.js';
@@ -1531,7 +1531,10 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // wrong way - a truncated old name sometimes carried the keyword ("פרוטי בר- חטיף פרי") that the full name does
   // not ("פרוטיבר בטעם תות"). Voting the aisle across every chain's name was tried and was worse, 278 moves. So
   // the aisle stays exactly where it was, and making it robust to one chain's bad name is its own problem.
-  const commonName = bestName(familyVotes(g.named), { abbreviationCost: ABBREVIATION_COST });
+  // (14.12.2026, products session: a barcode two or more chain families sell is no chain's product - its shown name drops a
+  // chain's own name, "שום יבש יבוא רמי לוי" -> "שום יבש יבוא"; measured on the 14.12 data: 3 products)
+  const votedName = bestName(familyVotes(g.named), { abbreviationCost: ABBREVIATION_COST });
+  const commonName = votedName && new Set([...g.chains].map(familyHead)).size >= 2 ? withoutChainNames(votedName) : votedName;
   const categoryName = bestName(g.names);
   const manualName = displayName(`g${gtin}`);
   const undecided = {};

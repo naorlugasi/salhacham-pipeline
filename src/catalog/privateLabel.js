@@ -81,6 +81,23 @@ let cached = null;
 const config = () => (cached ??= loadPrivateLabelConfig());
 
 /**
+ * A shown name without any chain's own name in it (products session, 14.12.2026): a barcode sold by two or more chain
+ * families is not one chain's product, so "שום יבש יבוא רמי לוי" is shown at Shufersal as "שום יבש יבוא". Only the
+ * chains' `names` words (an `exclude` phrase - "מארז חסכון" - keeps its word); spaces and a dangling dash are tidied.
+ * A name that would be left empty or with no letter is returned unchanged.
+ */
+export function withoutChainNames(name, cfg = config()) {
+  const text = String(name ?? '');
+  const res = Object.values(cfg).flatMap((c) => c.names);
+  const kept = Object.values(cfg).flatMap((c) => c.exclude).filter((re) => re.test(text));
+  if (kept.length) return text;
+  let out = text;
+  for (const re of res) out = out.replace(new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g'), ' ');
+  out = out.replace(/\s*[-–]\s*$/u, '').replace(/^\s*[-–]\s*/u, '').replace(/\s{2,}/gu, ' ').trim();
+  return /\p{L}/u.test(out) ? out : text;
+}
+
+/**
  * Which signal marks `item` as `chainId`'s private label: 'prefix' | 'name' | 'cut' | 'cut-short' | 'brand' | null.
  * 'brand' and 'cut-short' are weak: callers count them only for a barcode one chain family sells.
  * item = { gtin|code, name, brand|manufacturer, catalogBrand }
