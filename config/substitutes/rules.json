@@ -10892,5 +10892,61 @@
     "toothbrush-electric"
    ]
   ]
+ },
+ "closestHardKinds": {
+  "_doc": "Main session 14.12.2026 (backend's closest list, QA OA9: adult brushes listed for a kids' electric brush as other-kind): kinds that say WHO the product is for - kids/baby, men/women, adult - are another product in the closest list too, not a soft other-kind. Keys are the line's conceptId, values are its variant.groups kind ids. The backend refuses a candidate when one of these kinds is stated on exactly one side, or the two sides state different ones; own-concept and family scans alike. Other kinds stay a soft other-kind. Food \"baby\" kinds (baby corn, baby snacks), baby laundry and baby-safety scissors are left out on purpose. Read raw by the backend engine, not by substituteRules.js.",
+  "concepts": {
+   "toothbrush": [
+    "kids"
+   ],
+   "toothbrush-electric": [
+    "kids"
+   ],
+   "toothbrush-head": [
+    "kids"
+   ],
+   "toothpaste": [
+    "kids"
+   ],
+   "mouthwash": [
+    "kids"
+   ],
+   "sunscreen": [
+    "kids"
+   ],
+   "shampoo": [
+    "kids",
+    "men"
+   ],
+   "conditioner-hair": [
+    "baby"
+   ],
+   "body-wash": [
+    "men",
+    "kids"
+   ],
+   "boxer-shorts": [
+    "kids"
+   ],
+   "diapers": [
+    "adult"
+   ],
+   "razor-blades": [
+    "men",
+    "women"
+   ],
+   "perfume": [
+    "men",
+    "women"
+   ],
+   "vitamin-multi": [
+    "women",
+    "men",
+    "kids"
+   ],
+   "hair-removal-cream": [
+    "men"
+   ]
+  }
  }
 }
