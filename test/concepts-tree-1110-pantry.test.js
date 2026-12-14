@@ -367,7 +367,7 @@ test('chickpeas-dry: the "חומוס גדול" big-chickpeas line (Shoresh, and 
 
 test('pasta-other: Barilla shape names (Girandole, Spaghettoni...) are still just pasta, the maker is not the product; Tortiglioni is a tube (3.11)', () => {
   is('ברילה גירנדולה 500גרם', 'pasta-other');
-  is('ברילה טורטליוני 500 גרם', 'pasta-tubes');
+  is('ברילה טורטליוני 500 גרם', 'pasta-rigatoni'); // its own shape since 14.12.2026
 });
 
 test('pasta-sauce-tomato: Arrabbiata/Pomodoro are tomato sauce, but Alfredo/rosé cream sauces are not', () => {

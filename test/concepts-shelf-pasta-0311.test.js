@@ -30,8 +30,8 @@ const CASES = [
   { "name": "פסטה צדפים גדולים אסם 500 גרם", "expected": "pasta-shells" },
   { "name": "קונכיות טאקו מקסיקני", "expected": null },
   { "name": "ליגורי פסטה ניוקי סרדי קונכיות 500גר", "expected": "pasta-other" },
-  { "name": "פסטה ריגטוני 500 גר Agnesi", "expected": "pasta-tubes" },
-  { "name": "פסטה מקרוני מספר 7 אסם 500 גרם", "expected": "pasta-tubes" },
+  { "name": "פסטה ריגטוני 500 גר Agnesi", "expected": "pasta-rigatoni" },
+  { "name": "פסטה מקרוני מספר 7 אסם 500 גרם", "expected": "pasta-macaroni" },
   { "name": "מארז מקרונים במילויים", "expected": null },
   { "name": "פסטה גן חיות אסם 400 גרם", "expected": "pasta-kids-shapes" },
   { "name": "מנת פסטה נפוליטנה בלה איטליה 55 גרם", "expected": null },
@@ -49,7 +49,7 @@ const CASES = [
   { "name": "פסטה קרניים בינוניות אסם 500 גרם", "expected": "pasta-elbows" },
   { "name": "פרפקטו קיפרי ריגאטי", "expected": "pasta-elbows" },
   { "name": "פסטה צינורות אסם 500 גרם", "expected": "pasta-tubes" },
-  { "name": "פסטה מאצ'רוני", "expected": "pasta-tubes" },
+  { "name": "פסטה מאצ'רוני", "expected": "pasta-macaroni" },
   { "name": "פסטה ברילה מקרוני בוקטיני מספר 9 500 גרם", "expected": "pasta-other" },
   { "name": "פסטה פפרדלה טרייה 400 גרם", "expected": "fresh-pasta" },
   { "name": "טליאטלה 250 גרם - קר", "expected": "fresh-pasta" },
@@ -92,7 +92,7 @@ for (const [name, conceptId, expected] of KINDS) {
 }
 
 const LEAVES = ['pasta-spaghetti', 'pasta-penne', 'pasta-ribbon', 'pasta-pappardelle', 'pasta-linguine', 'pasta-farfalle', 'pasta-fusilli',
-  'pasta-shells', 'pasta-tubes', 'pasta-elbows', 'pasta-kids-shapes', 'pasta-other', 'lasagna'];
+  'pasta-shells', 'pasta-shells-small', 'pasta-tubes', 'pasta-rigatoni', 'pasta-macaroni', 'pasta-elbows', 'pasta-kids-shapes', 'pasta-other', 'lasagna'];
 
 test('every pasta leaf lives in the pasta group; lasagna, cannelloni and fresh-pasta are their own families; kids shapes are out of the pasta family', () => {
   const raw = JSON.parse(readFileSync(RULES_FILE, 'utf8'));

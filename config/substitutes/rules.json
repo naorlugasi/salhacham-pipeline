@@ -8862,7 +8862,112 @@
      "קארס"
     ]
    },
-   "_doc_1412_kids": "14.12.2026 (QA OA9, backend: Oral-B kids Spiderman heads took Orbitol Pro-Active plain): kids against adult is a kind in every brush concept, as in toothpaste and shampoo (Naor 9.12: kids shampoo is not regular shampoo; the 6.12 otherLine ruling keeps kids a hard kind). A character on a brush (Spiderman, Frozen, Barbie, Mickey ...) is a kids brush. \"קיפ דיפ\" (8718951514379) was taken out the same day: no source says it is a character or a kids brush."
+   "_doc_1412_kids": "14.12.2026 (QA OA9, backend: Oral-B kids Spiderman heads took Orbitol Pro-Active plain): kids against adult is a kind in every brush concept, as in toothpaste and shampoo (Naor 9.12: kids shampoo is not regular shampoo; the 6.12 otherLine ruling keeps kids a hard kind). A character on a brush (Spiderman, Frozen, Barbie, Mickey ...) is a kids brush. \"קיפ דיפ\" (8718951514379) was taken out the same day: no source says it is a character or a kids brush.",
+   "pasta-rigatoni": {
+    "konjac": [
+     "קונג?אק",
+     "שיראטקי",
+     "konjac",
+     "shirataki",
+     "(?<![א-ת])סקיני(?![א-ת])"
+    ],
+    "lentil": [
+     "עדש"
+    ],
+    "chickpea": [
+     "חומוס"
+    ],
+    "pea": [
+     "אפונ"
+    ],
+    "legume": [
+     "קטניות",
+     "פרוטאינ"
+    ],
+    "buckwheat": [
+     "כוסמת"
+    ],
+    "spelt": [
+     "כוסמינ",
+     "כסמינ"
+    ],
+    "oat": [
+     "שיבולת שועל"
+    ],
+    "egg": [
+     "ביצימ"
+    ]
+   },
+   "pasta-macaroni": {
+    "konjac": [
+     "קונג?אק",
+     "שיראטקי",
+     "konjac",
+     "shirataki",
+     "(?<![א-ת])סקיני(?![א-ת])"
+    ],
+    "lentil": [
+     "עדש"
+    ],
+    "chickpea": [
+     "חומוס"
+    ],
+    "pea": [
+     "אפונ"
+    ],
+    "legume": [
+     "קטניות",
+     "פרוטאינ"
+    ],
+    "buckwheat": [
+     "כוסמת"
+    ],
+    "spelt": [
+     "כוסמינ",
+     "כסמינ"
+    ],
+    "oat": [
+     "שיבולת שועל"
+    ],
+    "egg": [
+     "ביצימ"
+    ]
+   },
+   "pasta-shells-small": {
+    "konjac": [
+     "קונג?אק",
+     "שיראטקי",
+     "konjac",
+     "shirataki",
+     "(?<![א-ת])סקיני(?![א-ת])"
+    ],
+    "lentil": [
+     "עדש"
+    ],
+    "chickpea": [
+     "חומוס"
+    ],
+    "pea": [
+     "אפונ"
+    ],
+    "legume": [
+     "קטניות",
+     "פרוטאינ"
+    ],
+    "buckwheat": [
+     "כוסמת"
+    ],
+    "spelt": [
+     "כוסמינ",
+     "כסמינ"
+    ],
+    "oat": [
+     "שיבולת שועל"
+    ],
+    "egg": [
+     "ביצימ"
+    ]
+   }
   },
   "axes": {
    "_doc": "An attribute of a concept that its names state only sometimes (receipt audit 20.11, r1-en-kind-groups). { conceptId: { axisId: { valueId: [patterns] } } }, patterns as in `groups` (normalized text, no final letters); inside an axis the first value that matches is the name's value. The difference from a kind (`groups`): there a name that states nothing IS the plain product of the concept and never matches a named kind; here it is UNKNOWN. Unknown passes on the shopper's side only: a product that states a value (its catalogue name, or the chains' names for a line no chain fills, when they agree) accepts only a candidate whose names state the same value; a product that states none accepts every candidate. An axis with `_unknown: pass` also accepts a candidate that states nothing and refuses only a stated conflict. A mismatch is reported as `variant` and is never softened into other-flavour. Use an axis where most names are silent (a tray's lid, an age band), a kind where the plain product is a product of its own (baked jachnun against the raw one). A `_mismatch: other-flavour` axis (27.11.2026, ruling 5) is the exception: its values are tastes, every value a name states is read as one set, and a stated conflict is a flavour difference - refused as a cheaper offer, offered as other-flavour for a missing line under the flavour rules (same brand only outside crossBrandFlavour); it needs `_unknown: pass`.",
