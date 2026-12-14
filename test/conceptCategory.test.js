@@ -57,7 +57,7 @@ test('24.9: matchingConcepts word-start boundary - the same substring trap docs/
   assert.notEqual(assignConcept('ארטישוק', concepts), null); // must still resolve (to artichoke, not silenced)
   assert.equal(assignConcept('ארטישוק', concepts), 'artichoke'); // "טישו" must not match inside "ארטישוק"
   assert.equal(assignConcept('מחלבה', concepts), null); // "חלבה" must not match inside "מחלבה" (creamery)
-  assert.equal(assignConcept('מסכת קרטין גוטוקולה', concepts), null); // "קולה" must not match inside "גוטוקולה"
+  assert.equal(assignConcept('מסכת קרטין גוטוקולה', concepts), 'hair-mask'); // "קולה" must not match inside "גוטוקולה"; 14.12.2026: a keratin mask is a hair mask (was null)
 });
 
 test('24.9: a prefixed concept word still matches at its own word start (the boundary is not too strict)', () => {

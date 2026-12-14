@@ -67,7 +67,7 @@ test('a concept more names refuse than vote for is out: one terse name does not 
   assert.equal(shell.against.get('walnuts'), 2);
   assert.equal(shell.winner, null, 'two names that refuse beat the one terse name');
   // make-up remover wipes are not baby wipes because one chain cut the name short
-  assert.equal(vote('קרליין מגבונים דו פא', 'מגבונים להסרת איפור דו פאזי - שלישיה', 'מגבונים לניקוי איפור פנים ועיניים קרליין 3 * 25 יחידות').winner, null);
+  assert.equal(vote('קרליין מגבונים דו פא', 'מגבונים להסרת איפור דו פאזי - שלישיה', 'מגבונים לניקוי איפור פנים ועיניים קרליין 3 * 25 יחידות').winner, 'makeup-remover-wipes'); // 14.12.2026: they have their own concept now
   // a vegan steak is not a beef steak (vegan is its own product)
   assert.equal(vote('סטייק מן הצומח צ\'אנק', 'סטייק מן הצומח 170 גר', 'צאנק- סטייק מן המצומח ארוז 8/170').winner, 'veggie-meat-chunks'); // 14.12.2026: the vegan concept reads steak now
 });

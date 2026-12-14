@@ -383,6 +383,9 @@
    "match": {
     "all": [
      "(מסיר איפור|סרת איפור|ניקוי מייק ?אפ)"
+    ],
+    "none": [
+     "מגבונ"
     ]
    }
   },
@@ -413,6 +416,116 @@
    "family": {
     "id": "micellar-water",
     "name": "מים מיסלריים"
+   }
+  },
+  {
+   "id": "baby-rice-snack",
+   "name": "חטיפי אורז לתינוקות",
+   "category": "תינוקות",
+   "sizeUnit": "g",
+   "defaultSize": 40,
+   "synonyms": [
+    "חטיפי אורז לתינוקות"
+   ],
+   "flavourIsIdentity": true,
+   "match": {
+    "all": [
+     "חטיפ.{0,20}אורז",
+     "(תינוק|בייבי|\\+ ?6|חודשימ)"
+    ]
+   },
+   "family": {
+    "id": "baby-rice-snack",
+    "name": "חטיפי אורז לתינוקות"
+   }
+  },
+  {
+   "id": "nursing-pads",
+   "name": "רפידות הנקה",
+   "category": "תינוקות",
+   "sizeUnit": "unit",
+   "defaultSize": 30,
+   "synonyms": [
+    "רפידות הנקה"
+   ],
+   "match": {
+    "all": [
+     "(רפידות|פדימ).{0,10}הנקה"
+    ]
+   },
+   "family": {
+    "id": "nursing-pads",
+    "name": "רפידות הנקה"
+   }
+  },
+  {
+   "id": "petroleum-jelly",
+   "name": "ג'ל פטרוליום (וזלין)",
+   "category": "טיפוח ויופי",
+   "sizeUnit": "g",
+   "defaultSize": 100,
+   "synonyms": [
+    "ג'ל פטרוליום (וזלין)"
+   ],
+   "flavourIsIdentity": true,
+   "match": {
+    "all": [
+     "פטרוליומ"
+    ]
+   },
+   "family": {
+    "id": "petroleum-jelly",
+    "name": "ג'ל פטרוליום (וזלין)"
+   }
+  },
+  {
+   "id": "hair-detangler",
+   "name": "מתיר קשרים לשיער",
+   "category": "טיפוח ויופי",
+   "sizeUnit": "ml",
+   "defaultSize": 300,
+   "synonyms": [
+    "מתיר קשרים לשיער"
+   ],
+   "flavourIsIdentity": true,
+   "match": {
+    "all": [
+     "(מתיר קשרימ|התרת קשרימ)"
+    ],
+    "none": [
+     "מברשת",
+     "מסרק",
+     "מרככ",
+     "שמפו"
+    ]
+   },
+   "family": {
+    "id": "hair-detangler",
+    "name": "מתיר קשרים לשיער"
+   }
+  },
+  {
+   "id": "makeup-remover-wipes",
+   "name": "מגבונים להסרת איפור",
+   "category": "טיפוח ויופי",
+   "sizeUnit": "unit",
+   "defaultSize": 25,
+   "synonyms": [
+    "מגבונים להסרת איפור"
+   ],
+   "flavourIsIdentity": true,
+   "match": {
+    "all": [
+     "מגבונ",
+     "איפור"
+    ],
+    "none": [
+     "תינוק"
+    ]
+   },
+   "family": {
+    "id": "makeup-remover-wipes",
+    "name": "מגבונים להסרת איפור"
    }
   },
   {
