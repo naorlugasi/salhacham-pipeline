@@ -40,7 +40,10 @@ const UNIT_COUNT_ALT = String.raw`יחידות|יחיד|יח${QUOTE}|יח|שקי
   // 22.11: "סנו סופט 500 ממחטות" - the one name that writes the whole total of a 5x100 tissue pack.
   + String.raw`|ממחטות`
   // 27.11: "מארז 10 פיתות תימניות עבודת יד" - bread sold by the piece (pitas, rolls, tortillas, lafas) writes the count before the noun and no "יח" ("6 לחמניות רכות", "8 טורטיות חיטה מלאה").
-  + String.raw`|פיתות|לחמניות|טורטיות|לאפות`;
+  + String.raw`|פיתות|לחמניות|טורטיות|לאפות`
+  // 14.12.2026 (backend, QA OA8/OA10): "שום 4 ראשים" - garlic, and brush heads ("4 ראשים חשמלי"), count heads. Plural only:
+  // "עט 0.7 ראש סיכה" is a pen's tip.
+  + String.raw`|ראשים`;
 // A count only on a product counted in pieces (`unitHint: 'unit'`): "50כוסות נייר" - elsewhere "מיחם 40 כוסות" is
 // an urn's capacity. "חבילות" is deliberately not a count noun at all: "מארז 5 חבילות ממחטות" counts packs, and a
 // concept counted in pieces counts the tissues.
