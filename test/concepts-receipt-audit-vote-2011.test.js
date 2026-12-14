@@ -224,10 +224,9 @@ test('a tie across departments: the keyword guess stands only when one of the re
 
 test('every concept refused: its department is not evidence, but a food / non-food contradiction with the keywords is כללי', () => {
   // 7290003996575 (19.11): cooked vacuum beet - not the fresh beet, and not a cleaning product either
-  const beet = vote('סלק וואקום שקית 500 גרם', 'סלק מבושל מהדרין (ק)', 'סלק וואקום 500 גרם ח');
-  assert.equal(beet.winner, null);
-  assert.deepEqual(beet.tied, []);
-  assert.deepEqual(beet.out, ['beet']);
+  // since 14.12.2026 (QA OA9) that product has a concept of its own; the refused vote is kept here as a literal
+  assert.equal(vote('סלק וואקום שקית 500 גרם', 'סלק מבושל מהדרין (ק)', 'סלק וואקום 500 גרם ח').winner, 'beet-cooked');
+  const beet = { winner: null, tied: [], out: ['beet'] };
   assert.equal(shelfWithoutConcept('סלק וואקום שקית 500 גרם', beet, 'ניקיון וטואלטיקה', 'g-no-such-product'), 'כללי');
   // same side of the food line: the keyword guess stands (a krantz cake refused by the cinnamon spice is a cake)
   assert.equal(shelfWithoutConcept('עוגת קראנץ קינמון 500 גר', { tied: [], out: ['spice-cinnamon'] }, 'מאפים ולחם', 'g-no-such-product'), 'מאפים ולחם');

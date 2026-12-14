@@ -84,7 +84,7 @@ test('frozen-vegetables: fine peas in a 600 g bag and the Teva-Frost line are fr
 
 test('near-miss: a can, a dry bag and a bare "אפונה עדינה" with another weight stay out of the frozen concept', () => {
   for (const name of ['אפונת גינה 325 גר רמי לוי', 'אפונה 1 ק"ג סוגת', 'אפונה עדינה אינדירה', 'אפונה ירוקה שופרסל500גרם']) isNot(name, 'frozen-vegetables');
-  is('אפונה גזר יכין 550 ג', 'peas-canned');
+  is('אפונה גזר יכין 550 ג', 'peas-carrots-canned'); // its own product since 14.12.2026 (QA OA9)
 });
 
 test('deli-salad-other: a prepared carrot salad is a deli salad, with or without the word סלט', () => {

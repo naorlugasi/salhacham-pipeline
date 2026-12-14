@@ -27,12 +27,13 @@ test('chicken-fillet refuses pet food that says פילה עוף without the cent
   assert.notEqual(assignConcept('פריסקיז פריים פילה עוף ברוטב 156 גר', concepts), 'chicken-fillet');
 });
 
-test('filet-mignon captures a real filet mignon listing', () => {
-  assert.equal(assignConcept('פילה מיניון טרי עטרה', concepts), 'filet-mignon');
+// since 14.12.2026 (QA receipt 1247) filet mignon is the beef fillet: one concept, so the chains' "פילה בקר" stands in
+test('a filet mignon listing is a beef fillet', () => {
+  assert.equal(assignConcept('פילה מיניון טרי עטרה', concepts), 'beef-fillet');
 });
 
-test('filet-mignon refuses its near-miss: Minions-branded merchandise, not a cut', () => {
-  assert.notEqual(assignConcept('המיניונים - בייגלה רשתות עם מלח - 300 גר', concepts), 'filet-mignon');
+test('beef-fillet refuses the near-miss: Minions-branded merchandise, not a cut', () => {
+  assert.notEqual(assignConcept('המיניונים - בייגלה רשתות עם מלח - 300 גר', concepts), 'beef-fillet');
 });
 
 test('beef-jerky captures a real jerky listing', () => {
