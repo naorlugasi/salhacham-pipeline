@@ -239,8 +239,9 @@ test('exclusion words that cost real products, narrowed after the review', () =>
   // "שלמ" keeps frozen whole beans (named without a frozen word) out of the fresh concept; a FRESH whole bean is fresh
   is('שעועית ירוקה טריה שלמה מרינה ישראל', 'beans-green');
   is('שעועית ירוקה שלמה טר', 'beans-green');
-  is('שעועית ירוקה שלמה 800 ג wb', null);
-  is('שעועית ירוקה שלמה עד', null);
+  // since 14.12.2026 (QA OA7) those frozen names have a concept of their own instead of none
+  is('שעועית ירוקה שלמה 800 ג wb', 'frozen-vegetables');
+  is('שעועית ירוקה שלמה עד', 'frozen-vegetables');
   // "מקלות" is a snack-stick word on every produce concept; celery sticks are celery
   is('מקלות סלרי', 'celery');
   is('סלרי מקלות ליח', 'celery');
