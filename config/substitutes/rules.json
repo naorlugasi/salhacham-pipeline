@@ -556,9 +556,22 @@
   "_doc_2211_r10": "Ruling 10 (Naor 22.11.2026, \"כן, כולן\"): a vegetable family or a fat-percent neighbour is not a substitute source across kinds. The nine vegetable families of ירקות ופירות are switched off (above); the fruit families (grapes, pear, melon, apple, plum) are not vegetables and keep their family stand-in. The fat-percent leaves (cottage-3/5/9/12, white-cheese-5/9, bulgarian-cheese-5/16/24, cheese-pirassos-5/9/16, milk-1/3) keep their families, but across them the engine accepts another percent only from the same brand, and only the nearest one (rules.json percent, compatible()).",
   "shampoo": {
    "without": [
-    "shampoo-kids"
+    "shampoo-kids",
+    "shampoo-conditioner-2in1-kids"
    ],
-   "why": "Naor 9.12.2026 (\"שמפו ילדים זה לא שמפו רגיל\", relayed by the main session; confirmed to this session): kids and baby shampoo never stands in for regular shampoo across the family, nor the reverse. Inside the shampoo concept the kids kind (variant.groups.shampoo.kids) already refuses it."
+   "why": "Naor 9.12.2026 (\"שמפו ילדים זה לא שמפו רגיל\", relayed by the main session; confirmed to this session): kids and baby shampoo never stands in for regular shampoo across the family, nor the reverse. Inside the shampoo concept the kids kind (variant.groups.shampoo.kids) already refuses it. 14.12.2026 (Naor, \"כן, להוסיף\"): the kids 2-in-1 leaf (shampoo-conditioner-2in1-kids) joins it."
+  },
+  "conditioner-hair": {
+   "without": [
+    "conditioner-hair-kids"
+   ],
+   "why": "Naor 14.12.2026 (\"כן, להוסיף\", to the products session): the kids and baby leaf of this family, like shampoo-kids (Naor 9.12.2026, \"שמפו ילדים זה לא שמפו רגיל\") - a kids or baby product never stands in for the regular one across the family, nor the reverse."
+  },
+  "body-wash": {
+   "without": [
+    "body-wash-kids"
+   ],
+   "why": "Naor 14.12.2026 (\"כן, להוסיף\", to the products session): the kids and baby leaf of this family, like shampoo-kids (Naor 9.12.2026, \"שמפו ילדים זה לא שמפו רגיל\") - a kids or baby product never stands in for the regular one across the family, nor the reverse."
   }
  },
  "conceptPolicy": {
@@ -601,10 +614,12 @@
   "shampoo-dry": "missingOnly",
   "shampoo-silver": "missingOnly",
   "body-wash": "missingOnly",
+  "body-wash-kids": "missingOnly",
   "toothpaste": "missingOnly",
   "deodorant": "missingOnly",
   "toothbrush": "missingOnly",
   "conditioner-hair": "missingOnly",
+  "conditioner-hair-kids": "missingOnly",
   "hummus-prepared": "full",
   "coffee-capsules": "none",
   "baby-formula": "none",
@@ -651,8 +666,11 @@
    "shampoo-dry",
    "shampoo-silver",
    "shampoo-conditioner-2in1",
+   "shampoo-conditioner-2in1-kids",
    "conditioner-hair",
+   "conditioner-hair-kids",
    "body-wash",
+   "body-wash-kids",
    "toothpaste",
    "toothbrush",
    "beer",
@@ -682,6 +700,18 @@
    "volume"
   ],
   "conditioner-hair": [
+   "anti-dandruff",
+   "colored",
+   "curly",
+   "straightened",
+   "oily",
+   "dry-hair",
+   "blond",
+   "silver",
+   "damaged",
+   "volume"
+  ],
+  "conditioner-hair-kids": [
    "anti-dandruff",
    "colored",
    "curly",
@@ -1590,6 +1620,10 @@
     "ממולא",
     "מיקס"
    ],
+   "body-wash-kids": [
+    "ממולא",
+    "מיקס"
+   ],
    "dish-soap": [
     "ממולא",
     "מיקס"
@@ -2194,7 +2228,13 @@
    "shampoo-conditioner-2in1": [
     "מיקס"
    ],
+   "shampoo-conditioner-2in1-kids": [
+    "מיקס"
+   ],
    "conditioner-hair": [
+    "מיקס"
+   ],
+   "conditioner-hair-kids": [
     "מיקס"
    ],
    "toothpaste": [
@@ -5638,6 +5678,68 @@
      "דמע",
      "קידס",
      "(?<![a-z])kids"
+    ],
+    "anti-dandruff": [
+     "קשקש"
+    ],
+    "colored": [
+     "צבוע",
+     "color protect",
+     "שומר על הצבע",
+     "העצמת הצ"
+    ],
+    "curly": [
+     "תלתל",
+     "תולתל",
+     "מתולתל"
+    ],
+    "straightened": [
+     "החלקה",
+     "מוחלק"
+    ],
+    "oily": [
+     "שיער שמנ(?!י)(?! ?(קוקו|ארג|זית|אבוקד|שקד|מקדמ|מרוק|ג.?וג.?וב|חוחוב))",
+     "שומני",
+     "שמנונית",
+     "קרקפת שמנ",
+     "רגיל.?שמנ(?![א-ת])"
+    ],
+    "dry-hair": [
+     "שיער ?יבש",
+     "שער יבש",
+     "רגיל.?יבש",
+     "יבש.?פגומ",
+     "רגיל עד יבש",
+     "לחות"
+    ],
+    "blond": [
+     "בלונד",
+     "שיער בהיר"
+    ],
+    "silver": [
+     "סילבר",
+     "כסופ",
+     "silver"
+    ],
+    "damaged": [
+     "פגומ",
+     "שיקומ",
+     "משקמ",
+     "repair",
+     "ריפייר"
+    ],
+    "volume": [
+     "נפח",
+     "ווליומ",
+     "volume",
+     "שיער דק(?![א-ת])"
+    ]
+   },
+   "conditioner-hair-kids": {
+    "leave-in": [
+     "ללא שטיפה",
+     "תרסיס",
+     "ספריי"
     ],
     "anti-dandruff": [
      "קשקש"
@@ -9820,6 +9922,24 @@
     }
    },
    "body-wash": {
+    "container": {
+     "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
+     "_unknown": "pass",
+     "_mismatchCaveat": "refill",
+     "refill": [
+      "(?<![א-ת])(?:שקית )?מילוי(?![א-ת])",
+      "ריפיל",
+      "(?<![a-z])refill",
+      "רי ?פיל"
+     ],
+     "pump": [
+      "משאבה",
+      "פמפ(?![א-ת])",
+      "(?<![a-z])pump"
+     ]
+    }
+   },
+   "body-wash-kids": {
     "container": {
      "_doc": "6.12.2026 (Naor, QA stand-in audit: Kef 1 L refill pouch for a pump liquid soap - \"לאישור בלבד\"): a refill (\"שקית מילוי\", \"מילוי\", ריפיל) and a pump bottle (\"משאבה\", פמפ) of the same soap are the same product in another container: offered with the caveat refill (the backend shows: מילוי, בלי משאבה), confirm-only (_mismatchCaveat), never applied on its own. A side that states neither passes. In these concepts מילוי is the refill, never a filling (variant.exempt).",
      "_unknown": "pass",

@@ -33,7 +33,7 @@ const CASES = [
   {"name":"כיף שמפו לשיער שמן קוקוס קרטין 700 מל","concept":"shampoo","kind":null,"why":"coconut OIL, not oily hair"},
   {"name":"שמפו לשיער שומני","concept":"shampoo","kind":"oily"},
   {"name":"פנטן שמפו קלאסי 600 מ\"ל","concept":"shampoo","kind":null},
-  {"name":"שמפו ומרכך 2 ב-1 לילדים","concept":"shampoo-conditioner-2in1"},
+  {"name":"שמפו ומרכך 2 ב-1 לילדים","concept":"shampoo-conditioner-2in1-kids"},
   {"name":"סרקל שמפו+מרכך 1 ליטר","concept":"shampoo-conditioner-2in1"},
   {"name":"קרמה מן שמפו וג'ל רחצה 2 ב 1 מועשר בחימר שחור","concept":"body-wash"},
   {"name":"מרכך שיער פנטן 400 מ\"ל","concept":"conditioner-hair"},
