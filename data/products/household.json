@@ -3987,7 +3987,7 @@
    "unit": "unit",
    "count": 4
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -6260,6 +6260,35 @@
   "verified": false
  },
  {
+  "id": "g7290017894072",
+  "name": "אבקת הלבנה 500 גרם",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290017894072",
+  "basePrice": 23.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "laundry-whitener",
+  "conceptFamily": {
+   "id": "laundry-whitener",
+   "name": "מלבין כביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290000339191",
   "name": "אבקת הלבנה רן 350ג בדין",
   "category": "ניקיון וטואלטיקה",
@@ -6271,8 +6300,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 9,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "laundry-whitener",
+  "conceptFamily": {
+   "id": "laundry-whitener",
+   "name": "מלבין כביסה"
+  },
   "conceptGroup": null,
   "size": {
    "value": 350,
@@ -18857,8 +18889,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "hob-cleaner",
+  "conceptFamily": {
+   "id": "hob-cleaner",
+   "name": "מנקה כיריים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -19039,15 +19074,12 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 9,
-  "conceptId": "bathroom-cleaner",
+  "conceptId": "cream-cleanser",
   "conceptFamily": {
-   "id": "bathroom-cleaner",
-   "name": "ניקוי אמבטיה"
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
   },
-  "conceptGroup": {
-   "id": "cleaning-products",
-   "name": "חומרי ניקוי"
-  },
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "ml",
@@ -19557,8 +19589,11 @@
   ],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "micellar-water",
+  "conceptFamily": {
+   "id": "micellar-water",
+   "name": "מים מיסלריים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 380,
@@ -25184,6 +25219,64 @@
   "verified": false
  },
  {
+  "id": "g7290108351859",
+  "name": "בושם מרוכז לכביסה FOREVER ורוד",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "מקסימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290108351859",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "laundry-perfume-concentrate",
+  "conceptFamily": {
+   "id": "laundry-perfume-concentrate",
+   "name": "בושם מרוכז לכביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 600,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290108351842",
+  "name": "בושם מרוכז לכביסה FOREVER כחול",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "מקסימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290108351842",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "laundry-perfume-concentrate",
+  "conceptFamily": {
+   "id": "laundry-perfume-concentrate",
+   "name": "בושם מרוכז לכביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 600,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g5010724526798",
   "name": "בטיסט בניחוח דובדבן 200מ",
   "category": "ניקיון וטואלטיקה",
@@ -25661,32 +25754,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290117388099",
-  "name": "בלונס רפידות הנקה חד פעמיות גודל L",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "בלונס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117388099",
-  "basePrice": 26.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 50
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "סין",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -34612,8 +34679,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 10,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "petroleum-jelly",
+  "conceptFamily": {
+   "id": "petroleum-jelly",
+   "name": "ג'ל פטרוליום (וזלין)"
+  },
   "conceptGroup": null,
   "size": {
    "value": 88,
@@ -48798,32 +48868,6 @@
   "verified": false
  },
  {
-  "id": "g7290119044597",
-  "name": "דובשניות בשקית 350 גרם",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "אנגל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290119044597",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 350,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "אנגל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290014397842",
   "name": "דוחה יתושים סנומט סמרט 90לילות",
   "category": "ניקיון וטואלטיקה",
@@ -48848,32 +48892,6 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "סנו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g4601780010102",
-  "name": "דוחן 6 שקיות * 66.66 גר MAKFA",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "מקפה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4601780010102",
-  "basePrice": 9.3,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 66.66,
-   "unit": "g",
-   "count": 6
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מקפה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -49427,10 +49445,10 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 6,
-  "conceptId": "disinfectant-spray",
+  "conceptId": "floor-cleaner",
   "conceptFamily": {
-   "id": "disinfectant-spray",
-   "name": "ספריי חיטוי"
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
   },
   "conceptGroup": {
    "id": "cleaning-products",
@@ -53138,8 +53156,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 3,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "laundry-whitener",
+  "conceptFamily": {
+   "id": "laundry-whitener",
+   "name": "מלבין כביסה"
+  },
   "conceptGroup": null,
   "size": {
    "value": 790,
@@ -53281,32 +53302,6 @@
   "verified": false
  },
  {
-  "id": "g7290116535333",
-  "name": "וזלין ג'ל פטרוליום בתוספת אלוורה",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "וזלין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290116535333",
-  "basePrice": 13.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 5,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 88,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תאגיד אינטרנשיונאל ל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290015223324",
   "name": "וזלין טהור",
   "category": "ניקיון וטואלטיקה",
@@ -53353,28 +53348,6 @@
    "count": 1
   },
   "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g42182658",
-  "name": "וזלין טהור פטרוליום",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "42182658",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -54548,15 +54521,9 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 9,
-  "conceptId": "stain-remover",
-  "conceptFamily": {
-   "id": "stain-remover",
-   "name": "מסיר כתמים"
-  },
-  "conceptGroup": {
-   "id": "cleaning-laundry",
-   "name": "כביסה"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "ml",
@@ -60727,6 +60694,64 @@
   "verified": false
  },
  {
+  "id": "g7290002921516",
+  "name": "טורבול סופג לחות לבית יעקבי",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "בית יעקבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002921516",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "moisture-absorber",
+  "conceptFamily": {
+   "id": "moisture-absorber",
+   "name": "סופג לחות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 340,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סלג'טמה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290109921303",
+  "name": "טורבול סלים סופג לחות 2 מגשיות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "יעקבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290109921303",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 4,
+  "conceptId": "moisture-absorber",
+  "conceptFamily": {
+   "id": "moisture-absorber",
+   "name": "סופג לחות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g5901905037397",
   "name": "טוש גבות ועיניים 01",
   "category": "ניקיון וטואלטיקה",
@@ -60878,32 +60903,6 @@
   "privateLabelOf": null,
   "manufacturer": "NYX",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290015673013",
-  "name": "טחון מהצומח 500ג טבע דלי",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "טבע דלי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015673013",
-  "basePrice": 28.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -63843,9 +63842,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 2000,
    "unit": "ml",
@@ -64190,6 +64195,102 @@
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
   "manufacturer": "מוסקו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g33200004165",
+  "name": "כדוריות בושם לכביסה בניחוח מתפרץ ארם & האמר",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "ארם אנד המר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "33200004165",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 4,
+  "conceptId": "laundry-scent-beads",
+  "conceptFamily": {
+   "id": "laundry",
+   "name": "כביסה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-laundry",
+   "name": "כביסה"
+  },
+  "size": {
+   "value": 510,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g33200976424",
+  "name": "כדוריות בושם לכביסה fresh botanical ארם & האמר",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "ארם אנד המר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "33200976424",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 4,
+  "conceptId": "laundry-scent-beads",
+  "conceptFamily": {
+   "id": "laundry",
+   "name": "כביסה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-laundry",
+   "name": "כביסה"
+  },
+  "size": {
+   "value": 510,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g8700216732215",
+  "name": "כדוריות בושם לנור 195ג",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "פרוקטר & גמבל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8700216732215",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "laundry-scent-beads",
+  "conceptFamily": {
+   "id": "laundry",
+   "name": "כביסה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-laundry",
+   "name": "כביסה"
+  },
+  "size": {
+   "value": 195,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "פרוקטר & גמבל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -66052,6 +66153,34 @@
    "count": 36
   },
   "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290118072621",
+  "name": "כוס יין מעוטרת",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290118072621",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -68482,6 +68611,134 @@
   "verified": false
  },
  {
+  "id": "g835811000877",
+  "name": "כוסות יין מעוטרות 40 יח`זהב הנמל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "הנמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "835811000877",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 40
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g835811000884",
+  "name": "כוסות יין מעוטרות 40 יח`כסף הנמל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "הנמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "835811000884",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 40
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g835811000891",
+  "name": "כוסות יין מעוטרות 50 יח`זהב הנמל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "הנמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "835811000891",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 50
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "הנמל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g835811000907",
+  "name": "כוסות יין מעוטרות 50 יח`כסף הנמל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "הנמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "835811000907",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 50
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g8358110076302",
   "name": "כוסות לחיים 40 יחידו",
   "category": "ניקיון וטואלטיקה",
@@ -68755,6 +69012,134 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290014288737",
+  "name": "כוסות מעוטרות 40 יח",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "שווה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014288737",
+  "basePrice": 7.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 40
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290117034767",
+  "name": "כוסות מעוטרות דגל ישראל 30יח",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117034767",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 30
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290013801845",
+  "name": "כוסות מעוטרות כסף 50 יחידות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290013801845",
+  "basePrice": 11,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 50
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290112481900",
+  "name": "כוסות מעוטרות לפיד (50)",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "LARIPLAST",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112481900",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "disposable-cups",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 50
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "LARIPLAST",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -87688,32 +88073,6 @@
   "verified": false
  },
  {
-  "id": "g7290105999245",
-  "name": "מארז 10 קפסולות תערובת קובה קרים אלומיניום",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290105999245",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 10
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290105999283",
   "name": "מארז 10 קפסולות תערובת שוקולד קרים אלומיניום",
   "category": "ניקיון וטואלטיקה",
@@ -92959,6 +93318,60 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290008257558",
+  "name": "מבריק נעליים אריסטוק",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "אריסטוקרט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290008257558",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אריסטוקרט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g8411660005427",
+  "name": "מבריק נעליים שקוף 50 מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "מרקה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8411660005427",
+  "basePrice": 18.7,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 4,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 50,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מרקה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -121884,32 +122297,6 @@
   "verified": false
  },
  {
-  "id": "g7290013677297",
-  "name": "מיה אבקת בצל שקית 80",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "מיה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013677297",
-  "basePrice": 5,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 80,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מיה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g3560071256357",
   "name": "מיי פה טוטל קייר 1 ל",
   "category": "ניקיון וטואלטיקה",
@@ -122208,6 +122595,35 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "RECKITT BENCKISER UK EUR",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003219766",
+  "name": "מילוי טורבול סופג לחות - 3 אריזות מילוי",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "יעקבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003219766",
+  "basePrice": 38.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 5,
+  "conceptId": "moisture-absorber",
+  "conceptFamily": {
+   "id": "moisture-absorber",
+   "name": "סופג לחות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 3
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סדה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -123615,8 +124031,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "upholstery-cleaner",
+  "conceptFamily": {
+   "id": "upholstery-cleaner",
+   "name": "מנקה ריפודים"
+  },
   "conceptGroup": null,
   "size": null,
   "sizeSource": null,
@@ -124696,136 +125115,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "סאסאטק",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290011065362",
-  "name": "מלח לימון 100גר שקית רמילוי",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "א.ל ייצור ושיווק תבלינים",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290011065362",
-  "basePrice": 4.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": "ramilevy",
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290015324083",
-  "name": "מלח לימון בשקית 80 גרם",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "טעם וריח",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015324083",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 5,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 80,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תבליני טעם וריח",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290020238818",
-  "name": "מלח לימון בשקית מיה",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "מיה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290020238818",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 150,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010003792",
-  "name": "מלח לימון בשקית תבליני מימון 100 גרם",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "תבליני מימון",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010003792",
-  "basePrice": 7.5,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 6,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תבליני מימון",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290011254155",
-  "name": "מלח לימון שקית מיה 8",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "מיה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290011254155",
-  "basePrice": 5,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 6,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 80,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מיה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -126734,9 +127023,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 9,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 2000,
    "unit": "ml",
@@ -126760,9 +127055,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 2000,
    "unit": "ml",
@@ -127212,9 +127513,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 1000,
    "unit": "ml",
@@ -127224,165 +127531,6 @@
   "privateLabelOf": "carrefour",
   "manufacturer": "ונדפיוט ס.א.ס",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290115044553",
-  "name": "מסיכה לשיער 250 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "פאסטל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290115044553",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 250,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פאסטל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290018124819",
-  "name": "מסיכה לשיער דליל 500 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "מעבדות קשמיר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018124819",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "hair-mask",
-  "conceptFamily": {
-   "id": "hair",
-   "name": "טיפוח שיער"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מעבדות קשמיר",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290114154109",
-  "name": "מסיכה לשיער ללא מלחים בוטני 350 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114154109",
-  "basePrice": 45.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 350,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290016299236",
-  "name": "מסיכה לשיער מתולתל 500מל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "ארגניה יצור ושיווק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290016299236",
-  "basePrice": 45.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290114154147",
-  "name": "מסיכה לשיער צבוע בוטני 350 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114154147",
-  "basePrice": 40.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 350,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290114154123",
-  "name": "מסיכה לשיער רגיל/יבש בוטני 350 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114154123",
-  "basePrice": 40.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 350,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -127397,8 +127545,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "hair-mask",
+  "conceptFamily": {
+   "id": "hair",
+   "name": "טיפוח שיער"
+  },
   "conceptGroup": null,
   "size": {
    "value": 300,
@@ -127408,58 +127559,6 @@
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
   "manufacturer": "סאסא קוסמטיקס",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290108931808",
-  "name": "מסיכה מקצועית לשיער 500מ",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "סקין קוסמטיק בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290108931808",
-  "basePrice": 128,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "סקין קוסמטיק",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290106262805",
-  "name": "מסיכה מקצועית לשיער400מל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "גויה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290106262805",
-  "basePrice": 41.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 400,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "גויה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -127501,8 +127600,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "hair-mask",
+  "conceptFamily": {
+   "id": "hair",
+   "name": "טיפוח שיער"
+  },
   "conceptGroup": null,
   "size": {
    "value": 300,
@@ -127527,8 +127629,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "hair-mask",
+  "conceptFamily": {
+   "id": "hair",
+   "name": "טיפוח שיער"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -128518,8 +128623,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "hair-mask",
+  "conceptFamily": {
+   "id": "hair",
+   "name": "טיפוח שיער"
+  },
   "conceptGroup": null,
   "size": {
    "value": 400,
@@ -137889,6 +137997,35 @@
   "manufacturer": "סנו",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290108351866",
+  "name": "מקסימה בושם מרוכז לכביסה 600 מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "מקסימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290108351866",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 4,
+  "conceptId": "laundry-perfume-concentrate",
+  "conceptFamily": {
+   "id": "laundry-perfume-concentrate",
+   "name": "בושם מרוכז לכביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 600,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290108358414",
@@ -148813,6 +148950,35 @@
   "verified": false
  },
  {
+  "id": "g8411660522917",
+  "name": "משחה הברקה נעליים שקוף 45 מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8411660522917",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 45,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g8411660522900",
   "name": "משחה להברקת נעליים עם ספוג - שחור YAK",
   "category": "ניקיון וטואלטיקה",
@@ -148824,8 +148990,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 6,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 50,
@@ -148836,6 +149005,35 @@
   "privateLabelOf": null,
   "manufacturer": "מרקה",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g5000204048711",
+  "name": "משחה להגנת נעלי ספורט קיווי 200 מ\"ל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "קיווי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5000204048711",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -148895,6 +149093,56 @@
   "manufacturer": "אסטוניש",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290105180261",
+  "name": "משחת נעליים אריסטוקר",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290105180261",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290010617746",
+  "name": "משחת נעליים שחור+ידי",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "אריסטוקרט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290010617746",
+  "basePrice": 3.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אריסטוקרט",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g3560071172015",
@@ -153704,8 +153952,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 7,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "upholstery-cleaner",
+  "conceptFamily": {
+   "id": "upholstery-cleaner",
+   "name": "מנקה ריפודים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -154454,6 +154705,35 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290000293516",
+  "name": "מתקן סופג לחות ומונע עובש",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "סנו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000293516",
+  "basePrice": 28.2,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 6,
+  "conceptId": "moisture-absorber",
+  "conceptFamily": {
+   "id": "moisture-absorber",
+   "name": "סופג לחות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 340,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -158278,8 +158558,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 50,
@@ -160372,9 +160655,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 2000,
    "unit": "ml",
@@ -178191,28 +178480,6 @@
   "verified": false
  },
  {
-  "id": "g692962376134",
-  "name": "נר עץ טיק ואמבר כלי סירה",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "EAST WEST IMPORT EXPORT",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "692962376134",
-  "basePrice": 149,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "EAST WEST IMPORT EXPORT",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002128953",
   "name": "נר עשישית להבדלה",
   "category": "ניקיון וטואלטיקה",
@@ -195832,8 +196099,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "cream-cleanser",
+  "conceptFamily": {
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -199806,6 +200076,93 @@
   "verified": false
  },
  {
+  "id": "g7290108358797",
+  "name": "סנו בושם מרוכז לכביסה אניגמה - ניחוח מתקתק וחמים",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "סנו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290108358797",
+  "basePrice": 42.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 6,
+  "conceptId": "laundry-perfume-concentrate",
+  "conceptFamily": {
+   "id": "laundry-perfume-concentrate",
+   "name": "בושם מרוכז לכביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 240,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "value smart prodacts",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290108358773",
+  "name": "סנו בושם מרוכז לכביסה הרמוני -ניחוח נקי ורענן",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "סנו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290108358773",
+  "basePrice": 42.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 8,
+  "conceptId": "laundry-perfume-concentrate",
+  "conceptFamily": {
+   "id": "laundry-perfume-concentrate",
+   "name": "בושם מרוכז לכביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 240,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290108358803",
+  "name": "סנו בושם מרוכז לכביסה לאב - בניחוח רך ומלטף",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "סנו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290108358803",
+  "basePrice": 42.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 7,
+  "conceptId": "laundry-perfume-concentrate",
+  "conceptFamily": {
+   "id": "laundry-perfume-concentrate",
+   "name": "בושם מרוכז לכביסה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 240,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290108354751",
   "name": "סנו ג'ט בתוספת אבקת סודה לניקוי כללי בניחוח כותנה",
   "category": "ניקיון וטואלטיקה",
@@ -202106,15 +202463,9 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 2,
-  "conceptId": "metal-polish",
-  "conceptFamily": {
-   "id": "metal-polish",
-   "name": "מבריק לכלי כסף/נירוסטה"
-  },
-  "conceptGroup": {
-   "id": "cleaning-products",
-   "name": "חומרי ניקוי"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 225,
    "unit": "ml",
@@ -211078,8 +211429,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "cream-cleanser",
+  "conceptFamily": {
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -211471,58 +211825,6 @@
   "verified": false
  },
  {
-  "id": "g7290019502500",
-  "name": "סרקל מתיר קשרים לשיער מתולתל 340 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "דר פישר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019502500",
-  "basePrice": 29.6,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 5,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 340,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פישר מעבדות פרמצבטיות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290019501367",
-  "name": "סרקל ספריי מתיר קשרים לשיער מתולתל 300 מ\"ל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "סרקל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019501367",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פישר מעבדות פרמצבטיו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290019501459",
   "name": "סרקל שמפו 2 ליטר",
   "category": "ניקיון וטואלטיקה",
@@ -211877,58 +212179,6 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "MARIO",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000134550",
-  "name": "עלי דפנה 20 גרם בשקית",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "טעם וריח",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000134550",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 5,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 20,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תבליני טעם וריח",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290010003686",
-  "name": "עלי דפנה בשקית תבליני מימון20 גרם",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "תבליני מימון",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010003686",
-  "basePrice": 7.5,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 7,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 20,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תבליני מימון",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -212891,58 +213141,6 @@
   "verified": false
  },
  {
-  "id": "g7290001723012",
-  "name": "פדים להנקה 30 יחידות",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "F.H.P. Co Lt",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290001723012",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 4,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 30
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "F.H.P. Co Lt",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g8710103556879",
-  "name": "פדים להנקה 60 יחידות",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8710103556879",
-  "basePrice": 43.3,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 60
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290003387410",
   "name": "פדים להסרת איפור בלונס שלישיה 3*80 יח'",
   "category": "ניקיון וטואלטיקה",
@@ -213217,9 +213415,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 4000,
    "unit": "ml",
@@ -213243,9 +213447,15 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
   "size": {
    "value": 4000,
    "unit": "ml",
@@ -221049,8 +221259,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "cream-cleanser",
+  "conceptFamily": {
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -243198,6 +243411,93 @@
   "verified": false
  },
  {
+  "id": "g5000204657913",
+  "name": "קיווי משחת נעליים בקופסא שחור 50 מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "קיווי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5000204657913",
+  "basePrice": 6.6,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 5,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 50,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אס סי ג'ונסון",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g6001298959975",
+  "name": "קיווי משחת נעליים חום בהיר 50 מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6001298959975",
+  "basePrice": 8.93,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 50,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g6001298959883",
+  "name": "קיווי משחת נעליים שחור 100מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6001298959883",
+  "basePrice": 15.64,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "polish-shoes",
+  "conceptFamily": {
+   "id": "polish-shoes",
+   "name": "משחת נעליים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290115046663",
   "name": "קיט נסיעות שמן קיק לשיער",
   "category": "ניקיון וטואלטיקה",
@@ -253565,15 +253865,12 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": "bathroom-cleaner",
+  "conceptId": "cream-cleanser",
   "conceptFamily": {
-   "id": "bathroom-cleaner",
-   "name": "ניקוי אמבטיה"
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
   },
-  "conceptGroup": {
-   "id": "cleaning-products",
-   "name": "חומרי ניקוי"
-  },
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "ml",
@@ -254193,15 +254490,12 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
-  "conceptId": "all-purpose-cleaner",
+  "conceptId": "cream-cleanser",
   "conceptFamily": {
-   "id": "all-purpose-cleaner",
-   "name": "מנקה כללי"
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
   },
-  "conceptGroup": {
-   "id": "cleaning-products",
-   "name": "חומרי ניקוי"
-  },
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "ml",
@@ -254225,8 +254519,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 5,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "cream-cleanser",
+  "conceptFamily": {
+   "id": "cream-cleanser",
+   "name": "קרם ניקוי"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,
@@ -284357,8 +284654,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 7,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "moisture-absorber",
+  "conceptFamily": {
+   "id": "moisture-absorber",
+   "name": "סופג לחות"
+  },
   "conceptGroup": null,
   "size": {
    "value": 340,
@@ -284443,32 +284743,6 @@
   "privateLabelOf": null,
   "manufacturer": "קינד",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g611745288655",
-  "name": "שקית קוביות קרח 2 ק\"ג",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "611745288655",
-  "basePrice": 10,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 2000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -299424,6 +299698,102 @@
   "verified": false
  },
  {
+  "id": "g7290020188335",
+  "name": "תרכיז ניקוי מבושם לשואב שוטף בלו טאצ 1350 מל TNX",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "TNX",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020188335",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
+  "size": {
+   "value": 1350,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סאסאטק אגש\"ח",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290020188359",
+  "name": "תרכיז ניקוי מבושם לשואב שוטף סופט קלין 1350 מ\"ל TNX",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "TNX",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020188359",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
+  "size": {
+   "value": 1350,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סאסאטק אגש\"ח",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290020188342",
+  "name": "תרכיז ניקוי מבושם לשואב שוטף פרש וויט 1350 מל TNX",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "TNX",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020188342",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 4,
+  "conceptId": "floor-cleaner",
+  "conceptFamily": {
+   "id": "floor-cleaner",
+   "name": "ניקוי רצפה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-products",
+   "name": "חומרי ניקוי"
+  },
+  "size": {
+   "value": 1350,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סאסאטק אגש\"ח",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290013268242",
   "name": "תרכיז ריחני לניקוי רצפות בריח מלון מפנק ריצפז פרש",
   "category": "ניקיון וטואלטיקה",
@@ -301324,32 +301694,6 @@
   "verified": false
  },
  {
-  "id": "g7290015284240",
-  "name": "ECOLOVE מסיכה לשיער צבוע ויבש מאוד 350 מ",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "ORGANYC ZONE",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015284240",
-  "basePrice": 46.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 350,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ORGANYC ZONE",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290015284219",
   "name": "ECOLOVE מרכך לשיער צבוע ויבש מאוד 500 מל",
   "category": "ניקיון וטואלטיקה",
@@ -302683,8 +303027,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 12,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "hob-cleaner",
+  "conceptFamily": {
+   "id": "hob-cleaner",
+   "name": "מנקה כיריים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 750,
@@ -304926,8 +305273,11 @@
   "aliases": [],
   "icon": "🧴",
   "chains": 11,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "upholstery-cleaner",
+  "conceptFamily": {
+   "id": "upholstery-cleaner",
+   "name": "מנקה ריפודים"
+  },
   "conceptGroup": null,
   "size": {
    "value": 500,

@@ -31834,148 +31834,6 @@
   "verified": false
  },
  {
-  "id": "g4751000174586",
-  "name": "דובשניות אדוגס בטעם שמנת 500 גרם ADUGS",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4751000174586",
-  "basePrice": 13.4,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4840008031806",
-  "name": "דובשניות טעם חלב מרוכז 400 גר פרנצלוטה",
-  "category": "חלב וביצים",
-  "brand": "Franzeluta",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4840008031806",
-  "basePrice": 13.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 2,
-  "conceptId": "condensed-milk",
-  "conceptFamily": {
-   "id": "condensed-milk",
-   "name": "חלב מרוכז"
-  },
-  "conceptGroup": {
-   "id": "milk-drinks",
-   "name": "חלב ומשקאות חלב"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "Franzeluta",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g4601021050225",
-  "name": "דובשניות עם חלב מרוכ",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4601021050225",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4607016419060",
-  "name": "דובשניות עם מילוי בטעם ריבת חלב 500 גר",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4607016419060",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 2,
-  "conceptId": "milk-jam",
-  "conceptFamily": {
-   "id": "milk",
-   "name": "חלב"
-  },
-  "conceptGroup": {
-   "id": "milk-drinks",
-   "name": "חלב ומשקאות חלב"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4630056951054",
-  "name": "דובשניות שמנת 350 גר",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4630056951054",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 350,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g4601713009272",
   "name": "דובשנית טולסקיי פריאניק חלב 130 גרם",
   "category": "חלב וביצים",
@@ -44300,8 +44158,11 @@
   ],
   "icon": "🥛",
   "chains": 12,
-  "conceptId": null,
-  "conceptFamily": null,
+  "conceptId": "chocolate-syrup",
+  "conceptFamily": {
+   "id": "chocolate-syrup",
+   "name": "סירופ שוקולד"
+  },
   "conceptGroup": null,
   "size": {
    "value": 300,
@@ -50344,8 +50205,12 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 3
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -52118,6 +51983,38 @@
   "manufacturer": "מחלבת משק צוריאל",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g9720188050109",
+  "name": "ממרח על בסיס סויה בסגנון גבינה",
+  "category": "חלב וביצים",
+  "brand": "טופוטי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "9720188050109",
+  "basePrice": 24.6,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 4,
+  "conceptId": "soy-spread",
+  "conceptFamily": {
+   "id": "soy",
+   "name": "משקה סויה"
+  },
+  "conceptGroup": {
+   "id": "milk-drinks",
+   "name": "חלב ומשקאות חלב"
+  },
+  "size": {
+   "value": 225,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מחלבת משק צוריאל",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g4750109157643",
@@ -56616,32 +56513,6 @@
   "verified": false
  },
  {
-  "id": "g7290017487205",
-  "name": "מרווה שדות בעמק",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290017487205",
-  "basePrice": 4.8,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 40,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g810725022726",
   "name": "משאבת חלב ידנית יחידה",
   "category": "חלב וביצים",
@@ -59432,6 +59303,35 @@
   "manufacturer": "מחלבת יטבתה",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290116936956",
+  "name": "משקה כוסמין 1 ליטר אלטרנטיב",
+  "category": "חלב וביצים",
+  "brand": "תנובה בע\"מ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290116936956",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 10,
+  "conceptId": "spelt-milk-drink",
+  "conceptFamily": {
+   "id": "spelt-milk-drink",
+   "name": "משקה כוסמין"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "תנובה",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g8431876293272",
@@ -65116,32 +65016,6 @@
   "verified": false
  },
  {
-  "id": "g7290017487045",
-  "name": "עירית שדות בעמק",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290017487045",
-  "basePrice": 4.8,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 40,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g8856274005744",
   "name": "עלי קפיר ליים יבשים מזרח ומערב 30 גרם",
   "category": "חלב וביצים",
@@ -67575,58 +67449,6 @@
   },
   "sizeSource": "name",
   "privateLabelOf": "carrefour",
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7296073751717",
-  "name": "פקאן מצופה שוקו.חלב100ג",
-  "category": "חלב וביצים",
-  "brand": "דין שיווק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073751717",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": "shufersal",
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7296073751731",
-  "name": "פקאן מצופה שוקו.מריר100ג",
-  "category": "חלב וביצים",
-  "brand": "דין שיווק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073751731",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": "shufersal",
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
@@ -71420,32 +71242,6 @@
   "size": {
    "value": 2500,
    "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4002899701118",
-  "name": "קונטיננטל דובשניות מצופות שוקול חלב 500ג",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4002899701118",
-  "basePrice": 39.5,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
    "count": 1
   },
   "sizeSource": "name",
@@ -77258,32 +77054,6 @@
   "privateLabelOf": null,
   "manufacturer": "א. אדמה",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7296073751748",
-  "name": "שקד מצופה שוקו.חלב100ג",
-  "category": "חלב וביצים",
-  "brand": "דין שיווק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073751748",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": "shufersal",
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
