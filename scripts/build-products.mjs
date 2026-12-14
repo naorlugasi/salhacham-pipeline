@@ -130,6 +130,23 @@ const cleanName = (s) => String(s ?? '').replace(PROMO_PREFIX, '').replace(/^[\s
 // config/product-names.json `abbreviationCost` (0 = off; held by the main session 2.12.2026 until the before/after list is checked).
 const ABBREVIATION_COST = (() => { try { return Number(JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'config', 'product-names.json'), 'utf8')).abbreviationCost) || 0; } catch { return 0; } })();
 export const abbreviationMarks = (n) => (String(n).match(/[א-ת]\.[א-ת]/gu)?.length ?? 0) + (String(n).match(/[א-ת]\d|\d[א-ת]/gu)?.length ?? 0);
+/** config/products/piece-weights.json, or an empty file when it is missing. */
+export function readPieceWeights(file = path.join(ROOT, 'config', 'products', 'piece-weights.json')) {
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { version: 1, concepts: {} };
+}
+const PIECE_UNITS = new Set(['piece', 'head', 'bunch']);
+/** The published piece weights: { version, concepts: { id: { grams, unit, source, url, note? } } }, a concept kept only with a
+ *  positive grams, a known unit (piece when absent), a source and a url, and - with `usedConcepts` - only when a product carries it. */
+export function publishedPieceWeights(raw, usedConcepts = null) {
+  const concepts = {};
+  for (const [id, e] of Object.entries(raw?.concepts ?? {})) {
+    if (id.startsWith('_') || (usedConcepts && !usedConcepts.has(id))) continue;
+    const unit = e?.unit ?? 'piece';
+    if (!(Number(e?.grams) > 0) || !PIECE_UNITS.has(unit) || !e.source || !e.url) continue;
+    concepts[id] = { grams: Number(e.grams), unit, source: e.source, url: e.url, ...(e.note ? { note: e.note } : {}) };
+  }
+  return { version: 1, concepts };
+}
 export const bestName = (names, { abbreviationCost = 0 } = {}) => {
   const c = new Map();
   for (const n of names) if (n && n.length > 2) c.set(n, (c.get(n) ?? 0) + 1);
@@ -2519,6 +2536,12 @@ if (isMain) {
   }
   const productsPath = path.join(ROOT, 'data', 'products.json');
   writeFileSync(productsPath, JSON.stringify(products, null, 1) + '\n');
+  // Average piece weights (14.12.2026, config/products/piece-weights.json): only entries with grams, source and url, and only
+  // for a concept the products carry - the backend reads data/piece-weights.json beside products.json.
+  {
+    const usedConcepts = new Set(products.map((p) => p.conceptId).filter(Boolean));
+    writeFileSync(path.join(ROOT, 'data', 'piece-weights.json'), JSON.stringify(publishedPieceWeights(readPieceWeights(), usedConcepts), null, 1) + '\n');
+  }
   // The consumers read config/ over HTTP, where there is no readdir: without this index a concept file
   // added here would simply not exist in production, and the concepts in it would look like substitutes
   // that vanished (docs/PIPELINE-CONTRACT.md §6).

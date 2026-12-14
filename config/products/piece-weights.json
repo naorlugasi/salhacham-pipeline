@@ -1,0 +1,318 @@
+{
+ "_doc": "Average weight of one piece (head, bunch) of a produce concept, for a line counted in pieces at a chain that sells the produce only by the kilo: the backend offers the weighed product at count x grams x price per kilo, confirm-only, \"מחיר משוער לפי משקל ממוצע\" (main session decision, 14.12.2026; shape agreed with the backend). Published as data/piece-weights.json by scripts/build-products.mjs. Every entry carries its source and url; a concept with no sourced weight is absent - never 0, never a guess. Source rule (pipeline, 14.12.2026): the Israeli national nutrition database (Ministry of Health, Tzameret, data.gov.il nutrition-database, table moh_yehidot_mida_lemitzrachim), the medium unit of the food as sold - with peel, pit, core or husk where it has such an entry - else the fresh food when what is sold is what is eaten (tomato, pepper). Not in that database, so absent for now: garlic, pineapple, watermelon, white cabbage, broccoli, celery, leek, herbs, pumpkins, nashi pear, pomelit, papaya, sabras, yellow and orange pepper, Bukhari melon. USDA figures (US varieties: a 200 g cucumber) were researched and not used. unit: piece | head | bunch.",
+ "version": 1,
+ "concepts": {
+  "avocado": {
+   "grams": 318,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"אבוקדו עם קליפה וגרעין\" (63105030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "pear": {
+   "grams": 123,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"אגס, עם גבעול וגרעינים\" (63137030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "pear-red": {
+   "grams": 123,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"אגס, עם גבעול וגרעינים\" (63137030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "persimmon": {
+   "grams": 134,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"אפרסמון, עם קליפה בלי גביע\" (63139030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "peach": {
+   "grams": 156,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"אפרסק, עם גלעין\" (63135030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "banana": {
+   "grams": 110,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"בננה, עם קליפה\" (63107030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "grapefruit": {
+   "grams": 380,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"אשכולית, עם קליפה וגרעינים\" (61101030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "guava": {
+   "grams": 116,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"גויאבה, טריה\" (63125010), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "pomegranate": {
+   "grams": 306,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"רימון, חי, עם קליפה וגרעינים\" (63145030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "melon": {
+   "grams": 1024,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"מלון כתום, עם קליפה וגרעינים, נאכל ללא קליפה וגרעינים\" (63127030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "quince": {
+   "grams": 178,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"חבוש, עם קליפה וגרעינים\" (63146020), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "mango-fresh": {
+   "grams": 442,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"מנגו, עם קליפה וגלעין\" (63129040), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "lime-fresh": {
+   "grams": 67,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"ליים, טרי\" (61116010), יחידה",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "lemon-fresh": {
+   "grams": 71,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"לימון עם קליפה וגרעינים\" (61113030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "pomelo": {
+   "grams": 841,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"פומלה עם קליפה וגרעינים\" (61215000), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "kiwi": {
+   "grams": 92,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"קיווי, עם קליפה\" (63126540), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "clementine": {
+   "grams": 103,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"קלמנטינה/מנדרינה עם קליפה וגרעינים\" (61125030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "figs-fresh": {
+   "grams": 50,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תאנה, טריה\" (63119010), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "orange-fresh": {
+   "grams": 255,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוז, עם קליפה וגרעינים\" (61119030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "apple-red": {
+   "grams": 160,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוח עץ, עם קליפה וליבה (ליבה לא נאכלה)\" (63101030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "apple-golden": {
+   "grams": 160,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוח עץ, עם קליפה וליבה (ליבה לא נאכלה)\" (63101030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "apple-granny": {
+   "grams": 160,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוח עץ, עם קליפה וליבה (ליבה לא נאכלה)\" (63101030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "apple-pink": {
+   "grams": 160,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוח עץ, עם קליפה וליבה (ליבה לא נאכלה)\" (63101030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "apricot": {
+   "grams": 35,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"משמש, עם גלעין\" (63103030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "nectarine": {
+   "grams": 99,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"נקטרינה, עם גלעין\" (63131130), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "plum-red": {
+   "grams": 76,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"שזיף, עם גלעין\" (63143040), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "plum-green": {
+   "grams": 76,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"שזיף, עם גלעין\" (63143040), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "plum-black": {
+   "grams": 76,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"שזיף, עם גלעין\" (63143040), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "lychee": {
+   "grams": 18,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"ליצ'י, עם קליפה וגרעינים\" (63126530), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "sweet-potato": {
+   "grams": 184,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"בטטה טריה, עם קליפה (קליפה לא נאכלה)\" (73402040), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "cucumber": {
+   "grams": 82,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"מלפפון, טרי, עם קליפה\" (75111030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "onion-yellow": {
+   "grams": 117,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"בצל לבן או אדום, טרי\" (75117020), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "onion-red": {
+   "grams": 117,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"בצל לבן או אדום, טרי\" (75117020), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "shallot": {
+   "grams": 20,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"בצל שאלוט, טרי\" (75117070), יחידה",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "carrot": {
+   "grams": 70,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"גזר, עם קליפה וקצוות\" (73101030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "zucchini": {
+   "grams": 145,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"קישואים, בהירים, טריים, עם קליפה\" (75128000), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "zucchini-dark": {
+   "grams": 145,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"קישואים, כהים, חיים, עם קליפה\" (75128010), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "eggplant-fresh": {
+   "grams": 342,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"חצילים טריים עם קליפה וגבעולים\" (75111230), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "fennel": {
+   "grams": 248,
+   "unit": "head",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"שומר, טרי\" (75109010), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "cabbage-red": {
+   "grams": 988,
+   "unit": "head",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"כרוב אדום, חי, עם קלח\" (75105030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "cauliflower": {
+   "grams": 580,
+   "unit": "head",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"כרובית, טריה, עם עלים וקלח\" (75107030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "lettuce": {
+   "grams": 648,
+   "unit": "head",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"חסה ערבית, חסה מסולסלת ESCAROLE Romaine\" (72116000), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "kohlrabi": {
+   "grams": 107,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"קולרבי, טרי\" (75112000), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "beet": {
+   "grams": 82,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"סלק, טרי\" (75102500), יחידה",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "tomato": {
+   "grams": 160,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"עגבניה, טריה\" (74101000), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "pepper-red": {
+   "grams": 109,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"פלפל אדום, טרי\" (75122200), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "pepper-green": {
+   "grams": 109,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"פלפל ירוק, עם גבעול וגרעינים\" (75122130), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "hot-pepper": {
+   "grams": 19,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"פלפל חריף, אדום או ירוק, טרי\" (75121000), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "potato-white": {
+   "grams": 213,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוחי אדמה, טריים, עם קליפה (קליפה לא נאכלה)\" (71001030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "potato-red": {
+   "grams": 213,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תפוחי אדמה, טריים, עם קליפה (קליפה לא נאכלה)\" (71001030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "corn-fresh": {
+   "grams": 180,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"תירס, טריי, קלח, גרעינים ועלים (קלח ועלים לא נאכלו)\" (75216040), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  },
+  "mushroom-portobello": {
+   "grams": 45,
+   "unit": "piece",
+   "source": "משרד הבריאות, מאגר התזונה הלאומי (צמרת): \"פטריות פורטבלו, טרי\" (75219030), יחידה בינונית",
+   "url": "https://data.gov.il/dataset/nutrition-database"
+  }
+ }
+}
