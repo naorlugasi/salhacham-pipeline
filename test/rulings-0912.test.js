@@ -54,3 +54,14 @@ test('produce: a count of pieces against a weighed bag is the shopper\'s pick, n
   const dye = (gtin, size) => ({ gtin, name: 'צבע לשיער', conceptId: 'hair-color', category: 'טיפוח ויופי', size });
   assert.equal(compatible({ product: dye('1', { value: 155, unit: 'ml', count: 1 }), candidate: dye('2', { value: 1, unit: 'unit', count: 3 }), requireSize: false, sizeUnit: null, purpose: 'missing', qty: 1 }).reason, 'pack');
 });
+
+test('kids against adult is a kind in every brush concept; a character brush is a kids brush (14.12.2026, QA OA9)', () => {
+  const head = (gtin, name) => ({ gtin, name, conceptId: 'toothbrush-head', category: 'ניקיון וטואלטיקה', size: { value: 1, unit: 'unit', count: 4 } });
+  const kids = head('8006540805237', 'אורל בי ראש חשמלי לילדים ספיידרמן 4 יח');
+  const adult = head('7290108359398', 'אורביטול ראשים למברשת שיניים חשמלית פרו אקטיב 4 יחידות');
+  const frozen = head('4210201385233', '4 ראש מברשת שיניים חשמלית פרוזן');
+  const args = { requireSize: false, sizeUnit: null, purpose: 'missing', qty: 1 };
+  assert.equal(compatible({ ...args, product: kids, candidate: adult }).ok, false);
+  assert.equal(compatible({ ...args, product: adult, candidate: frozen }).ok, false, 'a character is a kids brush');
+  assert.equal(compatible({ ...args, product: kids, candidate: frozen }).ok, true, 'kids for kids');
+});
