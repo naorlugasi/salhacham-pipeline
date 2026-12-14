@@ -68,8 +68,9 @@ test('asparagus: capture and near-miss', () => {
 test('chard: capture, and it no longer falls to the mango-fresh substring bug', () => {
   assert.deepEqual(idsOf('מנגולד'), ['chard']);
   assert.deepEqual(idsOf('מנגולד ארוז'), ['chard']);
-  // a cheese named after the "שדות בעמק" brand line is not chard
-  assert.deepEqual(idsOf('מנגולד שדות בעמק'), ['yellow-cheese-block']);
+  // "שדות בעמק" is a grower of packed fresh herbs (Rami Levy, 4.8-11.7 a unit, next to "בצל ירוק" and "לוף בשקית"),
+  // not a cheese line: corrected 14.12.2026
+  assert.deepEqual(idsOf('מנגולד שדות בעמק'), ['chard']);
 });
 
 test('mango-fresh no longer matches מנגולד (chard) as a bare substring', () => {

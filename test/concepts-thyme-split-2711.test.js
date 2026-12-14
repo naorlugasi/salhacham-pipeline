@@ -36,7 +36,7 @@ test('a fresh word beats the gram size: a fresh pack that states its weight is s
 });
 
 test('near-miss: tea, a cheese brand and a cracker are not thyme, and the rosemary grinder stays rosemary', () => {
-  assert.notEqual(assignConcept('קורנית שדות בעמק', concepts), 'herb-thyme');
+  assert.equal(assignConcept('קורנית שדות בעמק', concepts), 'herb-thyme'); // a grower's fresh herb pack, not a cheese (corrected 14.12.2026)
   for (const name of ['תה שחור עם טימין 25 שק אזרצאי', 'חליטת צמחים טימין 20', 'קרקר דק קרנצי פיקנטי עם פלפל קלוי וטימין', 'מטחנת מלח טימין רוזמרין']) {
     assert.ok(!['herb-thyme', 'thyme', 'herbs-frozen-thyme'].includes(assignConcept(name, concepts)), name);
   }
