@@ -601,6 +601,11 @@
     "price": 9.9
    },
    {
+    "chain": "victory",
+    "name": "אגס ירוק",
+    "price": 10.9
+   },
+   {
     "chain": "ramilevy",
     "name": "אגס",
     "price": 11
@@ -613,11 +618,6 @@
    {
     "chain": "shukcity",
     "name": "אגס",
-    "price": 13.9
-   },
-   {
-    "chain": "victory",
-    "name": "אגס ירוק",
     "price": 13.9
    },
    {
@@ -3531,6 +3531,11 @@
     "price": 12.9
    },
    {
+    "chain": "victory",
+    "name": "אפרסמון ישראל",
+    "price": 13.9
+   },
+   {
     "chain": "yochananof",
     "name": "אפרסמון",
     "price": 13.9
@@ -3559,11 +3564,6 @@
     "chain": "yochananof_b",
     "name": "אפרסמון",
     "price": 14.9
-   },
-   {
-    "chain": "victory",
-    "name": "אפרסמון ישראל",
-    "price": 15.9
    },
    {
     "chain": "shufersal",
@@ -4035,6 +4035,11 @@
     "price": 7.9
    },
    {
+    "chain": "victory",
+    "name": "אשכולית צהובה ישראל",
+    "price": 7.9
+   },
+   {
     "chain": "shufersal",
     "name": "אשכולית לבנה",
     "price": 8.9
@@ -4042,11 +4047,6 @@
    {
     "chain": "tivtaam",
     "name": "אשכולית אדומה",
-    "price": 8.9
-   },
-   {
-    "chain": "victory",
-    "name": "אשכולית צהובה ישראל",
     "price": 8.9
    }
   ],
@@ -6395,11 +6395,6 @@
     "price": 5.9
    },
    {
-    "chain": "victory",
-    "name": "בצל יבש",
-    "price": 5.9
-   },
-   {
     "chain": "yochananof_b",
     "name": "בצל יבש",
     "price": 5.9
@@ -6421,6 +6416,11 @@
    },
    {
     "chain": "tivtaam",
+    "name": "בצל יבש",
+    "price": 6.9
+   },
+   {
+    "chain": "victory",
     "name": "בצל יבש",
     "price": 6.9
    },
@@ -7336,11 +7336,6 @@
     "price": 6.9
    },
    {
-    "chain": "victory",
-    "name": "בצל סגול ישראל",
-    "price": 6.9
-   },
-   {
     "chain": "ybitan",
     "name": "בצל אדום",
     "price": 6.9
@@ -7353,6 +7348,11 @@
    {
     "chain": "tivtaam",
     "name": "בצל אדום",
+    "price": 7.9
+   },
+   {
+    "chain": "victory",
+    "name": "בצל סגול ישראל",
     "price": 7.9
    }
   ],
@@ -10060,14 +10060,14 @@
     "price": 6.9
    },
    {
-    "chain": "victory",
-    "name": "דלורית ישראל",
-    "price": 6.9
-   },
-   {
     "chain": "ybitan",
     "name": "דלורית",
     "price": 6.9
+   },
+   {
+    "chain": "victory",
+    "name": "דלורית ישראל",
+    "price": 7.9
    },
    {
     "chain": "keshet",
@@ -10890,14 +10890,14 @@
     "price": 12.9
    },
    {
-    "chain": "victory",
-    "name": "קישוא זוקיני ישראל",
-    "price": 13.9
-   },
-   {
     "chain": "shukcity",
     "name": "קישוא זוקיני ירוק",
     "price": 14.9
+   },
+   {
+    "chain": "victory",
+    "name": "קישוא זוקיני ישראל",
+    "price": 15.9
    }
   ],
   "formerIds": [
@@ -25947,7 +25947,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 8.9,
+  "basePrice": 9.9,
   "aliases": [
    "מלפפון",
    "מלפפון בייבי"
@@ -25997,11 +25997,6 @@
     "price": 8.9
    },
    {
-    "chain": "victory",
-    "name": "מלפפון ישראל",
-    "price": 8.9
-   },
-   {
     "chain": "yochananof_b",
     "name": "מלפפון",
     "price": 8.9
@@ -26019,6 +26014,11 @@
    {
     "chain": "mck",
     "name": "מלפפון.",
+    "price": 9.9
+   },
+   {
+    "chain": "victory",
+    "name": "מלפפון ישראל",
     "price": 9.9
    },
    {
@@ -26179,6 +26179,38 @@
   "verified": false
  },
  {
+  "id": "g710497091527",
+  "name": "מלפפון אריזה מוגדלת",
+  "category": "ירקות ופירות",
+  "brand": "ארץ נגב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710497091527",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 4,
+  "conceptId": "cucumber",
+  "conceptFamily": {
+   "id": "cucumber",
+   "name": "מלפפון"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290006449955",
   "name": "מלפפון בייבי",
   "category": "ירקות ופירות",
@@ -26300,38 +26332,6 @@
   "privateLabelOf": null,
   "manufacturer": "א.מ.תקומה עשבי תיבול",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g710497091527",
-  "name": "מלפפון בייבי 500 גרם (ק)",
-  "category": "ירקות ופירות",
-  "brand": "ארץ נגב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "710497091527",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 3,
-  "conceptId": "cucumber",
-  "conceptFamily": {
-   "id": "cucumber",
-   "name": "מלפפון"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -27382,7 +27382,7 @@
  },
  {
   "id": "g8720964893532",
-  "name": "מסיכת פנים דובדבן",
+  "name": "מסיכת פנים דובדבן 20 מל SENCE",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "יח'",
@@ -27391,22 +27391,16 @@
   "basePrice": 10,
   "aliases": [],
   "icon": "🥬",
-  "chains": 1,
-  "conceptId": "cherry-fresh",
-  "conceptFamily": {
-   "id": "cherry-fresh",
-   "name": "דובדבן"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "chains": 2,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 20,
    "unit": "ml",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -30104,6 +30098,34 @@
   "isWeighted": false,
   "gtin": "7290011108854",
   "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "herb-mint",
+  "conceptFamily": {
+   "id": "herb",
+   "name": "עשבי תיבול"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290011108021",
+  "name": "נענע מהדרין א. אדמה",
+  "category": "ירקות ופירות",
+  "brand": "א.אדמה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011108021",
+  "basePrice": 8.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -33905,8 +33927,8 @@
   "sources": [
    {
     "chain": "victory",
-    "name": "עגבניות- מגי",
-    "price": 15
+    "name": "עגבניה טום(מגי)",
+    "price": 14.9
    },
    {
     "chain": "yochananof",
@@ -37385,7 +37407,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 8,
+  "basePrice": 7.9,
   "aliases": [
    "פומלה"
   ],
@@ -37439,6 +37461,11 @@
     "price": 7.9
    },
    {
+    "chain": "victory",
+    "name": "פומלה ישראל",
+    "price": 7.9
+   },
+   {
     "chain": "ramilevy",
     "name": "פומלה",
     "price": 8
@@ -37471,11 +37498,6 @@
    {
     "chain": "tivtaam",
     "name": "פומלה",
-    "price": 9.9
-   },
-   {
-    "chain": "victory",
-    "name": "פומלה ישראל",
     "price": 9.9
    }
   ],
@@ -39207,6 +39229,38 @@
   "isWeighted": false,
   "gtin": "7290113864566",
   "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "mushroom-button",
+  "conceptFamily": {
+   "id": "mushroom",
+   "name": "פטריות"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 290,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290120345119",
+  "name": "פטריות חתוכות 290גר שלשיה",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290120345119",
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -42004,7 +42058,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 9.9,
+  "basePrice": 8.9,
   "aliases": [
    "פלפל אדום",
    "פלפלים אדומים",
@@ -42058,6 +42112,11 @@
     "price": 8.9
    },
    {
+    "chain": "victory",
+    "name": "פלפל אדום ישראל",
+    "price": 8.9
+   },
+   {
     "chain": "yochananof_b",
     "name": "פלפל אדום",
     "price": 8.9
@@ -42075,11 +42134,6 @@
    {
     "chain": "shukcity",
     "name": "פלפל אדום",
-    "price": 9.9
-   },
-   {
-    "chain": "victory",
-    "name": "פלפל אדום ישראל",
     "price": 9.9
    },
    {
@@ -42978,14 +43032,14 @@
     "price": 9.9
    },
    {
-    "chain": "victory",
-    "name": "פלפל כתום ישראל",
-    "price": 9.9
-   },
-   {
     "chain": "ramilevy",
     "name": "פלפל כתום",
     "price": 10
+   },
+   {
+    "chain": "victory",
+    "name": "פלפל כתום ישראל",
+    "price": 10.9
    },
    {
     "chain": "carrefour",
@@ -43583,7 +43637,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 9.9,
+  "basePrice": 8.9,
   "aliases": [
    "פלפל צהוב",
    "פלפלים צהובים"
@@ -43633,6 +43687,11 @@
     "price": 8.9
    },
    {
+    "chain": "victory",
+    "name": "פלפל צהוב ישראל",
+    "price": 8.9
+   },
+   {
     "chain": "yochananof_b",
     "name": "פלפל צהוב",
     "price": 8.9
@@ -43640,11 +43699,6 @@
    {
     "chain": "shufersal",
     "name": "פלפל צהוב",
-    "price": 9.9
-   },
-   {
-    "chain": "victory",
-    "name": "פלפל צהוב ישראל",
     "price": 9.9
    },
    {
@@ -46077,11 +46131,6 @@
     "price": 6.9
    },
    {
-    "chain": "victory",
-    "name": "צנון ישראל",
-    "price": 6.9
-   },
-   {
     "chain": "yochananof",
     "name": "צנון",
     "price": 6.9
@@ -46099,6 +46148,11 @@
    {
     "chain": "shukcity",
     "name": "צנון",
+    "price": 7.9
+   },
+   {
+    "chain": "victory",
+    "name": "צנון ישראל",
     "price": 7.9
    },
    {
@@ -46542,6 +46596,11 @@
     "price": 8.9
    },
    {
+    "chain": "victory",
+    "name": "קולורבי ישראל",
+    "price": 8.9
+   },
+   {
     "chain": "ybitan",
     "name": "קולורבי",
     "price": 8.9
@@ -46559,11 +46618,6 @@
    {
     "chain": "shukcity",
     "name": "קולורבי",
-    "price": 9.9
-   },
-   {
-    "chain": "victory",
-    "name": "קולורבי ישראל",
     "price": 9.9
    }
   ],
@@ -47561,11 +47615,6 @@
     "price": 9.9
    },
    {
-    "chain": "victory",
-    "name": "קישואים ישראל",
-    "price": 9.9
-   },
-   {
     "chain": "keshet",
     "name": "קישואים",
     "price": 10.9
@@ -47573,6 +47622,11 @@
    {
     "chain": "mck",
     "name": "קישואים.",
+    "price": 10.9
+   },
+   {
+    "chain": "victory",
+    "name": "קישואים עגולים ישראל",
     "price": 10.9
    },
    {
@@ -48126,6 +48180,11 @@
     "price": 5.9
    },
    {
+    "chain": "victory",
+    "name": "קלמנטינה ישראל",
+    "price": 6.9
+   },
+   {
     "chain": "yochananof_b",
     "name": "קלמנטינה מיכל",
     "price": 6.9
@@ -48153,11 +48212,6 @@
    {
     "chain": "shukcity",
     "name": "קלמנטינה",
-    "price": 7.9
-   },
-   {
-    "chain": "victory",
-    "name": "קלמנטינה ישראל",
     "price": 7.9
    },
    {
@@ -50711,13 +50765,13 @@
     "price": 8.9
    },
    {
-    "chain": "tivtaam",
-    "name": "שומר",
-    "price": 9.9
-   },
-   {
     "chain": "victory",
     "name": "שומר תוצרת ישראל",
+    "price": 8.9
+   },
+   {
+    "chain": "tivtaam",
+    "name": "שומר",
     "price": 9.9
    },
    {
@@ -56397,7 +56451,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 6.9,
+  "basePrice": 5.9,
   "aliases": [
    "תפוז",
    "תפוזים"
@@ -56447,6 +56501,11 @@
     "price": 5.9
    },
    {
+    "chain": "victory",
+    "name": "תפוזים ישראל",
+    "price": 5.9
+   },
+   {
     "chain": "yochananof_b",
     "name": "תפוז",
     "price": 5.9
@@ -56469,11 +56528,6 @@
    {
     "chain": "tivtaam",
     "name": "תפוזים",
-    "price": 6.9
-   },
-   {
-    "chain": "victory",
-    "name": "תפוזים ישראל",
     "price": 6.9
    },
    {
@@ -57928,11 +57982,6 @@
     "price": 10
    },
    {
-    "chain": "victory",
-    "name": "תפוח יונתן ארצות הברית",
-    "price": 10.9
-   },
-   {
     "chain": "yochananof",
     "name": "תפוח עץ חרמון",
     "price": 10.9
@@ -57965,6 +58014,11 @@
    {
     "chain": "quik",
     "name": "תפוח עץ חרמון",
+    "price": 13.9
+   },
+   {
+    "chain": "victory",
+    "name": "תפוח יונתן ארצות הברית",
     "price": 13.9
    },
    {
