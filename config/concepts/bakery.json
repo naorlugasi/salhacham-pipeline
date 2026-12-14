@@ -309,7 +309,7 @@
    ],
    "match": {
     "all": [
-     "בורקס"
+     "(בורקס|בורקיטס)"
     ]
    }
   },
@@ -356,7 +356,8 @@
     "none": [
      "לאבנ",
      "נשנוש",
-     "ציזיקי"
+     "ציזיקי",
+     "ארוחה בקטנה"
     ]
    }
   },
@@ -382,6 +383,151 @@
      "פי?רור",
      "מרציפנ"
     ]
+   }
+  },
+  {
+   "id": "snack-pizza-frozen",
+   "name": "חטיפי פיצה קפואים",
+   "category": "מאפים ולחם",
+   "sizeUnit": "g",
+   "defaultSize": 650,
+   "synonyms": [
+    "חטיפי פיצה קפואים"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "(חטיפי|נשנושי) פיצה"
+    ],
+    "none": [
+     "בטעמ",
+     "ציפס",
+     "קרקר",
+     "במבה",
+     "ביסלי"
+    ]
+   },
+   "family": {
+    "id": "snack-pizza-frozen",
+    "name": "חטיפי פיצה קפואים"
+   }
+  },
+  {
+   "id": "filled-puff-pastry",
+   "name": "מאפה בצק עלים במילוי",
+   "category": "מאפים ולחם",
+   "sizeUnit": "g",
+   "defaultSize": 110,
+   "synonyms": [
+    "מאפה בצק עלים במילוי"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "מאפה",
+     "בצק עלימ",
+     "במילוי"
+    ]
+   },
+   "family": {
+    "id": "filled-puff-pastry",
+    "name": "מאפה בצק עלים במילוי"
+   }
+  },
+  {
+   "id": "protein-flatbread",
+   "name": "שטוחונים",
+   "category": "מאפים ולחם",
+   "sizeUnit": "g",
+   "defaultSize": 250,
+   "synonyms": [
+    "שטוחונים"
+   ],
+   "kind": "any",
+   "match": {
+    "all": [
+     "שטוחונ"
+    ]
+   },
+   "family": {
+    "id": "protein-flatbread",
+    "name": "שטוחונים"
+   }
+  },
+  {
+   "id": "cookie-dough",
+   "name": "בצק עוגיות",
+   "category": "מאפים ולחם",
+   "sizeUnit": "g",
+   "defaultSize": 500,
+   "synonyms": [
+    "בצק עוגיות"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "בצק עוגי"
+    ],
+    "none": [
+     "קסטה",
+     "מאגדת",
+     "גליד",
+     "בטעמ בצק",
+     "חטיפ",
+     "קיט ?קט",
+     "אוראו",
+     "צא?נקי",
+     "שלגונ"
+    ]
+   },
+   "family": {
+    "id": "cookie-dough",
+    "name": "בצק עוגיות"
+   }
+  },
+  {
+   "id": "vareniki-frozen",
+   "name": "ורניקי קפוא",
+   "category": "מאפים ולחם",
+   "sizeUnit": "g",
+   "defaultSize": 600,
+   "synonyms": [
+    "ורניקי קפוא"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "ורניקי"
+    ]
+   },
+   "family": {
+    "id": "vareniki-frozen",
+    "name": "ורניקי קפוא"
+   }
+  },
+  {
+   "id": "profiteroles",
+   "name": "פחזניות",
+   "category": "מאפים ולחם",
+   "sizeUnit": "g",
+   "defaultSize": 250,
+   "synonyms": [
+    "פחזניות"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "פחזני"
+    ]
+   },
+   "family": {
+    "id": "profiteroles",
+    "name": "פחזניות"
    }
   },
   {
@@ -1121,7 +1267,10 @@
     ],
     "any": [
      "שוקולד",
-     "שוקולטה"
+     "שוקולטה",
+     "(^| )שוקו( |$)",
+     "שוקוצ",
+     "בראוניס"
     ],
     "none": [
      "תערובת",
@@ -1143,7 +1292,9 @@
      "סופלה",
      "לקישוט",
      "אינגליש",
-     "אנגלית"
+     "אנגלית",
+     "דמקה",
+     "במילוי עוגיות"
     ]
    }
   },
@@ -1254,7 +1405,7 @@
    ],
    "match": {
     "all": [
-     "עוג(ה|ות|ת)"
+     "(עוג(ה|ות|ת)|(^| )מאפינס?( |$))"
     ],
     "any": [
      "מאפינ"
@@ -1267,7 +1418,15 @@
      "חלבונ",
      "חטיפ",
      "גלידה",
-     "ציפס"
+     "^(?!.*שוקו).*ציפס",
+     "תבנית",
+     "מנג.?ט",
+     "כוסיות",
+     "נייר",
+     "אינגליש",
+     "אנגלי",
+     "צבעוני",
+     "עוגיות"
     ]
    }
   },

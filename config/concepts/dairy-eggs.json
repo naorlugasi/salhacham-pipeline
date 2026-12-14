@@ -1185,6 +1185,119 @@
    }
   },
   {
+   "id": "dip-with-crackers",
+   "name": "מטבל עם קרקרים (ארוחה בקטנה)",
+   "category": "חלב וביצים",
+   "sizeUnit": "g",
+   "defaultSize": 150,
+   "synonyms": [
+    "מטבל עם קרקרים (ארוחה בקטנה)"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "ארוחה בקטנה"
+    ]
+   },
+   "family": {
+    "id": "dip-with-crackers",
+    "name": "מטבל עם קרקרים (ארוחה בקטנה)"
+   }
+  },
+  {
+   "id": "creme-fraiche",
+   "name": "קרם פרש",
+   "category": "חלב וביצים",
+   "sizeUnit": "ml",
+   "defaultSize": 200,
+   "synonyms": [
+    "קרם פרש"
+   ],
+   "kind": "any",
+   "match": {
+    "all": [
+     "קרמ פרש"
+    ],
+    "none": [
+     "רוטב",
+     "פסטה",
+     "ציפס",
+     "בטעמ"
+    ]
+   },
+   "family": {
+    "id": "creme-fraiche",
+    "name": "קרם פרש"
+   }
+  },
+  {
+   "id": "cheese-tapas-platter",
+   "name": "טאפאס גבינות",
+   "category": "חלב וביצים",
+   "sizeUnit": "g",
+   "defaultSize": 250,
+   "synonyms": [
+    "טאפאס גבינות"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "טאפא?ס",
+     "גבינ"
+    ],
+    "none": [
+     "פלפל",
+     "ממולא",
+     "מעדנ"
+    ]
+   },
+   "family": {
+    "id": "cheese-tapas-platter",
+    "name": "טאפאס גבינות"
+   }
+  },
+  {
+   "id": "sheep-cheese-other",
+   "name": "גבינת כבשים",
+   "category": "חלב וביצים",
+   "sizeUnit": "g",
+   "defaultSize": 250,
+   "synonyms": [
+    "גבינת כבשים"
+   ],
+   "flavourIsIdentity": true,
+   "kind": "any",
+   "match": {
+    "all": [
+     "גבינ",
+     "כבשימ"
+    ],
+    "none": [
+     "לבנ",
+     "פטה",
+     "בולגרית",
+     "לאבנ",
+     "יוגורט",
+     "צפתית",
+     "קשקבל",
+     "פקורינו",
+     "מנצ",
+     "רוקפור",
+     "חלומי",
+     "טאפאס",
+     "ברינזה",
+     "חצי קשה",
+     "(^| )טוסטי( |$)"
+    ]
+   },
+   "family": {
+    "id": "sheep-cheese-other",
+    "name": "גבינת כבשים"
+   }
+  },
+  {
    "id": "sour-cream",
    "name": "שמנת חמוצה",
    "category": "חלב וביצים",
@@ -2004,11 +2117,16 @@
    ],
    "match": {
     "all": [
-     "גבינ",
-     "חלומי"
+     "(גבינ.*חלומי|חלומי.*גבינ|(^| )חלומי \\d)"
     ],
     "none": [
-     "(^| )טוסטי( |$)"
+     "(^| )טוסטי( |$)",
+     "בורגר",
+     "שניצל",
+     "סלט",
+     "פיצה",
+     "מלונ",
+     "ריצפז"
     ]
    },
    "family": {

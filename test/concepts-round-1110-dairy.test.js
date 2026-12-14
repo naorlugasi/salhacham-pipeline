@@ -237,6 +237,6 @@ test('mozzarella / parmesan-cheese none widened: a four-cheese blend that lists 
 });
 
 test('kashkaval/iberico/manchego/goat-cheese-other none widened: a multi-cheese assortment box ("טאפאס") is a shelf, not any one of the cheeses it lists', () => {
-  assert.equal(assignConcept("טאפאס גבינות- מארז גבינות מסוג קסטלאנו, איבריקו וקשקבל", concepts), null);
-  assert.equal(assignConcept("טאפאס גבינות מסוג: מנצ'גו, איבריקו, קשקבל, גבינת עיזים", concepts), null);
+  assert.equal(assignConcept("טאפאס גבינות- מארז גבינות מסוג קסטלאנו, איבריקו וקשקבל", concepts), 'cheese-tapas-platter'); // 14.12.2026: the assortment has its own concept
+  assert.equal(assignConcept("טאפאס גבינות מסוג: מנצ'גו, איבריקו, קשקבל, גבינת עיזים", concepts), 'cheese-tapas-platter'); // 14.12.2026: the assortment has its own concept
 });
