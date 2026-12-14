@@ -2138,6 +2138,43 @@ export function demoteClashingSharedCodes(chains, list = defaultConcepts()) {
   return demoted;
 }
 
+/** config/products/foreign-barcode-rows.json (Naor 14.12.2026, "מאשר את שתיהן"): reviewed rows where one chain family
+ *  publishes a barcode for an entirely different product (amba spice on the pumpkin code). Tolerant of a missing file;
+ *  a malformed entry is skipped with a warning (one product never blocks the publish). */
+export function loadForeignBarcodeRows(filePath = path.join(ROOT, 'config', 'products', 'foreign-barcode-rows.json'), warn = (m) => console.error(m)) {
+  if (!existsSync(filePath)) return [];
+  const raw = JSON.parse(readFileSync(filePath, 'utf8'));
+  const rows = Array.isArray(raw) ? raw : raw.rows ?? [];
+  return rows.filter((r) => {
+    const ok = r && typeof r.gtin === 'string' && /^\d+$/.test(r.gtin) && typeof r.chain === 'string' && r.chain && typeof r.name === 'string' && r.name.trim();
+    if (!ok) warn(`foreign-barcode-rows: skipped a malformed entry ${JSON.stringify(r)}`);
+    return ok;
+  });
+}
+
+/** Takes each listed family's row off its barcode (gtin null, like demoteClashingSharedCodes) while the chain still writes
+ *  the listed name; the row stays in the chain's catalog as an internal item. Returns what it took off and the entries that
+ *  matched no row today (the chain fixed its file, or stopped selling it). */
+export function applyForeignBarcodeRows(chains, rows = loadForeignBarcodeRows()) {
+  const norm = (n) => String(n ?? '').replace(/\s+/g, ' ').trim();
+  const byGtin = new Map();
+  for (const r of rows) byGtin.set(r.gtin, [...(byGtin.get(r.gtin) ?? []), r]);
+  const dropped = [];
+  const hit = new Set();
+  for (const [chainId, data] of Object.entries(chains)) {
+    const head = familyHead(chainId);
+    for (const item of data.catalog.items) {
+      const r = item.gtin && byGtin.get(item.gtin)?.find((x) => x.chain === head && norm(item.name).includes(norm(x.name)));
+      if (!r) continue;
+      hit.add(r);
+      dropped.push({ chain: chainId, gtin: item.gtin, name: item.name, price: item.price ?? null });
+      if (data.online?.items) delete data.online.items[item.gtin];
+      item.gtin = null;
+    }
+  }
+  return { dropped, stale: rows.filter((r) => !hit.has(r)) };
+}
+
 /**
  * A chain's SHORT code for a weighed item is often the tail of the barcode the other chains publish for the same
  * item: Victory files Dean's Moroccan olive as 9077490 where Shufersal and Hatzi Hinam file 7290009077490, and
@@ -2495,6 +2532,9 @@ if (isMain) {
   if (!Object.keys(chains).length) { console.error('no downloaded price data in data/prices - run scripts/fetch-prices.mjs first'); process.exit(1); }
   const demotedCodes = demoteClashingSharedCodes(chains);
   if (demotedCodes.length) console.log(`shared produce codes a chain reuses for something else, kept internal there: ${demotedCodes.length} row(s) - ${demotedCodes.slice(0, 8).map((d) => `${d.chain} ${d.code.slice(-3)} "${d.name}"`).join(', ')}`);
+  // Naor 14.12.2026: reviewed rows where one chain uses a barcode for an entirely different product leave that barcode.
+  const foreign = applyForeignBarcodeRows(chains);
+  console.log(`foreign barcode rows taken off their barcode (config/products/foreign-barcode-rows.json): ${foreign.dropped.length} row(s)${foreign.dropped.length ? ` - ${foreign.dropped.map((d) => `${d.chain} ${d.gtin} "${d.name}"`).join(', ')}` : ''}${foreign.stale.length ? `; listed but not in today's files: ${foreign.stale.map((r) => `${r.chain} ${r.gtin}`).join(', ')}` : ''}`);
   // Ruling 9 (22.11.2026): barcodes that are one product on strong evidence are folded here, on the rows of this build.
   const strong = applyStrongAliases(chains, gtinAliases);
   const buildAliases = [...gtinAliases, ...strong.aliases];
