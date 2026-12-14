@@ -41,3 +41,16 @@ test('another line of the same spirits brand needs approval too; the same line i
   assert.equal(s.ok, true);
   assert.equal((s.caveats ?? []).includes('other-line'), false, 'the same line in another size is judged as before');
 });
+
+test('produce: a count of pieces against a weighed bag is the shopper\'s pick, not a multipack (14.12.2026, QA OA10)', () => {
+  const heads = { gtin: '5827076685376', name: 'שום יבש יחידה', conceptId: 'garlic', category: 'ירקות ופירות', size: { value: 1, unit: 'unit', count: 4 } };
+  const bag = { gtin: '7293556389962', name: 'שום לבן (סולו) ארוז', conceptId: 'garlic', category: 'ירקות ופירות', size: { value: 250, unit: 'g', count: 1 } };
+  const v = compatible({ product: heads, candidate: bag, requireSize: false, sizeUnit: null, purpose: 'missing', qty: 1 });
+  assert.equal(v.ok, true);
+  assert.ok(v.caveats.includes('size-unknown'));
+  assert.equal(v.confirmOnly, true);
+  assert.equal(compatible({ product: heads, candidate: bag, requireSize: false, sizeUnit: null, purpose: 'cheaper', qty: 1 }).reason, 'pack', 'never a cheaper offer');
+  // outside produce a pack of three is still no stand-in for one
+  const dye = (gtin, size) => ({ gtin, name: 'צבע לשיער', conceptId: 'hair-color', category: 'טיפוח ויופי', size });
+  assert.equal(compatible({ product: dye('1', { value: 155, unit: 'ml', count: 1 }), candidate: dye('2', { value: 1, unit: 'unit', count: 3 }), requireSize: false, sizeUnit: null, purpose: 'missing', qty: 1 }).reason, 'pack');
+});

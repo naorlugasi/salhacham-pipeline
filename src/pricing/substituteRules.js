@@ -2841,7 +2841,20 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
     return { ok: false, reason: 'size' };
   }
   // (a count-only pack, 'size-unknown' above, has no measure to hold to the pack rule: its count is all it says)
-  if (!crossWeight && !inSizeBand && !countOnlyPack && packMismatch(shopperSize, candidateSize, packUnit)) {
+  // A count of pieces against a weight in produce (14.12.2026, QA OA10: "שום 4 ראשים" against Carrefour's 250 g bag of
+  // garlic, refused as a multipack against a single): the heads or pieces in one bag are not packs, and how much they
+  // weigh is unknown - the 2.12.2026 size-unknown case (6103c39). For a line the chain cannot fill, in a produce
+  // department (formOfSale.departments) and a concept with no size unit: caveat 'size-unknown', countUnknown and
+  // confirmOnly - the shopper's pick, never applied, never in a total. Other departments keep the pack rule (a 3-pack of
+  // hair colour is no stand-in for one box).
+  const produceCount = missing && !family && !sizeUnit && !crossWeight && !!shopperSize && !!candidateSize
+    && r.formOfSale?.departments?.has(product.category) && r.formOfSale.departments.has(candidate.category)
+    && ((shopperSize.unit === 'unit' && MEASURED_UNITS.has(candidateSize.unit)) || (candidateSize.unit === 'unit' && MEASURED_UNITS.has(shopperSize.unit)));
+  if (produceCount && packMismatch(shopperSize, candidateSize, packUnit)) {
+    if (!caveats.includes('size-unknown')) caveats.push('size-unknown');
+    countUnknown = true;
+  }
+  else if (!crossWeight && !inSizeBand && !countOnlyPack && packMismatch(shopperSize, candidateSize, packUnit)) {
     // Ruling 2 (22.11.2026): what a pack of two costs for a quantity of two is now the price ruling's answer -
     // one twin pack. Only on a line the chain cannot fill, only another size already accepted above, and only
     // where whole packs give the shopper's pieces exactly; everything else is refused on 'pack' as before.
