@@ -1087,6 +1087,31 @@
    "_doc_1512_silan": "15.12.2026 (backend, from QA): silan is date syrup, sugar by nature, so 'ללא סוכר' / 'ללא תוספת סוכר' on it is a line on the label and not a product of its own. One barcode (7290000185590) is named with it at one chain and without it at five; reading it as a hard diet blocked every regular silan as its stand-in.",
    "silan": [
     "sugar-free"
+   ],
+   "_doc_1512_nonfood": "15.12.2026: zero / light on a non-food says alcohol, scent or residue, never sugar.",
+   "mouthwash": [
+    "sugar-free"
+   ],
+   "deodorant": [
+    "sugar-free"
+   ],
+   "fabric-softener": [
+    "sugar-free"
+   ],
+   "dish-soap": [
+    "sugar-free"
+   ],
+   "insect-killer": [
+    "sugar-free"
+   ],
+   "panty-liners": [
+    "sugar-free"
+   ],
+   "charcoal-lighter": [
+    "sugar-free"
+   ],
+   "perfume": [
+    "sugar-free"
    ]
   },
   "_inConcept": {
@@ -1120,6 +1145,229 @@
     "decaf": [
      "(?<![א-ת])נטול(?![א-ת])(?! ?(?:סוכר|לקטוז|גלוטנ|שומנ|מלח))"
     ]
+   },
+   "_doc_1512_light": "15.12.2026 (QA, after sugar-free became a hard diet): \"לייט\" / light says less sugar only on a sweet drink, a jam, an ice pop or a fruit or corn can. On cheese, mayonnaise, a dressing, bread or coconut cream it is fat or calories, and on cosmetics a shade - there it was read sugar-free and emptied an ordinary cheese line. So the word is no longer global; it is read only inside these concepts.",
+   "canned-apricots": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "canned-cherries": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "canned-lychee": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "canned-mango": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "canned-peaches": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "canned-pears": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "canned-pineapple": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "cola": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "corn-canned": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "energy-drink": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "flavored-syrup": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "ice-pops": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "iced-tea": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "jam": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-apple": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-beet": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-cherry": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-concentrate": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-grape": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-lemon": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-mixed": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-orange": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-pineapple": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-plum": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-pomegranate": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-tomato": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "juice-vegetable": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "malt-drink": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "soda-cola-diet": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "soda-fruit-flavored": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "soda-lemon-lime": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "soda-lemonade": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "soda-orange": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "sorbet": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "sports-drink": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "tonic-water": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
+   },
+   "water-flavored": {
+    "sugar-free": [
+     "(?<![א-ת])לייט(?![א-ת])",
+     "(?<![a-z])light(?![a-z])"
+    ]
    }
   },
   "lactose-free": [
@@ -1146,10 +1394,8 @@
    "נטול סוכר",
    "ללא תוספת סוכר",
    "(?<![א-ת])דיאט",
-   "(?<![א-ת])לייט(?![א-ת])",
    "(?<![א-ת])זירו",
    "(?<![a-z])zero(?![a-z])",
-   "(?<![a-z])light(?![a-z])",
    "(?<![a-z])diet(?![a-z])",
    "בלי תוספת סוכר",
    "(?<![א-ת])בלי סוכר(?![א-ת])",
