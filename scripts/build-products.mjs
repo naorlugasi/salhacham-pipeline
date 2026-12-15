@@ -1591,6 +1591,23 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   const nameSize = isWeighted ? null : pickSize(familyVotes(g.named), manualName ?? commonName, { ...hint, netOverDrained: heuristicCategory === 'שימורים' }, promoTexts, sizeVote);
   let size = nameSize;
   let sizeSource = nameSize ? 'name' : null;
+  // A piece count on loose produce (products session 15.12.2026): one chain's "שום 4 ראשים" on a code the others sell as
+  // "שום יבש" - different packs under one code - published count 4 for all of them. On a shared produce code
+  // (SHARED_PRODUCE_CODE, where each chain packs its own), a count read from the names stands only when a strict majority of
+  // the chain families selling the code state that same count; otherwise the product has no size (no invented data).
+  // Not on every produce concept: measured 15.12, that also erased true counts ("כיסוי תבניות 30 יח" filed under a herb).
+  if (size && size.unit === 'unit' && SHARED_PRODUCE_CODE.test(gtin)) {
+    const total = (z) => (z.perPack ?? z.value) * (z.count || 1);
+    const families = new Map();
+    for (const { chain, name } of g.named) {
+      const head = familyHead(String(chain).split(':')[0]);
+      const z = parseSize(name, hint);
+      if (!families.has(head)) families.set(head, false);
+      if (z && z.unit === 'unit' && total(z) === total(size)) families.set(head, true);
+    }
+    const agree = [...families.values()].filter(Boolean).length;
+    if (agree * 2 <= families.size) { size = null; sizeSource = null; }
+  }
   let promoSized = false;
   // The names' size against the total the chains' fields agree on (reconcileWithChainFields).
   const fieldCheck = nameSize && !isWeighted ? reconcileWithChainFields(nameSize, chainFieldConsensus(g.chainFields), { names: g.named.map((x) => x.name), promos: g.promoTextsAll }) : null;
@@ -2443,7 +2460,7 @@ export function attachProductAttrs(products, { namesByGtin = new Map(), brandsBy
     // A reviewed brand (config/products/brands.json) is the brand; it is listed first and, below, wins outright.
     const reviewed = reviewedBrand(p.gtin);
     const brandField = reviewed ? [reviewed] : [p.brand, ...(brandsByGtin.get(p.gtin) ?? [])];
-    const { attrs, conflicts } = extractAttrs(names, { brandField, conceptId: p.conceptId, manufacturer: p.manufacturer ?? null, reviewedBrand: !!reviewed });
+    const { attrs, conflicts } = extractAttrs(names, { brandField, conceptId: p.conceptId, manufacturer: p.manufacturer ?? null, reviewedBrand: !!reviewed, category: p.category ?? null });
     const rec = verifiedOf(p.id);
     const decided = (key) => !!rec?.attrs && Object.prototype.hasOwnProperty.call(rec.attrs, key.split('.')[0]);
     // A source label that is already a synthetic tag ("(brand field, majority)") is printed as-is; a real

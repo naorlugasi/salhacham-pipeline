@@ -18,6 +18,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { FOOD_CATEGORIES } from './categorize.js';
 import { createHash } from 'node:crypto';
 import { normalizeText } from './matching.js';
 import { conceptById } from './concepts.js';
@@ -358,7 +359,12 @@ export function isProductWordBrand(brand, conceptId, fullNames, manufacturer = n
  * turns these into review-queue entries. `sources` maps each key attrs carries to the name(s)/field that
  * produced it, for anyone auditing a reading.
  */
-export function extractAttrs(names, { brandField = [], conceptId = null, substRules, manufacturer = null, reviewedBrand = false } = {}) {
+/** Departments where a state word (frozen, fresh, smoked...) describes the product: food, and כללי, where an unsure food may sit.
+ *  Outside them a state word is a name - Disney's "פרוזן" on brush heads, candles and lip gloss, a hair dye "חום קפוא" - and
+ *  rules.json `form` says it applies to food only (products session 15.12.2026, 16 such tags on the 22:32 build). */
+const STATE_DEPARTMENTS = new Set([...FOOD_CATEGORIES, 'כללי', 'בעלי חיים']); // (pet food: frozen raw food is a real state, 55 tags)
+
+export function extractAttrs(names, { brandField = [], conceptId = null, substRules, manufacturer = null, reviewedBrand = false, category = null } = {}) {
   const r = substRules ?? loadSubstituteRules();
   const cfg = attributesConfig();
   const clean = [...new Set((names ?? []).filter((n) => n && n.length > 2))];
@@ -375,6 +381,8 @@ export function extractAttrs(names, { brandField = [], conceptId = null, substRu
     container: cfg.container,
     scent: cfg.scent,
   };
+  // (`category`, the product's final department: outside food and כללי no state is read; no category = read, as before)
+  if (category && !STATE_DEPARTMENTS.has(category)) delete scalarKeys.state;
   for (const [key, groups] of Object.entries(scalarKeys)) {
     const res = scalarFromNames(fullNames, groups);
     if (res.value != null) { attrs[key] = res.value; sources[key] = res.sources; }
