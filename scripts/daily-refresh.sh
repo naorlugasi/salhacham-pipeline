@@ -46,7 +46,10 @@ PENDING_AT_START=0; [ -e "$PENDING_MARK" ] && PENDING_AT_START=1
 CATCHUP_MARK="$LOG_DIR/.catchup-$(date +%Y-%m-%d)" # the once-a-day every-store catch-up of an --only-failed run (1.12)
 CATCHUP_CHAINS=""
 STATUS_FILE="data/pipeline-status.json"
-DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json)
+DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json data/piece-weights.json)
+# (data/piece-weights.json, contract §2.7, 14.12.2026: build-products writes it on every build. It is not in DISCARD_PATHS
+# below: until its first publish it is untracked, and `git checkout --` with an untracked path refuses the whole list.
+# The next build overwrites it anyway. Missing from this list until 15.12, so the 15.12 build wrote it and never committed it.)
 # What a new run may throw away before it starts: the generated catalogs, never the status file - it is
 # the memory of the last fetch, and a run that fetched but could not publish (red test, push failure)
 # leaves its "ok" entries only there (22.9: discarding it re-marked two recovered chains as failed).
