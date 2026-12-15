@@ -1084,10 +1084,6 @@
    "chocolate-bar-dark": [
     "gluten-free"
    ],
-   "_doc_1512_silan": "15.12.2026 (backend, from QA): silan is date syrup, sugar by nature, so 'ללא סוכר' / 'ללא תוספת סוכר' on it is a line on the label and not a product of its own. One barcode (7290000185590) is named with it at one chain and without it at five; reading it as a hard diet blocked every regular silan as its stand-in.",
-   "silan": [
-    "sugar-free"
-   ],
    "_doc_1512_nonfood": "15.12.2026: zero / light on a non-food says alcohol, scent or residue, never sugar.",
    "mouthwash": [
     "sugar-free"
@@ -1111,6 +1107,231 @@
     "sugar-free"
    ],
    "perfume": [
+    "sugar-free"
+   ]
+  },
+  "_confirmOnlyIn": {
+   "_doc": "conceptId -> diet groups that are a RELAXED diet inside that concept (15.12.2026, main session under Naor's delegation, after sugar-free became a hard diet). The tag is still read and still preferred, but a stand-in that lacks it is offered there as a last resort, confirm-only, with the other-diet label - never automatically, and the line is never left empty for it. Sugar-free, either wording ('ללא סוכר' / 'ללא תוספת סוכר'): on a fruit or naturally sweet product (applesauce, jam, dried fruit, juice, fruit and corn cans, date syrup, fruit purees) nothing is free of sugar and the label only says none was added; on granola, cereals and crispbread it is still sweet with dates or honey; on pickles, pita or a spice mix it is a line on the pack. Made sweets, plant milks and diet-line sauces are not listed: there the tag stays hard. Silan moved here from _notADiet so the whole group behaves one way.",
+   "applesauce": [
+    "sugar-free"
+   ],
+   "baby-food-puree": [
+    "sugar-free"
+   ],
+   "buckwheat-crispbread": [
+    "sugar-free"
+   ],
+   "canned-apricots": [
+    "sugar-free"
+   ],
+   "canned-cherries": [
+    "sugar-free"
+   ],
+   "canned-lychee": [
+    "sugar-free"
+   ],
+   "canned-mango": [
+    "sugar-free"
+   ],
+   "canned-peaches": [
+    "sugar-free"
+   ],
+   "canned-pears": [
+    "sugar-free"
+   ],
+   "canned-pineapple": [
+    "sugar-free"
+   ],
+   "cereal-branflakes": [
+    "sugar-free"
+   ],
+   "cereal-cheerios": [
+    "sugar-free"
+   ],
+   "cereal-cornflakes": [
+    "sugar-free"
+   ],
+   "cereal-crunch": [
+    "sugar-free"
+   ],
+   "cereal-fiber-one": [
+    "sugar-free"
+   ],
+   "cereal-filled-pillows": [
+    "sugar-free"
+   ],
+   "cereal-fitness": [
+    "sugar-free"
+   ],
+   "cereal-golden-crisp": [
+    "sugar-free"
+   ],
+   "cereal-great-grains": [
+    "sugar-free"
+   ],
+   "cereal-honey-bunches": [
+    "sugar-free"
+   ],
+   "cereal-kitkat": [
+    "sugar-free"
+   ],
+   "cereal-lion": [
+    "sugar-free"
+   ],
+   "cereal-muesli": [
+    "sugar-free"
+   ],
+   "cereal-nesquik": [
+    "sugar-free"
+   ],
+   "cereal-pebbles": [
+    "sugar-free"
+   ],
+   "cereal-raisin-bran": [
+    "sugar-free"
+   ],
+   "cereal-rings": [
+    "sugar-free"
+   ],
+   "cereal-sweetened-other": [
+    "sugar-free"
+   ],
+   "cereal-trix": [
+    "sugar-free"
+   ],
+   "cereal-weetabix": [
+    "sugar-free"
+   ],
+   "coconut-water": [
+    "sugar-free"
+   ],
+   "corn-canned": [
+    "sugar-free"
+   ],
+   "crackers": [
+    "sugar-free"
+   ],
+   "cranberries-dried": [
+    "sugar-free"
+   ],
+   "dates": [
+    "sugar-free"
+   ],
+   "dried-apple": [
+    "sugar-free"
+   ],
+   "dried-apricot": [
+    "sugar-free"
+   ],
+   "dried-figs": [
+    "sugar-free"
+   ],
+   "dried-fruit-mix": [
+    "sugar-free"
+   ],
+   "dried-mango": [
+    "sugar-free"
+   ],
+   "dried-pineapple": [
+    "sugar-free"
+   ],
+   "dried-raisins": [
+    "sugar-free"
+   ],
+   "flour-almond": [
+    "sugar-free"
+   ],
+   "gefilte-fish": [
+    "sugar-free"
+   ],
+   "granola": [
+    "sugar-free"
+   ],
+   "horseradish": [
+    "sugar-free"
+   ],
+   "jam": [
+    "sugar-free"
+   ],
+   "juice-apple": [
+    "sugar-free"
+   ],
+   "juice-beet": [
+    "sugar-free"
+   ],
+   "juice-cherry": [
+    "sugar-free"
+   ],
+   "juice-concentrate": [
+    "sugar-free"
+   ],
+   "juice-grape": [
+    "sugar-free"
+   ],
+   "juice-lemon": [
+    "sugar-free"
+   ],
+   "juice-mixed": [
+    "sugar-free"
+   ],
+   "juice-orange": [
+    "sugar-free"
+   ],
+   "juice-pineapple": [
+    "sugar-free"
+   ],
+   "juice-plum": [
+    "sugar-free"
+   ],
+   "juice-pomegranate": [
+    "sugar-free"
+   ],
+   "juice-tomato": [
+    "sugar-free"
+   ],
+   "juice-vegetable": [
+    "sugar-free"
+   ],
+   "nut-butter": [
+    "sugar-free"
+   ],
+   "nuts-cranberry-mix": [
+    "sugar-free"
+   ],
+   "pickles": [
+    "sugar-free"
+   ],
+   "pistachios": [
+    "sugar-free"
+   ],
+   "pita": [
+    "sugar-free"
+   ],
+   "pudding-fruit": [
+    "sugar-free"
+   ],
+   "rice-puffed": [
+    "sugar-free"
+   ],
+   "silan": [
+    "sugar-free"
+   ],
+   "smoothie-fruit": [
+    "sugar-free"
+   ],
+   "snack-sticks-savory": [
+    "sugar-free"
+   ],
+   "soup-nuts": [
+    "sugar-free"
+   ],
+   "spice-mix": [
+    "sugar-free"
+   ],
+   "tomato-paste": [
+    "sugar-free"
+   ],
+   "yogurt-plain": [
     "sugar-free"
    ]
   },
