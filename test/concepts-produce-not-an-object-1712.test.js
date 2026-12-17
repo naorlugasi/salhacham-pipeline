@@ -59,3 +59,12 @@ test('beef fat is its own concept, fresh and frozen; a fat percentage and render
   assert.equal(of('שומן כבש 200 גרם חלק בלדי'), 'lamb-fat');
   for (const n of ['שומן בקר מזוקק 180 גרם', 'בשר עגל טחון דל שומן', 'טחון בקר עם שומן כבש 500 גרם']) assert.ok(!['beef-fat', 'beef-fat-frozen'].includes(of(n)), `${n} -> ${of(n)}`);
 });
+
+// 17.12.2026 (QA R45: Tivall's breaded vegetable sticks offered for a cauliflower line): a prepared dish is not the vegetable.
+test('a prepared dish with a vegetable word is in no fresh produce concept; fresh meat keeps its words', () => {
+  for (const n of ['מקלוני ירקות כרובית500', 'מדליוני תרד 800 גר', 'תרד מדליונים', 'פשטידת ברוקולי 600 ג', 'פשטידת תרד 600 גר', 'קליפות תפוזים בציפוי', 'שניצל כרובית', 'לביבות קישואים', 'קציצות ברוקולי']) assert.ok(!PRODUCE.has(of(n)), `${n} -> ${of(n)}`);
+  assert.equal(of('קציצות אנטריקוט'), 'beef-meatballs');
+  assert.equal(of('מדליוני פילה בקר טרי איש הבשר'), 'beef-fillet');
+  assert.equal(of('תרד'), 'spinach');
+  assert.equal(of('כרובית'), 'cauliflower');
+});
