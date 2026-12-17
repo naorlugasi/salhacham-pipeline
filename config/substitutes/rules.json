@@ -12167,6 +12167,16 @@
    "hair-removal-cream": [
     "men"
    ]
-  }
+  },
+  "_doc_lastResort": "17.12.2026 (main session; QA: a kids' brush head left with an empty list): `lastResort` lists the concepts where a product of the other audience is still better than nothing. The backend shows it in the closest list only when nothing else passes, with the caveat 'other-audience', picked by the shopper, in no total. Every id here is also in `concepts`. Left out on purpose: sunscreen (its concept policy is 'none', so the key would do nothing there), diapers, vitamin-multi, perfume, boxer-shorts (an adult diaper, an adult vitamin, the other gender's perfume, another size of underwear is no useful row) and the rest. Read raw by the backend; the pipeline engine does not use it.",
+  "lastResort": [
+   "toothbrush",
+   "toothbrush-electric",
+   "toothbrush-head",
+   "mouthwash",
+   "razor-blades",
+   "shampoo",
+   "hair-removal-cream"
+  ]
  }
 }
