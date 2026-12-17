@@ -415,7 +415,7 @@ export function extractAttrs(names, { brandField = [], conceptId = null, substRu
   // 22.11.2026 (receipt audit r5, tr-identity-labels): a brand read off the NAME (the lexicon fallback, no brand field said
   // anything) that is itself a state or container word (קפוא, טרי, בשקית, קופסת) is that attribute, not a brand - "קפוא" on a frozen fillet
   // whose only brand field was a lot code. Never applied to a brand a chain's field names, nor to form/scent words: ספרייט (Sprite) reads as a spray form, ארומה as a scent, and both are real brands.
-  if (brand.value && brand.sources[0]?.name !== '(brand field, majority)' && isAttributeWord(brand.value, [...scalarKeys.state, ...scalarKeys.container])) { brand.value = null; brand.sources = []; }
+  if (brand.value && brand.sources[0]?.name !== '(brand field, majority)' && isAttributeWord(brand.value, [...(scalarKeys.state ?? []), ...scalarKeys.container])) { brand.value = null; brand.sources = []; }
   if (brand.value && !reviewedBrand && isProductWordBrand(brand.value, conceptId, fullNames, manufacturer)) { brand.value = null; brand.sources = []; }
   if (brand.value) { attrs.brand = brand.value; sources.brand = brand.sources; }
   if (brand.conflict) conflicts.push({ key: 'brand', values: brand.conflict });

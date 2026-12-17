@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { extractAttrs } from '../src/catalog/attrs.js';
+import { extractAttrs, setBrandLexicon, brandLexicon } from '../src/catalog/attrs.js';
 import { buildProducts } from '../scripts/build-products.mjs';
 
 test('15.12: a state word is read on food, כללי and pets only - Disney "פרוזן" on brush heads is a name', () => {
@@ -9,6 +9,20 @@ test('15.12: a state word is read on food, כללי and pets only - Disney "פר
   assert.equal(extractAttrs(['אוכמניות פרוזן'], { category: 'ירקות ופירות' }).attrs.state, 'frozen');
   assert.equal(extractAttrs(['שום קפוא'], { category: 'כללי' }).attrs.state, 'frozen');
   assert.equal(extractAttrs(['אוכמניות פרוזן'], {}).attrs.state, 'frozen', 'no category: read as before');
+});
+
+test('17.12: outside the state departments a brand read off the name does not break the build (it stopped the publish on 16-17.12)', () => {
+  const before = brandLexicon();
+  setBrandLexicon(['קולגייט', 'פרוזן', 'בשקית']);
+  try {
+    // no state groups to compare with: the brand stays, and nothing throws
+    assert.equal(extractAttrs(['משחת שיניים קולגייט 100 מל'], { category: 'טיפוח ויופי' }).attrs.brand, 'קולגייט');
+    assert.doesNotThrow(() => extractAttrs(['ראשי מברשת פרוזן'], { category: 'טיפוח ויופי' }));
+    // a container word is still no brand in any department
+    assert.equal(extractAttrs(['סבון נוזלי בשקית'], { category: 'טיפוח ויופי' }).attrs.brand, undefined);
+    // food: unchanged, a state word read off the name is no brand
+    assert.equal(extractAttrs(['אוכמניות פרוזן'], { category: 'ירקות ופירות' }).attrs.brand, undefined);
+  } finally { setBrandLexicon(before); }
 });
 
 test('15.12: a piece count on a shared produce code needs a strict majority of chain families', () => {
