@@ -1608,14 +1608,26 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     const agree = [...families.values()].filter(Boolean).length;
     if (agree * 2 <= families.size) { size = null; sizeSource = null; }
   }
+  // The names contradict each other on the piece count (main session 17.12.2026, products' rule): on produce, a count above
+  // one read from the names while another chain's name for the same barcode states a single piece ("יחידה"/"בודד", no
+  // digit, size.js statesSinglePiece) - Osher Ad's "שום 4 ראשים" against Yochananof's "שום יבש יחידה" on 5827076685376
+  // published count 4 for every chain. Neither count is true for all of them, so the product has no size, and no later
+  // tier (chain fields, promotion line, bare number, the single-piece fallback) puts one back; a reviewed size
+  // (config/products/sizes.json) or a verified record still can.
+  // Measured on 47cd8b9: 18 of 1,888 produce products carry a name count above one; this moves exactly that one.
+  let namesContradictCount = false;
+  if (size && size.unit === 'unit' && heuristicCategory === PRODUCE_DEPARTMENT
+      && (size.perPack ?? size.value) * (size.count || 1) > 1 && g.named.some((x) => statesSinglePiece(x.name))) {
+    size = null; sizeSource = null; namesContradictCount = true;
+  }
   let promoSized = false;
   // The names' size against the total the chains' fields agree on (reconcileWithChainFields).
-  const fieldCheck = nameSize && !isWeighted ? reconcileWithChainFields(nameSize, chainFieldConsensus(g.chainFields), { names: g.named.map((x) => x.name), promos: g.promoTextsAll }) : null;
+  const fieldCheck = nameSize && !isWeighted && !namesContradictCount ? reconcileWithChainFields(nameSize, chainFieldConsensus(g.chainFields), { names: g.named.map((x) => x.name), promos: g.promoTextsAll }) : null;
   if (fieldCheck) { size = fieldCheck.size; sizeSource = fieldCheck.kind === 'contradicted' ? 'chain' : 'name'; }
   // A reviewed size marked `override` (verified against the pack) beats both the name and the chain
   // fields - that is what it is for; without the flag the reviewed size stays the third tier below.
   if (!isWeighted && reviewedOverrides(gtin)) { size = reviewedSize(gtin); sizeSource = 'web'; }
-  if (!size && !isWeighted) {
+  if (!size && !isWeighted && !namesContradictCount) {
     const chainSize = pickSizeFromChainFields(g.chainFields);
     if (chainSize) { size = chainSize; sizeSource = 'chain'; }
   }
@@ -1637,7 +1649,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
     if (webSize) { size = webSize; sizeSource = 'web'; }
   }
   // The same barcode's promotion line (22.11, receipt audit): a count of pieces it states, when no name, no chain field and no reviewed web size does.
-  if (!size && !isWeighted) {
+  if (!size && !isWeighted && !namesContradictCount) {
     const promoSize = promoUnitSize(promoTexts, hint);
     if (promoSize) { size = promoSize; sizeSource = 'promo'; promoSized = true; }
   }
@@ -1647,7 +1659,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // טדי טינט20", "לק 255", "מחבת קוטר 26"). Every name that ends in such a number must state the same one. Kept only
   // when the product's own price agrees (implausibleBareSizes, after every product is projected).
   let bareSized = false;
-  if (!size && !isWeighted && !sizeVote.tie && FOOD_CATEGORIES.has(heuristicCategory)) {
+  if (!size && !isWeighted && !namesContradictCount && !sizeVote.tie && FOOD_CATEGORIES.has(heuristicCategory)) {
     // the concept the rules picked, or the reviewed assignment that fills the gap below
     const unitConcept = picked ?? conceptAssignment(`g${gtin}`);
     const unit = unitConcept ? conceptById(unitConcept, list)?.sizeUnit : null;
@@ -1659,7 +1671,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // Last (20.11): a name that says "יחידה" / "בודד" and no number is one piece - only in a concept whose products
   // are single pieces (counted in pieces, defaultSize 1 or 2: a bath sponge, a toothbrush). In a concept that
   // counts what a pack holds, "מגבונים בודד" is one PACK of wipes, and on produce "יחידה" is how it is sold.
-  if (!size && !isWeighted) {
+  if (!size && !isWeighted && !namesContradictCount) {
     const concept = picked ? conceptById(picked, list) : null;
     if ((concept?.sizeUnit === 'unit' || concept?.sizeUnit === 'm') && concept.defaultSize >= 1 && concept.defaultSize <= 2 && g.named.some((x) => statesSinglePiece(x.name))) {
       size = { value: 1, unit: 'unit', count: 1 }; sizeSource = 'name';
