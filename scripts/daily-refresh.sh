@@ -45,6 +45,10 @@ PENDING_MARK="$LOG_DIR/.publish-pending"   # exists while the last run fetched b
 PENDING_AT_START=0; [ -e "$PENDING_MARK" ] && PENDING_AT_START=1
 CATCHUP_MARK="$LOG_DIR/.catchup-$(date +%Y-%m-%d)" # the once-a-day every-store catch-up of an --only-failed run (1.12)
 CATCHUP_CHAINS=""
+FAIL_MARKER="ops/runs/PUBLISH-FAILING.md" # in git while the catalog is not being published (17.12.2026, see the lib)
+# shellcheck source=lib/publish-failing-marker.sh
+if [ -r "$REPO/scripts/lib/publish-failing-marker.sh" ]; then . "$REPO/scripts/lib/publish-failing-marker.sh"
+else update_publish_failing_marker() { cat >/dev/null; echo "warn: scripts/lib/publish-failing-marker.sh missing - marker not updated"; }; fi
 STATUS_FILE="data/pipeline-status.json"
 DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json data/piece-weights.json)
 # (data/piece-weights.json, contract §2.7, 14.12.2026: build-products writes it on every build. It is not in DISCARD_PATHS
@@ -141,6 +145,13 @@ finish() {
   if [ "$rc" = 0 ]; then log "=== done OK in $(( $(date +%s) - START_TS ))s ==="
   else log "=== FAILED (exit $rc) after $(( $(date +%s) - START_TS ))s - nothing published ==="; fi
   if [ -n "${REPO:-}" ] && cd "$REPO" 2>/dev/null; then
+    # Before the report, so the marker rides in the same commit and push (a run that died before publishing
+    # counts as failed here even though its pending mark is touched only below).
+    if git rev-parse --abbrev-ref HEAD 2>/dev/null | grep -qx "$BRANCH"; then
+      tail -n +$((LOG_MARK + 1)) "$LOG" 2>/dev/null \
+        | update_publish_failing_marker "$rc" "$FAIL_MARKER" "${PENDING_MARK:-/nonexistent}" "$MODE" \
+        | while IFS= read -r l; do log "$l"; done
+    fi
     write_report "$([ "$rc" = 0 ] && echo "done OK" || echo "FAILED (exit $rc)")"
     commit_report
   fi
@@ -168,7 +179,7 @@ write_report() {
   [ -f "$REPORT" ] || printf '# ריצות %s\n\nמה כל ריצה של מרלוג הסיקה באותו יום. נכתב אוטומטית על ידי `scripts/daily-refresh.sh`; הלוג המלא נשאר ב-`~/Library/Logs/salhacham/%s.log` על המק.\n' "$DATE" "$DATE" > "$REPORT"
   {
     printf '\n## %s - %s run: %s\n\n' "$(date '+%H:%M')" "$MODE" "$result"
-    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|branch-fill [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: )' \
+    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|branch-fill [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: |publish-failing marker)' \
       | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2} ([0-9:]{8}) /\1 /; s/^/- /' | cut -c1-400
   } >> "$REPORT"
 }

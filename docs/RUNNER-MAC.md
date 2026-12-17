@@ -208,6 +208,7 @@ sudo pmset repeat wakeorpoweron MTWRFSU 05:55:00
    - **another run holds .run.lock** - ריצה קודמת עדיין רצה או נתקעה; `pgrep -fl daily-refresh`, ואם אין - `rmdir ~/Library/Logs/salhacham/.run.lock`.
 3. אחרי תיקון: `launchctl start com.salhacham.prices` (או הסקריפט ישירות) ולוודא `=== done OK` בלוג ו-commit חדש בענף.
 4. healthchecks.io: ה-check מקבל `/start` בתחילת ריצה, ping רגיל בסיום מוצלח ו-`/fail` בכישלון; מייל כשלא הגיע ping בזמן. ה-URL נמצא רק ב-`pipeline.env`; אם הוא חסר הריצה עובדת בלי pings ובלי אזהרה.
+5. **`ops/runs/PUBLISH-FAILING.md` (17.12.2026):** כל ריצה שלא פרסמה כותבת את הקובץ הזה (ממתי, כמה ריצות נכשלו, שורת ה-ERROR האחרונה) ודוחפת אותו יחד עם דוח הריצה; הריצה הראשונה שמפרסמת מוחקת אותו. כל סשן בודק אותו בתחילת כל תור (`git fetch -q && git show origin/claude/cart-transfer-redirect-mvp-wyxm2l:ops/runs/PUBLISH-FAILING.md`). נולד מ-16-17.12, כש-24 ריצות נכשלו ב-`products:build` במשך יומיים ואף אחד לא ראה. כשל בכתיבת הקובץ הוא שורת `warn:` בלבד ולא עוצר פרסום. הקוד: `scripts/lib/publish-failing-marker.sh`.
 
 ## ספר רשתות: איך בודקים כל פורטל ידנית (22.9.2026)
 
