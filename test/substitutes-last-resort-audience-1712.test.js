@@ -13,3 +13,29 @@ test('lastResort is the agreed list, every id a hard-kind concept, and the rules
   for (const id of ['sunscreen', 'diapers', 'vitamin-multi', 'perfume', 'boxer-shorts']) assert.ok(!h.lastResort.includes(id), id);
   assert.doesNotThrow(() => compileRules(raw));
 });
+
+// 17.12.2026 (main session, QA R46): a product line sold to one audience states it - rules.json closestHardKinds._doc_audienceLines.
+import { compatible } from '../src/pricing/substituteRules.js';
+
+const item = (conceptId, name) => ({ name, conceptId, category: 'ניקיון וטואלטיקה', size: null, brand: null });
+const verdict = (conceptId, a, b) => compatible({ product: item(conceptId, a), candidate: item(conceptId, b), requireSize: false, purpose: 'missing', qty: 1, referencePrice: 40, candidatePrice: 35 });
+
+test('a razor line states its audience: Venus and Intuition are women, Fusion and Mach 3 men', () => {
+  for (const [a, b] of [['סכיני גילוח ונוס 3 יח', 'סכיני גילוח פיוזן ידני 4 יח'], ['שיק אינטואישן 3 סכינים', 'סכיני גילוח ג\'ילט מאך 3 - 8 במארז'], ['סכיני גילוח ונוס 3 יח', 'סכיני גילוח 5 להבים'], ['סקינגארד אלוורה מארז ידית+4 סכינים', 'גילט בלו 2 חמישיה  לאשה']]) {
+    assert.equal(verdict('razor-blades', a, b).ok, false, `${a} <- ${b}`);
+  }
+  // the same audience is not refused on the kind: by its line, or line against word
+  for (const [a, b] of [['סכיני גילוח ונוס 3 יח', 'שיק אינטואישן 3 סכינים'], ['סכיני גילוח ונוס 3 יח', 'סכיני גילוח לנשים חמישייה'], ['סכיני גילוח פיוזן ידני 4 יח', 'סכיני גילוח לגבר 4 יח']]) {
+    assert.notEqual(verdict('razor-blades', a, b).reason, 'variant', `${a} <- ${b}`);
+  }
+  // sold to both, or a label: no audience
+  for (const [a, b] of [['סכיני גילוח בלו 2 פלוס 10 יח', 'סכיני גילוח חד פעמי עשיריה LA BELLE'], ['שיק אקזקטה2 חד פעמי', 'סכיני גילוח חד פעמי']]) assert.notEqual(verdict('razor-blades', a, b).reason, 'variant', `${a} <- ${b}`);
+});
+
+test('an age band or a kids\' character on a toothbrush is a kids\' brush', () => {
+  for (const kid of ['מברשת שיניים 0-2 קולגייט', 'מארז4מברשת קולגייט מגיל2', 'מברשת שיניים לגיל 7+', 'מארז 3 מברשות שיניים הלו קיטי', 'מברשת שיניים 3-5 ג\'ורדן מארז זוג']) {
+    assert.equal(verdict('toothbrush', kid, 'מברשת שיניים סנסודיין רכה').ok, false, kid);
+    assert.equal(verdict('toothbrush', 'מברשת שיניים סנסודיין רכה', kid).ok, false, kid);
+    assert.notEqual(verdict('toothbrush', kid, 'מברשת שיניים לילדים').reason, 'variant', kid);
+  }
+});
