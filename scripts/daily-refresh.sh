@@ -49,6 +49,9 @@ FAIL_MARKER="ops/runs/PUBLISH-FAILING.md" # in git while the catalog is not bein
 # shellcheck source=lib/publish-failing-marker.sh
 if [ -r "$REPO/scripts/lib/publish-failing-marker.sh" ]; then . "$REPO/scripts/lib/publish-failing-marker.sh"
 else update_publish_failing_marker() { cat >/dev/null; echo "warn: scripts/lib/publish-failing-marker.sh missing - marker not updated"; }; fi
+# shellcheck source=lib/retry-fail-ping.sh
+if [ -r "$REPO/scripts/lib/retry-fail-ping.sh" ]; then . "$REPO/scripts/lib/retry-fail-ping.sh"
+else retry_day_failed_ping() { return 1; }; fi
 STATUS_FILE="data/pipeline-status.json"
 DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json data/piece-weights.json)
 # (data/piece-weights.json, contract §2.7, 14.12.2026: build-products writes it on every build. It is not in DISCARD_PATHS
@@ -81,8 +84,12 @@ log() { printf '%s %s\n' "$(ts)" "$*" | tee -a "$LOG"; }
 ping_hc() { # $1 = "" (success) | start | fail
   # The retry job (--only-failed) does not own the daily healthcheck: a successful retry ping would
   # reset its "expected every ~24h" timer and could hide a real failure of the next 05:55 run.
-  [ "$MODE" = "retry" ] && return 0
+  # One exception, at the last retry slot of a day that published nothing: see scripts/lib/retry-fail-ping.sh.
   local kind="${1:-}"
+  if [ "$MODE" = "retry" ]; then
+    retry_day_failed_ping "$kind" "$(date +%H)" "$(git -C "$REPO" log -1 --format=%cd --date=format:%Y-%m-%d -- data/products.json 2>/dev/null)" "$DATE" || return 0
+    log "--only-failed: last retry slot and nothing published today - sending healthchecks /fail"
+  fi
   [ -n "${HEALTHCHECK_URL:-}" ] || return 0
   # DNS on this Mac occasionally stalls for tens of seconds, so allow generous retries.
   curl -fsS -m 20 --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null "${HEALTHCHECK_URL}${kind:+/$kind}" 2>&1 | tee -a "$LOG" >/dev/null
