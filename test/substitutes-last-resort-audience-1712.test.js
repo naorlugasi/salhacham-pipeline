@@ -46,3 +46,18 @@ test('unstatedUnknown is razor-blades only: the one concept with two named audie
   for (const id of h.unstatedUnknown) assert.ok(h.concepts[id].length >= 2, id);
   assert.doesNotThrow(() => compileRules(raw));
 });
+
+// 17.12.2026 (main session, following Naor's 6.12 ruling): rules.json otherLine._doc_1712, otherBrandConfirm._doc_1712.
+test('another brand of razor blade is the shopper\'s choice; the audience stays hard', () => {
+  const razor = (name, brand) => ({ name, conceptId: 'razor-blades', category: 'ניקיון וטואלטיקה', size: null, brand });
+  const v = compatible({ product: razor('שיק אקסטרים 3 נשים 4 יח', 'שיק'), candidate: razor('סכין גילוח סימפלי ונוס 4 יח', 'ג\'ילט'), requireSize: false, purpose: 'missing', qty: 1, referencePrice: 30, candidatePrice: 28 });
+  assert.deepEqual([v.ok, v.confirmOnly, (v.caveats ?? []).includes('other-line')], [true, true, true]);
+  const men = compatible({ product: razor('שיק אקסטרים 3 נשים 4 יח', 'שיק'), candidate: razor('שיק אקסטרים 3 לגבר 4 יח', 'שיק'), requireSize: false, purpose: 'missing', qty: 1, referencePrice: 30, candidatePrice: 28 });
+  assert.equal(men.ok, false);
+  assert.ok(raw.otherBrandConfirm.concepts.includes('razor-blades'));
+});
+
+test('the personal-care concepts of 17.12 are other-line concepts; the commodities are not', () => {
+  for (const id of ['mouthwash', 'face-wash', 'shaving-gel', 'shaving-foam', 'aftershave', 'hair-removal-cream', 'waxing-strips', 'hair-spray']) assert.ok(raw.otherLine.concepts.includes(id), id);
+  for (const id of ['hand-soap', 'soap-liquid', 'soap-bar', 'cotton-pads', 'hand-sanitizer-gel', 'deodorant', 'sunscreen', 'tampons']) assert.ok(!raw.otherLine.concepts.includes(id), id);
+});

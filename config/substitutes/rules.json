@@ -682,8 +682,17 @@
    "beer-wheat",
    "beer-ale",
    "diapers",
-   "panty-liners"
-  ]
+   "panty-liners",
+   "mouthwash",
+   "face-wash",
+   "shaving-gel",
+   "shaving-foam",
+   "aftershave",
+   "hair-removal-cream",
+   "waxing-strips",
+   "hair-spray"
+  ],
+  "_doc_1712": "17.12.2026 (main session, following Naor's ruling of 6.12 for personal care; QA on 4fb0e9c): the personal-care concepts the first list left out - mouthwash, face wash, shaving gel and foam, aftershave, hair-removal cream, waxing strips, hair spray. Left as an ordinary stand-in on purpose, as commodities: hand-soap, soap-liquid, soap-bar, cotton-pads, hand-sanitizer-gel. deodorant, sunscreen and tampons keep their own policies."
  },
  "otherPurpose": {
   "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 5: in shampoo and conditioner another stated purpose (or one side stating none) is offered with the caveat other-purpose, confirm-only, when the purpose is the one difference; toothpaste keeps its purpose hard, and the kinds that are no purpose (kids, men, the 3-in-1 combo, baby, leave-in) stay hard. Read by compatible() (otherPurposeOnly). 14.12.2026 (Naor, directly to this session: \"Yes, as recommended\"; QA OA6 challah flour for white flour): flour-white - challah and pizza flour are a stated purpose: against plain flour or each other, other-purpose, confirm-only; plain white flour across brands is unchanged. 14.12.2026 (the main session's decision under Naor's delegation of that day, not Naor's own words): bread flour joins challah and pizza as a stated purpose of flour-white.",
@@ -12025,7 +12034,8 @@
    "ouzo",
    "arak",
    "toothbrush-head",
-   "toothbrush-electric"
+   "toothbrush-electric",
+   "razor-blades"
   ],
   "brandOnly": [
    "cola",
@@ -12034,7 +12044,8 @@
    "soda-lemon-lime",
    "soda-fruit-flavored",
    "soda-lemonade"
-  ]
+  ],
+  "_doc_1712": "17.12.2026 (main session; QA: Schick women's razors 4891228430092 got Gillette Simply Venus on its own at Shufersal): razor-blades joins `concepts` - a blade fits only its own handle system, so another brand, and another line of the same brand (Fusion for Mach 3), is the shopper's choice. The audience kinds (men, women) stay hard."
  },
  "closestFamilyAlso": {
   "_doc": "Main session decision 14.12.2026 (Naor: the main session decides for him, confirmed to this session \"Yes, it decides\"): non-food concept sets of one purpose that the backend's closest list may cross in its last resort - an empty line, after its own kind above the band - as the shopper's pick only, never in a total. Food concepts in a set are ignored. Hard kinds (kids/adult) are still judged by compatible(). Read raw by the backend engine (86a3d11), not by substituteRules.js. Backend A/B with the one set: 74 electric-brush line-chains that had nothing gain a list; 0 dearer, no other concept moved. Add a set only where the concepts truly serve one purpose (not brush heads, not cat/dog food).",
