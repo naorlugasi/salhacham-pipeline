@@ -343,10 +343,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019308614",
-  "basePrice": 18.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "blueberry-frozen",
   "conceptFamily": {
    "id": "frozen",
@@ -361,7 +361,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "דומינוס אס.איי.סי",
   "manufacturerKnown": true,
@@ -442,7 +442,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "blueberry-frozen",
   "conceptFamily": {
    "id": "frozen",
@@ -602,7 +602,7 @@
   "basePrice": 16.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "tahini-salad",
   "conceptFamily": {
    "id": "tahini-salad",
@@ -873,10 +873,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015282024",
-  "basePrice": 15.9,
+  "basePrice": 15.2,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "ikra",
   "conceptFamily": {
    "id": "ikra",
@@ -1421,14 +1421,14 @@
   "id": "g7290020187116",
   "name": "אננס קפוא 500 גרם",
   "category": "מעדנייה",
-  "brand": "abudi",
+  "brand": "עבודי פירות קפואים בע\"מ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020187116",
-  "basePrice": 18.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "frozen-fruit",
   "conceptFamily": {
    "id": "frozen",
@@ -1445,7 +1445,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "abudi",
+  "manufacturer": "עבודי פירות קפואים",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -1742,6 +1742,38 @@
   "verified": false
  },
  {
+  "id": "g7290117266588",
+  "name": "אפונה ירוקה ויליפוד 800 גרם",
+  "category": "מעדנייה",
+  "brand": "ויליפוד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117266588",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 4,
+  "conceptId": "frozen-vegetables",
+  "conceptFamily": {
+   "id": "frozen",
+   "name": "ירקות ופירות קפואים"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ג.וילי פוד אינטרנשיו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290013187789",
   "name": "אפונה ירוקה טבעפרוסט 800 גר",
   "category": "מעדנייה",
@@ -1835,38 +1867,6 @@
   "privateLabelOf": "shufersal",
   "manufacturer": "פריניר",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290117266588",
-  "name": "אפונה ירוקה מוקפאת",
-  "category": "מעדנייה",
-  "brand": "ויליפוד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117266588",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 800,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -2095,9 +2095,9 @@
  },
  {
   "id": "g7290018564028",
-  "name": "אפונה עדינה 600ג רמי",
+  "name": "אפונה עדינה 600ג רמילוי",
   "category": "מעדנייה",
-  "brand": null,
+  "brand": "ARDO",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018564028",
@@ -2120,9 +2120,9 @@
    "count": 1
   },
   "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "privateLabelOf": "ramilevy",
+  "manufacturer": "ARDO",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -2473,7 +2473,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020498120",
-  "basePrice": 12.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -2486,12 +2486,8 @@
    "id": "deli-frozen",
    "name": "קפואים"
   },
-  "size": {
-   "value": 700,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -2905,7 +2901,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019036395",
-  "basePrice": 11.9,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 3,
@@ -3055,7 +3051,7 @@
  },
  {
   "id": "g7290000103488",
-  "name": "ארטישוק ירושלמי קלוף וחתוך",
+  "name": "ארטישוק ירושלמי סנפרוסט 400 גרם",
   "category": "מעדנייה",
   "brand": "סנפרוסט",
   "unit": "יח'",
@@ -3064,7 +3060,7 @@
   "basePrice": 22.1,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "frozen-vegetables",
   "conceptFamily": {
    "id": "frozen",
@@ -3219,7 +3215,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "harissa",
   "conceptFamily": {
    "id": "harissa",
@@ -3936,7 +3932,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 13,
+  "chains": 12,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -3976,6 +3972,58 @@
   "manufacturer": "טופ שף",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "c-fish-roe",
+  "name": "ביצי דג",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": null,
+  "basePrice": 79.9,
+  "aliases": [
+   "ביצי דג",
+   "קוויאר"
+  ],
+  "icon": "🧀",
+  "chains": 3,
+  "conceptId": "fish-roe",
+  "conceptFamily": {
+   "id": "fish",
+   "name": "ביצי דג"
+  },
+  "conceptGroup": {
+   "id": "deli-smoked-fish",
+   "name": "דגים מעושנים ומלוחים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "kind": "concept",
+  "verified": false,
+  "sources": [
+   {
+    "chain": "hazihinam",
+    "name": "ביצי דגים",
+    "price": 29.9
+   },
+   {
+    "chain": "mck",
+    "name": "ביצי דג גרגירים בד\"ץ קפוא.",
+    "price": 79.9
+   },
+   {
+    "chain": "victory",
+    "name": "ביצי דג קפוא",
+    "price": 79.9
+   }
+  ],
+  "formerIds": [
+   "g7290000055770"
+  ]
  },
  {
   "id": "g7290012958106",
@@ -4560,7 +4608,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "frozen-vegetables",
   "conceptFamily": {
    "id": "frozen",
@@ -4577,7 +4625,7 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "זיג'ייאנג קינגסור",
+  "manufacturer": "קינגסור פוגדס",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -4720,7 +4768,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "blintz",
   "conceptFamily": {
    "id": "blintz",
@@ -4739,38 +4787,6 @@
   "privateLabelOf": null,
   "manufacturer": "מוצרי איכות אמריקאיים",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g4810168062200",
-  "name": "בלינצ'ס פרווה במילוי דובדבן מוקפא בבושקה אניה 360 גר",
-  "category": "מעדנייה",
-  "brand": "Babushka Anya",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4810168062200",
-  "basePrice": 16.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 8,
-  "conceptId": "blintz",
-  "conceptFamily": {
-   "id": "blintz",
-   "name": "בלינצ'ס"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 360,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -5288,6 +5304,38 @@
    "count": 1
   },
   "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g4810168062200",
+  "name": "בלינצס במילוי דובדבן 360 גר BABUSHKA ANY",
+  "category": "מעדנייה",
+  "brand": "Babushka Anya",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4810168062200",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 7,
+  "conceptId": "blintz",
+  "conceptFamily": {
+   "id": "blintz",
+   "name": "בלינצ'ס"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 360,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -7171,7 +7219,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "deli-salad-other",
   "conceptFamily": {
    "id": "deli-salad-other",
@@ -7188,8 +7236,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -8811,7 +8859,39 @@
   "basePrice": 26.4,
   "aliases": [],
   "icon": "🧀",
-  "chains": 5,
+  "chains": 4,
+  "conceptId": "herring",
+  "conceptFamily": {
+   "id": "herring",
+   "name": "דג הרינג"
+  },
+  "conceptGroup": {
+   "id": "deli-smoked-fish",
+   "name": "דגים מעושנים ומלוחים"
+  },
+  "size": {
+   "value": 240,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "נטו מלינדה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002577508",
+  "name": "דג הרניג שמן בצל 240 גרם",
+  "category": "מעדנייה",
+  "brand": "דלידג",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002577508",
+  "basePrice": 26.2,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 3,
   "conceptId": "herring",
   "conceptFamily": {
    "id": "herring",
@@ -9951,6 +10031,38 @@
   "verified": false
  },
  {
+  "id": "g7290002253174",
+  "name": "דורות שמיר קצוץ 70 גרם",
+  "category": "מעדנייה",
+  "brand": "דורות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002253174",
+  "basePrice": 11,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 8,
+  "conceptId": "herbs-frozen-dill",
+  "conceptFamily": {
+   "id": "herbs",
+   "name": "שום קפוא"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 70,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "דורות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290012251368",
   "name": "דים סאם אורז בקר 360 גר קפוא",
   "category": "מעדנייה",
@@ -10377,38 +10489,6 @@
   "verified": false
  },
  {
-  "id": "g7290000364292",
-  "name": "דקניקים סלסולי פסטרמה גחלים טירת צבי 120 גרם",
-  "category": "מעדנייה",
-  "brand": "טירת צבי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000364292",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 12,
-  "conceptId": "pastrami-turkey",
-  "conceptFamily": {
-   "id": "pastrami",
-   "name": "פסטרמה"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 120,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טירת- צבי",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002371526",
   "name": "דקניקים, סלסולי פסטרמה שום וצי'לי פיקנטי 120 גרם",
   "category": "מעדנייה",
@@ -10421,7 +10501,7 @@
    "סלסולי פסטרמה שום וצ'ילי פיקנטי פרוס דק דק"
   ],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -10463,6 +10543,38 @@
   "manufacturer": "מ ב גלאט עוף למהדרין",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "g7290003229109",
+  "name": "הודו פפריקה - נקניק הודו אפוי לח בתוספת פפריקה",
+  "category": "מעדנייה",
+  "brand": "טירת צבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003229109",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 10,
+  "conceptId": "sausage-turkey",
+  "conceptFamily": {
+   "id": "sausage",
+   "name": "נקניקיות"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טירת- צבי",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7290110564339",
@@ -10946,7 +11058,7 @@
  },
  {
   "id": "g7290121136518",
-  "name": "הרינג סגנון מטיאס 32",
+  "name": "הרינג סגנון מטיאס 320 גר",
   "category": "מעדנייה",
   "brand": null,
   "unit": "יח'",
@@ -10965,8 +11077,12 @@
    "id": "deli-smoked-fish",
    "name": "דגים מעושנים ומלוחים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 320,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -11377,6 +11493,38 @@
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
   "manufacturer": "מוצרי עוף טוב",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290018237731",
+  "name": "זוג פסטרמות ברביקיו ומעושנת עוף טוב 600 גרם",
+  "category": "מעדנייה",
+  "brand": "עוף טוב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018237731",
+  "basePrice": 27.5,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 6,
+  "conceptId": "pastrami-other",
+  "conceptFamily": {
+   "id": "pastrami",
+   "name": "פסטרמה"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 2
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "עוף טוב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -11880,7 +12028,7 @@
  },
  {
   "id": "g7290015282581",
-  "name": "חומוס אבו גוש חריף",
+  "name": "חומוס אבו גוש עם חריף שמיר 200 גרם",
   "category": "מעדנייה",
   "brand": "שמיר גורמה",
   "unit": "יח'",
@@ -11889,7 +12037,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -11906,8 +12054,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "סלטי שמיר",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -12145,7 +12293,7 @@
   "basePrice": 7,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -12535,7 +12683,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -12718,7 +12866,7 @@
  },
  {
   "id": "g7290004150853",
-  "name": "חומוס גרגירים 600 נגרם מהמטבח של אמא",
+  "name": "חומוס גרגירים מהמטבח",
   "category": "מעדנייה",
   "brand": "שמיר",
   "unit": "יח'",
@@ -12727,7 +12875,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -12744,8 +12892,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -13130,7 +13278,7 @@
  },
  {
   "id": "g7290106573598",
-  "name": "חומוס לבנוני 400 גרם",
+  "name": "חומוס לבנוני 400 גרם צבר",
   "category": "מעדנייה",
   "brand": "צבר",
   "unit": "יח'",
@@ -13139,7 +13287,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -13290,10 +13438,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290005588983",
-  "basePrice": 19.9,
+  "basePrice": 23.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -14217,7 +14365,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -14528,7 +14676,7 @@
  },
  {
   "id": "g7290008415576",
-  "name": "חומוס צבר 850 גרם",
+  "name": "חומוס צבר 850 גר",
   "category": "מעדנייה",
   "brand": "צבר",
   "unit": "יח'",
@@ -14537,7 +14685,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -15277,7 +15425,7 @@
  },
  {
   "id": "g7290002587200",
-  "name": "חטיפי כרובית 450 גר",
+  "name": "חטיפי כרובית 450 גרם ויליגר",
   "category": "מעדנייה",
   "brand": "ויליגר",
   "unit": "יח'",
@@ -15286,7 +15434,7 @@
   "basePrice": 25.2,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "cauliflower-snack",
   "conceptFamily": {
    "id": "cauliflower-snack",
@@ -15505,35 +15653,6 @@
   "verified": false
  },
  {
-  "id": "g7290018749050",
-  "name": "חינקלי גאורגי במילוי",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018749050",
-  "basePrice": 36.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "pelmeni",
-  "conceptFamily": {
-   "id": "pelmeni",
-   "name": "פלמני"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290018749333",
   "name": "חינקלי מאמוצקה במילו",
   "category": "מעדנייה",
@@ -15557,6 +15676,35 @@
    "count": 1
   },
   "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290018749050",
+  "name": "חינקלי קלאסי במילוי בשר 500 גרם",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018749050",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 2,
+  "conceptId": "pelmeni",
+  "conceptFamily": {
+   "id": "pelmeni",
+   "name": "פלמני"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -15651,7 +15799,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "deli-salad-other",
   "conceptFamily": {
    "id": "deli-salad-other",
@@ -16569,38 +16717,6 @@
   "verified": false
  },
  {
-  "id": "g7290020393470",
-  "name": "חציל קלוי על האש ביכורי השדה 660 גרם",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290020393470",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "eggplant-salad",
-  "conceptFamily": {
-   "id": "eggplant-salad",
-   "name": "סלט חצילים"
-  },
-  "conceptGroup": {
-   "id": "deli-salads",
-   "name": "סלטים וממרחים"
-  },
-  "size": {
-   "value": 660,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290016370959",
   "name": "חציל קלוי פירה צנצנת",
   "category": "מעדנייה",
@@ -17276,10 +17392,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4810168062651",
-  "basePrice": 34.2,
+  "basePrice": 34.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "herring",
   "conceptFamily": {
    "id": "herring",
@@ -17394,7 +17510,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290118428855",
-  "basePrice": 36.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 10,
@@ -17678,10 +17794,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290111566240",
-  "basePrice": 36.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "schnitzel-veggie",
   "conceptFamily": {
    "id": "schnitzel",
@@ -17736,7 +17852,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011622701",
-  "basePrice": 7,
+  "basePrice": 8.8,
   "aliases": [],
   "icon": "🧀",
   "chains": 2,
@@ -18429,7 +18545,7 @@
  },
  {
   "id": "g7290004150860",
-  "name": "טחינה ביתית מהמטבח של אמא 600 גרם",
+  "name": "טחינה ביתית 600 גרם מהמטבח של אמא",
   "category": "מעדנייה",
   "brand": "שמיר",
   "unit": "יח'",
@@ -18438,7 +18554,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "tahini-salad",
   "conceptFamily": {
    "id": "tahini-salad",
@@ -18455,8 +18571,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "סלטי שמיר",
+  "manufacturerKnown": true,
   "verified": true
  },
  {
@@ -18467,10 +18583,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112966780",
-  "basePrice": 17.8,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "eggplant-salad",
   "conceptFamily": {
    "id": "eggplant-salad",
@@ -18688,7 +18804,7 @@
   "basePrice": 29.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 7,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -18855,7 +18971,7 @@
   "basePrice": 12,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "herbs-frozen-ginger",
   "conceptFamily": {
    "id": "herbs",
@@ -19424,7 +19540,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "falafel",
   "conceptFamily": {
    "id": "falafel",
@@ -19572,7 +19688,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -20214,6 +20330,38 @@
   "verified": false
  },
  {
+  "id": "g4823086117365",
+  "name": "כיסונים במילוי דובדב",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4823086117365",
+  "basePrice": 22.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": "kreplach",
+  "conceptFamily": {
+   "id": "kreplach",
+   "name": "קרפלך"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g4810168062149",
   "name": "כיסונים במילוי דובדבנים קפואים",
   "category": "מעדנייה",
@@ -20637,10 +20785,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006960191",
-  "basePrice": 46.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "meat-filled-pastry",
   "conceptFamily": {
    "id": "meat-filled-pastry",
@@ -20778,6 +20926,38 @@
    "count": 1
   },
   "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290018749289",
+  "name": "כיסונים מועשרים 20 גרם חלבון 500 גר בראב",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018749289",
+  "basePrice": 46.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": "kreplach",
+  "conceptFamily": {
+   "id": "kreplach",
+   "name": "קרפלך"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -21255,10 +21435,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290004944070",
-  "basePrice": 12.2,
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 7,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -21269,8 +21449,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -21388,6 +21568,32 @@
   "manufacturer": "צבר",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290015282697",
+  "name": "כרוב אדום שמיר 200 גרם",
+  "category": "מעדנייה",
+  "brand": "שמיר גורמה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290015282697",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 11,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סלטי שמיר",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290121137850",
@@ -21570,38 +21776,6 @@
   "verified": false
  },
  {
-  "id": "g633016004047",
-  "name": "כרובית 600 גרם קפוא עת-רן",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "633016004047",
-  "basePrice": 31.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290018564165",
   "name": "כרובית 800 גר רמי לוי",
   "category": "מעדנייה",
@@ -21756,6 +21930,38 @@
   "verified": false
  },
  {
+  "id": "g7290000104744",
+  "name": "כרובית מוקפאת 800 גר סנפרוסט",
+  "category": "מעדנייה",
+  "brand": "סנפרוסט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000104744",
+  "basePrice": 25.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 10,
+  "conceptId": "frozen-vegetables",
+  "conceptFamily": {
+   "id": "frozen",
+   "name": "ירקות ופירות קפואים"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנפרוסט",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7296073692638",
   "name": "כרובית מוקפאת 800 גרם",
   "category": "מעדנייה",
@@ -21852,38 +22058,6 @@
   "verified": false
  },
  {
-  "id": "g7290000104744",
-  "name": "כרובית סנפרוסט 800 גרם",
-  "category": "מעדנייה",
-  "brand": "סנפרוסט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000104744",
-  "basePrice": 25.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 11,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 800,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "סנפרוסט",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7290002239482",
   "name": "כרובית קפואה 800 גרם",
   "category": "מעדנייה",
@@ -21926,7 +22100,7 @@
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "frozen-vegetables",
   "conceptFamily": {
    "id": "frozen",
@@ -22150,7 +22324,7 @@
   "basePrice": 32.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "pastrami-beef",
   "conceptFamily": {
    "id": "pastrami",
@@ -22167,7 +22341,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מעדני יחיעם",
+  "manufacturer": "יחיעם",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -22684,6 +22858,28 @@
   "verified": false
  },
  {
+  "id": "g7290000913094",
+  "name": "לב הכתף בקר קפוא חלק",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000913094",
+  "basePrice": 50,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290003361892",
   "name": "לביבות ברוקולי 490 גרם",
   "category": "מעדנייה",
@@ -22737,7 +22933,7 @@
  },
  {
   "id": "g7290002587590",
-  "name": "לביבות כרובית ויליגר 490 גרם",
+  "name": "לביבות כרובית490ג ויליגר",
   "category": "מעדנייה",
   "brand": "Williger",
   "unit": "יח'",
@@ -22746,7 +22942,7 @@
   "basePrice": 30.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 6,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -22760,35 +22956,6 @@
   "manufacturer": "שלושת האופים",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290118421276",
-  "name": "לביבות תפוחי אדמה כשל\"פ 135 גרם אסם",
-  "category": "מעדנייה",
-  "brand": "אסם",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290118421276",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "veg-fritters-frozen",
-  "conceptFamily": {
-   "id": "veg-fritters-frozen",
-   "name": "לביבות ירק"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 135,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "אסם",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290108278316",
@@ -23698,7 +23865,7 @@
   "basePrice": 25.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "fries-frozen",
   "conceptFamily": {
    "id": "fries-frozen",
@@ -23759,10 +23926,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020239488",
-  "basePrice": 26.9,
+  "basePrice": 25.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "fries-frozen",
   "conceptFamily": {
    "id": "fries-frozen",
@@ -24990,6 +25157,38 @@
   "verified": false
  },
  {
+  "id": "g7290010931330",
+  "name": "מטבוחה אחלה 500 גרם",
+  "category": "מעדנייה",
+  "brand": "אחלה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290010931330",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 12,
+  "conceptId": "matbucha",
+  "conceptFamily": {
+   "id": "matbucha",
+   "name": "מטבוחה"
+  },
+  "conceptGroup": {
+   "id": "deli-salads",
+   "name": "סלטים וממרחים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "שטראוס גרופ",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290106577572",
   "name": "מטבוחה אמיתית צבר",
   "category": "מעדנייה",
@@ -25000,7 +25199,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "matbucha",
   "conceptFamily": {
    "id": "matbucha",
@@ -25055,7 +25254,7 @@
  },
  {
   "id": "g7290015282734",
-  "name": "מטבוחה ביתית גורמה שמיר 200 גרם",
+  "name": "מטבוחה ביתית 200 גרם",
   "category": "מעדנייה",
   "brand": "שמיר גורמה",
   "unit": "יח'",
@@ -25064,7 +25263,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "matbucha",
   "conceptFamily": {
    "id": "matbucha",
@@ -25081,8 +25280,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -25224,7 +25423,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -25267,7 +25466,7 @@
  },
  {
   "id": "g7290003520572",
-  "name": "מטריות שוקולד חרוב 6*10ג תופינית",
+  "name": "מטריות שישייה עץ חרוב 54 גרם",
   "category": "מעדנייה",
   "brand": "תופינית",
   "unit": "יח'",
@@ -25276,16 +25475,16 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
   "size": {
-   "value": 54,
+   "value": 9,
    "unit": "g",
-   "count": 1
+   "count": 6
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -25609,7 +25808,7 @@
   "id": "g7290119421978",
   "name": "מיני סינבון קפוא 330ג.",
   "category": "מעדנייה",
-  "brand": null,
+  "brand": "המאפה הצרפתי בע\"מ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119421978",
@@ -25627,8 +25826,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "המאפה הצרפתי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -25839,7 +26038,7 @@
  },
  {
   "id": "g7290119421954",
-  "name": "מיני רוגלך קפוא 330 גר",
+  "name": "מיני רוגעלך קפוא לאפייה בתנור מימונס 330 גרם",
   "category": "מעדנייה",
   "brand": "נטו מלינדה",
   "unit": "יח'",
@@ -25848,7 +26047,7 @@
   "basePrice": 24.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 4,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -25978,16 +26177,16 @@
  },
  {
   "id": "g7290013220042",
-  "name": "מיקס טרופי קפוא א.מ.שרון שיווק 500 גר כשל\"פ",
+  "name": "מיקס טרופי קפוא 500 גרם",
   "category": "מעדנייה",
   "brand": "א.מ שרון",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013220042",
-  "basePrice": 24.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 5,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -26038,7 +26237,7 @@
   "id": "g7296073283829",
   "name": "מיקס פירות טרופי קפוא300",
   "category": "מעדנייה",
-  "brand": "LAKI D.O.O",
+  "brand": "D.O.O LAKI",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296073283829",
@@ -26062,7 +26261,7 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": "shufersal",
-  "manufacturer": "LAKI D.O.O",
+  "manufacturer": "D.O.O LAKI",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -26111,7 +26310,7 @@
    "מיקס פירות יער מוקפא סנפרוסט 300 גרם"
   ],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "frozen-fruit",
   "conceptFamily": {
    "id": "frozen",
@@ -26136,14 +26335,14 @@
   "id": "g745314261234",
   "name": "מיקס פירות יער קפוא 500 גרם",
   "category": "מעדנייה",
-  "brand": "abudi",
+  "brand": "עבודי פירות קפואים בע\"מ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "745314261234",
-  "basePrice": 22.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "frozen-fruit",
   "conceptFamily": {
    "id": "frozen",
@@ -26160,7 +26359,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "abudi",
+  "manufacturer": "עבודי פירות קפואים",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -26378,7 +26577,7 @@
  },
  {
   "id": "g7290119379934",
-  "name": "ממרח 98% אבוקדו אחלה",
+  "name": "ממרח אבוקדו אחלה 200 גרם",
   "category": "מעדנייה",
   "brand": "אחלה",
   "unit": "יח'",
@@ -26387,7 +26586,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -26878,7 +27077,7 @@
    "ממרח סקורדיליה ים תיכוני זיתא 180 גר"
   ],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -26924,16 +27123,16 @@
  },
  {
   "id": "g7290119421206",
-  "name": "ממרח עמבה בבקבוק לחיץ תבליני ביטון יוחאי 260 גרם",
+  "name": "ממרח עמבה בבקבוק לחי",
   "category": "מעדנייה",
-  "brand": "ביטון יוחאי",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119421206",
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "amba",
   "conceptFamily": {
    "id": "amba",
@@ -26943,12 +27142,8 @@
    "id": "deli-salads",
    "name": "סלטים וממרחים"
   },
-  "size": {
-   "value": 260,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -27229,7 +27424,7 @@
   "basePrice": 18.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "frozen-fruit",
   "conceptFamily": {
    "id": "frozen",
@@ -27485,7 +27680,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "frozen-fruit",
   "conceptFamily": {
    "id": "frozen",
@@ -28558,6 +28753,32 @@
   "verified": false
  },
  {
+  "id": "g7290019204183",
+  "name": "נגיסי עוף ישרל'ה מחבת 600 גר",
+  "category": "מעדנייה",
+  "brand": "עוף טוב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019204183",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 3,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "עוף טוב",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290015681148",
   "name": "נגיסי תירס רמי לוי 750 גרם",
   "category": "מעדנייה",
@@ -28594,10 +28815,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109580531",
-  "basePrice": 15.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "noodles",
   "conceptFamily": {
    "id": "noodles",
@@ -29019,34 +29240,6 @@
   "verified": false
  },
  {
-  "id": "g7290003018727",
-  "name": "נקניק וארשבסקיה דימוב",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003018727",
-  "basePrice": 119,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "sausage-russian",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290000530291",
   "name": "נקניק מבשר הודו",
   "category": "מעדנייה",
@@ -29252,16 +29445,16 @@
  },
  {
   "id": "g7290000530116",
-  "name": "נקניק סלמי בשן זוגלו",
+  "name": "נקניק סלמי בשן זוגלובק 470 גר",
   "category": "מעדנייה",
   "brand": "זוגלובק",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000530116",
-  "basePrice": 28.2,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "salami",
   "conceptFamily": {
    "id": "salami",
@@ -29474,10 +29667,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003229154",
-  "basePrice": 34.9,
+  "basePrice": 34.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "salami",
   "conceptFamily": {
    "id": "salami",
@@ -29800,10 +29993,10 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000365756",
-  "basePrice": 107,
+  "basePrice": 100,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -29816,8 +30009,8 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "טירת צבי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -30577,10 +30770,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012228797",
-  "basePrice": 19.9,
+  "basePrice": 17.1,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "sausage-wiener",
   "conceptFamily": {
    "id": "sausage",
@@ -30961,7 +31154,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012228780",
-  "basePrice": 27.9,
+  "basePrice": 25.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -31470,16 +31663,16 @@
  },
  {
   "id": "g7290111566332",
-  "name": "נקניקיות וינר צמחוניות 680 גר` טבעול",
+  "name": "נקניקיות וינר צמחוניות 680 גרם טבעול",
   "category": "מעדנייה",
   "brand": "טבעול",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290111566332",
-  "basePrice": 38.6,
+  "basePrice": 38.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "sausage-vegan",
   "conceptFamily": {
    "id": "sausage-vegan",
@@ -31782,6 +31975,38 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "טירת צבי - מדף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290000364957",
+  "name": "נקניקיות מיני מיני עוף טירת צבי 700 ג",
+  "category": "מעדנייה",
+  "brand": "טירת צבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000364957",
+  "basePrice": 26.5,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 8,
+  "conceptId": "chicken-sausage",
+  "conceptFamily": {
+   "id": "sausage",
+   "name": "נקניקיות"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 700,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טירת- צבי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -32132,16 +32357,16 @@
  },
  {
   "id": "g7290003287253",
-  "name": "נקניקיות מרגז 500 גרם הקצביה בלדי",
+  "name": "נקניקיות מרגז 500 גרם קפואות",
   "category": "מעדנייה",
   "brand": "בלדי",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003287253",
-  "basePrice": 34.9,
+  "basePrice": 35.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "sausage-merguez",
   "conceptFamily": {
    "id": "sausage",
@@ -33185,7 +33410,7 @@
   "basePrice": 34.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "chicken-sausage",
   "conceptFamily": {
    "id": "sausage",
@@ -33694,7 +33919,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000530598",
-  "basePrice": 19.2,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 11,
@@ -33784,16 +34009,16 @@
  },
  {
   "id": "g7290002371854",
-  "name": "נקניקיות עוף חריפות טירת צבי 2 * 500 גרם",
+  "name": "נקניקיות עוף חריפות 1 קג",
   "category": "מעדנייה",
   "brand": "טירת צבי",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002371854",
-  "basePrice": 28.5,
+  "basePrice": 27.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "chicken-sausage",
   "conceptFamily": {
    "id": "sausage",
@@ -34101,38 +34326,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "טירת צבי - מדף",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000364957",
-  "name": "נקניקיות עוף מיני מיני טירת צבי 700 גרם",
-  "category": "מעדנייה",
-  "brand": "טירת צבי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000364957",
-  "basePrice": 26.5,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 9,
-  "conceptId": "chicken-sausage",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 700,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טירת- צבי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -34676,7 +34869,7 @@
  },
  {
   "id": "g7290000318035",
-  "name": "נקניקיות פרגיות 400 גרם",
+  "name": "נקניקיות פרגיות 400 גרם יחיעם",
   "category": "מעדנייה",
   "brand": "יחיעם",
   "unit": "יח'",
@@ -34685,7 +34878,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "chicken-sausage",
   "conceptFamily": {
    "id": "sausage",
@@ -34924,38 +35117,6 @@
   "privateLabelOf": null,
   "manufacturer": "זוגלובק",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290005996214",
-  "name": "נקניקיות פרמיום בראטוורסט",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290005996214",
-  "basePrice": 29.2,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "sausage-bratwurst",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -35851,7 +36012,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119950096",
-  "basePrice": 55.9,
+  "basePrice": 55.5,
   "aliases": [],
   "icon": "🧀",
   "chains": 6,
@@ -36198,7 +36359,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "kabanos",
   "conceptFamily": {
    "id": "kabanos",
@@ -36346,7 +36507,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000663043",
-  "basePrice": 29.9,
+  "basePrice": 30.2,
   "aliases": [],
   "icon": "🧀",
   "chains": 5,
@@ -36375,7 +36536,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000663050",
-  "basePrice": 29.9,
+  "basePrice": 30.2,
   "aliases": [],
   "icon": "🧀",
   "chains": 6,
@@ -36404,7 +36565,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000663067",
-  "basePrice": 29.9,
+  "basePrice": 30.2,
   "aliases": [],
   "icon": "🧀",
   "chains": 4,
@@ -36807,7 +36968,7 @@
  },
  {
   "id": "g4810168067489",
-  "name": "נתחי פילה הרינג כבוש עם בצל 520 dro(",
+  "name": "נתחי פילה הרינג כבוש עם בצל מצונן 520ג NP",
   "category": "מעדנייה",
   "brand": "נורד פורט",
   "unit": "יח'",
@@ -36816,7 +36977,7 @@
   "basePrice": 34.2,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "herring",
   "conceptFamily": {
    "id": "herring",
@@ -36827,11 +36988,11 @@
    "name": "דגים מעושנים ומלוחים"
   },
   "size": {
-   "value": 500,
+   "value": 520,
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "Santa Bremor",
   "manufacturerKnown": true,
@@ -37031,10 +37192,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017121895",
-  "basePrice": 12.1,
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "skhug-red",
   "conceptFamily": {
    "id": "skhug",
@@ -37153,7 +37314,7 @@
   "basePrice": 12.1,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "skhug-fire",
   "conceptFamily": {
    "id": "skhug",
@@ -37243,7 +37404,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "skhug-green",
   "conceptFamily": {
    "id": "skhug",
@@ -37330,7 +37491,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "skhug-green",
   "conceptFamily": {
    "id": "skhug",
@@ -37568,32 +37729,6 @@
   "conceptGroup": null,
   "size": null,
   "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290004339432",
-  "name": "סייטן בסגנון טבעי 500 גר",
-  "category": "מעדנייה",
-  "brand": "טבע דלי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290004339432",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -37997,10 +38132,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4810168064228",
-  "basePrice": 15.2,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "ikra",
   "conceptFamily": {
    "id": "ikra",
@@ -38505,11 +38640,11 @@
   "id": "g7296073725619",
   "name": "סלט ביצים 250 גרם",
   "category": "מעדנייה",
-  "brand": "סלטי שמיר",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296073725619",
-  "basePrice": 22.9,
+  "basePrice": 23.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 1,
@@ -38529,8 +38664,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -38576,7 +38711,7 @@
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "egg-salad",
   "conceptFamily": {
    "id": "egg-salad",
@@ -39663,10 +39798,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010154241",
-  "basePrice": 16.8,
+  "basePrice": 16.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "deli-salad-other",
   "conceptFamily": {
    "id": "deli-salad-other",
@@ -40050,7 +40185,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "eggplant-salad",
   "conceptFamily": {
    "id": "eggplant-salad",
@@ -40067,8 +40202,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "סלטי שמיר",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -40462,7 +40597,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "eggplant-salad",
   "conceptFamily": {
    "id": "eggplant-salad",
@@ -41406,7 +41541,7 @@
   "basePrice": 10.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "turkish-salad",
   "conceptFamily": {
    "id": "turkish-salad",
@@ -41808,38 +41943,6 @@
   "manufacturer": "שטראוס גרופ",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290104067679",
-  "name": "סלט טחינה אחלה 400 גרם",
-  "category": "מעדנייה",
-  "brand": "אחלה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290104067679",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": "tahini-salad",
-  "conceptFamily": {
-   "id": "tahini-salad",
-   "name": "סלט טחינה"
-  },
-  "conceptGroup": {
-   "id": "deli-hummus-tahini",
-   "name": "חומוס וטחינה"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "STRAUSS-ISRAEL",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290004150129",
@@ -42248,32 +42351,6 @@
   "verified": false
  },
  {
-  "id": "g7290015282697",
-  "name": "סלט כרוב אדום 200ג ש",
-  "category": "מעדנייה",
-  "brand": "שמיר גורמה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015282697",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 10,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290112770332",
   "name": "סלט כרוב אדום 400 גר",
   "category": "מעדנייה",
@@ -42437,19 +42514,13 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122782738",
-  "basePrice": 10,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
-  "conceptId": "coleslaw-salad",
-  "conceptFamily": {
-   "id": "coleslaw-salad",
-   "name": "סלט כרוב / קולסלאו"
-  },
-  "conceptGroup": {
-   "id": "deli-salads",
-   "name": "סלטים וממרחים"
-  },
+  "chains": 10,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 225,
    "unit": "g",
@@ -42532,7 +42603,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "coleslaw-salad",
   "conceptFamily": {
    "id": "coleslaw-salad",
@@ -42992,70 +43063,6 @@
   "verified": false
  },
  {
-  "id": "g7290008644112",
-  "name": "סלט מטבוחה אחלה 125 גרם",
-  "category": "מעדנייה",
-  "brand": "אחלה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290008644112",
-  "basePrice": 4.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 6,
-  "conceptId": "matbucha",
-  "conceptFamily": {
-   "id": "matbucha",
-   "name": "מטבוחה"
-  },
-  "conceptGroup": {
-   "id": "deli-salads",
-   "name": "סלטים וממרחים"
-  },
-  "size": {
-   "value": 125,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "שטראוס גרופ",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290010931330",
-  "name": "סלט מטבוחה אחלה 500 גרם",
-  "category": "מעדנייה",
-  "brand": "אחלה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010931330",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 11,
-  "conceptId": "matbucha",
-  "conceptFamily": {
-   "id": "matbucha",
-   "name": "מטבוחה"
-  },
-  "conceptGroup": {
-   "id": "deli-salads",
-   "name": "סלטים וממרחים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "שטראוס גרופ",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g655160629198",
   "name": "סלט מטבוחה אש דיפ די",
   "category": "מעדנייה",
@@ -43118,6 +43125,38 @@
   "manufacturer": "שטראוס גרופ",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290008644112",
+  "name": "סלט מטבוחה יום יום אחלה 125 גרם",
+  "category": "מעדנייה",
+  "brand": "אחלה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290008644112",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 7,
+  "conceptId": "matbucha",
+  "conceptFamily": {
+   "id": "matbucha",
+   "name": "מטבוחה"
+  },
+  "conceptGroup": {
+   "id": "deli-salads",
+   "name": "סלטים וממרחים"
+  },
+  "size": {
+   "value": 125,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "שטראוס גרופ",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g655160629181",
@@ -43858,6 +43897,38 @@
   "verified": false
  },
  {
+  "id": "g7290001548950",
+  "name": "סלט פלפל ירוק חריף מונטה קרלו 250 גרם",
+  "category": "מעדנייה",
+  "brand": "מונטה קרלו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290001548950",
+  "basePrice": 20.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": "deli-salad-other",
+  "conceptFamily": {
+   "id": "deli-salad-other",
+   "name": "סלט מוכן"
+  },
+  "conceptGroup": {
+   "id": "deli-salads",
+   "name": "סלטים וממרחים"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290006666529",
   "name": "סלט פלפל מרוקאי 300 גרם",
   "category": "מעדנייה",
@@ -44139,6 +44210,38 @@
   "verified": false
  },
  {
+  "id": "g7290001548059",
+  "name": "סלט פלפלים רצועות מונטה קרלו 250 גרם",
+  "category": "מעדנייה",
+  "brand": "מונטה קרלו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290001548059",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": "deli-salad-other",
+  "conceptFamily": {
+   "id": "deli-salad-other",
+   "name": "סלט מוכן"
+  },
+  "conceptGroup": {
+   "id": "deli-salads",
+   "name": "סלטים וממרחים"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290015037020",
   "name": "סלט קולוסלו 400 גר בדץ עדח.",
   "category": "מעדנייה",
@@ -44181,7 +44284,7 @@
   "basePrice": 12.2,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "coleslaw-salad",
   "conceptFamily": {
    "id": "coleslaw-salad",
@@ -44430,10 +44533,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119373680",
-  "basePrice": 11,
+  "basePrice": 11.3,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "coleslaw-salad",
   "conceptFamily": {
    "id": "coleslaw-salad",
@@ -44465,7 +44568,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "deli-salad-other",
   "conceptFamily": {
    "id": "deli-salad-other",
@@ -44847,8 +44950,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -44862,7 +44965,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "deli-salad-other",
   "conceptFamily": {
    "id": "deli-salad-other",
@@ -45003,25 +45106,21 @@
  },
  {
   "id": "g7290016898279",
-  "name": "סלטיות גדולות צבעוני שמאי 10 יח",
+  "name": "סלטיות גדולות צבעוני",
   "category": "מעדנייה",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016898279",
-  "basePrice": 8.3,
+  "basePrice": 6.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 10
-  },
-  "sizeSource": "name",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -45920,7 +46019,7 @@
   "basePrice": 32.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "salami",
   "conceptFamily": {
    "id": "salami",
@@ -46044,7 +46143,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "salami",
   "conceptFamily": {
    "id": "salami",
@@ -46059,7 +46158,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "זוגלובק",
   "manufacturerKnown": true,
@@ -46929,7 +47028,7 @@
  },
  {
   "id": "g7290012226021",
-  "name": "סלמי מעושן פראג זוגלובק 400 גרם",
+  "name": "סלמי מעושן פראג 400 גרם",
   "category": "מעדנייה",
   "brand": "זוגלובק",
   "unit": "יח'",
@@ -46938,7 +47037,7 @@
   "basePrice": 24.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "salami",
   "conceptFamily": {
    "id": "salami",
@@ -48160,6 +48259,38 @@
   "verified": true
  },
  {
+  "id": "g7290000364292",
+  "name": "סלסולי פסטרמה גחלים",
+  "category": "מעדנייה",
+  "brand": "טירת צבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000364292",
+  "basePrice": 17.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 11,
+  "conceptId": "pastrami-turkey",
+  "conceptFamily": {
+   "id": "pastrami",
+   "name": "פסטרמה"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 120,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טירת- צבי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002371533",
   "name": "סלסולי פסטרמה דבש 120גרם (12) טירת צבי",
   "category": "מעדנייה",
@@ -48328,38 +48459,6 @@
   "manufacturer": "סנפרוסט",
   "manufacturerKnown": true,
   "verified": false
- },
- {
-  "id": "g7290018400173",
-  "name": "סנפרוסט צמד ברוקולי וכרובית 800 רבנות",
-  "category": "מעדנייה",
-  "brand": "סנפרוסט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018400173",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 12,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 800,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "סנפרוסט",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290020595256",
@@ -48744,7 +48843,7 @@
    "סרוולד"
   ],
   "icon": "🧀",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "sausage-servelat",
   "conceptFamily": {
    "id": "sausage",
@@ -48781,6 +48880,11 @@
     "chain": "yochananof",
     "name": "סרוולד זוגלובק",
     "price": 140
+   },
+   {
+    "chain": "shufersal",
+    "name": "נקניק סרבלד במשקל",
+    "price": 152
    },
    {
     "chain": "carrefour",
@@ -48953,32 +49057,6 @@
   "verified": true
  },
  {
-  "id": "g7290019204183",
-  "name": "ע.ט נגיסיעוף ישרל'ה",
-  "category": "מעדנייה",
-  "brand": "עוף טוב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019204183",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7290006960269",
   "name": "עגבניה ממולאת מאמא מרי",
   "category": "מעדנייה",
@@ -49057,38 +49135,6 @@
   "manufacturer": "סנפרוסט",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290018237731",
-  "name": "עוף טוב זוג פסטר.ברביקיו ומעושנת",
-  "category": "מעדנייה",
-  "brand": "עוף טוב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018237731",
-  "basePrice": 27.2,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 5,
-  "conceptId": "pastrami-other",
-  "conceptFamily": {
-   "id": "pastrami",
-   "name": "פסטרמה"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 2
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290018237984",
@@ -49193,6 +49239,38 @@
   "verified": false
  },
  {
+  "id": "g7290018237397",
+  "name": "עוף טוב פסטרמה מקורמלת נתח שלם 300 גר",
+  "category": "מעדנייה",
+  "brand": "עוף טוב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018237397",
+  "basePrice": 27.5,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 4,
+  "conceptId": "pastrami-other",
+  "conceptFamily": {
+   "id": "pastrami",
+   "name": "פסטרמה"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290019204800",
   "name": "עוף טוב צ'ונגו רצועות שניצל סופרקראנץ 600 גרם",
   "category": "מעדנייה",
@@ -49213,61 +49291,6 @@
    "count": 1
   },
   "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
-  "id": "g7290014749245",
-  "name": "עוף טוב צ'ונגו רצועות שניצל שמשום 600 גרם",
-  "category": "מעדנייה",
-  "brand": "עוף טוב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290014749245",
-  "basePrice": 43.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 12,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
-  "id": "g7290019204978",
-  "name": "עוף טוב קציצות בקר י",
-  "category": "מעדנייה",
-  "brand": "עוף טוב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019204978",
-  "basePrice": 30.5,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": "beef-meatballs",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "עוף טוב",
   "manufacturerKnown": true,
@@ -49428,13 +49451,13 @@
   "verified": false
  },
  {
-  "id": "g7290018705056",
+  "id": "g7290000029214",
   "name": "עמבה",
   "category": "מעדנייה",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290018705056",
+  "gtin": "7290000029214",
   "basePrice": 39,
   "aliases": [],
   "icon": "🧀",
@@ -49456,13 +49479,13 @@
   "verified": false
  },
  {
-  "id": "g7290000029214",
+  "id": "g7290018705056",
   "name": "עמבה",
   "category": "מעדנייה",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290000029214",
+  "gtin": "7290018705056",
   "basePrice": 39,
   "aliases": [],
   "icon": "🧀",
@@ -50467,7 +50490,7 @@
   "id": "g7296073746560",
   "name": "פולי סויה קלוף450 ירוקים",
   "category": "מעדנייה",
-  "brand": "ZHEJIANG KINGSURE FOODS",
+  "brand": "FOODS KINGSURE ZHEJIANG",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296073746560",
@@ -50485,7 +50508,7 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": "shufersal",
-  "manufacturer": "ZHEJIANG KINGSURE FOODS",
+  "manufacturer": "FOODS KINGSURE ZHEJIANG",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -50692,32 +50715,6 @@
   "sizeSource": "chain",
   "privateLabelOf": "shufersal",
   "manufacturer": "ZHEJIANG KINGSURE FOODS",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290010679782",
-  "name": "פופקורן שרימפס 500 ג",
-  "category": "מעדנייה",
-  "brand": "פיש וון",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679782",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פיש וון",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -51251,32 +51248,6 @@
   "verified": false
  },
  {
-  "id": "g7290013720498",
-  "name": "פיין שרימפס מבושל 750 גר M",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013720498",
-  "basePrice": 74.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290000030326",
   "name": "פילה אמנון עם עור בציפוי קרח מוקפא, מכיל 80% דג לפחות",
   "category": "מעדנייה",
@@ -51555,38 +51526,6 @@
   "verified": true
  },
  {
-  "id": "g7290002577508",
-  "name": "פילה דג הרינג מלוח בשמן ובצל דלידג 240 גרם",
-  "category": "מעדנייה",
-  "brand": "דלידג",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002577508",
-  "basePrice": 26.4,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 4,
-  "conceptId": "herring",
-  "conceptFamily": {
-   "id": "herring",
-   "name": "דג הרינג"
-  },
-  "conceptGroup": {
-   "id": "deli-smoked-fish",
-   "name": "דגים מעושנים ומלוחים"
-  },
-  "size": {
-   "value": 240,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "נטו מלינדה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g4810168000011",
   "name": "פילה דג הרינג מלוח מ",
   "category": "מעדנייה",
@@ -51626,10 +51565,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4810168001056",
-  "basePrice": 22.2,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "herring",
   "conceptFamily": {
    "id": "herring",
@@ -51902,10 +51841,10 @@
   "gtin": "5901576058585",
   "basePrice": 25.9,
   "aliases": [
-   "פילה סלמון מעושן פרוס מצונן 100 גר NORD"
+   "פילה סלמון מעושן פרוס מצונן 100 גרם NORD PORT"
   ],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "salmon-smoked",
   "conceptFamily": {
    "id": "salmon-smoked",
@@ -52872,6 +52811,32 @@
   "verified": true
  },
  {
+  "id": "g5744000649689",
+  "name": "פילה סלומון מעושן קפוא פרוס",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5744000649689",
+  "basePrice": 59.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 350,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290014973558",
   "name": "פילה סלמון גרבלקס הר",
   "category": "מעדנייה",
@@ -53161,7 +53126,7 @@
   "basePrice": 56,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "salmon-smoked",
   "conceptFamily": {
    "id": "salmon-smoked",
@@ -53372,7 +53337,7 @@
  },
  {
   "id": "g5901576058608",
-  "name": "פילה פורל מעושן פרוס מצונן 100 גרם NORD PORT",
+  "name": "פילה פורל מעושן פרוס מצונן 100 גר NORD P",
   "category": "מעדנייה",
   "brand": "נורד פורט",
   "unit": "יח'",
@@ -53381,7 +53346,7 @@
   "basePrice": 25.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "trout",
   "conceptFamily": {
    "id": "trout",
@@ -54392,10 +54357,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000318400",
-  "basePrice": 34.9,
+  "basePrice": 30.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "pastrami-beef",
   "conceptFamily": {
    "id": "pastrami",
@@ -55290,7 +55255,7 @@
   "basePrice": 15.1,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -55479,7 +55444,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000318189",
-  "basePrice": 29.9,
+  "basePrice": 32.5,
   "aliases": [],
   "icon": "🧀",
   "chains": 8,
@@ -55603,10 +55568,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109580609",
-  "basePrice": 15.9,
+  "basePrice": 16.1,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -55667,10 +55632,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014046580",
-  "basePrice": 26.9,
+  "basePrice": 24.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -56264,38 +56229,6 @@
   "verified": false
  },
  {
-  "id": "g7290003229109",
-  "name": "פסטרמה הודו בפפריקה טירת צבי 400 גרם",
-  "category": "מעדנייה",
-  "brand": "טירת צבי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003229109",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 11,
-  "conceptId": "sausage-turkey",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טירת- צבי",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7290000001071",
   "name": "פסטרמה הודו ברביקיו",
   "category": "מעדנייה",
@@ -56510,7 +56443,7 @@
   "basePrice": 34.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -56573,10 +56506,10 @@
   "gtin": "7290000364285",
   "basePrice": 17.9,
   "aliases": [
-   "פסטרמה הודו דקניקים טירת צבי 120 ג"
+   "דקניקים סלסולי פסטרמה הודו טירת צבי 120 גרם"
   ],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "pastrami-turkey",
   "conceptFamily": {
    "id": "pastrami",
@@ -57682,34 +57615,6 @@
   "verified": false
  },
  {
-  "id": "g7290000000671",
-  "name": "פסטרמה כף מעושן",
-  "category": "מעדנייה",
-  "brand": "קרלברג ייצור ושיווק",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000000671",
-  "basePrice": 155,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "pastrami-other",
-  "conceptFamily": {
-   "id": "pastrami",
-   "name": "פסטרמה"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290000907970",
   "name": "פסטרמה כפרית",
   "category": "מעדנייה",
@@ -57986,38 +57891,6 @@
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
   "manufacturer": "מוצרי עוף טוב",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290018237397",
-  "name": "פסטרמה מקורמלת נתח שלם עוף טוב 300 גרם",
-  "category": "מעדנייה",
-  "brand": "עוף טוב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018237397",
-  "basePrice": 27.5,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 5,
-  "conceptId": "pastrami-other",
-  "conceptFamily": {
-   "id": "pastrami",
-   "name": "פסטרמה"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב-מוצרי עוף טוב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -58466,6 +58339,34 @@
   "verified": true
  },
  {
+  "id": "g7290000318141",
+  "name": "פסטרמה פרגיות יחיעם.",
+  "category": "מעדנייה",
+  "brand": "יחיעם",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000318141",
+  "basePrice": 99,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 2,
+  "conceptId": "pastrami-other",
+  "conceptFamily": {
+   "id": "pastrami",
+   "name": "פסטרמה"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290002371571",
   "name": "פסטרמה פרגיות לבאגט במשקלטירת צבי",
   "category": "מעדנייה",
@@ -58670,7 +58571,7 @@
   "basePrice": 30.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "pastrami-chicken",
   "conceptFamily": {
    "id": "pastrami",
@@ -58954,7 +58855,7 @@
   "basePrice": 29.2,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -59032,38 +58933,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "טירת צבי",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001567760",
-  "name": "פסטרמה של פעם 300 גר",
-  "category": "מעדנייה",
-  "brand": "יחיעם",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290001567760",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 10,
-  "conceptId": "pastrami-other",
-  "conceptFamily": {
-   "id": "pastrami",
-   "name": "פסטרמה"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "יחיעם",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -59157,6 +59026,38 @@
   "privateLabelOf": "yochananof",
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290001567760",
+  "name": "פסטרמה של פעם יחיעם 300 גרם",
+  "category": "מעדנייה",
+  "brand": "יחיעם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290001567760",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 11,
+  "conceptId": "pastrami-other",
+  "conceptFamily": {
+   "id": "pastrami",
+   "name": "פסטרמה"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "יחיעם",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -59555,7 +59456,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109641355",
-  "basePrice": 25.9,
+  "basePrice": 26.4,
   "aliases": [],
   "icon": "🧀",
   "chains": 4,
@@ -59616,7 +59517,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "sausage-snack",
   "conceptFamily": {
    "id": "sausage",
@@ -59633,8 +59534,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "טירת צבי - מדף",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -59648,7 +59549,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "sausage-snack",
   "conceptFamily": {
    "id": "sausage",
@@ -59665,7 +59566,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "טירת צבי",
+  "manufacturer": "טירת צבי - מדף",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -59763,23 +59664,17 @@
   "id": "g7290016087833",
   "name": "פרח ברוקלי קפוא700פריניר",
   "category": "מעדנייה",
-  "brand": "פריניר",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016087833",
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 2,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 700,
    "unit": "g",
@@ -59787,8 +59682,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "פריניר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -60023,10 +59918,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018989562",
-  "basePrice": 22.1,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "frozen-vegetables",
   "conceptFamily": {
    "id": "frozen",
@@ -60314,8 +60209,8 @@
   "basePrice": 24.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 12,
-  "conceptId": "sausage-wiener",
+  "chains": 13,
+  "conceptId": "sausage-turkey",
   "conceptFamily": {
    "id": "sausage",
    "name": "נקניקיות"
@@ -60378,7 +60273,7 @@
   "basePrice": 24.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "sausage-turkey",
   "conceptFamily": {
    "id": "sausage",
@@ -60407,7 +60302,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012228261",
-  "basePrice": 25.3,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 12,
@@ -60653,10 +60548,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000664606",
-  "basePrice": 35.2,
+  "basePrice": 39.5,
   "aliases": [],
   "icon": "🧀",
-  "chains": 3,
+  "chains": 4,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -60667,7 +60562,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "תנובה",
+  "manufacturer": "RONGCHENG LUYANG AQU",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -61335,7 +61230,7 @@
    "מלך החומוס חומוסטחינה 40% טחינה גולמית"
   ],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -61601,6 +61496,54 @@
   "manufacturer": "ולדמן ביח\"ר לנקניק ו",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "g7290008432856",
+  "name": "צוואר ע\"ע קפוא וול ד",
+  "category": "מעדנייה",
+  "brand": "וול דאן",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290008432856",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "וול דאן",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290014749245",
+  "name": "צונגו רצועות שניצל שומשום 600 גר עוף טוב",
+  "category": "מעדנייה",
+  "brand": "עוף טוב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014749245",
+  "basePrice": 42.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 11,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "עוף טוב",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7290115110319",
@@ -62822,6 +62765,38 @@
   "verified": true
  },
  {
+  "id": "g7290018400173",
+  "name": "צמד ברוקולי וכרובית 800 גרם סנפרוסט",
+  "category": "מעדנייה",
+  "brand": "סנפרוסט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018400173",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 11,
+  "conceptId": "frozen-vegetables",
+  "conceptFamily": {
+   "id": "frozen",
+   "name": "ירקות ופירות קפואים"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנפרוסט",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290001121054",
   "name": "צמד חמד יחיעם סלמי 350גר+פסט גלילית 350ג",
   "category": "מעדנייה",
@@ -63831,7 +63806,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "kabanos",
   "conceptFamily": {
    "id": "kabanos",
@@ -64010,7 +63985,7 @@
  },
  {
   "id": "g7290000319803",
-  "name": "קבנוס קלאסי יחיעם (125 גרם)",
+  "name": "קבנוס קלאסי יחיעם 125 גרם",
   "category": "מעדנייה",
   "brand": "יחיעם",
   "unit": "יח'",
@@ -64019,7 +63994,7 @@
   "basePrice": 16.1,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "kabanos",
   "conceptFamily": {
    "id": "kabanos",
@@ -64711,10 +64686,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000415949",
-  "basePrice": 63.1,
+  "basePrice": 61.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "kubbeh",
   "conceptFamily": {
    "id": "kubbeh",
@@ -64874,35 +64849,6 @@
   "verified": false
  },
  {
-  "id": "g7290001599211",
-  "name": "קובה למרק אדום 600גר כשלפ",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290001599211",
-  "basePrice": 41.8,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "kubbeh",
-  "conceptFamily": {
-   "id": "kubbeh",
-   "name": "קובה"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290008349802",
   "name": "קובה למרק בון בייקרי",
   "category": "מעדנייה",
@@ -65029,7 +64975,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "kubbeh",
   "conceptFamily": {
    "id": "kubbeh",
@@ -65316,7 +65262,7 @@
  },
  {
   "id": "g7290018400357",
-  "name": "קוביות בטטה קלופות מוקפאות",
+  "name": "קוביות בטטה קלופות סנפרוסט 800 גרם",
   "category": "מעדנייה",
   "brand": "סנפרוסט",
   "unit": "יח'",
@@ -65325,7 +65271,7 @@
   "basePrice": 20.4,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "frozen-vegetables",
   "conceptFamily": {
    "id": "frozen",
@@ -65613,38 +65559,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290002253174",
-  "name": "קוביות שמיר קצוץ דורות 70 גרם",
-  "category": "מעדנייה",
-  "brand": "דורות",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002253174",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 7,
-  "conceptId": "herbs-frozen-dill",
-  "conceptFamily": {
-   "id": "herbs",
-   "name": "שום קפוא"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 70,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "דורות",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -65990,6 +65904,32 @@
   "verified": false
  },
  {
+  "id": "g7290121042543",
+  "name": "קופסה אקריליק מעושן 10*10*14.5 ס\"מ 800 מ\"ל",
+  "category": "מעדנייה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290121042543",
+  "basePrice": 31.3,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 800,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290121042550",
   "name": "קופסה אקריליק מעושן 10*10*18 ס\"מ 1000 מ\"ל",
   "category": "מעדנייה",
@@ -66067,32 +66007,6 @@
   "privateLabelOf": null,
   "manufacturer": "ולדמן ביח\"ר לנקניק ו",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290015850599",
-  "name": "קוקטייל שרימפס מבושל",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015850599",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -66227,10 +66141,10 @@
   "gtin": "7290001121238",
   "basePrice": 30.5,
   "aliases": [
-   "קורנדביף ללא גלוטן יחיעם 180 גרם"
+   "קורנדביף יחיעם 180 ג"
   ],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "corned-beef",
   "conceptFamily": {
    "id": "corned-beef",
@@ -67150,6 +67064,35 @@
   "verified": false
  },
  {
+  "id": "g7290019204978",
+  "name": "קציצות בקר ישרל'ה סיר 500 גר",
+  "category": "מעדנייה",
+  "brand": "עוף טוב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019204978",
+  "basePrice": 30.5,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 3,
+  "conceptId": "beef-meatballs",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "עוף טוב",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290000664026",
   "name": "קציצות דג אמנון מוקפא 450 גרם",
   "category": "מעדנייה",
@@ -67487,32 +67430,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019765899",
-  "basePrice": 64.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 700,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019911944",
-  "name": "קציצות כבש 700 גר`נתח קצבים חלק",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019911944",
   "basePrice": 64.9,
   "aliases": [],
   "icon": "🧀",
@@ -68167,10 +68084,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017926421",
-  "basePrice": 14.9,
+  "basePrice": 17.7,
   "aliases": [],
   "icon": "🧀",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "kreplach",
   "conceptFamily": {
    "id": "kreplach",
@@ -69183,7 +69100,7 @@
    "רביולי בטטה פסטה נונה 300 גרם"
   ],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "ravioli",
   "conceptFamily": {
    "id": "ravioli",
@@ -69357,7 +69274,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "ravioli",
   "conceptFamily": {
    "id": "ravioli",
@@ -69437,7 +69354,7 @@
  },
  {
   "id": "g7290013787392",
-  "name": "רביולי גבינות קלאסי 330 גרם",
+  "name": "רביולי גבינות קלאסי",
   "category": "מעדנייה",
   "brand": "תנובה",
   "unit": "יח'",
@@ -69446,7 +69363,7 @@
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "ravioli",
   "conceptFamily": {
    "id": "ravioli",
@@ -70398,7 +70315,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000318042",
-  "basePrice": 30.5,
+  "basePrice": 30.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 11,
@@ -70515,7 +70432,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 4,
+  "chains": 5,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -70778,28 +70695,6 @@
    "count": 1
   },
   "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000950150",
-  "name": "רצועות לטחינה חלק קפוא ש",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000950150",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -71751,10 +71646,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017094861",
-  "basePrice": 12.2,
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -71771,8 +71666,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סלטי שמיר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -72220,7 +72115,7 @@
  },
  {
   "id": "g7290019205609",
-  "name": "שניצל עוף מיני דובונים 600 גר עוף טוב",
+  "name": "שניצל עוף מיני דובונים ר.טבעיים עוף טוב 600 גרם",
   "category": "מעדנייה",
   "brand": "עוף טוב",
   "unit": "יח'",
@@ -72229,7 +72124,7 @@
   "basePrice": 38.3,
   "aliases": [],
   "icon": "🧀",
-  "chains": 12,
+  "chains": 13,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -72869,6 +72764,38 @@
   "verified": false
  },
  {
+  "id": "g7290117260074",
+  "name": "שעועית ירוקה חתוכה ויליפוד 800 גרם",
+  "category": "מעדנייה",
+  "brand": "ויליפוד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117260074",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 5,
+  "conceptId": "frozen-vegetables",
+  "conceptFamily": {
+   "id": "frozen",
+   "name": "ירקות ופירות קפואים"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ג.וילי פוד אינטרנשיו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290013187819",
   "name": "שעועית ירוקה חתוכה טבעפרוסט 800 גר",
   "category": "מעדנייה",
@@ -72930,38 +72857,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290117260074",
-  "name": "שעועית ירוקה חתוכה מ",
-  "category": "מעדנייה",
-  "brand": "ויליפוד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117260074",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 4,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 800,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ג.וילי פוד אינטרנשיו",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -74358,776 +74253,6 @@
   "verified": false
  },
  {
-  "id": "g721688857068",
-  "name": "שרימפס 16-20 וונמה מ",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "721688857068",
-  "basePrice": 52.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679829",
-  "name": "שרימפס 16-20 מקולף 1",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679829",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g721688857082",
-  "name": "שרימפס 26-30 וונמה מ",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "721688857082",
-  "basePrice": 42.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g8854661002055",
-  "name": "שרימפס 500 גר לא מקולף 31/40",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8854661002055",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679737",
-  "name": "שרימפס וויט 26-30 מק",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679737",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019763505",
-  "name": "שרימפס לא מבושל 16-2",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019763505",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019497578",
-  "name": "שרימפס לא מבושל 16-2",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019497578",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290012251542",
-  "name": "שרימפס לא מקולף גדול 1 ק\"ג קפוא 26/30",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290012251542",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290013186614",
-  "name": "שרימפס לא מקולף מבושל 500 גר",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013186614",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290015850421",
-  "name": "שרימפס מבושל 16-20 1",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015850421",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290015850407",
-  "name": "שרימפס מבושל 26-30 1",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015850407",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290013720801",
-  "name": "שרימפס מבושל 31-40 1",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013720801",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019497677",
-  "name": "שרימפס מבושל 31-40 ד",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019497677",
-  "basePrice": 74.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290003094363",
-  "name": "שרימפס מבושל 41-50 7",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003094363",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290012251535",
-  "name": "שרימפס מבושל 750 גר קפוא",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290012251535",
-  "basePrice": 64.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290013186676",
-  "name": "שרימפס מבושל 750 XL גר קפוא",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013186676",
-  "basePrice": 74.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g8854661007012",
-  "name": "שרימפס מבושל מקולף 1 ק\"ג קפוא",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8854661007012",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679553",
-  "name": "שרימפס מבושל מקולף 4",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679553",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679621",
-  "name": "שרימפס מבושל מקולף 4",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679621",
-  "basePrice": 74.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679904",
-  "name": "שרימפס מבושל עם ראש",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679904",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290013186317",
-  "name": "שרימפס מצופה פנקו 300 גרם",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013186317",
-  "basePrice": 46.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290002617723",
-  "name": "שרימפס מקולף 1 ק\"ג גדול קפוא 26/30",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002617723",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679126",
-  "name": "שרימפס מקולף 31-40 5",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679126",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679416",
-  "name": "שרימפס מקולף 41-50 5",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679416",
-  "basePrice": 36.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290012251481",
-  "name": "שרימפס מקולף 500 גר קפוא L",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290012251481",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290012251498",
-  "name": "שרימפס מקולף 500 גר קפוא M",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290012251498",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290012251474",
-  "name": "שרימפס מקולף 500 גר קפוא XL",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290012251474",
-  "basePrice": 45.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010679942",
-  "name": "שרימפס מקולף 51-60 1",
-  "category": "מעדנייה",
-  "brand": "VIETNAM CLEAN SEAFOO",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010679942",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "VIETNAM CLEAN SEAFOO",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002617709",
-  "name": "שרימפס מקולף גמבו 1 ק\"ג קפוא 16/20",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002617709",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290013186324",
-  "name": "שרימפס עטוף רצועות תפוחי אדמה 300 גרם",
-  "category": "מעדנייה",
-  "brand": "אדמה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013186324",
-  "basePrice": 35.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290015850483",
-  "name": "שרימפס קוקטייל קפוא",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015850483",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290012227783",
   "name": "תה מעושן 400 גרם מחפוד",
   "category": "מעדנייה",
@@ -75758,6 +74883,38 @@
   "verified": false
  },
  {
+  "id": "g7290000107189",
+  "name": "תחתיות ארטישוק 400 ג",
+  "category": "מעדנייה",
+  "brand": "סנפרוסט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000107189",
+  "basePrice": 23.3,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 11,
+  "conceptId": "frozen-vegetables",
+  "conceptFamily": {
+   "id": "frozen",
+   "name": "ירקות ופירות קפואים"
+  },
+  "conceptGroup": {
+   "id": "deli-frozen",
+   "name": "קפואים"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סנפרוסט",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290019981978",
   "name": "תחתיות ארטישוק 400 גר שדה בשקית",
   "category": "מעדנייה",
@@ -75797,7 +74954,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290005403972",
-  "basePrice": 12.9,
+  "basePrice": 12.5,
   "aliases": [],
   "icon": "🧀",
   "chains": 2,
@@ -75820,38 +74977,6 @@
   "manufacturer": "גרין האוס פור פוד אי",
   "manufacturerKnown": true,
   "verified": false
- },
- {
-  "id": "g7290000107189",
-  "name": "תחתיות ארטישוק סנפרוסט 400 גרם",
-  "category": "מעדנייה",
-  "brand": "סנפרוסט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000107189",
-  "basePrice": 23.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 12,
-  "conceptId": "frozen-vegetables",
-  "conceptFamily": {
-   "id": "frozen",
-   "name": "ירקות ופירות קפואים"
-  },
-  "conceptGroup": {
-   "id": "deli-frozen",
-   "name": "קפואים"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "סנפרוסט",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290012483615",
@@ -76603,10 +75728,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000104768",
-  "basePrice": 25.2,
+  "basePrice": 26.2,
   "aliases": [],
   "icon": "🧀",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "frozen-vegetables",
   "conceptFamily": {
    "id": "frozen",
