@@ -39,3 +39,10 @@ test('an age band or a kids\' character on a toothbrush is a kids\' brush', () =
     assert.notEqual(verdict('toothbrush', kid, 'מברשת שיניים לילדים').reason, 'variant', kid);
   }
 });
+
+test('unstatedUnknown is razor-blades only: the one concept with two named audiences and no plain one', () => {
+  const h = raw.closestHardKinds;
+  assert.deepEqual(h.unstatedUnknown, ['razor-blades']);
+  for (const id of h.unstatedUnknown) assert.ok(h.concepts[id].length >= 2, id);
+  assert.doesNotThrow(() => compileRules(raw));
+});

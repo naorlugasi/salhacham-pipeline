@@ -12203,6 +12203,10 @@
    "shampoo",
    "hair-removal-cream"
   ],
-  "_doc_audienceLines": "17.12.2026 (main session, QA R46: 8 of 11 last-resort rows for a women's razor stated no audience): a product LINE that is sold to one audience only states the audience as a word does - Venus, Intuition and Hydro Silk are women's razors, Fusion, Mach 3, SkinGuard, ProGlide and ProShield men's; an age band on a toothbrush (0-2, 3-5, 6-9, 'מגיל 2', 'לגיל 7') and a kids' character are a kids' brush. Read in the kind groups of variant.groups. Checked on the catalogue and left out because the line is sold to both: Blue 2, Exacta 2, Xtreme 3, Hydro (each has a 'לגבר' and a 'לנשים' barcode); and LA BELLE, which is a toiletries label (soap, cotton pads, wipes), not an audience - Shufersal's page for its razors states none."
+  "_doc_audienceLines": "17.12.2026 (main session, QA R46: 8 of 11 last-resort rows for a women's razor stated no audience): a product LINE that is sold to one audience only states the audience as a word does - Venus, Intuition and Hydro Silk are women's razors, Fusion, Mach 3, SkinGuard, ProGlide and ProShield men's; an age band on a toothbrush (0-2, 3-5, 6-9, 'מגיל 2', 'לגיל 7') and a kids' character are a kids' brush. Read in the kind groups of variant.groups. Checked on the catalogue and left out because the line is sold to both: Blue 2, Exacta 2, Xtreme 3, Hydro (each has a 'לגבר' and a 'לנשים' barcode); and LA BELLE, which is a toiletries label (soap, cotton pads, wipes), not an audience - Shufersal's page for its razors states none.",
+  "_doc_unstatedUnknown": "17.12.2026 (main session, QA R46): `unstatedUnknown` lists the concepts where a name that states no audience is UNKNOWN, not the plain product. Only razor-blades: it is the one concept here with two named audiences (men, women) and no plain one, so a razor that says neither may be either. In every other concept of `concepts` an adult product never writes \"adult\" - there an unstated name IS the plain product. The backend (4fb0e9c) shows such a row in the closest list with the caveat audience-unstated; the pipeline engine does not read the key.",
+  "unstatedUnknown": [
+   "razor-blades"
+  ]
  }
 }
