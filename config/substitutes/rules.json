@@ -9761,8 +9761,7 @@
    },
    "zucchini": {
     "round": [
-     "עגול",
-     "למילוי"
+     "עגול"
     ],
     "baby": [
      "קישואונ",
@@ -9782,17 +9781,18 @@
     "purple": [
      "סגול"
     ],
+    "gourmandine": [
+     "גורמנדינ"
+    ],
     "baby": [
      "תפוחוני",
      "בייבי",
-     "גורמה",
-     "(?<![א-ת])גורמ(?![א-ת])",
-     "גורמנדינ",
      "ננסי",
      "זעיר"
     ],
     "_otherKindNote": [
      "purple",
+     "gourmandine",
      "baby"
     ]
    },
@@ -9800,8 +9800,6 @@
     "baby": [
      "תפוחוני",
      "בייבי",
-     "גורמה",
-     "(?<![א-ת])גורמ(?![א-ת])",
      "ננסי",
      "זעיר"
     ],
@@ -11502,7 +11500,7 @@
   "shopperNamesFillOnCheaper": true,
   "_shopperNamesFillOnCheaper": "Main session 6.12.2026, the narrow form of ruling 8 (the full form measured by the backend: 296 offers gained, 396 lost, about 8 of 30 gained pairs wrong or doubtful - stays off): on the cheaper route the catalogue name is read alone as before; only when it states no flavour do the chains' names fill one, and only when every chain name that states a flavour states the same. The kind already follows that rule. Reference class: the chocolate spread (X403) and the Marbe cookies (X502). Ships false until the main session sees the backend's sample. Switched on 6.12.2026 by Naor, directly to the pipeline session (\"Yes, turn it on\"), after the backend's mechanical gate on 405e904 passed (R1-R3 plus every 6th catalogue product, 7 chains, 44,947 line checks: 0 plain gains, 0 dearer lines, 0 new automatic swaps). Purely additive since 405e904: what the catalogue name alone accepts keeps its verdict; what only the fill accepts is marked `filled`, confirm-only at the backend (caveat chain-name).",
   "_shopperNamesOnCheaper": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 8 (amends X403/X502): the cheaper route reads the chains' own names of the shopper's barcode too, as the missing route does. Shipped false: it is switched on only after the backend reports its sample to the main session.",
-  "_groups_1712_produce": "17.12.2026, owner ruling (Naor to the main session, asked \"דלעת רגילה מול זן אחר. רק באישור הקונה עם \\\"סוג אחר\\\", או להחליף לבד כמו היום?\": \"רק באישור הקונה עם סוג אחר\"). A general rule for produce with named varieties, not a pumpkin fix: in the produce concepts below a named variety (chestnut, mini or exotic pumpkin; baby cucumber; baladi eggplant; gourmet potatoes; New Zealand spinach; Hass avocado...) is a kind, and every kind is listed in `_otherKindNote`: a plain line (a name that states no variety) and a named variety, or two different varieties, answer each other only with the caveat 'other-kind', confirmed by the shopper, never applied on their own - on a missing line and as a cheaper offer, either way round. Before this a plain pumpkin line took the chestnut pumpkin on its own (QA receipts 15.12, 7290000961804). Left out on purpose: origin, pack and sale form, cut, organic, grower and kashrut names, size and grade words, use words (לאפייה, למיקרו, לציפס), and colour where the colour is the concept. 'צילי' is the plain hot pepper, 'קישוא בהיר' the plain zucchini, לובלו/ליקופן/תמר the plain red cherry tomato. Held for the main session with numbers (17.12): apples (every row is a named variety), fruit where almost every row states a colour (grapefruit, pomelo, kiwi, peach, nectarine, green pear, light/dark green pepper, red/green hot pepper), black plum, okra, baby spinach, solo and Persian garlic (test/rulings-0912 reads the solo bag as the weighed bag of a count of heads, QA OA10), and cherry tomatoes by colour (ruling of 6.12: weighed to packed cherry tomatoes applies itself). Measured on the published catalogue of 15.12 (22:32), every shopper product against every chain that does not sell it, 30 concepts, 7,080 pairs: 4,349 unchanged, 1,562 keep an automatic stand-in from fewer rows, 993 turn from automatic to confirm-only, 176 are refused by the engine because the variety is not the one difference (another form of sale too: compatible() offers 'other-kind' only alone) - those reach the shopper through the backend's closest list, which lists another kind in another form of sale as the shopper's pick."
+  "_groups_1712_produce": "17.12.2026, owner ruling (Naor to the main session, asked \"דלעת רגילה מול זן אחר. רק באישור הקונה עם \\\"סוג אחר\\\", או להחליף לבד כמו היום?\": \"רק באישור הקונה עם סוג אחר\"). A general rule for produce with named varieties, not a pumpkin fix: in the produce concepts below a named variety (chestnut, mini or exotic pumpkin; baby cucumber; baladi eggplant; gourmet potatoes; New Zealand spinach; Hass avocado...) is a kind, and every kind is listed in `_otherKindNote`: a plain line (a name that states no variety) and a named variety, or two different varieties, answer each other only with the caveat 'other-kind', confirmed by the shopper, never applied on their own - on a missing line and as a cheaper offer, either way round. Before this a plain pumpkin line took the chestnut pumpkin on its own (QA receipts 15.12, 7290000961804). Left out on purpose: origin, pack and sale form, cut, organic, grower and kashrut names, size and grade words, use words (לאפייה, למיקרו, לציפס), and colour where the colour is the concept. 'צילי' is the plain hot pepper, 'קישוא בהיר' the plain zucchini, לובלו/ליקופן/תמר the plain red cherry tomato. Held for the main session with numbers (17.12): apples (every row is a named variety), fruit where almost every row states a colour (grapefruit, pomelo, kiwi, peach, nectarine, green pear, light/dark green pepper, red/green hot pepper), black plum, okra, baby spinach, solo and Persian garlic (test/rulings-0912 reads the solo bag as the weighed bag of a count of heads, QA OA10), and cherry tomatoes by colour (ruling of 6.12: weighed to packed cherry tomatoes applies itself). Measured on the published catalogue of 15.12 (22:32), every shopper product against every chain that does not sell it, 30 concepts, 7,080 pairs: 4,349 unchanged, 1,562 keep an automatic stand-in from fewer rows, 993 turn from automatic to confirm-only, 176 are refused by the engine because the variety is not the one difference (another form of sale too: compatible() offers 'other-kind' only alone) - those reach the shopper through the backend's closest list, which lists another kind in another form of sale as the shopper's pick. Reviewed the same day for the weighed cards (main session: a real variety is a kind, a marketing word is not): 'גורמה' on potatoes is a grower's line name, on baby, baking and chips potatoes alike, and left the kinds (Gourmandine, a variety, is a kind of its own; 'בייבי', 'ננסי', 'זעיר' stay); 'למילוי' on zucchini is a use word and left ('עגול' stays)."
  },
  "nearest": {
   "_doc": "A measure the names of a concept state that is not its pack size (a disposable cup's volume; its size is the count). Read by statedMeasure / measureGap in src/pricing/substituteRules.js. It never changes a price, and a distance between two stated measures never refuses a candidate; but when the shopper's product states its measure (a name, or a millilitre size, which in such a concept is the volume of one piece) a candidate that states none is unknown on the candidate's side and is refused on 'size' (26.11.2026, receipt audit X537, compatible()). Beyond that, between two candidates of a missing line that are level on price per unit, private label and caveats, the one whose stated measure is nearest the shopper's comes first, and one that states none comes after one that does (receipt audit 20.11, ruling 539: at 9.90 a 9 oz cup answers a 10 oz line before an 8 oz one). Each entry: pattern (against normalizeText(name), first capture group = the number) and factor (to the common unit, millilitres for cups: 1 oz = 29.57), and optionally max (in the stated unit; a larger number is not read - 27.11.2026: 'כוסות קרטון 506 OZ' is fifty 6 oz cups run together, not one of 14,962 ml, so an ounce reading stops at 32 oz). A number followed by a bare מ at the very end of a name is a chain's name cut short ('50כוסות נייר בינוני 240מ') and reads as millilitres. 27.11.2026 (receipt audit 896/1053/1055/1223): on a missing line the pack COUNT of such a concept is read from every name of the barcode when the size is no count (a number beside יח, else one bare number that is not the cup's volume once these patterns are taken out: '50' in 'כוסות קרטון 50 10O' sized 300 ml), and counts are compared with the size tolerance while the two volumes compare as two ml sizes did (statedCount / pieceCounts).",

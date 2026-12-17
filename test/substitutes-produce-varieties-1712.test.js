@@ -20,7 +20,7 @@ test('a plain line and a named variety answer each other only as other-kind, con
     ['cucumber', 'מלפפון', 'מלפפון בייבי'],
     ['eggplant-fresh', 'חציל', 'חציל בלאדי'],
     ['sweet-potato', 'בטטה', 'בטטה סגולה'],
-    ['potato-white', 'תפוח אדמה לבן', 'תפוח אדמה גורמה'],
+    ['potato-white', 'תפוח אדמה לבן', 'תפוח אדמה בייבי תקומ'],
     ['spinach', 'תרד עלים', 'תרד ניו זילנדי'],
     ['avocado', 'אבוקדו', 'אבוקדו האס בשל'],
     ['melon', 'מלון', 'מלון ספרדי'],
@@ -40,7 +40,8 @@ test('the same variety, and plain against plain, stay the same product', () => {
     ['pumpkin', 'דלעת', 'דלעת ברכת דוד'],
     ['pumpkin', 'דלעת ערמונים', 'דלעת ערמונים ישראל'],
     ['cucumber', 'מלפפון בייבי', 'מלפפון מיני הקסם הירוק'],
-    ['potato-white', 'תפו"א בייבי גורמה', 'תפוח אדמה גורמה'],
+    ['potato-white', 'תפו"א בייבי גורמה', 'תפו"א לבן בייבי יפרו'],
+    ['potato-white', 'תפוח אדמה לבן', 'תפוח אדמה גורמה'],
   ];
   for (const [id, a, b] of same) assert.deepEqual(missing(weighed(id, a), weighed(id, b)).caveats ?? [], [], `${a} <- ${b}`);
 });
@@ -50,7 +51,7 @@ test('what is no variety: origin, pack, grower, use, and the word that names the
     ['pumpkin', 'דלעת ארוזה במשקל- בר'], ['pumpkin', 'דלעת מרינה'],
     ['hot-pepper', 'פלפל צ`ילי'], ['hot-pepper', 'פלפל חריף ירוק'],
     ['zucchini', 'מארז קישוא בהיר אורגני'],
-    ['potato-white', 'תפוח אדמה למיקרו 700'], ['potato-white', 'תפו"א לאפיה'], ['potato-white', 'תפוח אדמה צ\'יפס הולנדי'],
+    ['potato-white', 'תפוח אדמה למיקרו 700'], ['potato-white', 'תפוח אדמה גורמה ציפס'], ['zucchini', 'קישואים למילוי'], ['potato-white', 'תפו"א לאפיה'], ['potato-white', 'תפוח אדמה צ\'יפס הולנדי'],
     ['cabbage-white', 'כרוב לבן'], ['onion-yellow', 'בצל יבש'], ['avocado', 'אבוקדו ישראל'],
     ['mushroom-portobello', 'פטריות פורטובלה למיל'],
   ];
