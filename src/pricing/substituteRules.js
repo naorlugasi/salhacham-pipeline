@@ -608,7 +608,9 @@ export function compileRules(raw) {
   }
   // `variant.groups.<conceptId>._otherKindNote: [groupIds]` (owner ruling, Naor 2.12.2026, to the main session: "כן ארוז
   // ושקית אותו מוצר / אבל יש הבדל בין סוגי החסה ופה צריך הערה"): kinds of the concept that stand in for each other on a
-  // line the chain cannot fill with the caveat 'other-kind' (confirmOnly), never as a cheaper offer, never across a family.
+  // line the chain cannot fill with the caveat 'other-kind' (confirmOnly) - on a missing line and as a cheaper offer too,
+  // offered only and confirmed by the shopper, never applied by itself (Naor 17.12.2026: "רק באישור הקונה עם סוג אחר");
+  // never across a family.
   // A name that states no kind is the concept's plain kind (lettuce: plain is Arab lettuce, receipt audit 20.11), so it
   // is one of them too, either way round. A kind outside the list keeps the strict kind rule (refused against any of
   // these and against none).
