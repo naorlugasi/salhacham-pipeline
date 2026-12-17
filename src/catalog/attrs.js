@@ -87,6 +87,11 @@ export function compileAttributes(raw) {
     scent: compileNegatableGroups(raw.scent, raw.scent?.negative, 'scent'),
     code: Object.fromEntries(Object.entries(raw.code ?? {}).filter(([k]) => !k.startsWith('_'))),
     codeInConcept: new Map(Object.entries(raw.code?._inConcept ?? {}).filter(([k]) => !k.startsWith('_'))),
+    // code._outsideDepartments (17.12.2026): a kind's narrower pattern for a product whose department is known and not listed.
+    codeOutside: {
+      departments: new Set(raw.code?._outsideDepartments?.departments ?? []),
+      patterns: Object.fromEntries(Object.entries(raw.code?._outsideDepartments ?? {}).filter(([k, v]) => !k.startsWith('_') && k !== 'departments' && typeof v === 'string')),
+    },
   };
 }
 
@@ -407,7 +412,10 @@ export function extractAttrs(names, { brandField = [], conceptId = null, substRu
   const diet = setFromNames(fullNames, (n) => dietSignature(n, r, conceptId, { notADiet: false }));
   if (diet.value) { attrs.diet = diet.value; sources.diet = diet.sources; }
 
-  const codes = codesFromNames(fullNames, cfg.code, conceptId ? cfg.codeInConcept?.get(conceptId) : null);
+  // A known department outside code._outsideDepartments.departments reads the narrower pattern of those kinds ("מס N" is a
+  // shade on make-up only; a beef cut, a pasta number or a baking-cup size elsewhere). No category = the generic patterns.
+  const codeConfig = category && cfg.codeOutside && !cfg.codeOutside.departments.has(category) ? { ...cfg.code, ...cfg.codeOutside.patterns } : cfg.code;
+  const codes = codesFromNames(fullNames, codeConfig, conceptId ? cfg.codeInConcept?.get(conceptId) : null);
   if (codes.values.length) { attrs.code = codes.values; sources.code = codes.sources; }
   conflicts.push(...codes.conflicts);
 
