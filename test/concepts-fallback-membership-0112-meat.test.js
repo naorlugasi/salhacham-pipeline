@@ -54,7 +54,7 @@ const CASES = [
   { "name": "כבד עוף 500 גרם", "expected": "chicken-liver" },
   { "name": "אסאדו טרי ללא עצם", "expected": "beef-asado" },
   { "name": "פילה אמנון טרי", "expected": "amnon-fillet" },
-  { "name": "שומן בקר טרי ישראלי", "expected": "beef-cuts" },
+  { "name": "שומן בקר טרי ישראלי", "expected": "beef-fat" },
   { "name": "גולש בקר 800 גרם", "expected": "beef-goulash" },
   { "name": "פילה בקר טרי", "expected": "beef-fillet" },
   { "name": "בקר טחון 100% עטרה", "expected": "beef-ground" },

@@ -50,3 +50,12 @@ test('a ready pancake is a product of its own; a mix, a syrup and a pan are not'
   for (const n of ['זוג פנקייק חלבון תוספת סירופ בטעם שוקולד', 'פנקייק אמריקאי מוכן מצונן שימרית', 'מיני פנקייק מצונן 300 גר', 'פנקייק חלבון בטעם טבעי 2*25 גרם']) assert.equal(of(n), 'pancake-ready', n);
   for (const n of ['תערובת להכנת פנקייק', 'סירופ פנקייק בוסקו 709 מ"ל', 'מחבת פנקייק סמיילי', 'מכשיר קרפ/פנקייק חשמלי BOSS Y8906 1200', 'קמח לפנקייק כרגיל 400 גרם', 'א.לפנקייק וואפל באטרמילק 907 ג הנגרי גיק']) assert.notEqual(of(n), 'pancake-ready', n);
 });
+
+// 17.12.2026 (QA): beef fat is not a cut of beef - a concept of its own, as lamb fat is; it left Shufersal's beef cuts with an empty line.
+test('beef fat is its own concept, fresh and frozen; a fat percentage and rendered fat are not', () => {
+  assert.equal(of('שומן בקר'), 'beef-fat');
+  assert.equal(of('שומן בקר טרי ישראלי'), 'beef-fat');
+  assert.equal(of('שומן בקר פרוס קפוא ל'), 'beef-fat-frozen');
+  assert.equal(of('שומן כבש 200 גרם חלק בלדי'), 'lamb-fat');
+  for (const n of ['שומן בקר מזוקק 180 גרם', 'בשר עגל טחון דל שומן', 'טחון בקר עם שומן כבש 500 גרם']) assert.ok(!['beef-fat', 'beef-fat-frozen'].includes(of(n)), `${n} -> ${of(n)}`);
+});
