@@ -169,6 +169,35 @@ export const bestName = (names, { abbreviationCost = 0 } = {}) => {
     .sort((x, y) => (y.score - abbreviationCost * abbreviationMarks(y.n)) - (x.score - abbreviationCost * abbreviationMarks(x.n)));
   return (full[0] ?? won).n;
 };
+/**
+ * A name cut at 20 characters gives way to a name of the same barcode that completes it (QA's finding, main session's go-ahead,
+ * 17.12.2026). Five chain families cap the item name at 20 characters in their price files (carrefour/quik/ybitan, osherad,
+ * keshet, yochananof: 58-75% of their rows are exactly 20 long), and bestName's family vote let three or four of them outvote
+ * the one chain that writes the full name: "ביסלי מוגזמים בטעם מ" against "ביסלי מוגזמים בטעם מלפפון חמוץ 60 גרם". A completer
+ * keeps every word of the cut name but the last, has a word that starts with the cut last word (written out, or the same),
+ * and is at least 3 characters longer once quotes are ignored. The longest completer wins; no completer, the name stands.
+ * Only the displayed name: the department and concept still read every chain name, and a verified name still wins.
+ * Measured on 47cd8b9: 314 of 8,679 twenty-character names.
+ */
+export const CUT_NAME_LENGTH = 20;
+export function completeCutName(name, candidates) {
+  if (!name || [...name].length !== CUT_NAME_LENGTH) return name;
+  const plain = (x) => String(x).replace(/["'`׳״]/g, '').replace(/\s+/g, ' ').trim();
+  const words = (x) => plain(x).split(' ').filter(Boolean);
+  const mine = words(name);
+  if (!mine.length) return name;
+  const last = mine[mine.length - 1];
+  const rest = mine.slice(0, -1);
+  const base = plain(name).length;
+  let best = null;
+  for (const c of new Set(candidates ?? [])) {
+    if (!c || c === name || plain(c).length < base + 3) continue;
+    const theirs = words(c);
+    if (!rest.every((w) => theirs.includes(w)) || !theirs.some((w) => w.startsWith(last))) continue;
+    if (!best || plain(c).length > plain(best).length) best = c;
+  }
+  return best ?? name;
+}
 const nameWords = (n) => String(n).replace(/(?<!\d)\.|\.(?!\d)|[,()\-+*/\\:'"`]/g, ' ').replace(/(\d)([א-ת])/gu, '$1 $2').replace(/([א-ת])(\d)/gu, '$1 $2').split(/\s+/).filter(Boolean);
 /** Does `other` keep every word `name` states (main session 2.12.2026: zero losses)? A number exactly; a piece of a dotted
  * abbreviation ("ס" of "ס.גוף") as the start of some word ("ספריי"); any other word of 1-2 letters exactly ("רד", "ק" and "ג"
@@ -1550,7 +1579,7 @@ export function projectProduct(gtin, g, list = defaultConcepts()) {
   // the aisle stays exactly where it was, and making it robust to one chain's bad name is its own problem.
   // (14.12.2026, products session: a barcode two or more chain families sell is no chain's product - its shown name drops a
   // chain's own name, "שום יבש יבוא רמי לוי" -> "שום יבש יבוא"; measured on the 14.12 data: 3 products)
-  const votedName = bestName(familyVotes(g.named), { abbreviationCost: ABBREVIATION_COST });
+  const votedName = completeCutName(bestName(familyVotes(g.named), { abbreviationCost: ABBREVIATION_COST }), g.named.map((x) => x.name));
   const commonName = votedName && new Set([...g.chains].map(familyHead)).size >= 2 ? withoutChainNames(votedName) : votedName;
   const categoryName = bestName(g.names);
   const manualName = displayName(`g${gtin}`);
