@@ -95,11 +95,12 @@ test('water-sparkling: imported San Pellegrino/San Benedetto sparkling water lea
   isNot('סן בנדטו- תה קר בטעם אפרסק 400 מל', 'water-sparkling');
 });
 
-test('mogu-mogu: the lychee/coconut-jelly drink leaves no-concept; its melon and iced-tea lines stay with their own concepts', () => {
+test('mogu-mogu: the lychee/coconut-jelly drink leaves no-concept; its melon line is the same drink (17.12), its iced-tea line stays an iced tea', () => {
   is('מוגו מוגו ליצי עם חתיכות גלי קוקוס 1ל', 'mogu-mogu');
   is('מוגו מוגו בטעם מנגו עם חתיכות ג\'לי קוקוס', 'mogu-mogu');
-  isNot('מוגו מוגו מלון עם חתיכות גלי קוקוס 320 מ', 'mogu-mogu');
-  is('מוגו מוגו מלון עם חתיכות גלי קוקוס 320 מ', 'melon');
+  // 17.12.2026 (QA): the melon line is the drink too, not the fresh melon it sat in until then
+  is('מוגו מוגו מלון עם חתיכות גלי קוקוס 320 מ', 'mogu-mogu');
+  isNot('מוגו מוגו מלון עם חתיכות גלי קוקוס 320 מ', 'melon');
 });
 
 // Opus review 11.10: coffee-rtd-canned was keyed on two maker names (and took a 200 g Mokate cappuccino powder);
