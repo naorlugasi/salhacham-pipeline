@@ -71,3 +71,12 @@ test('every kind of these produce concepts is listed in _otherKindNote: none is 
   // held for the main session with numbers (17.12): no kinds yet
   for (const id of ['apple-red', 'grapefruit', 'pomelo', 'kiwi', 'tomato-cherry', 'okra', 'plum-black', 'garlic']) assert.equal(groups[id], undefined, id);
 });
+
+// 17.12.2026 (backend, QA recheck 37): "שקיל" is "sold by weight", not "loose" - rules.json formOfSale._doc_1712_weighed.
+test('a weighed packed bag named "שקיל" is packed: the loose card and it differ in form of sale', () => {
+  const packed = weighed('pumpkin', 'דלעת ארוזה שקיל');
+  const loose = weighed('pumpkin', 'דלעת');
+  for (const [a, b] of [[loose, packed], [packed, loose]]) assert.ok((missing(a, b).caveats ?? []).includes('other-form-of-sale'), `${a.name} <- ${b.name}`);
+  // a weighed name with no packed word is loose, with or without the word
+  assert.deepEqual(missing(weighed('tomato-cherry', 'עגבניות שרי'), weighed('tomato-cherry', 'עגבניות שרי שקיל')).caveats ?? [], []);
+});

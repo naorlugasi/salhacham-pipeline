@@ -11556,8 +11556,7 @@
    "אריז"
   ],
   "loose": [
-   "תפזורת",
-   "(?<![א-ת])שקיל"
+   "תפזורת"
   ],
   "trays": {
    "_doc": "Owner ruling 20 (Naor 30.11.2026, decided): a counter-weighed MEAT or POULTRY line (e.g. 'שיפודי פרגית' by weight) at a chain that sells only a packed tray of the same product is offered the tray, compared per kilo, with the visible caveat 'other-form-of-sale', and the tray enters the total only when the shopper confirms it (`confirmOnly`). Only for a line the chain cannot fill, only inside the concept (no family leaf), only a tray sold by the unit whose weight is known (an unsized tray stays refused, as under ruling 8); every kind and cut rule still applies first (a thigh skewer is not a breast tray). One direction only: the shopper's line is the weighed one. departments: where it holds. concepts: the concept ids, or id prefixes ('chicken' covers 'chicken-thigh-fillet'), of meat and poultry in that department - an inclusion list, so a fish concept (group meat-fish in families.json, a new one included) is never covered. Produce keeps ruling 8 (departments above, no confirmOnly); nuts and seeds stay refused (ruling 16: not listed). Read by traysStandIn() in src/pricing/substituteRules.js; an older engine ignores the key.",
@@ -11629,7 +11628,8 @@
     "מעדנייה",
     "חלב וביצים"
    ]
-  }
+  },
+  "_doc_1712_weighed": "17.12.2026 (backend, QA recheck 37): 'שקיל' left `loose`. It means sold by weight, as 'במשקל' does, and says nothing of the form: a weighed packed bag is 'שקיל' too. As a loose word it won over the packed word in \"דלעת ארוזה שקיל\" (7290000961804), so the packed pumpkin and the loose card replaced each other with no 'other-form-of-sale' and no price per kilo. A weighed name with no packed word is loose anyway, so every other 'שקיל' name reads as before (measured on the catalogue of 17.12: of the produce rows with the word - cherry tomatoes, kiwi, figs - only this one also carries a packed word)."
  },
  "unbranded": {
   "_doc": "27.11.2026 (r4-en-produce-unit-offers), under ruling 8 (Naor approved 22.11.2026, \"כן, כולן\"): departments whose products carry no consumer brand. The name of the grower or packer on a head of lettuce or a bunch of green onion ('מרינה', 'תקומה', 'חסלט') is no brand a shopper chose (manufacturer name is never a product word), so the shopper's brand policy 'privateLabel' - the chain's own label only - does not hold a cheaper offer back there: on a line the chain sells, any same-concept candidate compatible() accepts may be offered (the same form of sale, the price band, the kinds, everything else as for any cheaper offer). It is offered, never applied on its own (apply 'auto' leaves it an offer) - with one exception, `pieces` below (owner ruling 13). Missing lines are unchanged (they never read the policy).",
