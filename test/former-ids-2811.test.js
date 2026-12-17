@@ -73,5 +73,7 @@ test('config/products/retired-ids.json: every entry has a reason and a date, and
     assert.match(e.date, /^\d{4}-\d{2}-\d{2}$/);
     assert.notEqual(e.successor, id);
   }
-  for (const id of ['c-salmon-cuts', 'c-salmon-cuts-frozen', 'c-sole', 'c-rice-white', 'c-thyme']) assert.ok(id in retired, id);
+  // c-sole left the list 17.12.2026: the weighed sole card is built again (4 chain families), so its entry was stale.
+  for (const id of ['c-salmon-cuts', 'c-salmon-cuts-frozen', 'c-rice-white', 'c-thyme']) assert.ok(id in retired, id);
+  assert.ok(!('c-sole' in retired), 'c-sole is a product again');
 });
