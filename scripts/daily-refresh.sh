@@ -186,7 +186,7 @@ write_report() {
   [ -f "$REPORT" ] || printf '# ריצות %s\n\nמה כל ריצה של מרלוג הסיקה באותו יום. נכתב אוטומטית על ידי `scripts/daily-refresh.sh`; הלוג המלא נשאר ב-`~/Library/Logs/salhacham/%s.log` על המק.\n' "$DATE" "$DATE" > "$REPORT"
   {
     printf '\n## %s - %s run: %s\n\n' "$(date '+%H:%M')" "$MODE" "$result"
-    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|branch-fill [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: |publish-failing marker)' \
+    printf '%s\n' "$slice" | grep -E '(--- (git pull|prices:fetch|products:build|npm test) finished|^machine: |chains ok:|--only-failed:|warn:|ERROR:|pushed [0-9a-f]|pushing [0-9]|no change in|nothing to push|nothing to commit|=== (done OK|FAILED)|pipeline: still running|pipeline: retry|pipeline: no progress|pipeline finished|pipeline: catch-up|freshness [0-9]{4}|branch-fill [0-9]{4}|pipeline incomplete| FAILED: |^[a-z_]+ +listed [0-9]+, PriceFull stores|אין פרסום היום|^not ok |^ *error: |publish-failing marker|store churn: [0-9])' \
       | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2} ([0-9:]{8}) /\1 /; s/^/- /' | cut -c1-400
   } >> "$REPORT"
 }

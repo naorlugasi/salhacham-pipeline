@@ -2425,6 +2425,31 @@ export function loadRetiredIds(filePath = RETIRED_IDS_PATH) {
 }
 /** The ids of the last PUBLISHED products.json: git HEAD of data/ (read-only; the runner commits data, so HEAD is the
  *  previous publish), or null when git cannot say (no repository, no such file) - the check is then skipped. */
+/**
+ * Splits the vanished-and-unaccounted ids of attachFormerIds into the two kinds that need different hands
+ * (main session's decision, 17.12.2026). On 17.12 the build warned "503 published product id(s) vanished with no
+ * successor (add them to config/products/retired-ids.json ...)" and all 503 were store churn: 502 barcodes no chain
+ * listed any more and one card that fell under its family threshold. Churn must never go to retired-ids (the id
+ * comes back when the store relists it, and the entry then turns into "is a product again"); the contract already
+ * tells consumers an id can vanish the next day (docs/PIPELINE-CONTRACT.md §2.1, `id`).
+ *   - config: a `c-<concept>` id whose concept is gone from config/concepts, or a `g<barcode>` id whose barcode is
+ *     still on a row of today's catalogs (as its gtin, its code or a folded gtin) yet is no product - a rename, a
+ *     demotion or a fold the build did on purpose. These want a retired-ids entry or a look.
+ *   - churn: everything else - a barcode no chain lists today, a card whose concept exists but fell under the threshold.
+ * `chains` is the build's chain map ({ catalog: { items } }); `conceptExists(id)` answers for a concept id.
+ */
+export function classifyVanishedIds(ids, { chains = {}, conceptExists = () => true } = {}) {
+  const listed = new Set();
+  for (const { catalog } of Object.values(chains)) for (const it of catalog?.items ?? []) for (const k of [it.gtin, it.code, it.foldedGtin]) if (k) listed.add(String(k));
+  const config = [], churn = [];
+  for (const id of ids) {
+    if (id.startsWith('c-')) (conceptExists(id.slice(2)) ? churn : config).push(id);
+    else if (id.startsWith('g') && listed.has(id.slice(1))) config.push(id);
+    else churn.push(id);
+  }
+  return { config, churn };
+}
+
 export function previousPublishedIds(root = ROOT) {
   try {
     const raw = execFileSync('git', ['show', 'HEAD:data/products.json'], { cwd: root, maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8');
@@ -2573,7 +2598,9 @@ if (isMain) {
   const formerResult = attachFormerIds(products, { folded, retired: loadRetiredIds(), previousIds: previousPublishedIds() });
   console.log(`formerIds: ${formerResult.attached} retired product id(s) now resolve to a successor; ${formerResult.vanished.length} id(s) left products.json since the last publish`);
   for (const pr of formerResult.problems) console.error(`warn: ${pr}`);
-  if (formerResult.unaccounted.length) console.error(`warn: ${formerResult.unaccounted.length} published product id(s) vanished with no successor (add them to config/products/retired-ids.json, successor null when there is none): ${formerResult.unaccounted.slice(0, 12).join(', ')}${formerResult.unaccounted.length > 12 ? ' ...' : ''}`);
+  const vanishedKinds = classifyVanishedIds(formerResult.unaccounted, { chains, conceptExists: (id) => !!conceptById(id) });
+  if (vanishedKinds.churn.length) console.log(`store churn: ${vanishedKinds.churn.length} published product id(s) left because no chain lists the barcode today or a card fell under its threshold (normal; consumers treat an unknown id as unavailable, docs/PIPELINE-CONTRACT.md §2.1): ${vanishedKinds.churn.slice(0, 8).join(', ')}${vanishedKinds.churn.length > 8 ? ' ...' : ''}`);
+  if (vanishedKinds.config.length) console.error(`warn: ${vanishedKinds.config.length} published product id(s) vanished for a config reason (concept gone, or barcode still in a catalog with no product) and have no successor - add each to config/products/retired-ids.json (successor null when there is none): ${vanishedKinds.config.slice(0, 12).join(', ')}${vanishedKinds.config.length > 12 ? ' ...' : ''}`);
   const gtins = new Set(products.map((p) => p.gtin));
   const conceptProducts = products.filter((p) => p.kind === 'concept');
   const conceptPrices = new Map(conceptProducts.map((p) => [p.conceptId, p.basePrice]));
