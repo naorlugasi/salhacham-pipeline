@@ -30,3 +30,23 @@ test('a Ukrainian loaf is a rye bread', () => {
   assert.equal(of('לחם בורודינסקי 750 ג'), 'bread-borodinsky');
   assert.notEqual(of('פלמני אוקראינסקי 600 גרם'), 'bread-rye');
 });
+
+// 17.12.2026 (products' own findings in the variety measure, main: "go ahead as general rules").
+test('cassava, fakus and the Jerusalem artichoke are their own vegetables', () => {
+  assert.equal(of('בטטה קסביה'), 'cassava');
+  assert.equal(of('בטטה קוסביה'), 'cassava');
+  assert.equal(of('מלפפון פקוס'), 'fakus');
+  assert.equal(of('פקוס ערוגות המושב'), 'fakus');
+  assert.equal(of('בטטה ירושלמית'), 'jerusalem-artichoke');
+  assert.equal(of('בטטה'), 'sweet-potato');
+  assert.equal(of('מלפפון בייבי'), 'cucumber');
+});
+
+test('a frozen line ("שדה בשקית", "פרוסטי") is not the fresh vegetable', () => {
+  for (const n of ['במיה מיני שדה בשקית', 'במיה כפתורים שדה בשק', 'מיני כרובית שדה בשקי', 'מיני ברוקולי שדה בשק', 'מדליוני תרד שדה בשקי', 'במיה מיני פרוסטי 400']) assert.ok(!PRODUCE.has(of(n)), `${n} -> ${of(n)}`);
+});
+
+test('a ready pancake is a product of its own; a mix, a syrup and a pan are not', () => {
+  for (const n of ['זוג פנקייק חלבון תוספת סירופ בטעם שוקולד', 'פנקייק אמריקאי מוכן מצונן שימרית', 'מיני פנקייק מצונן 300 גר', 'פנקייק חלבון בטעם טבעי 2*25 גרם']) assert.equal(of(n), 'pancake-ready', n);
+  for (const n of ['תערובת להכנת פנקייק', 'סירופ פנקייק בוסקו 709 מ"ל', 'מחבת פנקייק סמיילי', 'מכשיר קרפ/פנקייק חשמלי BOSS Y8906 1200', 'קמח לפנקייק כרגיל 400 גרם', 'א.לפנקייק וואפל באטרמילק 907 ג הנגרי גיק']) assert.notEqual(of(n), 'pancake-ready', n);
+});

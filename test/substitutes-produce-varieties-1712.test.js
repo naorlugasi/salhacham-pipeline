@@ -68,8 +68,8 @@ test('every kind of these produce concepts is listed in _otherKindNote: none is 
     const ids = Object.keys(groups[id]).filter((k) => !k.startsWith('_'));
     assert.deepEqual([...groups[id]._otherKindNote].sort(), [...ids].sort(), id);
   }
-  // held for the main session with numbers (17.12): no kinds yet
-  for (const id of ['apple-red', 'grapefruit', 'pomelo', 'kiwi', 'tomato-cherry', 'okra', 'plum-black', 'garlic']) assert.equal(groups[id], undefined, id);
+  // still held (17.12): apple-red waits on Naor, garlic on pipeline's test
+  for (const id of ['apple-red', 'garlic']) assert.equal(groups[id], undefined, id);
 });
 
 // 17.12.2026 (backend, QA recheck 37): "שקיל" is "sold by weight", not "loose" - rules.json formOfSale._doc_1712_weighed.
@@ -79,4 +79,24 @@ test('a weighed packed bag named "שקיל" is packed: the loose card and it dif
   for (const [a, b] of [[loose, packed], [packed, loose]]) assert.ok((missing(a, b).caveats ?? []).includes('other-form-of-sale'), `${a.name} <- ${b.name}`);
   // a weighed name with no packed word is loose, with or without the word
   assert.deepEqual(missing(weighed('tomato-cherry', 'עגבניות שרי'), weighed('tomato-cherry', 'עגבניות שרי שקיל')).caveats ?? [], []);
+});
+
+// Main session 17.12.2026: where most names state a colour, the colour is an axis - stated against stated only.
+test('two stated colours are other-kind, confirm-only; a name with no colour takes both', () => {
+  const pairs = [['grapefruit', 'אשכולית אדומה', 'אשכולית לבנה'], ['kiwi', 'קיווי ירוק', 'קיווי סאן גולד'], ['pomelo', 'פומלה אדומה', 'פומלה לבנה'],
+    ['pepper-green', 'פלפל ירוק בהיר', 'פלפל ירוק כהה'], ['tomato-cherry', 'עגבניות שרי צהוב', 'עגבניות שרי כתום'], ['hot-pepper', 'פלפל חריף ירוק', 'פלפל חריף אדום']];
+  for (const [id, a, b] of pairs) {
+    const v = missing(weighed(id, a), weighed(id, b));
+    assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-kind'], true], `${a} <- ${b}`);
+  }
+  const plain = [['grapefruit', 'אשכולית', 'אשכולית לבנה'], ['grapefruit', 'אשכולית אדומה', 'אשכולית'], ['kiwi', 'קיווי', 'קיווי ירוק'],
+    ['tomato-cherry', 'עגבניות שרי', 'עגבניות שרי צהוב'], ['tomato-cherry', 'עגבניות שרי לובלו', 'עגבניות שרי ליקופן'], ['grapefruit', 'אשכולית אדומה', 'אשכולית אדומה ישראל']];
+  for (const [id, a, b] of plain) assert.deepEqual(missing(weighed(id, a), weighed(id, b)).caveats ?? [], [], `${a} <- ${b}`);
+});
+
+test('baby spinach, mini and baladi okra, the Sagiv plum are kinds (main session 17.12.2026)', () => {
+  for (const [id, a, b] of [['spinach', 'תרד עלים', 'תרד בייבי'], ['okra', 'במיה', 'במיה בלדי'], ['plum-black', 'שזיף שחור', 'שזיף שגיב']]) {
+    const v = missing(weighed(id, a), weighed(id, b));
+    assert.deepEqual([v.ok, v.caveats, v.confirmOnly], [true, ['other-kind'], true], `${a} <- ${b}`);
+  }
 });
