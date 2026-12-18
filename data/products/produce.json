@@ -95,7 +95,6 @@
   "formerIds": [
    "g7290000014746",
    "g7290000021010",
-   "g7290000964980",
    "g7290009000696",
    "g7290009005615",
    "g7290009005912",
@@ -3908,7 +3907,7 @@
    "תפוח אדמה ירושלמי"
   ],
   "icon": "🥬",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "jerusalem-artichoke",
   "conceptFamily": {
    "id": "jerusalem-artichoke",
@@ -3927,6 +3926,11 @@
     "chain": "hazihinam",
     "name": "תפוח אדמה ירושלמי",
     "price": 14.9
+   },
+   {
+    "chain": "tivtaam",
+    "name": "בטטה ירושלמית",
+    "price": 17.9
    },
    {
     "chain": "osherad",
@@ -4034,15 +4038,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "blueberry",
-  "conceptFamily": {
-   "id": "blueberry",
-   "name": "אוכמניות"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 1000,
    "unit": "ml",
@@ -4088,7 +4086,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000965253",
-  "basePrice": 9.9,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -4468,8 +4466,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -5602,7 +5604,7 @@
   "sources": [
    {
     "chain": "hazihinam",
-    "name": "בטטה סגולה",
+    "name": "בטטה",
     "price": 5.9
    },
    {
@@ -5669,7 +5671,6 @@
   "formerIds": [
    "g7290000000428",
    "g7290000012858",
-   "g7290000020600",
    "g7290009001105"
   ]
  },
@@ -5737,6 +5738,34 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000021270",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "sweet-potato",
+  "conceptFamily": {
+   "id": "sweet-potato",
+   "name": "בטטה"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290000020600",
+  "name": "בטטה סגולה",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000020600",
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥬",
@@ -6275,15 +6304,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 3,
-  "conceptId": "okra",
-  "conceptFamily": {
-   "id": "okra",
-   "name": "במיה"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 400,
    "unit": "g",
@@ -6335,7 +6358,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 9.9,
+  "basePrice": 10.9,
   "aliases": [
    "בננה",
    "בננות"
@@ -6390,11 +6413,6 @@
     "price": 9.9
    },
    {
-    "chain": "shufersal",
-    "name": "בננה",
-    "price": 9.9
-   },
-   {
     "chain": "carrefour",
     "name": "בננה מובחרת",
     "price": 10.9
@@ -6407,6 +6425,11 @@
    {
     "chain": "quik",
     "name": "בננה מובחרת",
+    "price": 10.9
+   },
+   {
+    "chain": "shufersal",
+    "name": "בננה",
     "price": 10.9
    },
    {
@@ -6470,7 +6493,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "9001395710018",
-  "basePrice": 13.7,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 7,
@@ -6985,38 +7008,6 @@
   "verified": false
  },
  {
-  "id": "g7290015037525",
-  "name": "בצל ירוק חסלט",
-  "category": "ירקות ופירות",
-  "brand": "חסלט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015037525",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 4,
-  "conceptId": "green-onion",
-  "conceptFamily": {
-   "id": "green-onion",
-   "name": "בצל ירוק"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
-  "size": {
-   "value": 120,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "web",
-  "privateLabelOf": null,
-  "manufacturer": "עלי קטיף",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g693493305594",
   "name": "בצל ירוק טרי מהשורש",
   "category": "ירקות ופירות",
@@ -7392,7 +7383,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122182040",
-  "basePrice": 4.5,
+  "basePrice": 4.8,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -7466,6 +7457,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290015037525",
+  "name": "בצל ירוק שקית בדץ חסלט",
+  "category": "ירקות ופירות",
+  "brand": "חסלט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290015037525",
+  "basePrice": 7.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 3,
+  "conceptId": "green-onion",
+  "conceptFamily": {
+   "id": "green-onion",
+   "name": "בצל ירוק"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 120,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "יעל ירק עלים",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -8236,11 +8259,11 @@
    "name": "ירקות"
   },
   "size": {
-   "value": 1000,
-   "unit": "g",
+   "value": 1,
+   "unit": "unit",
    "count": 1
   },
-  "sizeSource": "web",
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -8382,10 +8405,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016823448",
-  "basePrice": 8.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "broccoli",
   "conceptFamily": {
    "id": "broccoli",
@@ -8395,8 +8418,12 @@
    "id": "produce-vegetables",
    "name": "ירקות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "מרינה",
   "manufacturerKnown": true,
@@ -9036,15 +9063,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 2,
-  "conceptId": "carrot",
-  "conceptFamily": {
-   "id": "carrot",
-   "name": "גזר"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 250,
    "unit": "g",
@@ -9068,15 +9089,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 3,
-  "conceptId": "carrot",
-  "conceptFamily": {
-   "id": "carrot",
-   "name": "גזר"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "g",
@@ -9100,15 +9115,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "carrot",
-  "conceptFamily": {
-   "id": "carrot",
-   "name": "גזר"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "g",
@@ -9378,15 +9387,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "carrot",
-  "conceptFamily": {
-   "id": "carrot",
-   "name": "גזר"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "g",
@@ -10169,32 +10172,6 @@
   "verified": false
  },
  {
-  "id": "g4607016245782",
-  "name": "דייסת ש.שועל עם ענבי שועל שחורים 5*40גר",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4607016245782",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 40,
-   "unit": "g",
-   "count": 5
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "c-butternut",
   "name": "דלורית",
   "category": "ירקות ופירות",
@@ -10325,38 +10302,6 @@
   },
   "size": null,
   "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290010613519",
-  "name": "דלי מטליות לנ.וחיטוי בנ.מלון בוטיק טאצ",
-  "category": "ירקות ופירות",
-  "brand": "טאצ'",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010613519",
-  "basePrice": 23.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "melon",
-  "conceptFamily": {
-   "id": "melon",
-   "name": "מלונים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 400
-  },
-  "sizeSource": "web",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -10974,38 +10919,6 @@
   "verified": false
  },
  {
-  "id": "g8002450203002",
-  "name": "ורדי אבטיח",
-  "category": "ירקות ופירות",
-  "brand": "בוסקה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8002450203002",
-  "basePrice": 25.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": "watermelon",
-  "conceptFamily": {
-   "id": "watermelon",
-   "name": "אבטיח"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "בוסקה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290014079335",
   "name": "זוג אנדיב לבן ארוז מרינה",
   "category": "ירקות ופירות",
@@ -11118,11 +11031,6 @@
     "price": 9.9
    },
    {
-    "chain": "keshet",
-    "name": "זוקיני",
-    "price": 10.9
-   },
-   {
     "chain": "hazihinam",
     "name": "קישואים זוקיני צהוב",
     "price": 12.9
@@ -11146,6 +11054,11 @@
     "chain": "shukcity",
     "name": "קישוא זוקיני ירוק",
     "price": 14.9
+   },
+   {
+    "chain": "keshet",
+    "name": "זוקיני",
+    "price": 15.9
    },
    {
     "chain": "victory",
@@ -11496,38 +11409,6 @@
   "verified": false
  },
  {
-  "id": "g7290005870811",
-  "name": "חמאת גוף-רימון 200",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290005870811",
-  "basePrice": 40.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "pomegranate",
-  "conceptFamily": {
-   "id": "pomegranate",
-   "name": "רימון"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 200,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290122182316",
   "name": "חמציץ רמי לוי",
   "category": "ירקות ופירות",
@@ -11671,6 +11552,38 @@
   "privateLabelOf": null,
   "manufacturer": "יעל ירק עלים",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290011276027",
+  "name": "חסה אייסברג 350גר עלי הבשור מהדרין",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011276027",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "lettuce",
+  "conceptFamily": {
+   "id": "lettuce",
+   "name": "חסה"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 350,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -12208,6 +12121,34 @@
   "verified": false
  },
  {
+  "id": "g7290011110512",
+  "name": "חסה לאליק -יגור",
+  "category": "ירקות ופירות",
+  "brand": "יגור",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011110512",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "lettuce",
+  "conceptFamily": {
+   "id": "lettuce",
+   "name": "חסה"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "יגור",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290018758045",
   "name": "חסה לאליק אורגנית - יח",
   "category": "ירקות ופירות",
@@ -12278,7 +12219,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "lettuce",
   "conceptFamily": {
    "id": "lettuce",
@@ -12288,8 +12229,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "רביבים",
   "manufacturerKnown": true,
@@ -13272,8 +13217,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -13508,8 +13457,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -14750,14 +14703,14 @@
     "price": 4.9
    },
    {
-    "chain": "hazihinam",
+    "chain": "yochananof_b",
     "name": "חציל",
     "price": 6.9
    },
    {
-    "chain": "yochananof_b",
-    "name": "חציל",
-    "price": 6.9
+    "chain": "hazihinam",
+    "name": "חציל בלדי",
+    "price": 7.9
    },
    {
     "chain": "keshet",
@@ -14812,65 +14765,11 @@
   ],
   "formerIds": [
    "g7290000012971",
+   "g7290000013053",
+   "g7290000962474",
    "g7290009001419",
    "g7290009001433"
   ]
- },
- {
-  "id": "g7290000013053",
-  "name": "חציל בלדי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000013053",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "eggplant-fresh",
-  "conceptFamily": {
-   "id": "eggplant-fresh",
-   "name": "חציל"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000962474",
-  "name": "חציל בלדי",
-  "category": "ירקות ופירות",
-  "brand": "קטיף.",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000962474",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "eggplant-fresh",
-  "conceptFamily": {
-   "id": "eggplant-fresh",
-   "name": "חציל"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קטיף.",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290000961408",
@@ -15224,15 +15123,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "mango-fresh",
-  "conceptFamily": {
-   "id": "mango-fresh",
-   "name": "מנגו"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 56,
    "unit": "g",
@@ -15255,7 +15148,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -15527,62 +15420,6 @@
   "verified": false
  },
  {
-  "id": "g602004106643",
-  "name": "טינט בגוון מנגו",
-  "category": "ירקות ופירות",
-  "brand": "BENEFIT",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "602004106643",
-  "basePrice": 95,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "mango-fresh",
-  "conceptFamily": {
-   "id": "mango-fresh",
-   "name": "מנגו"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "BENEFIT",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290019715573",
-  "name": "טינט שפתיים ולחיים אפרסק",
-  "category": "ירקות ופירות",
-  "brand": "COSORAN",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019715573",
-  "basePrice": 80,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "peach",
-  "conceptFamily": {
-   "id": "peach",
-   "name": "אפרסק"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "COSORAN",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290018024591",
   "name": "טינקרבל הקסם הירוק",
   "category": "ירקות ופירות",
@@ -15658,38 +15495,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g748322707329",
-  "name": "כהיל דובדבנים קירש ב",
-  "category": "ירקות ופירות",
-  "brand": "לטלטין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "748322707329",
-  "basePrice": 169.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "cherry-fresh",
-  "conceptFamily": {
-   "id": "cherry-fresh",
-   "name": "דובדבן"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "web",
-  "privateLabelOf": null,
-  "manufacturer": "לטלטין",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -18823,15 +18628,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "cabbage-white",
-  "conceptFamily": {
-   "id": "cabbage",
-   "name": "כרוב"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
@@ -20014,10 +19813,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010051373",
-  "basePrice": 10.7,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "lettuce",
   "conceptFamily": {
    "id": "lettuce",
@@ -20027,8 +19826,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -20272,6 +20075,38 @@
   "privateLabelOf": null,
   "manufacturer": "ערוגות המשק",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290011110017",
+  "name": "לבבות חסה קראנץ (הי",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011110017",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "lettuce",
+  "conceptFamily": {
+   "id": "lettuce",
+   "name": "חסה"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -22270,34 +22105,6 @@
   "verified": false
  },
  {
-  "id": "g7290002204169",
-  "name": "מארז אגס נאשי בראשית",
-  "category": "ירקות ופירות",
-  "brand": "בראשית",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002204169",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": "pear-nashi",
-  "conceptFamily": {
-   "id": "pear",
-   "name": "אגסים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "בראשית",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290008268301",
   "name": "מארז אוכמניות",
   "category": "ירקות ופירות",
@@ -23386,6 +23193,62 @@
   "verified": false
  },
  {
+  "id": "g7290009137064",
+  "name": "מארז פלפל כתום אורגני",
+  "category": "ירקות ופירות",
+  "brand": "CP",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290009137064",
+  "basePrice": 20.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "pepper-orange",
+  "conceptFamily": {
+   "id": "pepper",
+   "name": "פלפלים"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290009137071",
+  "name": "מארז פלפל צהוב אורגני",
+  "category": "ירקות ופירות",
+  "brand": "CP",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290009137071",
+  "basePrice": 20.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "pepper-yellow",
+  "conceptFamily": {
+   "id": "pepper",
+   "name": "פלפלים"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290016809039",
   "name": "מארז פלפל צילי חריף (ק)",
   "category": "ירקות ופירות",
@@ -23727,17 +23590,17 @@
   "verified": false
  },
  {
-  "id": "g7461688142117",
+  "id": "g7701001012865",
   "name": "מארז שום יבש",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7461688142117",
+  "gtin": "7701001012865",
   "basePrice": 4.5,
   "aliases": [],
   "icon": "🥬",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "garlic",
   "conceptFamily": {
    "id": "garlic",
@@ -23755,14 +23618,14 @@
   "verified": false
  },
  {
-  "id": "g7701001012865",
+  "id": "g7461688142117",
   "name": "מארז שום יבש",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7701001012865",
-  "basePrice": 4.5,
+  "gtin": "7461688142117",
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 2,
@@ -24011,6 +23874,34 @@
   "verified": false
  },
  {
+  "id": "g7290000013824",
+  "name": "מארז תפוח אדמה לבן קטן לאפייה",
+  "category": "ירקות ופירות",
+  "brand": "אדמה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000013824",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "potato-white",
+  "conceptFamily": {
+   "id": "potato",
+   "name": "תפוחי אדמה"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7296073592341",
   "name": "מארז תפוחים גאלה",
   "category": "ירקות ופירות",
@@ -24175,38 +24066,6 @@
   "sizeSource": null,
   "privateLabelOf": "shufersal",
   "manufacturer": "PAI",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g8850389111352",
-  "name": "מוגו מוגו מלון עם חתיכות גלי קוקוס 320 מ",
-  "category": "ירקות ופירות",
-  "brand": "סאפה פובליק קומפני ל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8850389111352",
-  "basePrice": 7.2,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 3,
-  "conceptId": "melon",
-  "conceptFamily": {
-   "id": "melon",
-   "name": "מלונים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 320,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "סאפה פובליק קומפני ל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -24435,38 +24294,6 @@
   "verified": false
  },
  {
-  "id": "g7290010613540",
-  "name": "מטליות בדלי לנ.רצפות בנ.מלון בוטיק טאצ",
-  "category": "ירקות ופירות",
-  "brand": "טאצ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290010613540",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "melon",
-  "conceptFamily": {
-   "id": "melon",
-   "name": "מלונים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g70970475382",
   "name": "מייק&אייק ענבים 120 גרם",
   "category": "ירקות ופירות",
@@ -24568,15 +24395,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "broccoli",
-  "conceptFamily": {
-   "id": "broccoli",
-   "name": "ברוקולי"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
@@ -24596,15 +24417,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 3,
-  "conceptId": "cauliflower",
-  "conceptFamily": {
-   "id": "cauliflower",
-   "name": "כרובית"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 700,
    "unit": "g",
@@ -24628,15 +24443,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "cauliflower",
-  "conceptFamily": {
-   "id": "cauliflower",
-   "name": "כרובית"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 600,
    "unit": "g",
@@ -24778,15 +24587,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "pineapple-fresh",
-  "conceptFamily": {
-   "id": "pineapple-fresh",
-   "name": "אננס"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "g",
@@ -25398,11 +25201,6 @@
     "price": 7.9
    },
    {
-    "chain": "ramilevy",
-    "name": "מלפפון",
-    "price": 8.9
-   },
-   {
     "chain": "yochananof",
     "name": "מלפפון",
     "price": 8.9
@@ -25429,6 +25227,11 @@
    },
    {
     "chain": "osherad",
+    "name": "מלפפון",
+    "price": 9.9
+   },
+   {
+    "chain": "ramilevy",
     "name": "מלפפון",
     "price": 9.9
    },
@@ -26055,15 +25858,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "cucumber",
-  "conceptFamily": {
-   "id": "cucumber",
-   "name": "מלפפון"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
@@ -26231,7 +26028,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "מנגו",
+    "name": "מנגו שלי",
     "price": 19.9
    },
    {
@@ -26279,6 +26076,9 @@
     "name": "מנגו",
     "price": 27.9
    }
+  ],
+  "formerIds": [
+   "g7290000014579"
   ]
  },
  {
@@ -26391,34 +26191,6 @@
   "privateLabelOf": null,
   "manufacturer": "נקהאון פטהאום",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000014579",
-  "name": "מנגו שלי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000014579",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "mango-fresh",
-  "conceptFamily": {
-   "id": "mango-fresh",
-   "name": "מנגו"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -26820,98 +26592,6 @@
   "verified": false
  },
  {
-  "id": "g7290117530245",
-  "name": "מעבה שפתיים דובדבן",
-  "category": "ירקות ופירות",
-  "brand": "פאר פארם.",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117530245",
-  "basePrice": 99,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "cherry-fresh",
-  "conceptFamily": {
-   "id": "cherry-fresh",
-   "name": "דובדבן"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פאר פארם.",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290118425021",
-  "name": "מקלוני ירקות ירוקים 500 גרם טבעול",
-  "category": "ירקות ופירות",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290118425021",
-  "basePrice": 35.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 3,
-  "conceptId": "broccoli",
-  "conceptFamily": {
-   "id": "broccoli",
-   "name": "ברוקולי"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290118424987",
-  "name": "מקלוני ירקות לבנים 500 גרם טבעול",
-  "category": "ירקות ופירות",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290118424987",
-  "basePrice": 35.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 4,
-  "conceptId": "cauliflower",
-  "conceptFamily": {
-   "id": "cauliflower",
-   "name": "כרובית"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290019974581",
   "name": "מקלות בצל ללא גלוטן",
   "category": "ירקות ופירות",
@@ -27029,15 +26709,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "pineapple-fresh",
-  "conceptFamily": {
-   "id": "pineapple-fresh",
-   "name": "אננס"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 500,
    "unit": "ml",
@@ -27289,7 +26963,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017487205",
-  "basePrice": 3.4,
+  "basePrice": 4.8,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -28080,7 +27754,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122182231",
-  "basePrice": 4.5,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -28578,7 +28252,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122182248",
-  "basePrice": 4.5,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -28707,8 +28381,12 @@
    "id": "produce-vegetables",
    "name": "ירקות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -30106,15 +29784,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "pear",
-  "conceptFamily": {
-   "id": "pear",
-   "name": "אגסים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 1000,
    "unit": "ml",
@@ -30160,7 +29832,7 @@
   "sources": [
    {
     "chain": "hazihinam",
-    "name": "נקטרינה לבנה",
+    "name": "נקטרינה אדומה",
     "price": 9.9
    },
    {
@@ -30200,17 +29872,17 @@
    }
   ],
   "formerIds": [
-   "g7290000014371"
+   "g7290000014364"
   ]
  },
  {
-  "id": "g7290000014364",
-  "name": "נקטרינה אדומה",
+  "id": "g7290000014371",
+  "name": "נקטרינה לבנה",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290000014364",
+  "gtin": "7290000014371",
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🥬",
@@ -31633,7 +31305,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122182057",
-  "basePrice": 4.5,
+  "basePrice": 5.8,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -31710,6 +31382,38 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "ברכת קטיף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290015037563",
+  "name": "סלרי חסלט",
+  "category": "ירקות ופירות",
+  "brand": "עבאדי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290015037563",
+  "basePrice": 7.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "celery",
+  "conceptFamily": {
+   "id": "celery",
+   "name": "סלרי"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "עבאדי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -32136,34 +31840,6 @@
   "verified": false
  },
  {
-  "id": "g7296073362777",
-  "name": "סלרי עלים",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073362777",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "celery",
-  "conceptFamily": {
-   "id": "celery",
-   "name": "סלרי"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "shufersal",
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290019677017",
   "name": "סלרי עלים",
   "category": "ירקות ופירות",
@@ -32271,6 +31947,34 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7296073362777",
+  "name": "סלרי עלים )ק(",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296073362777",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "celery",
+  "conceptFamily": {
+   "id": "celery",
+   "name": "סלרי"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": "shufersal",
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
@@ -33128,6 +32832,32 @@
   "verified": false
  },
  {
+  "id": "g8002450203002",
+  "name": "ספומנטה ורדי אבטיח ספרקלטיני",
+  "category": "ירקות ופירות",
+  "brand": "בוסקה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8002450203002",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 3,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "בוסקה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290018823804",
   "name": "עגבניה אורגנית",
   "category": "ירקות ופירות",
@@ -33381,11 +33111,6 @@
     "price": 8.9
    },
    {
-    "chain": "ramilevy",
-    "name": "עגבניה",
-    "price": 8.9
-   },
-   {
     "chain": "yochananof_b",
     "name": "עגבניה",
     "price": 8.9
@@ -33398,6 +33123,11 @@
    {
     "chain": "keshet",
     "name": "עגבניות",
+    "price": 9.9
+   },
+   {
+    "chain": "ramilevy",
+    "name": "עגבניה",
     "price": 9.9
    },
    {
@@ -35514,7 +35244,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017487045",
-  "basePrice": 3.4,
+  "basePrice": 4.8,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -36158,10 +35888,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010051182",
-  "basePrice": 4.9,
+  "basePrice": 4.8,
   "aliases": [],
   "icon": "🥬",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "herb-mint",
   "conceptFamily": {
    "id": "herb",
@@ -36300,32 +36030,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290015037563",
-  "name": "עלי סלק מהדרין עלי ק",
-  "category": "ירקות ופירות",
-  "brand": "עבאדי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015037563",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "web",
-  "privateLabelOf": null,
-  "manufacturer": "עבאדי",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -38736,34 +38440,6 @@
   "verified": false
  },
  {
-  "id": "g7290014072015",
-  "name": "פטרוזיליה מהדרין",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290014072015",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "herb-parsley",
-  "conceptFamily": {
-   "id": "herb",
-   "name": "עשבי תיבול"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290018192535",
   "name": "פטרוזיליה מהדרין",
   "category": "ירקות ופירות",
@@ -39636,7 +39312,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "mushroom-king-oyster",
   "conceptFamily": {
    "id": "mushroom",
@@ -40001,7 +39677,7 @@
  },
  {
   "id": "g7290020174949",
-  "name": "פטריות פורטובלה בייבי מיני יחידה אריזה מוגדלת",
+  "name": "פטריות פורטובלה בייבי מיני 300 גר`",
   "category": "ירקות ופירות",
   "brand": "מרינה",
   "unit": "יח'",
@@ -40027,8 +39703,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מרינה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -41443,7 +41119,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013625458",
-  "basePrice": 8.9,
+  "basePrice": 10.7,
   "aliases": [],
   "icon": "🥬",
   "chains": 4,
@@ -41726,7 +41402,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "mushroom-button",
   "conceptFamily": {
    "id": "mushroom",
@@ -44481,10 +44157,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "710497091534",
-  "basePrice": 15.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "pepper-mini-sweet",
   "conceptFamily": {
    "id": "pepper",
@@ -44872,7 +44548,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -45268,31 +44944,6 @@
   "verified": false
  },
  {
-  "id": "g7290000000322",
-  "name": "פסיפלורה",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000000322",
-  "basePrice": 18.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "passionfruit",
-  "conceptFamily": {
-   "id": "passionfruit",
-   "name": "פסיפלורה"
-  },
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g608614315529",
   "name": "פסיפלורה",
   "category": "ירקות ופירות",
@@ -45492,6 +45143,31 @@
   "verified": false
  },
  {
+  "id": "g7290019693277",
+  "name": "פקוס ערוגות המושב",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019693277",
+  "basePrice": 23.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "fakus",
+  "conceptFamily": {
+   "id": "fakus",
+   "name": "פקוס"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290015859325",
   "name": "פקצוי",
   "category": "ירקות ופירות",
@@ -45512,8 +45188,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -46780,15 +46460,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "tomato",
-  "conceptFamily": {
-   "id": "tomato",
-   "name": "עגבניות"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 70,
    "unit": "g",
@@ -46960,34 +46634,6 @@
   "privateLabelOf": null,
   "manufacturer": "manufcaturi prestige HFC",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g5566774569259",
-  "name": "קולפן קישואון מעוצב",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5566774569259",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "zucchini",
-  "conceptFamily": {
-   "id": "zucchini",
-   "name": "קישואים"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -47440,16 +47086,22 @@
   "name": "קיווי ירוק בראשית",
   "category": "ירקות ופירות",
   "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
+  "unit": "ק\"ג",
+  "isWeighted": true,
   "gtin": "7290002204275",
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "chains": 1,
+  "conceptId": "kiwi",
+  "conceptFamily": {
+   "id": "kiwi",
+   "name": "קיווי"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
@@ -47729,15 +47381,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "broccoli",
-  "conceptFamily": {
-   "id": "broccoli",
-   "name": "ברוקולי"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 250,
    "unit": "g",
@@ -47761,15 +47407,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "cauliflower",
-  "conceptFamily": {
-   "id": "cauliflower",
-   "name": "כרובית"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 250,
    "unit": "g",
@@ -47851,15 +47491,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "spinach",
-  "conceptFamily": {
-   "id": "spinach",
-   "name": "תרד"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 250,
    "unit": "g",
@@ -47879,7 +47513,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 10.9,
+  "basePrice": 11.1,
   "aliases": [
    "קישוא",
    "קישואים"
@@ -47924,11 +47558,6 @@
     "price": 9.9
    },
    {
-    "chain": "keshet",
-    "name": "קישואים",
-    "price": 10.9
-   },
-   {
     "chain": "mck",
     "name": "קישואים.",
     "price": 10.9
@@ -47942,6 +47571,11 @@
     "chain": "ramilevy",
     "name": "קישואים עגולים",
     "price": 11.1
+   },
+   {
+    "chain": "keshet",
+    "name": "קישואים",
+    "price": 11.9
    },
    {
     "chain": "shufersal",
@@ -48076,15 +47710,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 2,
-  "conceptId": "zucchini",
-  "conceptFamily": {
-   "id": "zucchini",
-   "name": "קישואים"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 460,
    "unit": "g",
@@ -48116,246 +47744,6 @@
   "conceptGroup": {
    "id": "produce-vegetables",
    "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120123045",
-  "name": "קישוט לתלייה - אגסים",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120123045",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "pear",
-  "conceptFamily": {
-   "id": "pear",
-   "name": "אגסים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120123021",
-  "name": "קישוט לתלייה - אפרסק",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120123021",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "peach",
-  "conceptFamily": {
-   "id": "peach",
-   "name": "אפרסק"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120123014",
-  "name": "קישוט לתלייה - לימונ",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120123014",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "lemon-fresh",
-  "conceptFamily": {
-   "id": "lemon-fresh",
-   "name": "לימון"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120123007",
-  "name": "קישוט לתלייה - רימונ",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120123007",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "pomegranate",
-  "conceptFamily": {
-   "id": "pomegranate",
-   "name": "רימון"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120122970",
-  "name": "קישוט לתלייה - שום פ",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120122970",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "garlic",
-  "conceptFamily": {
-   "id": "garlic",
-   "name": "שום"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120123069",
-  "name": "קישוט לתלייה - תאנים",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120123069",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "figs-fresh",
-  "conceptFamily": {
-   "id": "figs-fresh",
-   "name": "תאנים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120122987",
-  "name": "קישוט לתלייה - תפוחי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120122987",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120122994",
-  "name": "קישוט לתלייה - תפוחי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120122994",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7297588028493",
-  "name": "קישוט תליה רימון",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7297588028493",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "pomegranate",
-  "conceptFamily": {
-   "id": "pomegranate",
-   "name": "רימון"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
   },
   "size": null,
   "sizeSource": null,
@@ -48584,6 +47972,58 @@
   "verified": false
  },
  {
+  "id": "c-cassava",
+  "name": "קסאווה",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": null,
+  "basePrice": 19.9,
+  "aliases": [
+   "קסאווה",
+   "קסביה",
+   "קוסביה"
+  ],
+  "icon": "🥬",
+  "chains": 3,
+  "conceptId": "cassava",
+  "conceptFamily": {
+   "id": "cassava",
+   "name": "קסאווה"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "kind": "concept",
+  "verified": false,
+  "sources": [
+   {
+    "chain": "hazihinam",
+    "name": "בטטה קוסביה",
+    "price": 9.9
+   },
+   {
+    "chain": "carrefour",
+    "name": "בטטה קסביה",
+    "price": 19.9
+   },
+   {
+    "chain": "quik",
+    "name": "בטטה קסביה",
+    "price": 19.9
+   },
+   {
+    "chain": "tivtaam",
+    "name": "בטטה קוסביה",
+    "price": 19.9
+   }
+  ]
+ },
+ {
   "id": "g7290101110088",
   "name": "קרח אננס",
   "category": "ירקות ופירות",
@@ -48595,15 +48035,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "pineapple-fresh",
-  "conceptFamily": {
-   "id": "pineapple-fresh",
-   "name": "אננס"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 80,
    "unit": "g",
@@ -48653,15 +48087,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "apricot",
-  "conceptFamily": {
-   "id": "apricot",
-   "name": "משמש"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 80,
    "unit": "g",
@@ -50193,38 +49621,6 @@
   "verified": true
  },
  {
-  "id": "g5827076685376",
-  "name": "שום יבש יחידה",
-  "category": "ירקות ופירות",
-  "brand": "משתנה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5827076685376",
-  "basePrice": 4.5,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 3,
-  "conceptId": "garlic",
-  "conceptFamily": {
-   "id": "garlic",
-   "name": "שום"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 4
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "משתנה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g693493300377",
   "name": "שום יבש יחידה",
   "category": "ירקות ופירות",
@@ -50253,6 +49649,34 @@
   "sizeSource": "web",
   "privateLabelOf": null,
   "manufacturer": "משתנה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g5827076685376",
+  "name": "שום יבש יחידה",
+  "category": "ירקות ופירות",
+  "brand": "משתנה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5827076685376",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 2,
+  "conceptId": "garlic",
+  "conceptFamily": {
+   "id": "garlic",
+   "name": "שום"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אראל תוצרת חקלאית בע",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -50470,15 +49894,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 2,
-  "conceptId": "garlic",
-  "conceptFamily": {
-   "id": "garlic",
-   "name": "שום"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 170,
    "unit": "g",
@@ -51956,7 +51374,7 @@
    "שזיף צהוב"
   ],
   "icon": "🥬",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "plum-green",
   "conceptFamily": {
    "id": "plum",
@@ -51980,11 +51398,6 @@
     "price": 13.9
    },
    {
-    "chain": "ramilevy",
-    "name": "שזיף ירוק",
-    "price": 14.1
-   },
-   {
     "chain": "hazihinam",
     "name": "שזיף ירוק",
     "price": 14.9
@@ -51995,9 +51408,9 @@
     "price": 14.9
    },
    {
-    "chain": "tivtaam",
-    "name": "שזיף ירוק/לבן",
-    "price": 15.9
+    "chain": "ramilevy",
+    "name": "שזיף צהוב",
+    "price": 15.1
    }
   ],
   "formerIds": [
@@ -52148,15 +51561,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "mango-fresh",
-  "conceptFamily": {
-   "id": "mango-fresh",
-   "name": "מנגו"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 65,
    "unit": "g",
@@ -54110,16 +53517,16 @@
  },
  {
   "id": "g7290020174468",
-  "name": "שניים סינים צמד פטריות שימאג`י לבן חום",
+  "name": "שניים סינים צמד פטריות שימאג'י לבן חום",
   "category": "ירקות ופירות",
   "brand": "מרינה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020174468",
-  "basePrice": 14.9,
+  "basePrice": 15.7,
   "aliases": [],
   "icon": "🥬",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "mushroom-mix",
   "conceptFamily": {
    "id": "mushroom",
@@ -54549,38 +53956,6 @@
   "verified": false
  },
  {
-  "id": "g3574661498430",
-  "name": "ת.פנים אשכולית ורודה150מ",
-  "category": "ירקות ופירות",
-  "brand": "JOHNSON&JOHNSON",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3574661498430",
-  "basePrice": 60,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "grapefruit",
-  "conceptFamily": {
-   "id": "grapefruit",
-   "name": "אשכולית"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 150,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "JOHNSON&JOHNSON",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "c-figs-fresh",
   "name": "תאנים",
   "category": "ירקות ופירות",
@@ -54670,15 +54045,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "grapefruit",
-  "conceptFamily": {
-   "id": "grapefruit",
-   "name": "אשכולית"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 200,
    "unit": "ml",
@@ -54753,8 +54122,12 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -56597,15 +55970,9 @@
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
-  "conceptId": "orange-fresh",
-  "conceptFamily": {
-   "id": "orange-fresh",
-   "name": "תפוז"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 1500,
    "unit": "ml",
@@ -57238,7 +56605,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "מארז תפוח אדמה לבן קטן לאפייה",
+    "name": "תפוח אדמה לבן בתפזורת",
     "price": 5.9
    },
    {
@@ -57263,8 +56630,8 @@
    },
    {
     "chain": "tivtaam",
-    "name": "תפו\"א לבן",
-    "price": 6.9
+    "name": "תפוח אדמה לבן דוד משה",
+    "price": 7.9
    },
    {
     "chain": "shufersal",
@@ -57275,9 +56642,9 @@
   "formerIds": [
    "g7290000007250",
    "g7290000013572",
-   "g7290000013824",
    "g7290001588550",
    "g7290005610059",
+   "g7290005610127",
    "g7290009002997",
    "g7290018825211"
   ]
@@ -57431,34 +56798,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "אראל תוצרת חקלאית בע",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290005610127",
-  "name": "תפוח אדמה לבן דוד משה",
-  "category": "ירקות ופירות",
-  "brand": "חבל מעון",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290005610127",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 3,
-  "conceptId": "potato-white",
-  "conceptFamily": {
-   "id": "potato",
-   "name": "תפוחי אדמה"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "חבל מעון",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -57867,7 +57206,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "תפוח עץ גלה",
+    "name": "תפוח עץ חרמון",
     "price": 12.9
    },
    {
@@ -57907,7 +57246,6 @@
    }
   ],
   "formerIds": [
-   "g7290000005632",
    "g7290000006095",
    "g7290000014111",
    "g7290000963280",
@@ -57938,6 +57276,28 @@
   "privateLabelOf": null,
   "manufacturer": "TPOAH",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002204169",
+  "name": "תפוח נאשי תוצרת סין",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002204169",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -58042,6 +57402,34 @@
   "privateLabelOf": null,
   "manufacturer": "אראל תוצרת חקלאית בע",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290000005632",
+  "name": "תפוח עץ גלה",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000005632",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "apple-red",
+  "conceptFamily": {
+   "id": "apple",
+   "name": "תפוחים"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -59050,38 +58438,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290103333294",
-  "name": "HYDRA SUBLIME רימונים",
-  "category": "ירקות ופירות",
-  "brand": "דניה קוסמטיקס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290103333294",
-  "basePrice": 150,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "pomegranate",
-  "conceptFamily": {
-   "id": "pomegranate",
-   "name": "רימון"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 30,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "דניה קוסמטיקס",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
