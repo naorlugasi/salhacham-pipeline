@@ -109,7 +109,9 @@ test('contact-lens-clear: captures clear prescription lenses, rejects colored le
 });
 
 test('hair-color: captures a hair-dye product line, rejects a root-touch-up spray (a different product)', () => {
-  assert.equal(id('צבע לשיער אקסלנס קרם'), 'hair-color');
+  assert.equal(id('צבע לשיער גרנייה 5.0'), 'hair-color');
+  // 20.12.2026: an Excellence dye is hair-color-excellence also when the name says "צבע לשיער" (one barcode was read as two concepts by wording)
+  assert.equal(id('צבע לשיער אקסלנס קרם'), 'hair-color-excellence');
   assert.notEqual(id('ספריי צבע לשורשים 120 מל'), 'hair-color');
 });
 
