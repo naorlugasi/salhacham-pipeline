@@ -904,6 +904,28 @@ export function conceptVote(named, conceptList = defaultConcepts(), gtin = null)
   return { ...base, winner: null, tied: top };
 }
 
+/**
+ * The vote's winner is rejected by TYPED names (main session 20.12.2026, after the per-chain vote A/B: the vote stays as it
+ * is, and these are listed every build for the concept rules to settle). A typed name is a ballot that reads as a concept
+ * other than the winner and whose refusals include the winner. Chains behind a ballot: the distinct chains (an ":online"
+ * row is its chain) with a row whose name is that ballot's name or a prefix of it - identical and cut names are one ballot
+ * in the vote, but each was published by a chain. `majority`: the typed names come from at least as many chains as the
+ * winner's ("typed-majority-lost"); otherwise "typed-minority-lost". Pure; null when no typed name rejects the winner.
+ * Never changes a concept.
+ */
+export function typedRejection(named, vote) {
+  const winner = vote?.winner;
+  if (!winner) return null;
+  const typed = (vote.ballots ?? []).filter((b) => b.conceptId && b.conceptId !== winner && b.refused.includes(winner));
+  if (!typed.length) return null;
+  const chainsOf = (ballotName) => named.filter((x) => x.name && ballotName.startsWith(x.name)).map((x) => String(x.chain ?? '').split(':')[0]);
+  const typedChains = [...new Set(typed.flatMap((b) => chainsOf(b.name)))].sort();
+  const winnerChains = [...new Set((vote.ballots ?? []).filter((b) => b.conceptId === winner).flatMap((b) => chainsOf(b.name)))].sort();
+  return { winner, rejecting: [...new Set(typed.map((b) => b.conceptId))].sort(), winnerChains, typedChains, majority: typedChains.length >= winnerChains.length };
+}
+/** gtin -> typedRejection(...) of the last buildProducts run, filled by pickConcept. */
+const conceptVoteRejected = new Map();
+
 /** Barcodes whose names tied between concepts in the last buildProducts run (conceptVote): gtin -> concept ids.
  *  Filled by pickConcept, reset by buildProducts, printed by the CLI as one warn line. Never fatal. */
 const conceptVoteTies = new Map();
@@ -911,8 +933,10 @@ const conceptVoteTies = new Map();
 /** `reviewedNames`: names a person wrote for this barcode (the verified record's `name`). They never vote for
  *  a concept; they are read for the state word only, like one more chain's name. */
 const pickConcept = (named, conceptList, gtin, reviewedNames = [], undecided = null) => {
-  const { winner: voted, tied, out, stated, against, read, reviewedCompanyBrand } = conceptVote(named, conceptList, gtin);
+  const vote = conceptVote(named, conceptList, gtin);
+  const { winner: voted, tied, out, stated, against, read, reviewedCompanyBrand } = vote;
   if (tied.length && gtin) conceptVoteTies.set(gtin, tied);
+  if (gtin) { const rej = typedRejection(named, vote); if (rej) conceptVoteRejected.set(gtin, rej); }
   if (undecided) { undecided.tied = tied; undecided.out = out; }
   if (!voted) return null;
   const winner = yieldToStatedKind(voted, stated, conceptList, against);
@@ -1815,6 +1839,7 @@ export function groupItemsByGtin(chains) {
 export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, concepts: conceptList, salIsraelGtins, report, aliases: gtinAliasConfig = [] } = {}) {
   const list = conceptList ?? defaultConcepts();
   conceptVoteTies.clear();
+  conceptVoteRejected.clear();
   const salBasketGtins = salIsraelGtins ?? loadSalIsraelGtins();
   // gtin -> alias codes folded into it (config/products/aliases.json, docs/ALIASES.md). The rewrite that
   // actually merges the rows happens earlier, per chain, in loadChains() (applyGtinAliases); by the time
@@ -1896,6 +1921,8 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
     // Barcodes whose names tied between two concepts and that no reviewed record settled (conceptVote): left
     // without a concept, listed so a person can settle each in the concept rules or in verified.json.
     report.conceptVoteTies = products.filter((p) => p.gtin && !p.conceptId && conceptVoteTies.has(p.gtin)).map((p) => ({ id: p.id, name: p.name, tied: conceptVoteTies.get(p.gtin) }));
+    // Products whose concept vote was won against typed names (typedRejection): review-queue items, one per product.
+    report.typedRejections = products.filter((p) => p.gtin && conceptVoteRejected.has(p.gtin)).map((p) => ({ product: p, ...conceptVoteRejected.get(p.gtin) }));
     report.conceptBand = concept.band;
     // Every chain's raw name per published barcode, for the cross-checks (src/catalog/productChecks.js).
     report.namesByGtin = new Map(candidates.map(([gtin, g]) => [gtin, g.named]));
@@ -2762,13 +2789,28 @@ if (isMain) {
     // already merged via config/products/aliases.json (applyAliasPerIdInheritance above) - the only
     // identity-merge-related item the BUILD itself still produces; candidate "same-product" clusters are a
     // proposal from the offline scripts/identity-merge.mjs, never a build-queue item (4.10.2026).
-    const items = [...checks.items, ...attrsResult.queueItems, ...verifiedConflictItems];
+    // "typed-majority-lost" / "typed-minority-lost" (typedRejection, main session 20.12.2026): the vote's winner is rejected
+    // by names that read as another concept - from as many chains as the winner's or more, or from fewer. Listed every
+    // build for the concept rules to settle; the concept itself is never changed here.
+    const namesOf = report.namesByGtin ?? new Map();
+    const typedItems = (report.typedRejections ?? []).map(({ product: p, winner, rejecting, winnerChains, typedChains, majority }) => ({
+      id: p.id, name: p.name, category: p.category, conceptId: p.conceptId ?? null, chains: p.chains ?? null,
+      names: [...new Set((namesOf.get(p.gtin) ?? []).map((n) => (typeof n === 'string' ? n : `${n.chain}: ${n.name}`)))],
+      checks: [{
+        rule: majority ? 'typed-majority-lost' : 'typed-minority-lost', priority: majority ? 'high' : 'low',
+        detail: `vote winner ${winner} (${winnerChains.length} chain(s): ${winnerChains.join(', ')}) rejected by ${rejecting.join(' / ')} (${typedChains.length} chain(s): ${typedChains.join(', ')})`,
+        gtin: p.gtin, winner, rejecting, winnerChains, typedChains,
+        suggestion: null,
+      }],
+    }));
+    const items = [...checks.items, ...attrsResult.queueItems, ...verifiedConflictItems, ...typedItems];
     const byRule = { ...checks.byRule };
-    for (const item of [...attrsResult.queueItems, ...verifiedConflictItems]) for (const c of item.checks) byRule[c.rule] = (byRule[c.rule] ?? 0) + 1;
+    for (const item of [...attrsResult.queueItems, ...verifiedConflictItems, ...typedItems]) for (const c of item.checks) byRule[c.rule] = (byRule[c.rule] ?? 0) + 1;
     writeFileSync(path.join(ROOT, 'data', 'review-queue.json'), JSON.stringify({ version: 1, generatedAt: new Date().toISOString(), count: items.length, byRule, items }, null, 1) + '\n');
     if (checks.items.length) console.error(`warn: ${summarizeChecks(checks)} - data/review-queue.json`);
     if (attrsResult.queueItems.length) console.error(`warn: ${attrsResult.queueItems.length} product(s) queued for an attrs conflict (attrs-conflict) - data/review-queue.json`);
     if (verifiedConflictItems.length) console.error(`warn: ${verifiedConflictItems.length} merged product(s) with a per-id record conflict (verified-conflict) - data/review-queue.json`);
+    if (typedItems.length) console.error(`warn: ${byRule['typed-majority-lost'] ?? 0} product(s) whose concept vote was won against typed names from as many chains or more (typed-majority-lost), ${byRule['typed-minority-lost'] ?? 0} against typed names from fewer chains (typed-minority-lost) - settle in the concept rules; data/review-queue.json`);
   }
   // A barcode whose names tie between two concepts gets none (conceptVote). A warn line, never an abort.
   const voteTies = report.conceptVoteTies ?? [];
