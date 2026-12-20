@@ -900,7 +900,7 @@
     var refusal = gateRefusal(payload, INJECTOR_VERSION);
     if (refusal) {
       var stale = staleSummary(payload, refusal, ctx);
-      var notice = 'הסימנייה שלכם ישנה. חזרו לסל חכם, מחקו אותה וגררו אותה מחדש.';
+      var notice = 'הסימנייה שלכם ישנה. חזרו לנטוסל, מחקו אותה וגררו אותה מחדש.';
       showBanner(doc, notice, 'error');
       var alertImpl = ctx.alert || (typeof alert === 'function' ? alert : null);
       if (alertImpl) { try { alertImpl(notice); } catch (e) { /* a blocked alert must not stop the report */ } }

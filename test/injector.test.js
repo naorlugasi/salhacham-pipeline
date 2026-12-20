@@ -176,8 +176,8 @@ test('version gate: a refused run adds nothing, warns the customer in Hebrew and
   assert.equal(summary.requiredInjectorVersion, '99.0.0');
   assert.equal(summary.staleReason, 'below_minimum');
 
-  assert.deepEqual(alerts, ['הסימנייה שלכם ישנה. חזרו לסל חכם, מחקו אותה וגררו אותה מחדש.']);
-  assert.equal(doc.banner.textContent, 'הסימנייה שלכם ישנה. חזרו לסל חכם, מחקו אותה וגררו אותה מחדש.');
+  assert.deepEqual(alerts, ['הסימנייה שלכם ישנה. חזרו לנטוסל, מחקו אותה וגררו אותה מחדש.']);
+  assert.equal(doc.banner.textContent, 'הסימנייה שלכם ישנה. חזרו לנטוסל, מחקו אותה וגררו אותה מחדש.');
   assert.equal(loc.href, 'https://x.example/#cart_id=h1', 'and no redirect to checkout');
 
   assert.equal(posted.length, 1, 'the platform still learns the bookmarklet was refused');
