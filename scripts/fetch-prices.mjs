@@ -141,7 +141,10 @@ const decodeXml = (buf) => {
   return data.toString('utf8').replace(/^﻿/, '');
 };
 const stamp = (name) => (name.match(/-(\d{8}-?\d{4,6})/) ?? [])[1] ?? '';
-const latest = (names) => names.filter(Boolean).sort((a, b) => stamp(b).localeCompare(stamp(a)))[0] ?? null;
+// Same stamp: a plain file before one the portal lists as "...gz.locked" (20.12.2026: from 19.12 Keshet's, Tiv Taam's and
+// Yochananof's files are listed with that suffix and parse to nothing; catalogueRefusal stops them if nothing else is listed).
+const isLocked = (name) => /\.locked$/i.test(String(name));
+const latest = (names) => names.filter(Boolean).sort((a, b) => stamp(b).localeCompare(stamp(a)) || isLocked(a) - isLocked(b))[0] ?? null;
 
 // The stamp in a portal file name is the moment the chain produced the file, Israel wall-clock time
 // ("20260919-121005", Keshet/Rami Levy "202609190010"). It is the honest "prices as of" date: on a
@@ -354,6 +357,23 @@ export function fillCatalog(catalog, fill, store) {
   return { ...catalog, items: [...catalog.items, ...added], filled: (catalog.filled ?? 0) + added.length };
 }
 
+/**
+ * Is a freshly parsed catalogue fit to replace the one on disk? (main session 20.12.2026). From 19.12 the publishedprices
+ * portal listed Keshet's, Tiv Taam's and Yochananof's files as "...gz.locked"; they downloaded at their usual size, parsed
+ * to 0 items, and the 0-item catalogue overwrote the last good one and went out as "ok" for two days (about 44k rows gone
+ * from production). A catalogue with no items, or with fewer than REFUSE_BELOW of the last good one's, is refused: the
+ * caller throws before writing anything, so the chain fails, keeps its last good files, and is retried like any failure.
+ * Returns the refusal text, or null when the catalogue may be written. Pure.
+ */
+export const REFUSE_BELOW = 0.5;
+export const CATALOGUE_REFUSED = 'catalogue refused';
+export function catalogueRefusal({ items, lastGoodItems = null, file = null }) {
+  const from = file ? ` from ${String(file).split('/').pop()}` : '';
+  if (!items) return `${CATALOGUE_REFUSED}: parsed 0 items${from}${lastGoodItems ? ` (last good catalogue ${lastGoodItems})` : ''} - keeping the last good catalogue`;
+  if (lastGoodItems && items < lastGoodItems * REFUSE_BELOW) return `${CATALOGUE_REFUSED}: parsed ${items} items${from}, under ${REFUSE_BELOW * 100}% of the last good catalogue's ${lastGoodItems} - keeping the last good catalogue`;
+  return null;
+}
+
 /** `offline`: rebuild catalog.full.json from the PriceFull/PromoFull already on disk (no portal access). */
 export async function fetchChain(chainId, { offline = false } = {}) {
   if (!SOURCES[chainId]) throw new Error(`unknown chain ${chainId}`);
@@ -383,9 +403,9 @@ export async function fetchChain(chainId, { offline = false } = {}) {
     }
     priceXml = await download(files.price);
     promoXml = await download(files.promo);
-    writeFileSync(path.join(dir, 'PriceFull.xml'), priceXml);
-    if (promoXml) writeFileSync(path.join(dir, 'PromoFull.xml'), promoXml);
   }
+  // Nothing is written to disk until the catalogue passed catalogueRefusal below: the files on disk are the last good ones.
+  const pending = offline ? [] : [[path.join(dir, 'PriceFull.xml'), priceXml], ...(promoXml ? [[path.join(dir, 'PromoFull.xml'), promoXml]] : [])];
   const price = parsePriceFile(priceXml);
   const promo = promoXml ? parsePromoFile(promoXml, { chainId }) : null;
   const storeItemIdFor = src.storeItemId ? (item) => src.storeItemId(item.code) : (item) => item.code;
@@ -405,7 +425,7 @@ export async function fetchChain(chainId, { offline = false } = {}) {
       // A fill store that did not publish today is skipped, never fatal: the primary is the catalog.
       if (!ffiles.price) { console.log(`${chainId}: fill store ${f.store}: no PriceFull today - skipped`); continue; }
       fx = await download(ffiles.price); fmx = await download(ffiles.promo);
-      writeFileSync(pp, fx); if (fmx) writeFileSync(mp, fmx);
+      pending.push([pp, fx]); if (fmx) pending.push([mp, fmx]);
     }
     const fcat = buildCatalogFromFiles({ chainId, price: parsePriceFile(fx), promo: fmx ? parsePromoFile(fmx, { chainId }) : null, storeItemIdFor });
     const before = catalog.items.length;
@@ -416,6 +436,11 @@ export async function fetchChain(chainId, { offline = false } = {}) {
   catalog.source = { portal: src.portal, store: src.store, storeName: src.storeName, onlineStore: src.onlineStore !== false, price: String(typeof files.price === 'string' ? files.price : files.price.url).split('?')[0], promo: files.promo ? String(typeof files.promo === 'string' ? files.promo : files.promo.url).split('?')[0] : null };
   if (fills.length) catalog.source.fill = fills;
   catalog.sourceDate = sourceDateFromName(catalog.source.price);
+  let lastGoodItems = null;
+  try { lastGoodItems = JSON.parse(readFileSync(path.join(dir, 'catalog.full.json'), 'utf8')).items?.length ?? null; } catch { /* none on disk */ }
+  const refusal = catalogueRefusal({ items: catalog.items.length, lastGoodItems, file: catalog.source.price });
+  if (refusal) throw new Error(`${chainId}: ${refusal}`);
+  for (const [file, body] of pending) writeFileSync(file, body);
   writeFileSync(path.join(dir, 'catalog.full.json'), JSON.stringify(catalog));
   const st = promo?.stats ?? null;
   const withPromo = catalog.items.filter((i) => i.promotions.length).length;

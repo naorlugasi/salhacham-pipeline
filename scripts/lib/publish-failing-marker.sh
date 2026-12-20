@@ -33,8 +33,8 @@ update_publish_failing_marker() {
   [ -n "$last" ] || last="(no ERROR line in this run's log - see the run report)"
   last="$(printf '%s' "$last" | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2} //' | cut -c1-300)"
   if mkdir -p "$(dirname "$marker")" 2>/dev/null && {
-    printf '# The catalog is not being published\n\n'
-    printf 'Written by scripts/daily-refresh.sh after every run that did not publish; the first run that publishes deletes this file.\n'
+    printf '# The catalog is not being published, or a chain'"'"'s catalogue is refused\n\n'
+    printf 'Written by scripts/daily-refresh.sh after every run that did not publish or refused a chain'"'"'s catalogue; the first run that publishes in full deletes this file.\n'
     printf 'Read the day'"'"'s report in ops/runs/ for the details.\n\n'
     printf 'since: %s\n' "$since"
     printf 'failed runs: %s\n' "$count"

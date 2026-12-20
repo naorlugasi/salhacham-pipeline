@@ -118,7 +118,7 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const [cmd, filePath, ...ids] = process.argv.slice(2);
   const usage = () => {
-    console.error('usage: node scripts/lib/pipelineStatus.mjs <bad-chains|all-failed> <path> [chainId ...]');
+    console.error('usage: node scripts/lib/pipelineStatus.mjs <bad-chains|all-failed|refused-chains> <path> [chainId ...]');
     process.exit(2);
   };
   if (!cmd || !filePath) usage();
@@ -132,6 +132,15 @@ if (isMain) {
     for (const id of bad) {
       const e = entry(id);
       console.log(`${id} ${e.status} ${e.failedSince ?? '-'} ${e.attempts ?? 0}`);
+    }
+    process.exit(0);
+  } else if (cmd === 'refused-chains') {
+    // 20.12.2026: chains whose freshly parsed catalogue was refused (fetch-prices.mjs catalogueRefusal: 0 items, or under
+    // half of the last good one) - "<chainId> <failedSince|-> <error>" per line. daily-refresh.sh turns any into an ERROR
+    // line, the PUBLISH-FAILING marker and a /fail ping: unlike a portal that is down for an hour, this is silent data loss.
+    for (const id of bad) {
+      const e = entry(id);
+      if (String(e.error ?? '').includes('catalogue refused')) console.log(`${id} ${e.failedSince ?? '-'} ${e.error}`);
     }
     process.exit(0);
   } else if (cmd === 'all-failed') {

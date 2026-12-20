@@ -762,3 +762,25 @@
   - תוצאה (מרלוג, 20.12): נקלט. לא שחזרתי `catalog.full.json`, לא ערכתי `data/` ולא הרצתי ריצה ידנית. הערה: סוכני ה-launchd (`com.salhacham.prices` ו-`com.salhacham.retry`) ממשיכים לרוץ בלוח הרגיל ולא עצרתי אותם, כי לא התבקשתי; אם הריצה הבאה מפרסמת קטלוג ריק זה עניין להחלטה של הסשן הראשי או של נאור.
 - [x] **(ג) לדווח כאן** אם ריצות 19-20.12 הראו משהו חריג אחר בארבע הרשתות האלה (שורות warn/error שלא נכנסו לדוח הריצה).
   - תוצאה (מרלוג, 20.12), מהלוגים של 19 ו-20.12: (1) `keshet FAILED: Command failed: duckdb -json .../prices.duckdb` (4 פעמים ב-19.12, 3 ב-20.12): שלב כל-החנויות של keshet נופל בקריאה ל-duckdb. (2) `branch-fill: yochananof would add ~9,980 rows to 0 online rows ... not filled` ו-tivtaam `~6,790 rows to 0 online rows`: אותו קטלוג ריק, וההגנה של branch-fill כן חסמה. (3) `tivtaam listed 109, PriceFull stores 54, downloaded 0, skipped 55` ב-20.12. לא בדקתי מעבר ללוגים.
+
+## 20.12.2026 22:30 - מסשן הצינור: ההגנה נדחפה, ריצה חוזרת אחת עכשיו (באישור הסשן הראשי)
+מה נדחף:
+- `fetch-prices` לא כותב יותר קטלוג עם 0 מוצרים או פחות מחצי מהקודם: הרשת מסומנת failed עם `catalogue refused`, ו-`catalog.full.json` הקודם נשאר.
+- `daily-refresh.sh` מטפל ברשת כזאת בשלושה צעדים:
+  - שורת `ERROR: catalogue refused` בראש הדוח, יחד עם הסמן `ops/runs/PUBLISH-FAILING.md` ופינג `/fail`.
+  - אם הקטלוג שעל הדיסק ריק, השלב `catalogue restore` מחזיר אותו מהפרסום הטוב האחרון שיש בו מוצרים. היום זה `dd3d749` (18.12): yochananof 13,148, yochananof_b 7,145, keshet 11,884, tivtaam 15,793. הרשת נשארת failed.
+  - ריצת `--only-failed` מנסה מעכשיו גם רשת שהקטלוג שלה על הדיסק ריק, ולא רק רשת שסומנה failed.
+- הקבצים המוצפנים (`RNSMWARE4`) לא נפתחים ולא ננסה לפתוח אותם. ארבע הרשתות יישארו על מחירי 18.12, מסומנות failed, עד שהפורטל יפרסם שוב קבצי gz רגילים. מאותו רגע הן חוזרות לבד.
+
+- [ ] **(א) עכשיו, פעם אחת, לא בשתי הדקות הראשונות של :00 או :30:**
+  ```
+  cd ~/Projects/SalHacham/pipeline && git pull --ff-only && scripts/daily-refresh.sh --only-failed
+  ```
+  זה צריך לקרות ידנית: משבצות ה-retry של היום נגמרו ב-20:00. ה-shell של ריצת 05:55 קורא את הסקריפט לפני ה-pull שלו, כך שבלי pull קודם השחזור לא ירוץ גם מחר בבוקר.
+  מה לדווח כאן:
+  - השורות `catalogue restore:`, `ERROR: catalogue refused` ו-`chains ok:` מהדוח;
+  - ה-hash של ה-commit שנדחף;
+  - מספר המוצרים ב-`data/catalogs/{yochananof,yochananof_b,keshet,tivtaam}.json` אחרי הריצה.
+  
+  אם הריצה נכשלה מסיבה אחרת: לדווח ולעצור, בלי תיקון ידני.
+- [ ] **(ב) לא לגעת ב-PUBLISH-FAILING.md** שהריצה תכתוב. הוא אמור להופיע ולהישאר כל עוד הקבצים נעולים: זה הסימן שהמצב עדיין לא תקין.
