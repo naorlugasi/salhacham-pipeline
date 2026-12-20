@@ -17,7 +17,7 @@ import { statfsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import { decodeArchive } from './listing.mjs';
+import { decodeArchive, UNREADABLE } from './listing.mjs';
 import { parsePriceFile, parseElements } from '../src/catalog/priceXml.js';
 import { RAW, MANIFEST, readManifest } from './fetch.mjs';
 
@@ -36,7 +36,13 @@ export function duck(root, sql, { json = false } = {}) {
   mkdirSync(path.dirname(DB(root)), { recursive: true });
   const args = [DB(root)];
   if (json) args.unshift('-json');
-  const out = execFileSync('duckdb', args, { input: sql, encoding: 'utf8', maxBuffer: 1 << 28 });
+  let out;
+  try { out = execFileSync('duckdb', args, { input: sql, encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['pipe', 'pipe', 'pipe'] }); }
+  catch (err) {
+    // The run report keeps one line per failure: put duckdb's own error on it (keshet failed 19-20.12 as a bare "Command failed").
+    const why = String(err.stderr ?? '').split('\n').map((l) => l.trim()).filter(Boolean).slice(0, 2).join(' | ').slice(0, 300);
+    throw new Error(`duckdb failed${why ? `: ${why}` : ` (exit ${err.status})`}`);
+  }
   return json ? (out.trim() ? JSON.parse(out) : []) : out;
 }
 
@@ -78,7 +84,10 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
   const storesFile = Object.entries(manifest.files).find(([, m]) => m.kind === 'Stores' && m.sha1);
   let storeCount = 0;
   if (storesFile) {
-    const rows = parseStoresFile(decodeArchive(readFileSync(path.join(dir, storesFile[0]))));
+    let rows = [];
+    // An unreadable Stores file (encrypted, 20.12.2026) leaves the stores table as it was; the prices still load.
+    try { rows = parseStoresFile(decodeArchive(readFileSync(path.join(dir, storesFile[0])))); }
+    catch (err) { if (err.code !== UNREADABLE) throw err; log(`${chainId} skipped ${storesFile[0]}: ${err.message}`); }
     const csv = ['chain_id,store_id,sub_chain,name,address,city,store_type', ...rows.map((s) => [chainId, s.storeId, s.sub, s.name, s.address, s.city, s.type].map(csvEscape).join(','))].join('\n');
     writeFileSync(path.join(tmp, 'stores.csv'), csv);
     sql += `insert or replace into stores select chain_id, store_id, sub_chain, name, address, city, store_type, null, now() from read_csv('${path.join(tmp, 'stores.csv')}', header = true, all_varchar = true);\n`;
@@ -96,11 +105,21 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
   let rowCount = 0, fileIdx = 0;
   const filesCsv = ['chain_id,name,kind,store_id,ts,sha1,bytes,rows,run_date,status'];
   const header = 'chain_id,store_id,code,gtin,price,unit_price,is_weighted,name,manufacturer,file_ts';
-  const corrupt = [];
+  const corrupt = [], unreadable = [];
   for (const [name, m] of priceFiles) {
     let parsed;
     try { parsed = parsePriceFile(decodeArchive(readFileSync(path.join(dir, name)))); }
     catch (err) {
+      if (err.code === UNREADABLE) {
+        // Encrypted / not a price file (20.12.2026): counted, never loaded, and not re-downloaded (fetch.mjs skips it).
+        unreadable.push(name);
+        filesCsv.push([chainId, name, 'PriceFull', m.storeId, m.ts, m.sha1, m.bytes, 0, runDate, UNREADABLE].map(csvEscape).join(','));
+        rmSync(path.join(dir, name), { force: true });
+        delete manifest.files[name].sha1;
+        manifest.files[name].unreadable = true;
+        manifest.files[name].error = err.message;
+        continue;
+      }
       // One truncated file must not fail the chain: skip it, drop the bytes and the sha1 so the next pass re-downloads it.
       log(`${chainId} skipped corrupt ${name}: ${err.message}`);
       corrupt.push(name);
@@ -124,7 +143,7 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
   }
   if (fileIdx) sql += `insert into staging select * from read_csv('${path.join(tmp, 'prices-*.csv')}', header = true, union_by_name = false, columns = {chain_id: 'varchar', store_id: 'varchar', code: 'varchar', gtin: 'varchar', price: 'double', unit_price: 'double', is_weighted: 'boolean', name: 'varchar', manufacturer: 'varchar', file_ts: 'varchar'});\n`;
   for (const [storeId, sig] of storeGroup) sql += `update stores set content_group = '${sig}' where chain_id = '${chainId}' and store_id = '${storeId}';\n`;
-  if (corrupt.length) writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
+  if (corrupt.length || unreadable.length) writeFileSync(manifestPath, JSON.stringify(manifest, null, 1));
   const byHash = groupOf;
   writeFileSync(path.join(tmp, 'files.csv'), filesCsv.join('\n'));
 
@@ -136,12 +155,12 @@ function loadRetailerInner({ root, chainId, date, log, tmp }) {
     create temp table changed_count as select count(*) as n from prices_current c join staging s using (chain_id, store_id, code) where c.price <> s.price;
     insert or replace into prices_current select chain_id, store_id, code, gtin, price, unit_price, is_weighted, name, manufacturer, file_ts, date '${runDate}' from staging;
     insert or replace into files select chain_id, name, kind, store_id, ts, sha1, bytes, rows, run_date, status from read_csv('${path.join(tmp, 'files.csv')}', header = true, all_varchar = true);
-    insert into runs select date '${runDate}', '${chainId}', 'load', 'ok', ${priceFiles.length - corrupt.length}, ${rowCount}, (select n from changed_count), timestamp '${started.replace('T', ' ').replace('Z', '')}', now(), null;
+    insert into runs select date '${runDate}', '${chainId}', 'load', 'ok', ${priceFiles.length - corrupt.length - unreadable.length}, ${rowCount}, (select n from changed_count), timestamp '${started.replace('T', ' ').replace('Z', '')}', now(), null;
     commit;
     select (select n from changed_count) as changed;
   `;
   const result = duck(root, stagingSql + sql + finish, { json: true });
   const changed = Number(result?.[0]?.changed ?? 0);
-  log(`${chainId.padEnd(12)} stores ${storeCount}, price files ${priceFiles.length} in ${byHash.size} content groups, rows ${rowCount}, price changes ${changed}`);
-  return { stores: storeCount, files: priceFiles.length - corrupt.length, corrupt: corrupt.length, groups: byHash.size, rows: rowCount, changed };
+  log(`${chainId.padEnd(12)} stores ${storeCount}, price files ${priceFiles.length} in ${byHash.size} content groups, rows ${rowCount}, price changes ${changed}${unreadable.length ? `, unreadable ${unreadable.length} (not loaded)` : ''}`);
+  return { stores: storeCount, files: priceFiles.length - corrupt.length - unreadable.length, corrupt: corrupt.length, unreadable: unreadable.length, groups: byHash.size, rows: rowCount, changed };
 }

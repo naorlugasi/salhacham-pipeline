@@ -70,9 +70,26 @@ export function decodeArchive(buf) {
   let data = buf;
   if (data[0] === 0x1f && data[1] === 0x8b) data = gunzipSync(data);
   else if (data[0] === 0x50 && data[1] === 0x4b && data[2] === 0x03 && data[3] === 0x04) data = unzipFirstEntry(data);
-  if (data[0] === 0xff && data[1] === 0xfe) return data.toString('utf16le').replace(/^﻿/, '');
-  if (data[0] === 0xfe && data[1] === 0xff) return Buffer.from(data).swap16().toString('utf16le').replace(/^﻿/, '');
-  return data.toString('utf8').replace(/^﻿/, '');
+  let text;
+  if (data[0] === 0xff && data[1] === 0xfe) text = data.toString('utf16le').replace(/^\uFEFF/, '');
+  else if (data[0] === 0xfe && data[1] === 0xff) text = Buffer.from(data).swap16().toString('utf16le').replace(/^\uFEFF/, '');
+  else text = data.toString('utf8').replace(/^\uFEFF/, '');
+  if (!text.trimStart().startsWith('<')) throw unreadableFileError(buf);
+  return text;
+}
+
+/**
+ * 20.12.2026: from 19.12 the publishedprices portal serves some chains' files as "...gz.locked", encrypted (they start
+ * with "RNSMWARE4"), at their usual size. They are neither gzip, zip nor XML; read as text they parsed to 0 items and
+ * went into the catalogue and the every-store load as empty stores. A file whose bytes are not one of the three is
+ * "unreadable": skipped and counted, never loaded, never retried, and it never fails a chain on its own.
+ */
+export const UNREADABLE = 'unreadable';
+export function unreadableFileError(buf) {
+  const head = Buffer.from(buf.subarray(0, 16)).toString('latin1').replace(/[^\x20-\x7e]/g, '.');
+  const err = new Error(`${UNREADABLE} file: not gzip, zip or XML (starts "${head}", ${buf.length} bytes) - skipped`);
+  err.code = UNREADABLE;
+  return err;
 }
 export function unzipFirstEntry(buf) {
   let eocd = buf.length - 22;

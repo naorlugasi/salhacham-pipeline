@@ -85,7 +85,7 @@ test('fetchRetailer saves the manifest while downloading, and a second call skip
   globalThis.fetch = async () => {
     downloads++;
     if (downloads === 30) seenOnDisk = existsSync(MANIFEST(root, 'x', date)) ? JSON.parse(readFileSync(MANIFEST(root, 'x', date), 'utf8')) : null;
-    return new Response(`file ${downloads}`, { status: 200 });
+    return new Response(`<Root>file ${downloads}</Root>`, { status: 200 });
   };
   try {
     const m = await fetchRetailer({ root, chainId: 'x', src, date, concurrency: 1, log: () => {} });
