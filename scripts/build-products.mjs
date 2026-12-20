@@ -1282,12 +1282,14 @@ export function loadChains(aliases = loadGtinAliases()) {
     const audit = process.env.SITE_CHECK === '1';
     const codes = path.join(PRICES, chainId, 'codes.json');
     const catalog = existsSync(full) ? JSON.parse(readFileSync(full, 'utf8')) : { chainId, items: [], source: null };
-    catalog.items = catalog.items.filter((item) => !(Number.isFinite(item.price) && item.price > 0 && item.price < MIN_REAL_PRICE));
+    catalog.items = catalog.items.filter(isRealPrice);
     catalog.items = applyGtinAliases(catalog.items, aliases);
     // Branch prices for what the online file leaves out (Naor 1.12.2026, "כן תציג את המוצר מהסניפים";
     // config/branch-fill.json, scripts/build-branch-fill.mjs): rows marked priceSource 'branches', never a barcode the
     // online file has. BRANCH_FILL=0 builds without them.
-    const fill = branchFillRows(chainId, catalog.items, aliases);
+    // The branch rows meet the same floor (20.12.2026: four till rows at 0.01-0.10 - "פריט כללי קנייה מהיר", carrier bags,
+    // a hazihinam placeholder - came in through branch-fill, became one-chain products and led "מהזול").
+    const fill = branchFillRows(chainId, catalog.items, aliases).filter(isRealPrice);
     if (fill.length) catalog.items = [...catalog.items, ...fill];
     chains[chainId] = { catalog, online: audit && existsSync(online) ? JSON.parse(readFileSync(online, 'utf8')) : null, codes: audit && existsSync(codes) ? JSON.parse(readFileSync(codes, 'utf8')) : null };
   }
@@ -1326,12 +1328,16 @@ const resolvePrivateLabelOf = (g) => {
 // not a product either - "שקית גופיה", "שקיות קופה", "שקית שרות קופה", Osher Ad's "שקית ענק" - nor a deposit spelled
 // "פקדון", a customer-service credit, an online gift voucher or a promotion line priced at 0.10 ("נקניקיות ב 19.90 ש"ח").
 // Garbage, freezer and sandwich bags are real products and do not match.
-const SERVICE_ITEM_RE = /משלוח|איסוף|זיכוי|פיקדון|פקדון|קופון|מיחזור אריזה|^תרומה|עמלת|לא לאתר|שקית גופיה|שקיות גופיה|שקי(?:ת|ות) (?:שרות )?קופה|שקית ענק|פיצוי לקוח|מתנה אונליין|ב ?\d+(?:\.\d+)? ש"ח$/;
+// 20.12.2026 (products session, QA): the deposit word only at the start ("פקדון בקבוק בירה ריק", "פיקדון חוזר 1.2 ש"ח"),
+// since real drinks end with it ("טובורג רד פחית פקדון", "נשר מאלט בקבוק פקדון"); "בקבוק חוזר <size> פקד" for the deposit row whose
+// name is cut before the word (not the bare words: Victory sells "בקבוק חוזר טובורג רד" at 10.90); a till's catch-all ("פריט כללי קנייה מהיר") and a return code ("... מקט להחזרות ...").
+export const SERVICE_ITEM_RE = /משלוח|איסוף|זיכוי|^פי?קדון|^בקבוק חוזר [\d.]+ ?(?:מ"?ל|ליטר|ל)? ?פי?קד|פריט כללי|קני?יה מהיר|מקט להחזר|קופון|מיחזור אריזה|^תרומה|עמלת|לא לאתר|שקית גופיה|שקיות גופיה|שקי(?:ת|ות) (?:שרות )?קופה|שקית ענק|פיצוי לקוח|מתנה אונליין|ב ?\d+(?:\.\d+)? ש"ח$/;
 /* A price under 20 agorot is never a product's price: every row below it in the files is a coupon, a bag, a deposit
  * or a placeholder, and the one real product among them - Carrefour's "גבינה לבנה 5% 750 גר" at 0.01 - is the
  * chain's own error (30.9, Naor: "לא הגיוני"). Such a row is dropped at load, so it can neither make a product nor
  * price one; the product keeps the other chains' prices. */
 const MIN_REAL_PRICE = 0.2;
+export const isRealPrice = (item) => !(Number.isFinite(item.price) && item.price > 0 && item.price < MIN_REAL_PRICE);
 
 /** Organic is a different product at a different price, not a cheaper-or-dearer version of the same one:
  * Shufersal's only matching carrot is "מארז גזר אורגני" at 11.90 where every other chain sells plain
