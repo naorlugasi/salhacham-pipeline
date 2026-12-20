@@ -795,7 +795,7 @@
 - **התרעה:** הריצה כותבת `ERROR`, את `PUBLISH-FAILING.md` ופינג `/fail`.
 - **קטלוג ריק לא יוצא יותר עם "ok".**
 
-- [ ] **(א) עכשיו, פעם אחת, לא בשתי הדקות הראשונות של :00 או :30:**
+- [x] **(א) עכשיו, פעם אחת, לא בשתי הדקות הראשונות של :00 או :30:**
   ```
   cd ~/Projects/SalHacham/pipeline && git pull --ff-only && scripts/daily-refresh.sh --only-failed
   ```
@@ -806,3 +806,13 @@
   - מספר המוצרים, `fetchStatus` ו-`failedSince` ב-`data/catalogs/{yochananof,yochananof_b,keshet,tivtaam}.json`.
 
   `ops/runs/PUBLISH-FAILING.md` אמור להיווצר ולהישאר: לא לגעת בו. אם הריצה נכשלה מסיבה אחרת, או אם אין שורות `catalogue restore`: לדווח ולעצור, בלי תיקון ידני.
+  - תוצאה (מרלוג, 20.12 22:51-22:57): **הצליח.** `git pull --ff-only` הביא `52ecfd0`; הריצה התחילה 22:51:11 ופרסמה.
+    - `catalogue restore: yochananof: catalog.full.json had 0 items - restored 13121 rows from dd3d749 (sourceDate 2026-12-18T00:40:32+02:00, failed since 2026-12-19T06:20:33+02:00)`
+    - `catalogue restore: yochananof_b: ... restored 7145 rows from dd3d749 (sourceDate 2026-12-18T00:40:32+02:00, ...)`
+    - `catalogue restore: tivtaam: ... restored 15028 rows from dd3d749 (sourceDate 2026-12-18T00:40:04+02:00, ...)`
+    - `catalogue restore: keshet: ... restored 11884 rows from dd3d749 (sourceDate 2026-12-18T00:10:14+02:00, ...)`
+    - `ERROR: catalogue refused or restored - these chains stay on their last good catalogue until their files parse again: yochananof yochananof_b tivtaam keshet` (22:57:08); `chains ok: 0, failed: 4`.
+    - commit נתונים: `863a429` ("data: daily price refresh 2026-12-20"), דוח ריצה `8cc9ecb`. ארבעת הקטלוגים נכללו בו.
+    - `data/catalogs/*.json` אחרי הריצה (מספר ה-`items` אחרי בניית הקטלוג, גבוה קצת מהשורות ששוחזרו): yochananof 13,140; yochananof_b 7,145; keshet 11,884; tivtaam 15,782. בכולם `fetchStatus: failed`, `failedSince: 2026-12-19T06:20:33+02:00`, `sourceDate` 18.12.
+    - `ops/runs/PUBLISH-FAILING.md` נוצר (since 22:57) ולא נגעתי בו.
+    - אזהרות בבנייה (לא חוסמות): מזהה מוצר אחד נעלם, `g7290011133450`; 2,015 פריטים בתור סקירה.
