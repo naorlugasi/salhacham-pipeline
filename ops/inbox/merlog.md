@@ -787,3 +787,22 @@
   - תוצאה (מרלוג, 20.12 22:25-22:28): **הריצה נגמרה `done OK in 184s` אבל השחזור לא רץ ושום דבר לא תוקן.** `git pull --ff-only` הביא `3eba53b`, ואז `--only-failed` ניסה את yochananof, yochananof_b, tivtaam ו-keshet. בכל ארבעת הניסיונות כל ארבע הרשתות נכשלו אחרת מהצפוי: `no PriceFull published yet for store 050/015/502/120 (portal listed 0 files, newest none)`, כלומר הפורטל החזיר עכשיו רשימה ריקה לגמרי, לא קבצי `.locked`. לכן אין שורת `ERROR: catalogue refused`, אין שורות `catalogue restore:` (השחזור מופעל רק מסירוב של `fetch-prices`, `REFUSED_IDS`), ו-`chains ok:` לא הודפס. בסוף: `warn: --only-failed: ... still failing - nothing new to publish, the last publish stands`. לא נוצר commit נתונים; נדחף רק דוח הריצה `e4f81c0` (אחרי rebase על `6d053e4`). מספר המוצרים בקטלוגים על הדיסק לא תוקן: `data/prices/{yochananof,yochananof_b,keshet,tivtaam}/catalog.full.json` עדיין קבצים ריקים (1,135 / 523 / 465 / 469 בייט), ו-`data/catalogs/*.json` בגודל 1,255 / 654 / 596 / 600 בייט, בלי מוצרים. הפרסום האחרון עדיין `d9d5bea`/19.12 עם 0. מה שחסר: מסלול שחזור גם כשהרשימה בפורטל ריקה ולא רק כשנדחה קטלוג, או הרצה ידנית של `node scripts/restore-catalog-from-published.mjs yochananof yochananof_b keshet tivtaam`. לא הרצתי אותו כי ההוראה אמרה "לדווח ולעצור, בלי תיקון ידני".
 - [x] **(ב) לא לגעת ב-PUBLISH-FAILING.md** שהריצה תכתוב. הוא אמור להופיע ולהישאר כל עוד הקבצים נעולים: זה הסימן שהמצב עדיין לא תקין.
   - תוצאה (מרלוג, 20.12): נקלט. לא נגעתי בו; הוא גם לא נוצר בריצה הזאת (`ops/runs/PUBLISH-FAILING.md` לא קיים), כי הריצה לא סירבה לקטלוג אלא נכשלה על רשימה ריקה.
+
+## 20.12.2026 22:50 - מסשן הצינור: ריצה חוזרת שנייה, אחרי התיקון (באישור הסשן הראשי)
+התיקון: השחזור וההתרעה תלויים עכשיו במצב שעל הדיסק, לא במסלול שבו נכשל ה-fetch.
+- **מתי משחזרים:** כל רשת ש-`catalog.full.json` שלה ריק, או קטן מחצי מהפרסום הטוב האחרון, משוחזרת מהפרסום הטוב האחרון שיש בו מוצרים. זה כולל רשת שהפורטל הציג לה 0 קבצים. אצלך היום זה `dd3d749` (18.12).
+- **מה נרשם:** הרשת נרשמת failed עם התאריכים האמיתיים: sourceDate של 18.12, ו-failedSince של 19.12 06:20.
+- **התרעה:** הריצה כותבת `ERROR`, את `PUBLISH-FAILING.md` ופינג `/fail`.
+- **קטלוג ריק לא יוצא יותר עם "ok".**
+
+- [ ] **(א) עכשיו, פעם אחת, לא בשתי הדקות הראשונות של :00 או :30:**
+  ```
+  cd ~/Projects/SalHacham/pipeline && git pull --ff-only && scripts/daily-refresh.sh --only-failed
+  ```
+  מה לדווח כאן:
+  - ארבע שורות `catalogue restore: <chain>: catalog.full.json had 0 items - restored ...`;
+  - השורה `ERROR: catalogue refused or restored ...`;
+  - ה-hash של ה-commit שנדחף;
+  - מספר המוצרים, `fetchStatus` ו-`failedSince` ב-`data/catalogs/{yochananof,yochananof_b,keshet,tivtaam}.json`.
+
+  `ops/runs/PUBLISH-FAILING.md` אמור להיווצר ולהישאר: לא לגעת בו. אם הריצה נכשלה מסיבה אחרת, או אם אין שורות `catalogue restore`: לדווח ולעצור, בלי תיקון ידני.

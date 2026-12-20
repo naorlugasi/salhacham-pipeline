@@ -2121,6 +2121,9 @@ export function slimCatalog(chainId, { catalog, online, codes }, gtins, { concep
     ...(() => {
       const failed = status?.status === 'failed';
       const recovered = failed && status?.failedSince && catalog.generatedAt && Date.parse(catalog.generatedAt) > Date.parse(status.failedSince);
+      // A catalogue with no rows is never "ok" (20.12.2026: four chains went out empty and "ok" for two days).
+      const empty = byGtin.size + conceptExtras.length === 0;
+      if (empty) return { fetchStatus: 'failed', failedSince: status?.failedSince ?? catalog.generatedAt ?? null, fetchedAt: status?.fetchedAt ?? null };
       return {
         fetchStatus: failed && !recovered ? 'failed' : 'ok',
         failedSince: failed && !recovered ? (status?.failedSince ?? null) : null,

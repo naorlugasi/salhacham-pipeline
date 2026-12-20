@@ -47,7 +47,7 @@ test('daily-refresh raises a refusal: ERROR line, marker, /fail ping', () => {
   assert.match(s, /update_publish_failing_marker "\$\(\[ -n "\$REFUSED_NOW" \] && echo 1 \|\| echo "\$rc"\)"/);
   assert.match(s, /\[ -z "\$\{REFUSED_NOW:-\}" \] && ping_hc \|\| ping_hc fail/);
   // a refused chain whose catalogue on disk is empty is restored before products:build
-  const restore = s.indexOf('restore-catalog-from-published.mjs $REFUSED_IDS');
+  const restore = s.indexOf('RESTORED="$(node scripts/restore-catalog-from-published.mjs $(all_price_chains)');
   assert.ok(restore > 0 && restore < s.indexOf('run "products:build"'), 'restored before products:build');
 });
 

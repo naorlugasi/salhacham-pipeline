@@ -162,7 +162,12 @@ finish() {
     # catalogueRefusal, 20.12.2026) published on its last good catalogue, so the run itself is OK - but it is silent
     # data loss, not a portal that is down for an hour: a top-level ERROR line, the marker and a /fail ping.
     REFUSED_NOW="$(node scripts/lib/pipelineStatus.mjs refused-chains "$STATUS_FILE" 2>/dev/null)"
-    [ -n "$REFUSED_NOW" ] && log "ERROR: catalogue refused - these chains stay on their last good catalogue until their files parse again: $(printf '%s\n' "$REFUSED_NOW" | awk '{print $1}' | tr '\n' ' ')"$'\n'"$REFUSED_NOW"
+    # ...and every chain running on an empty or restored catalogue, however its fetch failed (20.12.2026: "portal listed
+    # 0 files" was an ordinary failure, so nothing was refused and nothing was raised).
+    # shellcheck disable=SC2046
+    DEGRADED_NOW="$(node scripts/restore-catalog-from-published.mjs --list-degraded $(all_price_chains) 2>/dev/null | while read -r c; do printf '%s\n' "$REFUSED_NOW" | grep -q "^$c " || echo "$c on an empty or restored catalogue (data/prices/$c/catalog.full.json)"; done)"
+    REFUSED_NOW="$(printf '%s\n%s\n' "$REFUSED_NOW" "$DEGRADED_NOW" | grep .)"
+    [ -n "$REFUSED_NOW" ] && log "ERROR: catalogue refused or restored - these chains stay on their last good catalogue until their files parse again: $(printf '%s\n' "$REFUSED_NOW" | awk '{print $1}' | tr '\n' ' ')"$'\n'"$REFUSED_NOW"
     if git rev-parse --abbrev-ref HEAD 2>/dev/null | grep -qx "$BRANCH"; then
       tail -n +$((LOG_MARK + 1)) "$LOG" 2>/dev/null \
         | update_publish_failing_marker "$([ -n "$REFUSED_NOW" ] && echo 1 || echo "$rc")" "$FAIL_MARKER" "${PENDING_MARK:-/nonexistent}" "$MODE" \
@@ -393,8 +398,16 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
   # the chains this invocation touched (plus whatever earlier chains it already knew about). Only
   # every chain we asked for failing stops the run; anything else publishes with what it has.
   ALL_CHAINS="${targets:-$(all_price_chains)}"
+  # Keyed on the state on disk, not on how the fetch failed (main session 20.12.2026): every chain whose catalog.full.json
+  # is missing, empty or under half of its last good published catalogue is put back on that catalogue, marked failed
+  # with its true dates (scripts/restore-catalog-from-published.mjs). On 20.12 22:25 the portal listed 0 files for the
+  # four locked chains, the fetch failed on the ordinary path, nothing was "refused", and their empty catalogues stayed.
+  # Every chain, not only this run's targets; a chain with a healthy catalogue costs one git show.
+  # shellcheck disable=SC2046
+  RESTORED="$(node scripts/restore-catalog-from-published.mjs $(all_price_chains) 2>&1)"
+  [ -n "$RESTORED" ] && printf '%s\n' "$RESTORED" | sed 's/^/catalogue restore: /' | tee -a "$LOG"
   # shellcheck disable=SC2086
-  if node scripts/lib/pipelineStatus.mjs all-failed "$STATUS_FILE" $ALL_CHAINS; then
+  if node scripts/lib/pipelineStatus.mjs all-failed "$STATUS_FILE" $ALL_CHAINS && ! printf '%s\n' "$RESTORED" | grep -q ' - restored '; then
     # An --only-failed run re-fetches only the chains that were down. When they are all still down and the last
     # publish went through, nothing is lost: the site keeps that publish. Reporting it as a failed run set the
     # pending mark, and on 29-30.11 every slot from 09:00 to 20:00 ended "FAILED - nothing published" for one
@@ -416,12 +429,6 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
     log "warn: chains still failing, publishing with each one's last good catalog.full.json:"$'\n'"$BAD"
   fi
   log "chains ok: $OK_COUNT, failed: $BAD_COUNT${BAD_IDS:+ ($BAD_IDS)}"
-  # A refused catalogue (fetch-prices.mjs catalogueRefusal, 20.12.2026) leaves the chain on the catalog.full.json on disk.
-  # When that one is itself empty (19-20.12: a 0-item catalogue had already overwritten the good one) the chain is put back
-  # on its newest published catalogue that has items; a chain with items on disk is left alone.
-  REFUSED_IDS="$(node scripts/lib/pipelineStatus.mjs refused-chains "$STATUS_FILE" 2>/dev/null | awk '{print $1}' | tr '\n' ' ')"
-  # shellcheck disable=SC2086
-  [ -n "${REFUSED_IDS// /}" ] && node scripts/restore-catalog-from-published.mjs $REFUSED_IDS 2>&1 | sed 's/^/catalogue restore: /' | tee -a "$LOG"
 
   # אינדקס הזיהוי של קבצי הסניפים (docs/PIPELINE-CONTRACT.md §2.6): נבנה מה-DuckDB של כל הסניפים, שברגע הזה
   # עדיין מחזיק את הטעינה של הריצה הקודמת - וזה בדיוק מה שרוצים. כישלון = אזהרה בלבד, הקובץ האחרון נשאר.
