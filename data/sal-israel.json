@@ -1,9 +1,9 @@
 {
   "version": 1,
-  "date": "2026-12-19",
-  "generatedAt": "2026-12-19T06:07:57.622Z",
-  "pricesAsOf": "2026-12-19T05:31:00+02:00",
-  "pricesAsOfEarliest": "2026-12-19T03:40:00+02:00",
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T04:15:41.733Z",
+  "pricesAsOf": "2026-12-20T05:22:00+02:00",
+  "pricesAsOfEarliest": "2026-12-19T05:06:12+02:00",
   "basket": {
     "name": "הסל של ישראל",
     "source": "https://online.fliphtml5.com/flzkw/hoveret_digital/",
@@ -99,7 +99,29 @@
       "vsCommitment": 601.1,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-19T05:31:00+02:00",
+        "sourceDate": "2026-12-20T05:22:00+02:00",
+        "failedSince": null
+      }
+    },
+    {
+      "chainId": "mck",
+      "name": "מחסני השוק",
+      "color": "#f57c00",
+      "total": 1805.15,
+      "shelfTotal": 1832.15,
+      "foundTotal": 1570.4,
+      "foundShelfTotal": 1597.4,
+      "foundLines": 95,
+      "found": 95,
+      "imputed": 13,
+      "suspectLines": 0,
+      "coverage": 0.86,
+      "vsReference": 333.15,
+      "vsMarket": 105.15,
+      "vsCommitment": 707.15,
+      "priceStatus": {
+        "status": "ok",
+        "sourceDate": "2026-12-20T05:05:24+02:00",
         "failedSince": null
       }
     },
@@ -121,29 +143,7 @@
       "vsCommitment": 732.4,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-19T03:40:00+02:00",
-        "failedSince": null
-      }
-    },
-    {
-      "chainId": "mck",
-      "name": "מחסני השוק",
-      "color": "#f57c00",
-      "total": 1832.15,
-      "shelfTotal": 1832.15,
-      "foundTotal": 1597.4,
-      "foundShelfTotal": 1597.4,
-      "foundLines": 95,
-      "found": 95,
-      "imputed": 13,
-      "suspectLines": 0,
-      "coverage": 0.86,
-      "vsReference": 360.15,
-      "vsMarket": 132.15,
-      "vsCommitment": 734.15,
-      "priceStatus": {
-        "status": "ok",
-        "sourceDate": "2026-12-19T05:04:15+02:00",
+        "sourceDate": "2026-12-20T03:40:00+02:00",
         "failedSince": null
       }
     },
@@ -165,7 +165,7 @@
       "vsCommitment": 740.8,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-19T05:10:16+02:00",
+        "sourceDate": "2026-12-20T05:10:12+02:00",
         "failedSince": null
       }
     },
@@ -173,22 +173,22 @@
       "chainId": "victory",
       "name": "ויקטורי",
       "color": "#e4002b",
-      "total": 1910.6,
+      "total": 1924.6,
       "shelfTotal": 1949.4,
-      "foundTotal": 1825.3,
+      "foundTotal": 1839.3,
       "foundShelfTotal": 1864.1,
       "foundLines": 101,
       "found": 101,
       "imputed": 7,
       "suspectLines": 0,
       "coverage": 0.92,
-      "vsReference": 438.6,
-      "vsMarket": 210.6,
-      "vsCommitment": 812.6,
+      "vsReference": 452.6,
+      "vsMarket": 224.6,
+      "vsCommitment": 826.6,
       "priceStatus": {
-        "status": "ok",
+        "status": "failed",
         "sourceDate": "2026-12-19T05:21:00+02:00",
-        "failedSince": null
+        "failedSince": "2026-12-20T05:56:44+02:00"
       }
     },
     {
@@ -231,7 +231,7 @@
       "vsCommitment": 906.05,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-19T05:10:10+02:00",
+        "sourceDate": "2026-12-20T05:10:02+02:00",
         "failedSince": null
       }
     },
@@ -253,7 +253,7 @@
       "vsCommitment": 932.95,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-19T05:10:16+02:00",
+        "sourceDate": "2026-12-20T05:10:11+02:00",
         "failedSince": null
       }
     }
@@ -744,8 +744,8 @@
           "club": false
         },
         "victory": {
-          "price": 16.9,
-          "promo": "16.90קפה טורקי 200 גר' שקית עלית",
+          "price": 19.9,
+          "promo": null,
           "imputed": false,
           "gtin": "7290005201882",
           "shelfPrice": 19.9,
@@ -1322,8 +1322,8 @@
           "club": false
         },
         "mck": {
-          "price": 39.9,
-          "promo": null,
+          "price": 29.9,
+          "promo": "שמן זית יד מרדכי כתית 750 מ\"ל ב29.90ש *",
           "imputed": false,
           "gtin": "7290010429554",
           "shelfPrice": 39.9,
@@ -1433,7 +1433,7 @@
         }
       },
       "cheapest": "hazihinam",
-      "spread": 1.33,
+      "spread": 1.17,
       "shelfSpread": 1.5,
       "suspect": false
     },
@@ -2477,8 +2477,8 @@
           "club": false
         },
         "mck": {
-          "price": 11.9,
-          "promo": null,
+          "price": 7.9,
+          "promo": "טחינה גולמית 500ג אחווה ב7.90ש*",
           "imputed": false,
           "gtin": "7290010328246",
           "shelfPrice": 11.9,
@@ -2588,7 +2588,7 @@
         }
       },
       "cheapest": "mck",
-      "spread": 1.25,
+      "spread": 1.89,
       "shelfSpread": 1.25,
       "suspect": false
     },
@@ -3109,7 +3109,7 @@
           "promo": "טונה סטארקיסט בשמן/מים רביעייה ב 25.2",
           "imputed": false,
           "gtin": "7290005287206",
-          "shelfPrice": 26.2,
+          "shelfPrice": 26.9,
           "itemName": "נתחי טונה בהירה בשמן- מארז רביעיה",
           "maxQty": null,
           "club": false
@@ -3277,18 +3277,18 @@
           "club": false
         },
         "keshet": {
-          "price": 24.9,
+          "price": 23.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 24.9,
+          "shelfPrice": 23.4,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "mck": {
-          "price": 24.9,
-          "promo": null,
+          "price": 19.9,
+          "promo": "עגבניות מרוסקות שלישייה 400ג מוטי ב19.90ש",
           "imputed": false,
           "gtin": "8005110170300",
           "shelfPrice": 24.9,
@@ -3347,11 +3347,11 @@
           "club": false
         },
         "tivtaam": {
-          "price": 24.9,
+          "price": 23.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 24.9,
+          "shelfPrice": 23.4,
           "itemName": null,
           "maxQty": null,
           "club": false
@@ -3377,21 +3377,21 @@
           "club": false
         },
         "yochananof": {
-          "price": 24.9,
+          "price": 23.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 24.9,
+          "shelfPrice": 23.4,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "yochananof_b": {
-          "price": 24.9,
+          "price": 23.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 24.9,
+          "shelfPrice": 23.4,
           "itemName": null,
           "maxQty": null,
           "club": false
@@ -7175,8 +7175,8 @@
           "club": false
         },
         "mck": {
-          "price": 18.9,
-          "promo": null,
+          "price": 14.9,
+          "promo": "פרימור תפוזים/מיקס פירות/לימונים/תפוח צלול 1 ליטר ב14.90ש",
           "imputed": false,
           "gtin": "7290000525969",
           "shelfPrice": 18.9,
@@ -7285,8 +7285,8 @@
           "club": false
         }
       },
-      "cheapest": "victory",
-      "spread": 1.41,
+      "cheapest": "mck",
+      "spread": 1.6,
       "shelfSpread": 1.39,
       "suspect": false
     },
@@ -11295,8 +11295,8 @@
           "club": false
         },
         "victory": {
-          "price": 19.9,
-          "promo": "19.90ברוקולי 800 גר סנפרוסט",
+          "price": 26.9,
+          "promo": null,
           "imputed": false,
           "gtin": "7290000107295",
           "shelfPrice": 26.9,
@@ -11335,7 +11335,7 @@
           "club": false
         }
       },
-      "cheapest": "victory",
+      "cheapest": "ramilevy",
       "spread": 1.5,
       "shelfSpread": 1.5,
       "suspect": false
@@ -13979,8 +13979,8 @@
           "club": false
         },
         "mck": {
-          "price": 13.9,
-          "promo": null,
+          "price": 9.9,
+          "promo": "אונליין/משקה כוסמין 1ל אלטרנטיב ב9.90ש",
           "imputed": false,
           "gtin": "7290110325619",
           "shelfPrice": 13.9,
@@ -14089,8 +14089,8 @@
           "club": false
         }
       },
-      "cheapest": "osherad",
-      "spread": 1.25,
+      "cheapest": "mck",
+      "spread": 1.55,
       "shelfSpread": 1.25,
       "suspect": false
     },
@@ -16234,21 +16234,21 @@
           "club": false
         },
         "hazihinam": {
-          "price": 41.9,
+          "price": 42.9,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 41.9,
+          "shelfPrice": 42.9,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "keshet": {
-          "price": 41.9,
+          "price": 42.9,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 41.9,
+          "shelfPrice": 42.9,
           "itemName": null,
           "maxQty": null,
           "club": false
@@ -16314,18 +16314,18 @@
           "club": false
         },
         "tivtaam": {
-          "price": 41.9,
+          "price": 42.9,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 41.9,
+          "shelfPrice": 42.9,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "victory": {
-          "price": 39.9,
-          "promo": "39.90האגיס פרידום טיטולים 3-6",
+          "price": 43.9,
+          "promo": null,
           "imputed": false,
           "gtin": "7290111346538",
           "shelfPrice": 43.9,
@@ -16344,21 +16344,21 @@
           "club": false
         },
         "yochananof": {
-          "price": 41.9,
+          "price": 42.9,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 41.9,
+          "shelfPrice": 42.9,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "yochananof_b": {
-          "price": 41.9,
+          "price": 42.9,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 41.9,
+          "shelfPrice": 42.9,
           "itemName": null,
           "maxQty": null,
           "club": false
@@ -18199,6 +18199,10 @@
       {
         "date": "2026-12-19",
         "total": 1838.8
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1838.8
       }
     ],
     "hazihinam": [
@@ -18545,6 +18549,10 @@
       {
         "date": "2026-12-19",
         "total": 1853.2
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1854.2
       }
     ],
     "keshet": [
@@ -18891,6 +18899,10 @@
       {
         "date": "2026-12-19",
         "total": 1862.5
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1862
       }
     ],
     "mck": [
@@ -19237,6 +19249,10 @@
       {
         "date": "2026-12-19",
         "total": 1832.15
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1805.15
       }
     ],
     "osherad": [
@@ -19582,6 +19598,10 @@
       },
       {
         "date": "2026-12-19",
+        "total": 1733.75
+      },
+      {
+        "date": "2026-12-20",
         "total": 1733.75
       }
     ],
@@ -19929,6 +19949,10 @@
       {
         "date": "2026-12-19",
         "total": 2030.95
+      },
+      {
+        "date": "2026-12-20",
+        "total": 2030.95
       }
     ],
     "ramilevy": [
@@ -20274,6 +20298,10 @@
       },
       {
         "date": "2026-12-19",
+        "total": 1699.1
+      },
+      {
+        "date": "2026-12-20",
         "total": 1699.1
       }
     ],
@@ -20621,6 +20649,10 @@
       {
         "date": "2026-12-19",
         "total": 1830.4
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1830.4
       }
     ],
     "shukcity": [
@@ -20966,6 +20998,10 @@
       },
       {
         "date": "2026-12-19",
+        "total": 1938
+      },
+      {
+        "date": "2026-12-20",
         "total": 1938
       }
     ],
@@ -21313,6 +21349,10 @@
       {
         "date": "2026-12-19",
         "total": 1862.5
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1862
       }
     ],
     "victory": [
@@ -21659,6 +21699,10 @@
       {
         "date": "2026-12-19",
         "total": 1910.6
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1924.6
       }
     ],
     "ybitan": [
@@ -22004,6 +22048,10 @@
       },
       {
         "date": "2026-12-19",
+        "total": 2004.05
+      },
+      {
+        "date": "2026-12-20",
         "total": 2004.05
       }
     ],
@@ -22351,6 +22399,10 @@
       {
         "date": "2026-12-19",
         "total": 1862.5
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1862
       }
     ],
     "yochananof_b": [
@@ -22697,6 +22749,10 @@
       {
         "date": "2026-12-19",
         "total": 1862.5
+      },
+      {
+        "date": "2026-12-20",
+        "total": 1862
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generatedAt": "2026-12-19T06:07:39.154Z",
+ "generatedAt": "2026-12-20T04:15:23.327Z",
  "count": 1483,
  "byRule": {
-  "label-vs-rules": 446,
-  "concept-category": 156,
+  "label-vs-rules": 445,
+  "concept-category": 157,
   "name-disagreement": 339,
   "size-disagreement": 582,
   "type-word": 23,
@@ -3835,11 +3835,12 @@
    "name": "פיצה עם גבינת מוצרלה, עגבניות שרי ובצל סגול",
    "category": "מאפים ולחם",
    "conceptId": "frozen-pizza-ready",
-   "chains": 3,
+   "chains": 4,
    "names": [
     "carrefour: פיצת השף מאיטליה CHE",
     "hazihinam: פיצה עם גבינת מוצרלה, עגבניות שרי ובצל סגול",
-    "ramilevy: פיצת השף מאיטליה שגב 220 גר"
+    "ramilevy: פיצת השף מאיטליה שגב 220 גר",
+    "shufersal: פיצתהשף מאיטליה 220 גרם"
    ],
    "checks": [
     {
@@ -9612,6 +9613,24 @@
    "chains": 1,
    "names": [
     "ramilevy: מגש אביגיל שקוף-זהב 33*22.5*3.5 ס\"מ"
+   ],
+   "checks": [
+    {
+     "rule": "concept-category",
+     "priority": "low",
+     "detail": "המושג \"מגש מלבני\" שייך לניקיון וטואלטיקה, המוצר בבית וכלים",
+     "suggestion": "לבדוק אם המושג נכון; אם לא - conceptId: null ברשומה"
+    }
+   ]
+  },
+  {
+   "id": "g7290121046558",
+   "name": "מגש אביגיל שקוף-זהב 37*25.5*4 ס\"מ",
+   "category": "בית וכלים",
+   "conceptId": "tray-rect",
+   "chains": 1,
+   "names": [
+    "ramilevy: מגש אביגיל שקוף-זהב 37*25.5*4 ס\"מ"
    ],
    "checks": [
     {
@@ -23913,11 +23932,12 @@
    "name": "חמוציות ברכז תפוחים שקדיה 250 גרם לל\"ס",
    "category": "פיצוחים ופירות יבשים",
    "conceptId": "cranberries-dried",
-   "chains": 7,
+   "chains": 8,
    "names": [
     "ybitan: חמוציות ברכז תפוחים",
     "victory: חמוציות ללא סוכר לבן",
     "mck: חמוציות מסוכרות ללא סוכר לבן 250",
+    "shufersal: חמוציות דל סוכר 250 גרם",
     "shukcity: חמוציות ברכז תפוחים שקדיה 250 גרם לל\"ס"
    ],
    "checks": [
@@ -28564,24 +28584,6 @@
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 550g (\"פול מצרי 550 גר יכין\") / 281g (\"פול 281 גרם A2 יכין\") / 350g (\"פול מצרי יכין 350 גרם\"); נבחר 550g",
      "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
-   "id": "g7296073216070",
-   "name": "פטרוזיליה בשקית 20 גרם",
-   "category": "שימורים",
-   "conceptId": null,
-   "chains": 1,
-   "names": [
-    "shufersal: פטרוזיליה בשקית 20 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "label-vs-rules",
-     "priority": "low",
-     "detail": "התווית שימורים, מילות המפתח אומרות ניקיון וטואלטיקה",
-     "suggestion": "לאשר או לתקן את התווית"
     }
    ]
   },
