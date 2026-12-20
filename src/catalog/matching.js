@@ -20,8 +20,13 @@ export const STOP_WORDS = new Set([
   'חדש', 'מבצע', 'מהדורה',
 ]);
 
+export const QUOTED_WORD = /["״]([א-ת]{2,}(?: [א-ת]+)?)["״](?![א-ת])/g;
 export function normalizeText(input) {
   let text = String(input ?? '').toLowerCase().replace(NIQQUD, '');
+  // A quoted word glued to its neighbour is its own word (20.12.2026, products QA): mck writes `לחם"דואט" 550גר`, and dropping
+  // the marks made "לחמדואט". A PAIR of quotes around a Hebrew word of 2+ letters (optionally two words), not followed by a
+  // letter, becomes spaces; abbreviations keep their mark until it is dropped below - ק"ג, מ"ל, ש"ח, בע"מ, צה"ל.
+  text = text.replace(QUOTED_WORD, ' $1 ');
   text = text.replace(/[״"'`׳]/g, '');
   text = text.replace(/[^\p{L}\p{N}%.\s]/gu, ' ');
   text = text.replace(/(?<!\d)\.|\.(?!\d)/g, ' ');
