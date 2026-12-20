@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { writePipelineStatus } from './lib/pipelineStatus.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -24,10 +25,11 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function lastGoodPublished(chainId, { root = ROOT, depth = 40, git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: 512 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }).toString('utf8') } = {}) {
   const file = `data/catalogs/${chainId}.json`;
   const commits = git(['log', `-${depth}`, '--format=%h', '--', file]).split('\n').filter(Boolean);
-  for (const c of commits) {
+  for (const [i, c] of commits.entries()) {
     let j;
     try { j = JSON.parse(git(['show', `${c}:${file}`])); } catch { continue; }
-    if (Array.isArray(j.items) && j.items.length) return { commit: c, catalog: j };
+    // brokeAt: when the first publish after the good one went out (the start of the failure), or null if the good one is the newest.
+    if (Array.isArray(j.items) && j.items.length) return { commit: c, catalog: j, brokeAt: i ? git(['log', '-1', '--format=%cI', commits[i - 1]]).trim() || null : null };
   }
   return null;
 }
@@ -48,6 +50,17 @@ export function fullFromPublished(slim, commit) {
   return { ...meta, generatedAt: fetchedAt ?? meta.generatedAt ?? null, source: { ...(meta.source ?? {}), restoredFrom: commit }, items: rows };
 }
 
+/**
+ * The chain's failedSince in data/pipeline-status.json moved back to when the bad publishes began (main session 20.12:
+ * "failedSince 19.12"), never forward; only for a chain recorded failed. Pure: returns the new status object or null.
+ */
+export function backdateFailedSince(status, chainId, brokeAt) {
+  const e = status?.chains?.[chainId];
+  if (!e || e.status !== 'failed' || !brokeAt) return null;
+  if (e.failedSince && Date.parse(e.failedSince) <= Date.parse(brokeAt)) return null;
+  return { ...status, chains: { ...status.chains, [chainId]: { ...e, failedSince: brokeAt } } };
+}
+
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const chains = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -60,7 +73,14 @@ if (isMain) {
     const good = lastGoodPublished(chainId);
     if (!good) { console.log(`${chainId}: no published catalogue with items in the last 40 commits - nothing restored`); continue; }
     mkdirSync(path.dirname(target), { recursive: true });
-    writeFileSync(target, JSON.stringify(fullFromPublished(good.catalog, good.commit)));
-    console.log(`${chainId}: restored ${good.catalog.items.length} items from ${good.commit} (sourceDate ${good.catalog.sourceDate ?? '?'})`);
+    const full = fullFromPublished(good.catalog, good.commit);
+    writeFileSync(target, JSON.stringify(full));
+    const statusPath = path.join(ROOT, 'data', 'pipeline-status.json');
+    let backdated = '';
+    try {
+      const next = backdateFailedSince(JSON.parse(readFileSync(statusPath, 'utf8')), chainId, good.brokeAt);
+      if (next) { writePipelineStatus(statusPath, next); backdated = `, failedSince ${good.brokeAt}`; }
+    } catch { /* no status file: products:build marks it from the fetch outcome */ }
+    console.log(`${chainId}: restored ${full.items.length} rows from ${good.commit} (sourceDate ${good.catalog.sourceDate ?? '?'}${backdated})`);
   }
 }

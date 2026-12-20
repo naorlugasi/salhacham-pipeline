@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { catalogueRefusal } from '../scripts/fetch-prices.mjs';
-import { fullFromPublished, lastGoodPublished } from '../scripts/restore-catalog-from-published.mjs';
+import { fullFromPublished, lastGoodPublished, backdateFailedSince } from '../scripts/restore-catalog-from-published.mjs';
 
 test('0 items, or under half of the last good catalogue, is refused; a normal day is not', () => {
   assert.match(catalogueRefusal({ items: 0, lastGoodItems: 13148, file: 'https://x/PriceFull7290803800003-000-050-20261219-004032.gz.locked' }), /^catalogue refused: parsed 0 items from PriceFull.*\.locked \(last good catalogue 13148\)/);
@@ -84,4 +84,15 @@ test('restore: the newest published catalogue that still has items', () => {
   const files = { a1: { items: [] }, b2: { items: [] }, c3: { items: [{ code: '1' }] } };
   const git = (args) => (args[0] === 'log' ? 'a1\nb2\nc3\n' : JSON.stringify(files[args[1].split(':')[0]]));
   assert.equal(lastGoodPublished('yochananof', { git }).commit, 'c3');
+});
+
+test('restore: brokeAt is the first publish after the good one; failedSince only moves back, only for a failed chain', () => {
+  const files = { a1: { items: [] }, b2: { items: [] }, c3: { items: [{ code: '1' }] } };
+  const dates = { a1: '2026-12-20T06:00:00+02:00', b2: '2026-12-19T06:20:33+02:00' };
+  const git = (args) => (args[0] === 'log' && args[1] === '-1' ? dates[args[3]] : args[0] === 'log' ? 'a1\nb2\nc3\n' : JSON.stringify(files[args[1].split(':')[0]]));
+  assert.equal(lastGoodPublished('yochananof', { git }).brokeAt, '2026-12-19T06:20:33+02:00');
+  const st = { chains: { yochananof: { status: 'failed', failedSince: '2026-12-20T22:30:00+02:00' }, keshet: { status: 'ok', failedSince: null } } };
+  assert.equal(backdateFailedSince(st, 'yochananof', '2026-12-19T06:20:33+02:00').chains.yochananof.failedSince, '2026-12-19T06:20:33+02:00');
+  assert.equal(backdateFailedSince(st, 'keshet', '2026-12-19T06:20:33+02:00'), null);
+  assert.equal(backdateFailedSince({ chains: { y: { status: 'failed', failedSince: '2026-12-18T00:00:00+02:00' } } }, 'y', '2026-12-19T06:20:33+02:00'), null);
 });
