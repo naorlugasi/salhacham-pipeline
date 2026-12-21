@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generatedAt": "2026-12-21T04:48:02.906Z",
+ "generatedAt": "2026-12-21T07:30:20.384Z",
  "count": 2345,
  "byRule": {
   "label-vs-rules": 444,
   "concept-category": 165,
-  "name-disagreement": 588,
-  "size-disagreement": 867,
+  "name-disagreement": 589,
+  "size-disagreement": 866,
   "truncated-name": 14,
   "type-word": 38,
   "department-contradiction": 11,
@@ -2817,6 +2817,25 @@
    ]
   },
   {
+   "id": "g7290111356186",
+   "name": "יוגטה שטיחים חמוצים 80ג12X",
+   "category": "חטיפים וממתקים",
+   "conceptId": "candy-sour-strips",
+   "chains": 3,
+   "names": [
+    "quik: ממתק חמוץ מסוכר בצור",
+    "hazihinam: יוגטה שטיחים חמוצים 80ג12X"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "quik קוראת לברקוד \"ממתק חמוץ מסוכר בצור\", השאר: \"יוגטה שטיחים חמוצים 80ג12X\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
    "id": "g7610400098878",
    "name": "לינדור בונבוניירה במילוי קרם בטעם גבינה cheesecake",
    "category": "חטיפים וממתקים",
@@ -4435,16 +4454,16 @@
    "name": "גבינת אמנטל נעם פתיחה חוזרת 200 גר",
    "category": "חלב וביצים",
    "conceptId": "emmental-cheese",
-   "chains": 10,
+   "chains": 11,
    "names": [
     "carrefour: אמנטל נעם פתיחה חוזר",
     "hazihinam: פרוסות גבינת אמנטל 30% נעם",
     "keshet: גבינת אמנטל חצי קשה",
+    "victory: אמנטל נעם",
     "osherad: גבינה נעם אמנטל פרוס",
     "ramilevy: גבינת אמנטל נעם פתיחה חוזרת 200 גר",
     "shufersal: אמנטל נועם פתיח.חוזרת200",
     "tivtaam: אמנטל נעם פתיחה חוזרת 200 גרם",
-    "victory: אמנטל נעם",
     "yochananof_b: טרה"
    ],
    "checks": [
@@ -41310,25 +41329,6 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 350g (\"פס קייבסקי 350 גר\") / 300g (\"פס קייבסקי ללא קמח 300 ג\"); נבחר ללא",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
-   "id": "g7290018338827",
-   "name": "פסטה כוסמין עדש וקינואה אורגני 400 גרם",
-   "category": "שימורים",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "mck: פוסילי כוסמין עדשים וקינואה 500ג",
-    "tivtaam: פסטה כוסמין עדש וקינואה אורגני 400 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 500g (\"פוסילי כוסמין עדשים וקינואה 500ג\") / 400g (\"פסטה כוסמין עדש וקינואה אורגני 400 גרם\"); נבחר 500ml",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
