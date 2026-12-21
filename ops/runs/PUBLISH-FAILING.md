@@ -4,6 +4,6 @@ Written by scripts/daily-refresh.sh after every run that did not publish or refu
 Read the day's report in ops/runs/ for the details.
 
 since: 2026-12-20 22:57
-failed runs: 5
-last run: 2026-12-21 07:40 (daily)
-last error: 07:40:04 ERROR: catalogue refused or restored - these chains stay on their last good catalogue until their files parse again: yochananof yochananof_b tivtaam 
+failed runs: 6
+last run: 2026-12-21 08:06 (retry)
+last error: 08:06:16 ERROR: catalogue refused or restored - these chains stay on their last good catalogue until their files parse again: yochananof yochananof_b tivtaam 
