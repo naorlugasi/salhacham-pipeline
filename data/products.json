@@ -70129,6 +70129,11 @@
     "price": 66.9
    },
    {
+    "chain": "osherad",
+    "name": "אסאדו ע\"ע טרי עטרה",
+    "price": 69.9
+   },
+   {
     "chain": "shufersal",
     "name": "אסאדו בקר עצם מס9' שקיל",
     "price": 69.9
@@ -70141,11 +70146,6 @@
    {
     "chain": "carrefour",
     "name": "אסאדו ע.ע מח. טרי אד",
-    "price": 79.9
-   },
-   {
-    "chain": "osherad",
-    "name": "בשר מס' 9 אסאדו עם ע",
     "price": 79.9
    },
    {
@@ -70174,8 +70174,8 @@
    "g7290000009604",
    "g7290000385074",
    "g7290000916590",
-   "g7290002292470",
    "g7290003361328",
+   "g7290003384419",
    "g7290003458011",
    "g7290004329969",
    "g7290113461734"
@@ -70629,38 +70629,6 @@
   "verified": false,
   "attrs": {
    "state": "frozen"
-  }
- },
- {
-  "id": "g7290003384419",
-  "name": "אסאדו ע\"ע טרי עטרה",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003384419",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-asado",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "fresh",
-   "brand": "נטו"
   }
  },
  {
@@ -74520,6 +74488,37 @@
   "icon": "🍗",
   "chains": 1,
   "conceptId": "beef-shank",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "סירסיל",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "סירסיל"
+  }
+ },
+ {
+  "id": "g7290002292470",
+  "name": "בשר מס' 9 אסאדו עם ע",
+  "category": "בשר ועוף",
+  "brand": "סירסיל",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002292470",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-asado",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -81423,14 +81422,14 @@
   "id": "g7290001532249",
   "name": "הרמס מקרוסקה מעושן חם",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "הרמס דגים בע\"מ",
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001532249",
   "basePrice": 149,
   "aliases": [],
   "icon": "🍗",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "mackerel-smoked",
   "conceptFamily": {
    "id": "mackerel",
@@ -81443,12 +81442,13 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "הרמס דגים",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "state": "smoked",
-   "brand": "הרמס"
+   "form": "fillet",
+   "brand": "הרמס דגים"
   }
  },
  {
@@ -85620,8 +85620,8 @@
   "sources": [
    {
     "chain": "osherad",
-    "name": "כבד עוף טרי פרימה",
-    "price": 10.9
+    "name": "כבד עוף טרי עוף הכפר",
+    "price": 8.9
    },
    {
     "chain": "hazihinam",
@@ -85692,6 +85692,7 @@
    "g7290002069577",
    "g7290002680451",
    "g7290003914067",
+   "g7290004093082",
    "g7290004194598",
    "g7290004329723"
   ]
@@ -85898,38 +85899,6 @@
   "attrs": {
    "state": "fresh",
    "brand": "עופ"
-  }
- },
- {
-  "id": "g7290004093082",
-  "name": "כבד עוף טרי עוף הכפר",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004093082",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-liver",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "fresh",
-   "brand": "יסכה"
   }
  },
  {
@@ -86637,14 +86606,14 @@
     "price": 7.5
    },
    {
+    "chain": "osherad",
+    "name": "כנפיים עוף טרי עטרה",
+    "price": 8.9
+   },
+   {
     "chain": "yochananof",
     "name": "כנפיים עוף טרי ארוז",
     "price": 9.9
-   },
-   {
-    "chain": "osherad",
-    "name": "כנפיים עוף טרי עוף ה",
-    "price": 10.9
    },
    {
     "chain": "ramilevy",
@@ -86701,10 +86670,11 @@
    "g7290000003503",
    "g7290000029764",
    "g7290000633855",
+   "g7290001209394",
    "g7290001581094",
    "g7290002069065",
    "g7290002684251",
-   "g7290004093037"
+   "g7290009394825"
   ]
  },
  {
@@ -86986,14 +86956,14 @@
   }
  },
  {
-  "id": "g7290001209394",
-  "name": "כנפיים עוף טרי עטרה",
+  "id": "g7290004093037",
+  "name": "כנפיים עוף טרי עוף ה",
   "category": "בשר ועוף",
   "brand": "יסכה",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001209394",
-  "basePrice": 15.9,
+  "gtin": "7290004093037",
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -87015,38 +86985,6 @@
   "attrs": {
    "state": "fresh",
    "brand": "יסכה"
-  }
- },
- {
-  "id": "g7290009394825",
-  "name": "כנפיים עוף טרי עטרה ארוז",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290009394825",
-  "basePrice": 16.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-wings",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "state": "fresh",
-   "brand": "עטרה"
   }
  },
  {
@@ -87295,7 +87233,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002044901",
-  "basePrice": 24.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -92185,7 +92123,7 @@
    "דג מעושן - מקרל"
   ],
   "icon": "🍗",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "mackerel-smoked",
   "conceptFamily": {
    "id": "mackerel",
@@ -92229,6 +92167,11 @@
     "price": 135
    },
    {
+    "chain": "osherad",
+    "name": "פילה מקרל מעושן חם ה",
+    "price": 149
+   },
+   {
     "chain": "shufersal",
     "name": "מקרל נורווגי מעושן שקיל",
     "price": 149
@@ -92261,7 +92204,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014973626",
-  "basePrice": 36.9,
+  "basePrice": 42.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -95455,6 +95398,38 @@
   }
  },
  {
+  "id": "g7290004093198",
+  "name": "סטייק פרגית עוף טרי",
+  "category": "בשר ועוף",
+  "brand": "יסכה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004093198",
+  "basePrice": 59.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-thigh-fillet",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "יסכה",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "fresh",
+   "brand": "יסכה"
+  }
+ },
+ {
   "id": "g7290004093181",
   "name": "סטייק פרגית עוף קפוא",
   "category": "בשר ועוף",
@@ -95988,7 +95963,7 @@
    },
    {
     "chain": "osherad",
-    "name": "סינטה דק דק טרי עטרה",
+    "name": "סינטה בקר טרי עטרה",
     "price": 149.9
    },
    {
@@ -96026,7 +96001,7 @@
    "g7290000009406",
    "g7290000982168",
    "g7290000996448",
-   "g7290002336716",
+   "g7290002157427",
    "g7290005571596",
    "g7290008202121"
   ]
@@ -96112,38 +96087,6 @@
   "verified": false,
   "attrs": {
    "state": "fresh"
-  }
- },
- {
-  "id": "g7290002157427",
-  "name": "סינטה בקר טרי עטרה",
-  "category": "בשר ועוף",
-  "brand": "טיבון ויל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002157427",
-  "basePrice": 149.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-sinta",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "fresh",
-   "brand": "טיבון ויל"
   }
  },
  {
@@ -96242,6 +96185,38 @@
   "verified": false,
   "attrs": {
    "brand": "דק"
+  }
+ },
+ {
+  "id": "g7290002336716",
+  "name": "סינטה דק דק טרי עטרה",
+  "category": "בשר ועוף",
+  "brand": "דנוור",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002336716",
+  "basePrice": 149.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-sinta",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דנוור",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "fresh",
+   "brand": "דנוור"
   }
  },
  {
@@ -105486,7 +105461,7 @@
    },
    {
     "chain": "osherad",
-    "name": "סטייק פרגית עוף טרי",
+    "name": "פרגית עוף טרי אחדות",
     "price": 49.9
    },
    {
@@ -105557,7 +105532,6 @@
    "g7290002410874",
    "g7290002478157",
    "g7290002804666",
-   "g7290004093198",
    "g7290004456801"
   ]
  },
@@ -105662,7 +105636,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002131540",
-  "basePrice": 49.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -105863,7 +105837,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290004226756",
-  "basePrice": 59.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -122624,7 +122598,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117903643",
-  "basePrice": 49.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -126269,14 +126243,14 @@
   "id": "g7290122783353",
   "name": "אפרופו שוקולד לבן 40 גרם",
   "category": "חטיפים וממתקים",
-  "brand": "כרמית תעשיות ממתקים",
+  "brand": "אסם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122783353",
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "chocolate-bar-white",
   "conceptFamily": {
    "id": "chocolate",
@@ -126298,9 +126272,10 @@
   "verified": false,
   "attrs": {
    "flavour": [
+    "שוקולד",
     "שוקולד לבנ"
    ],
-   "brand": "כרמית ממתקים"
+   "brand": "אסם"
   }
  },
  {
@@ -199089,6 +199064,38 @@
   }
  },
  {
+  "id": "g87752026458",
+  "name": "ליקר שמרלינג שוקולד",
+  "category": "חטיפים וממתקים",
+  "brand": "שמרלינג",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "87752026458",
+  "basePrice": 69.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "ביקלס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "שוקולד"
+   ],
+   "brand": "שמרלינג"
+  }
+ },
+ {
   "id": "g87752017227",
   "name": "ליקר שמרלינג שוקולד",
   "category": "חטיפים וממתקים",
@@ -199111,38 +199118,6 @@
   "sizeSource": "web",
   "privateLabelOf": null,
   "manufacturer": "שמרלינג",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "שוקולד"
-   ],
-   "brand": "שמרלינג"
-  }
- },
- {
-  "id": "g87752026458",
-  "name": "ליקר שמרלינג שוקולד",
-  "category": "חטיפים וממתקים",
-  "brand": "שמרלינג",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "87752026458",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "web",
-  "privateLabelOf": null,
-  "manufacturer": "ביקלס",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -207068,7 +207043,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290101554240",
-  "basePrice": 20.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -207143,7 +207118,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290101554233",
-  "basePrice": 20.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -207178,7 +207153,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290110576271",
-  "basePrice": 20.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 1,
@@ -230234,8 +230209,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "גאסט בורן",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "flavour": [
@@ -359552,7 +359527,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "תנובה",
+  "manufacturer": "תנובה מרכז שיתופי לש",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -399916,10 +399891,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290116931241",
-  "basePrice": 6.7,
+  "basePrice": 6.2,
   "aliases": [],
   "icon": "🥛",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "cottage-12",
   "conceptFamily": {
    "id": "cottage",
@@ -399934,7 +399909,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "תנובה",
   "manufacturerKnown": true,
@@ -536064,6 +536039,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "אבוקדו ברשת",
+    "price": 3.9
+   },
+   {
     "chain": "hazihinam",
     "name": "אבוקדו ארוז ברשת",
     "price": 4.9
@@ -536071,11 +536051,6 @@
    {
     "chain": "mck",
     "name": "אבוקדו",
-    "price": 5.9
-   },
-   {
-    "chain": "osherad",
-    "name": "אבוקדו ברשת",
     "price": 5.9
    },
    {
@@ -536752,7 +536727,7 @@
    {
     "chain": "osherad",
     "name": "אגס",
-    "price": 11.9
+    "price": 13.9
    },
    {
     "chain": "shukcity",
@@ -540727,8 +540702,8 @@
   "sources": [
    {
     "chain": "osherad",
-    "name": "אשכולית לבנה",
-    "price": 3.9
+    "name": "אשכולית אדומה",
+    "price": 4.9
    },
    {
     "chain": "ramilevy",
@@ -543491,11 +543466,6 @@
     "price": 6.9
    },
    {
-    "chain": "osherad",
-    "name": "בצל",
-    "price": 6.9
-   },
-   {
     "chain": "tivtaam",
     "name": "בצל יבש",
     "price": 6.9
@@ -543509,6 +543479,11 @@
     "chain": "ybitan",
     "name": "בצל יבש",
     "price": 6.9
+   },
+   {
+    "chain": "osherad",
+    "name": "בצל",
+    "price": 7.9
    },
    {
     "chain": "quik",
@@ -544512,11 +544487,6 @@
     "price": 5.9
    },
    {
-    "chain": "osherad",
-    "name": "בצל אדום",
-    "price": 5.9
-   },
-   {
     "chain": "ramilevy",
     "name": "בצל אדום",
     "price": 5.9
@@ -544528,6 +544498,11 @@
    },
    {
     "chain": "carrefour",
+    "name": "בצל אדום",
+    "price": 6.9
+   },
+   {
+    "chain": "osherad",
     "name": "בצל אדום",
     "price": 6.9
    },
@@ -547739,11 +547714,6 @@
     "price": 11.9
    },
    {
-    "chain": "osherad",
-    "name": "דלעת ערמונים",
-    "price": 12.9
-   },
-   {
     "chain": "shufersal",
     "name": "דלעת ארוזה (ק)",
     "price": 12.9
@@ -547756,6 +547726,11 @@
    {
     "chain": "carrefour",
     "name": "דלעת ארוזה",
+    "price": 13.9
+   },
+   {
+    "chain": "osherad",
+    "name": "דלעת ערמונים",
     "price": 13.9
    },
    {
@@ -552672,14 +552647,14 @@
     "price": 4.9
    },
    {
-    "chain": "osherad",
+    "chain": "ramilevy",
     "name": "חציל",
     "price": 5.9
    },
    {
-    "chain": "ramilevy",
+    "chain": "osherad",
     "name": "חציל",
-    "price": 5.9
+    "price": 6.9
    },
    {
     "chain": "yochananof_b",
@@ -561614,7 +561589,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290009011586",
-  "basePrice": 9.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -561649,7 +561624,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290009011524",
-  "basePrice": 9.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
@@ -564682,11 +564657,6 @@
     "price": 8.9
    },
    {
-    "chain": "osherad",
-    "name": "מלפפון",
-    "price": 8.9
-   },
-   {
     "chain": "ramilevy",
     "name": "מלפפון",
     "price": 8.9
@@ -564703,6 +564673,11 @@
    },
    {
     "chain": "hazihinam",
+    "name": "מלפפון",
+    "price": 9.9
+   },
+   {
+    "chain": "osherad",
     "name": "מלפפון",
     "price": 9.9
    },
@@ -577954,7 +577929,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 27.9,
+  "basePrice": 26,
   "aliases": [
    "ענבים ירוקים",
    "ענבים לבנים",
@@ -577996,6 +577971,11 @@
     "price": 22.9
    },
    {
+    "chain": "osherad",
+    "name": "ענבים לבנים",
+    "price": 25.9
+   },
+   {
     "chain": "victory",
     "name": "ענבים ירוקים ישראל",
     "price": 26
@@ -578008,11 +577988,6 @@
    {
     "chain": "mck",
     "name": "ענבים לבן.",
-    "price": 29.9
-   },
-   {
-    "chain": "osherad",
-    "name": "ענבים לבנים",
     "price": 29.9
    },
    {
@@ -583672,12 +583647,12 @@
     "price": 5.9
    },
    {
-    "chain": "osherad",
+    "chain": "hazihinam",
     "name": "פלפל אדום",
-    "price": 6.9
+    "price": 7.9
    },
    {
-    "chain": "hazihinam",
+    "chain": "osherad",
     "name": "פלפל אדום",
     "price": 7.9
    },
@@ -584236,11 +584211,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "פלפל חריף",
-    "price": 8.9
-   },
-   {
     "chain": "ramilevy",
     "name": "פלפל חריף",
     "price": 8.9
@@ -584258,6 +584228,11 @@
    {
     "chain": "mck",
     "name": "פלפל חריף אדום",
+    "price": 9.9
+   },
+   {
+    "chain": "osherad",
+    "name": "פלפל חריף",
     "price": 9.9
    },
    {
@@ -589991,11 +589966,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "קישוא",
-    "price": 8.9
-   },
-   {
     "chain": "ramilevy",
     "name": "קישוא ירוק",
     "price": 8.9
@@ -590004,6 +589974,11 @@
     "chain": "yochananof",
     "name": "קישואים",
     "price": 8.9
+   },
+   {
+    "chain": "osherad",
+    "name": "קישוא",
+    "price": 9.9
    },
    {
     "chain": "yochananof_b",
@@ -591949,44 +591924,6 @@
   }
  },
  {
-  "id": "g6985752009836",
-  "name": "שום 4 ראשים",
-  "category": "ירקות ופירות",
-  "brand": "אראל תוצרת חקלאית",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "6985752009836",
-  "basePrice": 4.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "garlic",
-  "conceptFamily": {
-   "id": "garlic",
-   "name": "שום"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 4
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "אראל תוצרת חקלאית בע",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "שומ"
-   ],
-   "brand": "אראל תוצרת חקלאית"
-  }
- },
- {
   "id": "g6958211252876",
   "name": "שום 4 ראשים",
   "category": "ירקות ופירות",
@@ -592022,6 +591959,44 @@
     "שומ"
    ],
    "brand": "אראל תוצרת חקלאית בע"
+  }
+ },
+ {
+  "id": "g6985752009836",
+  "name": "שום 4 ראשים",
+  "category": "ירקות ופירות",
+  "brand": "אראל תוצרת חקלאית",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6985752009836",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "garlic",
+  "conceptFamily": {
+   "id": "garlic",
+   "name": "שום"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 4
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אראל תוצרת חקלאית בע",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "שומ"
+   ],
+   "brand": "אראל תוצרת חקלאית"
   }
  },
  {
@@ -599866,7 +599841,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018619308",
-  "basePrice": 21.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 2,
@@ -1001465,7 +1001440,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "693493266659",
-  "basePrice": 89.9,
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -1019704,7 +1019679,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "energy-drink",
   "conceptFamily": {
    "id": "energy-drink",
@@ -1019721,7 +1019696,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מונסטר אנרג'י לימטד",
+  "manufacturer": "מונסטר אנרג'י",
   "manufacturerKnown": true,
   "verified": true,
   "attrs": {
@@ -1021781,7 +1021756,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "608275991476",
-  "basePrice": 44.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🥤",
   "chains": 1,
@@ -1053202,8 +1053177,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "קוקה קולה",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "diet": [
@@ -1170372,13 +1170347,13 @@
   }
  },
  {
-  "id": "g835811000808",
+  "id": "g835811003137",
   "name": "כפיות איכותיות שקוף",
   "category": "ניקיון וטואלטיקה",
   "brand": "מיקרו",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "835811000808",
+  "gtin": "835811003137",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧴",
@@ -1170403,13 +1170378,13 @@
   }
  },
  {
-  "id": "g835811003137",
+  "id": "g835811000808",
   "name": "כפיות איכותיות שקוף",
   "category": "ניקיון וטואלטיקה",
   "brand": "מיקרו",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "835811003137",
+  "gtin": "835811000808",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧴",
@@ -1175270,6 +1175245,37 @@
   }
  },
  {
+  "id": "g7290112488435",
+  "name": "כפפות ניטריל S פאלאס",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "שרי גלובס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112488435",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "gloves-disposable",
+  "conceptFamily": {
+   "id": "gloves",
+   "name": "כפפות"
+  },
+  "conceptGroup": {
+   "id": "cleaning-tools",
+   "name": "אביזרי ניקיון"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "שרי גלובס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "שרי גלובס"
+  }
+ },
+ {
   "id": "g7290101828792",
   "name": "כפפות ניטריל S פאלאס",
   "category": "ניקיון וטואלטיקה",
@@ -1175329,37 +1175335,6 @@
   "verified": false,
   "attrs": {
    "brand": "פאלאס"
-  }
- },
- {
-  "id": "g7290112488435",
-  "name": "כפפות ניטריל S פאלאס",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "שרי גלובס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290112488435",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "gloves-disposable",
-  "conceptFamily": {
-   "id": "gloves",
-   "name": "כפפות"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "שרי גלובס",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "שרי גלובס"
   }
  },
  {
@@ -1256793,6 +1256768,41 @@
     "שקד"
    ],
    "brand": "סנו ספארק"
+  }
+ },
+ {
+  "id": "g7290122150100",
+  "name": "נוזל כלים ספארק + מש",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "סנו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290122150100",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "dish-soap",
+  "conceptFamily": {
+   "id": "dish",
+   "name": "שטיפת כלים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-dishwashing",
+   "name": "שטיפת כלים ומדיח"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סנו",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "סנו"
   }
  },
  {
@@ -1349688,6 +1349698,37 @@
   }
  },
  {
+  "id": "g7290112488640",
+  "name": "קערה מלבן לבן בלו שי",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "פאלאס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112488640",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "disposable-bowls",
+  "conceptFamily": {
+   "id": "disposable",
+   "name": "כלים חד פעמיים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "פאלאס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "פאלאס"
+  }
+ },
+ {
   "id": "g835811005100",
   "name": "קערה מעוטרת בינונית",
   "category": "ניקיון וטואלטיקה",
@@ -1442062,6 +1442103,40 @@
   }
  },
  {
+  "id": "g7290001979914",
+  "name": "משמש אוזבקי במשקל",
+  "category": "פיצוחים ופירות יבשים",
+  "brand": "דין שיווק",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001979914",
+  "basePrice": 69,
+  "aliases": [],
+  "icon": "🥜",
+  "chains": 1,
+  "conceptId": "dried-apricot",
+  "conceptFamily": {
+   "id": "dried",
+   "name": "פירות יבשים"
+  },
+  "conceptGroup": {
+   "id": "nuts-dried-fruit",
+   "name": "תמרים ופירות יבשים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "משמש"
+   ],
+   "brand": "דין"
+  }
+ },
+ {
   "id": "g7290017389004",
   "name": "משמש אוזבקי מיובש",
   "category": "פיצוחים ופירות יבשים",
@@ -1448984,7 +1449059,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290009069112",
-  "basePrice": 79,
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🥜",
   "chains": 1,
@@ -1557647,42 +1557722,6 @@
   }
  },
  {
-  "id": "g7290117767894",
-  "name": "מארז עגבניות קוביות",
-  "category": "שימורים",
-  "brand": "פגר די ג'ררדו",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117767894",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "tomato-diced",
-  "conceptFamily": {
-   "id": "tomato",
-   "name": "עגבניות"
-  },
-  "conceptGroup": {
-   "id": "pantry-canned",
-   "name": "שימורים, חמוצים וזיתים"
-  },
-  "size": {
-   "value": 1200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "פגר די ג'ררדו",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "form": "chopped",
-   "brand": "פגר די ג ררדו"
-  }
- },
- {
   "id": "g7290122632569",
   "name": "מארז עגבניות קוביות",
   "category": "שימורים",
@@ -1557716,6 +1557755,42 @@
   "attrs": {
    "form": "chopped",
    "brand": "דויה"
+  }
+ },
+ {
+  "id": "g7290117767894",
+  "name": "מארז עגבניות קוביות",
+  "category": "שימורים",
+  "brand": "פגר די ג'ררדו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117767894",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tomato-diced",
+  "conceptFamily": {
+   "id": "tomato",
+   "name": "עגבניות"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 1200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פגר די ג'ררדו",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "form": "chopped",
+   "brand": "פגר די ג ררדו"
   }
  },
  {
@@ -1593328,6 +1593403,43 @@
   }
  },
  {
+  "id": "g7290014973978",
+  "name": "מקרל מעושן פרוס בשמן",
+  "category": "שימורים",
+  "brand": "הרמס דגים בע\"מ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014973978",
+  "basePrice": 54.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mackerel-canned",
+  "conceptFamily": {
+   "id": "mackerel-canned",
+   "name": "מקרל בשמן (שימורים)"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "הרמס דגים",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "state": "smoked",
+   "form": "sliced",
+   "brand": "הרמס דגים"
+  }
+ },
+ {
   "id": "g7290011587635",
   "name": "מקרל מרוקאי ברוטב עגבניות 125 גר",
   "category": "שימורים",
@@ -1603234,7 +1603346,7 @@
   "id": "g7290120871465",
   "name": "נתחי טונה בהירה בשמן",
   "category": "שימורים",
-  "brand": null,
+  "brand": "טונה וייטנאם קומפני",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290120871465",
@@ -1603251,12 +1603363,19 @@
    "id": "pantry-canned",
    "name": "שימורים, חמוצים וזיתים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 560,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
+  "manufacturer": "טונה וייטנאם קומפני",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "טונה וייטנאם קומפני"
+  }
  },
  {
   "id": "g3560071612764",
@@ -1725125,6 +1725244,45 @@
   }
  },
  {
+  "id": "g710069812161",
+  "name": "רסק תפוחים גפן 6*112",
+  "category": "שימורים",
+  "brand": "קונזו פודס - Knouse",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069812161",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "applesauce",
+  "conceptFamily": {
+   "id": "applesauce",
+   "name": "רסק תפוחים"
+  },
+  "conceptGroup": {
+   "id": "pantry-sweet-spreads",
+   "name": "ריבה, דבש וממרחים מתוקים"
+  },
+  "size": {
+   "value": 112,
+   "unit": "g",
+   "count": 6
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "קונזו פודס - Knouse",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "form": "puree",
+   "flavour": [
+    "תפוח"
+   ],
+   "brand": "קונזו פודס - Knouse"
+  }
+ },
+ {
   "id": "g710069105058",
   "name": "רסק תפוחים גפן 6*112",
   "category": "שימורים",
@@ -1725155,44 +1725313,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": true,
-  "attrs": {
-   "form": "puree",
-   "flavour": [
-    "תפוח"
-   ]
-  }
- },
- {
-  "id": "g710069812161",
-  "name": "רסק תפוחים גפן 6*112",
-  "category": "שימורים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "710069812161",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "applesauce",
-  "conceptFamily": {
-   "id": "applesauce",
-   "name": "רסק תפוחים"
-  },
-  "conceptGroup": {
-   "id": "pantry-sweet-spreads",
-   "name": "ריבה, דבש וממרחים מתוקים"
-  },
-  "size": {
-   "value": 112,
-   "unit": "g",
-   "count": 6
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
   "attrs": {
    "form": "puree",
    "flavour": [
@@ -1725362,6 +1725482,46 @@
    "diet": [
     "sugar-free"
    ]
+  }
+ },
+ {
+  "id": "g710069305168",
+  "name": "רסק תפוחים תות גפן 6",
+  "category": "שימורים",
+  "brand": "קונזו פודס - Knouse",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069305168",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "applesauce",
+  "conceptFamily": {
+   "id": "applesauce",
+   "name": "רסק תפוחים"
+  },
+  "conceptGroup": {
+   "id": "pantry-sweet-spreads",
+   "name": "ריבה, דבש וממרחים מתוקים"
+  },
+  "size": {
+   "value": 672,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קונזו פודס - Knouse",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "form": "puree",
+   "flavour": [
+    "תות",
+    "תפוח"
+   ],
+   "brand": "קונזו פודס - Knouse"
   }
  },
  {
