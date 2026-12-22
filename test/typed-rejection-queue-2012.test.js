@@ -44,6 +44,6 @@ test('build wiring: queue items under both rules, a warn line, and the concept u
   const s = readFileSync(new URL('../scripts/build-products.mjs', import.meta.url), 'utf8');
   assert.match(s, /if \(gtin\) \{ const rej = typedRejection\(named, vote\); if \(rej\) conceptVoteRejected\.set\(gtin, rej\); \}/);
   assert.match(s, /rule: majority \? 'typed-majority-lost' : 'typed-minority-lost'/);
-  assert.match(s, /const items = \[\.\.\.checks\.items, \.\.\.attrsResult\.queueItems, \.\.\.verifiedConflictItems, \.\.\.typedItems\];/);
+  assert.match(s, /const items = \[\.\.\.checks\.items, \.\.\.attrsResult\.queueItems, \.\.\.verifiedConflictItems, \.\.\.typedItems[\],]/);
   assert.match(s, /warn: \$\{byRule\['typed-majority-lost'\] \?\? 0\} product\(s\) whose concept vote was won against typed names/);
 });

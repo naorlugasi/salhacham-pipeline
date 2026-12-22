@@ -678,12 +678,24 @@ const stateOfName = (stripped) => {
 /**
  * The state a barcode's names agree on: `entries` is `[{ stripped, conceptId }]`, one per name. Returns 'frozen'
  * or 'fresh' when at least one name that belongs to a state pair says so and none says the opposite, else null.
+ *
+ * 22.12.2026 (products, backend's empty meat cells): a name that reads as no concept at all still states the barcode's
+ * state when `winner` (the barcode's voted concept) is of a state pair and the name shares a word (no digits, no state
+ * word) with a name of the barcode that reads as the winner. Victory's "טחון בקר 1 קג מחפוד קפוא עוף ירושלים" is no
+ * concept (the maker's "עוף" trips the beef guard), so its "קפוא" was never read and the barcode stayed fresh beef-ground
+ * at every chain. A name with a concept of its own outside the pairs still says nothing, and so does an unread name that
+ * shares no word with the winner's names (a chain reusing the barcode for a frozen pizza cannot freeze a chicken breast).
  */
-const statedState = (entries, list) => {
+const statedState = (entries, list, winner = null) => {
   const pairs = statePairs(list);
+  const { frozen, fresh } = stateWords();
+  const wordsOf = (n) => normalizeText(n ?? '').split(/\s+/).filter((w) => w.length > 1 && !/\d/.test(w) && !frozen?.test(w) && !fresh?.test(w));
+  const pair = winner ? pairs.get(winner) : null;
+  const winnerWords = pair ? new Set(entries.filter((e) => e.conceptId === pair.fresh || e.conceptId === pair.frozen).flatMap((e) => wordsOf(e.stripped))) : new Set();
   const seen = new Set();
   for (const { stripped, conceptId } of entries) {
-    if (!conceptId || !pairs.has(conceptId)) continue;
+    if (!conceptId && !wordsOf(stripped).some((w) => winnerWords.has(w))) continue;
+    if (conceptId && !pairs.has(conceptId)) continue;
     const state = stateOfName(stripped);
     if (state) seen.add(state);
   }
@@ -830,7 +842,7 @@ export function conceptVote(named, conceptList = defaultConcepts(), gtin = null)
   const votes = new Map(); // FOR, per unit
   const against = new Map(); // every refusal, per unit
   const rivalled = new Map(); // the refusals that rank (see 2. above), per unit
-  const read = []; // every voting name with its own concept, for the state word (statedState)
+  const read = []; // every voting name, with its own concept or null, for the state word (statedState)
   const ballots = [];
   const texts = []; // every full name, stripped and normalized, with the concept it reads as, for the product-level veto below
   for (const n of (full.length ? full : clean)) {
@@ -840,6 +852,8 @@ export function conceptVote(named, conceptList = defaultConcepts(), gtin = null)
     const { hits, refused, scoped } = readConcepts(stripped, conceptList);
     const own = hits.length === 1 ? hits[0] : null;
     texts.push({ text: normalizeText(stripped), own });
+    // (a name of no concept is read for the state word only, against the winner's names: statedState, 22.12.2026)
+    if (!own) read.push({ stripped, conceptId: null });
     if (!own && !refused.length) continue;
     const weight = hasFlavourMarker(stripped) ? FLAVOUR_NAME_WEIGHT : 1;
     ballots.push({ name: n, conceptId: own?.id ?? null, refused: refused.map((c) => c.id), weight });
@@ -946,7 +960,7 @@ const pickConcept = (named, conceptList, gtin, reviewedNames = [], undecided = n
     const stripped = stripManufacturer(n, [reviewedCompanyBrand], conceptList);
     read.push({ stripped, conceptId: assignConcept(stripped, conceptList) });
   }
-  return conceptInState(winner, statedState(read, conceptList), conceptList);
+  return conceptInState(winner, statedState(read, conceptList, winner), conceptList);
 };
 
 /**
@@ -2270,6 +2284,127 @@ export function applyForeignBarcodeRows(chains, rows = loadForeignBarcodeRows())
 }
 
 /**
+ * Weighed in-store codes two chains use for two different products (main session 22.12.2026; products' list: Hazi Hinam
+ * lamb fat and Tiv Taam veal fillet on 7290008834810, mozzarella and peanuts on 7290000004815, frozen drumsticks and
+ * challah on 7290006719058). Merged, the product's names contradict, it gets no concept, and every row of it is lost to
+ * its concept card. demoteClashingSharedCodes settles this for the shared produce range; this is the same split for every
+ * other barcode that at least one chain sells by weight, on the strict evidence main approved:
+ *   - the chain families' names fall into clusters that share no identity word (identityWords / sameWord: manufacturer
+ *     stripped, selling-form words dropped, a cut last word read as a prefix) - spellings of one product share a word
+ *     or a concept, and two clusters of one group are never split (קשקבל / קאשקבל, לבנה / לאבנה);
+ *   - every family of every cluster that names a concept names one with a GROUP, and no two clusters share a group (a
+ *     concept with no group proves no difference: the cheese tapas platter against "פינצוס פלפלונים+גב." is queued).
+ * Then the cluster of a strict majority of the families keeps the code and the WEIGHED rows of every other family leave
+ * it (gtin null, like the produce codes): a weighed row with a concept is priced on its concept card. With no strict
+ * majority every weighed row leaves it. A row sold by the unit always keeps its barcode (it is a packaged product).
+ * No row is left without a card: a cluster may leave only when every weighed row of it reads as a concept that has a
+ * card (cardMinFamilies families sell that concept by weight, read from the names as the cards read them). One cluster
+ * that may not leave keeps the code whatever the majority; two or more and nothing is split (queued instead).
+ * What the rule leaves is returned as `queue` for the review queue (`barcode-collision`), for products to settle in
+ * config/products/foreign-barcode-rows.json one by one: clusters of names that share no word once the words common to
+ * many names are set aside (גבינה, טרי, פילה: in 1000 names or more), whose concepts differ or prices are 2x apart.
+ * Mutates the rows; returns { demoted, queue }.
+ */
+const COMMON_WORD_NAMES = 1000;
+export function splitForeignWeighedCodes(chains, list = defaultConcepts(), { commonWordNames = COMMON_WORD_NAMES } = {}) {
+  // Cheap pass first: which barcodes are sold by two families or more, one of them by weight. Only those are read.
+  const rowsByCode = new Map(); // code -> Map(familyHead -> { chainId, item, weighed })
+  const wordNames = new Map(); // word -> how many names hold it
+  for (const [chainId, { catalog }] of Object.entries(chains)) {
+    for (const item of catalog.items) {
+      if (!item.name) continue;
+      for (const w of new Set(normalizeText(item.name).split(' ').filter(Boolean).map(stem))) wordNames.set(w, (wordNames.get(w) ?? 0) + 1);
+      if (!item.gtin) continue;
+      const fams = rowsByCode.get(item.gtin) ?? new Map();
+      const head = familyHead(chainId);
+      const f = fams.get(head);
+      if (f) f.weighed ||= Boolean(item.isWeighted);
+      else fams.set(head, { chainId, item, weighed: Boolean(item.isWeighted) });
+      rowsByCode.set(item.gtin, fams);
+    }
+  }
+  const byCode = new Map(); // code -> Map(familyHead -> { chainId, name, price, weighed, words, conceptId })
+  for (const [code, fams] of rowsByCode) {
+    if (fams.size < 2 || ![...fams.values()].some((f) => f.weighed)) continue;
+    byCode.set(code, new Map([...fams].map(([head, { chainId, item, weighed }]) => [head, {
+      chainId, name: item.name, price: Number(item.price) || null, weighed, words: identityWords(item, list),
+      conceptId: assignConcept(stripManufacturer(item.name, manufacturerCandidates(item), list), list),
+    }])));
+  }
+  // The concept cards as buildConceptProducts builds them from these rows (a card reads every weighed row, barcoded or
+  // not, so the split moves no row on or off a card - it only decides which rows still make the barcode's product).
+  // Built only when some barcode could be split.
+  let cards = null;
+  const share = (a, b) => a.some((w, i) => b.some((x, j) => sameWord(w, x, i === a.length - 1) || sameWord(x, w, j === b.length - 1)));
+  const rare = (ws) => ws.filter((w) => (wordNames.get(w) ?? 0) < commonWordNames);
+  const hasCard = (c) => {
+    cards ??= new Set(buildConceptProducts(chains, list).products.map((p) => p.conceptId));
+    return !!c && cards.has(c);
+  };
+  const clustersOf = (fams, words) => {
+    const heads = [...fams.keys()];
+    const root = new Map(heads.map((h) => [h, h]));
+    const find = (h) => (root.get(h) === h ? h : find(root.get(h)));
+    for (let i = 0; i < heads.length; i++) for (let j = i + 1; j < heads.length; j++) {
+      if (share(words(fams.get(heads[i])), words(fams.get(heads[j])))) root.set(find(heads[i]), find(heads[j]));
+    }
+    const out = new Map();
+    for (const h of heads) out.set(find(h), [...(out.get(find(h)) ?? []), h]);
+    return [...out.values()];
+  };
+  const demote = new Map(); // code -> Set(familyHead) whose weighed rows leave it
+  const queue = [];
+  for (const [code, fams] of byCode) {
+    if (fams.size < 2 || ![...fams.values()].some((f) => f.weighed)) continue;
+    const describe = (hs) => {
+      const concepts = hs.map((h) => fams.get(h).conceptId).filter(Boolean);
+      const groups = concepts.map((c) => conceptGroupFor(c, list)?.id ?? null);
+      const mayLeave = () => hs.every((h) => !fams.get(h).weighed || hasCard(fams.get(h).conceptId));
+      return { heads: hs, concepts: new Set(concepts), groups: new Set(groups.filter(Boolean)), ungrouped: groups.some((g) => !g), mayLeave };
+    };
+    const parts = clustersOf(fams, (f) => f.words).map(describe);
+    if (parts.length > 1) {
+      const disjoint = parts.every((a, i) => parts.every((b, j) => i === j || ![...a.groups].some((g) => b.groups.has(g))));
+      const grouped = disjoint && parts.every((pt) => pt.groups.size && !pt.ungrouped);
+      const stuck = grouped ? parts.filter((pt) => !pt.mayLeave()) : [];
+      if (grouped && stuck.length <= 1) {
+        const top = stuck[0] ?? parts.find((pt) => pt.heads.length * 2 > fams.size) ?? null;
+        demote.set(code, new Set(parts.filter((pt) => pt !== top).flatMap((pt) => pt.heads)));
+        continue;
+      }
+    }
+    const loose = clustersOf(fams, (f) => rare(f.words)).map(describe);
+    if (loose.length < 2) continue;
+    const rows = [...fams.values()];
+    const conceptsDiffer = new Set(loose.flatMap((pt) => [...pt.concepts])).size > 1;
+    // (kilo prices compare only between weighed rows: a 2 kg bag sold by the unit is no price gap)
+    const prices = rows.filter((r) => r.weighed).map((r) => r.price).filter((x) => x > 0);
+    const apart = prices.length > 1 && Math.max(...prices) >= 2 * Math.min(...prices);
+    const forms = new Set(rows.map((r) => r.weighed)).size > 1;
+    // (weighed against a unit only when a side reads as no concept - a bottle deposit on a lemon's code; one concept sold
+    // by weight at one chain and by the unit at another, under two spellings, is one product)
+    const unread = forms && loose.some((pt) => !pt.concepts.size);
+    if (conceptsDiffer || apart || unread) {
+      queue.push({ gtin: code, reason: [conceptsDiffer && 'concepts differ', apart && 'prices 2x apart', forms && 'weighed against unit'].filter(Boolean).join(', '),
+        groupsDiffer: loose.every((a, i) => loose.every((b, j) => i === j || ![...a.groups].some((g) => b.groups.has(g)))),
+        clusters: loose.map((pt) => pt.heads.map((h) => { const r = fams.get(h); return { chain: r.chainId, name: r.name, price: r.price, weighed: r.weighed, conceptId: r.conceptId }; })) });
+    }
+  }
+  const demoted = [];
+  for (const [chainId, data] of Object.entries(chains)) {
+    const head = familyHead(chainId);
+    for (const item of data.catalog.items) {
+      if (item.gtin && item.isWeighted && demote.get(item.gtin)?.has(head)) { demoted.push({ chain: chainId, code: item.gtin, name: item.name, price: item.price ?? null }); item.gtin = null; }
+    }
+    // (the chain's online price of a code it no longer sells under that barcode goes with it)
+    for (const code of Object.keys(data.online?.items ?? {})) {
+      if (demote.get(code)?.has(head) && !data.catalog.items.some((i) => i.gtin === code)) delete data.online.items[code];
+    }
+  }
+  return { demoted, queue };
+}
+
+/**
  * A chain's SHORT code for a weighed item is often the tail of the barcode the other chains publish for the same
  * item: Victory files Dean's Moroccan olive as 9077490 where Shufersal and Hatzi Hinam file 7290009077490, and
  * Yochananof files Tnuva's parmesan as 46563 where four chains file 7290000046563. With no barcode the row was
@@ -2654,6 +2789,10 @@ if (isMain) {
   // Naor 14.12.2026: reviewed rows where one chain uses a barcode for an entirely different product leave that barcode.
   const foreign = applyForeignBarcodeRows(chains);
   console.log(`foreign barcode rows taken off their barcode (config/products/foreign-barcode-rows.json): ${foreign.dropped.length} row(s)${foreign.dropped.length ? ` - ${foreign.dropped.map((d) => `${d.chain} ${d.gtin} "${d.name}"`).join(', ')}` : ''}${foreign.stale.length ? `; listed but not in today's files: ${foreign.stale.map((r) => `${r.chain} ${r.gtin}`).join(', ')}` : ''}`);
+  // Main session 22.12.2026: weighed codes two families use for two different products, on strict evidence; what the
+  // rule leaves is queued (barcode-collision) for products to settle in foreign-barcode-rows.json.
+  const collisions = splitForeignWeighedCodes(chains);
+  console.log(`weighed codes two chains use for different products, split: ${collisions.demoted.length} row(s) off their barcode${collisions.demoted.length ? ` - ${collisions.demoted.map((d) => `${d.chain} ${d.code} "${d.name}"`).join(', ')}` : ''}; left for review: ${collisions.queue.length} (barcode-collision)`);
   // Ruling 9 (22.11.2026): barcodes that are one product on strong evidence are folded here, on the rows of this build.
   const strong = applyStrongAliases(chains, gtinAliases);
   const buildAliases = [...gtinAliases, ...strong.aliases];
@@ -2803,13 +2942,33 @@ if (isMain) {
         suggestion: null,
       }],
     }));
-    const items = [...checks.items, ...attrsResult.queueItems, ...verifiedConflictItems, ...typedItems];
+    // "barcode-collision" (splitForeignWeighedCodes, main session 22.12.2026): a weighed code whose chains' names share no
+    // word and read as different concepts, or are priced 2x apart, that the strict split did not settle. High when the
+    // concepts sit in different groups or the prices are 2x apart; low otherwise (two cheeses of one group).
+    const byGtinProduct = new Map(products.filter((p) => p.gtin).map((p) => [p.gtin, p]));
+    const collisionItems = collisions.queue.map((q) => {
+      const p = byGtinProduct.get(q.gtin);
+      const rows = q.clusters.flat();
+      const high = q.groupsDiffer || /2x/.test(q.reason);
+      return {
+        id: p?.id ?? `g${q.gtin}`, name: p?.name ?? rows[0].name, category: p?.category ?? null, conceptId: p?.conceptId ?? null, chains: p?.chains ?? null,
+        names: rows.map((r) => `${r.chain}: ${r.name}`),
+        checks: [{
+          rule: 'barcode-collision', priority: high ? 'high' : 'low',
+          detail: `${q.reason}: ${q.clusters.map((cl) => cl.map((r) => `${r.chain} "${r.name}" ${r.weighed ? 'kg' : 'unit'} ${r.price ?? '?'} ${r.conceptId ?? '-'}`).join(' + ')).join(' | ')}`,
+          gtin: q.gtin, clusters: q.clusters,
+          suggestion: 'config/products/foreign-barcode-rows.json',
+        }],
+      };
+    });
+    const items = [...checks.items, ...attrsResult.queueItems, ...verifiedConflictItems, ...typedItems, ...collisionItems];
     const byRule = { ...checks.byRule };
-    for (const item of [...attrsResult.queueItems, ...verifiedConflictItems, ...typedItems]) for (const c of item.checks) byRule[c.rule] = (byRule[c.rule] ?? 0) + 1;
+    for (const item of [...attrsResult.queueItems, ...verifiedConflictItems, ...typedItems, ...collisionItems]) for (const c of item.checks) byRule[c.rule] = (byRule[c.rule] ?? 0) + 1;
     writeFileSync(path.join(ROOT, 'data', 'review-queue.json'), JSON.stringify({ version: 1, generatedAt: new Date().toISOString(), count: items.length, byRule, items }, null, 1) + '\n');
     if (checks.items.length) console.error(`warn: ${summarizeChecks(checks)} - data/review-queue.json`);
     if (attrsResult.queueItems.length) console.error(`warn: ${attrsResult.queueItems.length} product(s) queued for an attrs conflict (attrs-conflict) - data/review-queue.json`);
     if (verifiedConflictItems.length) console.error(`warn: ${verifiedConflictItems.length} merged product(s) with a per-id record conflict (verified-conflict) - data/review-queue.json`);
+    if (collisionItems.length) console.error(`warn: ${collisionItems.length} weighed code(s) two chains may use for different products, left for review (barcode-collision) - settle in config/products/foreign-barcode-rows.json; data/review-queue.json`);
     if (typedItems.length) console.error(`warn: ${byRule['typed-majority-lost'] ?? 0} product(s) whose concept vote was won against typed names from as many chains or more (typed-majority-lost), ${byRule['typed-minority-lost'] ?? 0} against typed names from fewer chains (typed-minority-lost) - settle in the concept rules; data/review-queue.json`);
   }
   // A barcode whose names tie between two concepts gets none (conceptVote). A warn line, never an abort.
