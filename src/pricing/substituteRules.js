@@ -701,6 +701,13 @@ export function compileRules(raw) {
     // confirm-only, with 'fresh-not-frozen' / 'frozen-not-fresh' (`stateFallback`; the callers use it only when the line's
     // own state has no stand-in).
     stateTwins: raw.stateTwins?.enabled === true,
+    // rules.json `stateTwins.withFormOfSale` (main session 22.12.2026 under Naor's 6.12 rulings 6 and 20): the twin may also be
+    // the other form of sale (a weighed fresh part against a packed frozen one, or the reverse) - one allowed pair of
+    // differences, both caveats, confirm-only. `departments` limits it; absent = every department where the form rules
+    // already let the other form through.
+    stateTwinForm: raw.stateTwins?.enabled === true && raw.stateTwins?.withFormOfSale?.enabled === true
+      ? { departments: Array.isArray(raw.stateTwins.withFormOfSale.departments) ? new Set(raw.stateTwins.withFormOfSale.departments.filter((d) => typeof d === 'string' && !d.startsWith('_'))) : null }
+      : null,
     // rules.json `sameSizeOnly` (Naor 6.12.2026, ruling 7): concepts whose stand-ins keep the shopper's size (formula).
     // rules.json `breadForm` (Naor 9.12.2026, QA R5 issue 3): rolls and a loaf of one bread concept are two forms of it.
     breadForm: { concepts: new Set((raw.breadForm?.concepts ?? []).filter((id) => typeof id === 'string' && !id.startsWith('_'))), rollMaxGrams: Number(raw.breadForm?.rollMaxGrams) || 200 },
@@ -3089,9 +3096,13 @@ function compatibleCore({ product, candidate, requireSize, sizeUnit = null, same
       else return { ok: false, reason: 'price-band' };
     }
   }
-  // (ruling 6: the fresh/frozen twin is the one difference, with another size at most - never another form of sale,
-  // flavour, line or percent on top of it)
-  if (stateTwin && caveats.some((c) => c !== 'other-size' && c !== 'fresh-not-frozen' && c !== 'frozen-not-fresh')) return { ok: false, reason: 'form' };
+  // (ruling 6: the fresh/frozen twin is the one difference, with another size at most - never a flavour, line or percent
+  // on top of it. Main session 22.12.2026, rules.json stateTwins.withFormOfSale: the other form of sale is the one pair
+  // allowed with it - meat's fresh part is weighed and its frozen twin packed, so ruling 6 found nothing for a fat, brain
+  // or tongue line. Only a real other form (`otherForm`: weighed against a packed side of stated weight, as the form rules
+  // above already demand), both caveats on the offer, confirm-only; any third difference is still refused.)
+  const twinForm = stateTwin && otherForm && !!r.stateTwinForm && (!r.stateTwinForm.departments || r.stateTwinForm.departments.has(product.category));
+  if (stateTwin && caveats.some((c) => c !== 'other-size' && c !== 'fresh-not-frozen' && c !== 'frozen-not-fresh' && !(twinForm && c === 'other-form-of-sale'))) return { ok: false, reason: 'form' };
   // Rolls and a loaf (Naor 9.12.2026, "כן, בשני הכיוונים"; QA R5 issue 3: Victory filled a 4 x 125 g frena line with a
   // 550 g loaf, plain): in a bread concept (rules.json breadForm) a pack of rolls - more than one piece, each at most
   // rollMaxGrams, or a bare count of pieces - and a loaf - one piece heavier than that - are two forms of the same bread.

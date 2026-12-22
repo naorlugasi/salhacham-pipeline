@@ -762,7 +762,11 @@
  },
  "stateTwins": {
   "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 6: the fresh and the frozen twin concepts (X / X-frozen) answer each other on a missing line only, confirm-only, with the caveat fresh-not-frozen (the shopper's line is frozen) or frozen-not-fresh (verdict.stateFallback); the callers use it only when the line's own state has no stand-in, and count it in the basket. A cheaper offer never crosses. With another size at most.",
-  "enabled": true
+  "enabled": true,
+  "withFormOfSale": {
+   "_doc": "Main session 22.12.2026, under Naor's delegation and his 6.12 rulings (fresh-for-frozen confirm-only; packed against the counter allowed): fresh/frozen together with the other form of sale is one allowed pair of differences - in meat the fresh part is sold by weight and its frozen twin in a pack (or the reverse), so before this every twin also carried other-form-of-sale and was refused 'form' (backend docs/meat-empty-cells-22.12.md: lamb fat, beef brain, tongue). Missing line only, confirm-only, both caveats on the offer, priced per kilo only when the packed side states its weight (a pack of unknown weight stays out, as the form rules already say). Any third difference is still refused. departments: where it holds; absent = wherever the form rules let the other form through. Read by compatibleCore() in src/pricing/substituteRules.js; an older engine ignores the key.",
+   "enabled": true
+  }
  },
  "sameSizeOnly": {
   "_doc": "Naor 6.12.2026, to the main session (one question card each), relayed to the pipeline by the main session, ruling 7: infant formula keeps cross-brand stand-ins of the same stage and size, confirm-only (conceptPolicy none + confirmOnly) and out of the size band (sizeBand.excludeConcepts): another size is no stand-in.",

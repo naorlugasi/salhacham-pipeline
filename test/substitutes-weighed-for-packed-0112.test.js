@@ -38,7 +38,11 @@ test('a packed frozen salmon line takes the weighed frozen fillet: per kilo, oth
 test('nothing else is relaxed - a cheaper offer, an unsized pack, fresh for frozen, a dearer kilo, other departments', () => {
   assert.equal(judge(PACK, WEIGHED, { purpose: 'cheaper' }).reason, 'form-of-sale', 'a cheaper offer stays the same form of sale');
   assert.equal(judge({ ...PACK, size: null }, WEIGHED).reason, 'form-of-sale', 'a pack of unknown weight cannot be priced per kilo');
-  assert.equal(judge(PACK, { ...WEIGHED, conceptId: 'salmon-portions', name: 'נתחי פילה סלמון טרי' }).ok, false, 'fresh is not frozen');
+  // (fresh is not frozen: until 22.12.2026 refused outright; since then - main session under Naor's 6.12 rulings, rules.json
+  // stateTwins.withFormOfSale - the twin with the other form of sale is the one allowed pair, a confirm-only fallback
+  // carrying both caveats, never a plain stand-in)
+  const twin = judge(PACK, { ...WEIGHED, conceptId: 'salmon-portions', name: 'נתחי פילה סלמון טרי' });
+  assert.deepEqual([twin.ok, [...twin.caveats].sort(), twin.confirmOnly, twin.stateFallback], [true, ['fresh-not-frozen', 'other-form-of-sale'], true, true], 'fresh for frozen only as the confirm-only twin');
   assert.equal(judge(PACK, WEIGHED, { candidatePrice: 200 }).reason, 'price-band', '200/kg against 99.80/kg');
   const NUTS = 'פיצוחים ופירות יבשים';
   assert.equal(judge({ ...PACK, conceptId: 'walnuts', category: NUTS, name: 'אגוז מלך 250 גר', size: g(250) }, { ...WEIGHED, conceptId: 'walnuts', category: NUTS, name: 'אגוז מלך במשקל' }, { referencePrice: 14.9, candidatePrice: 59.9 }).reason, 'form-of-sale', 'nuts: a packed line is not offered the weighed row (not ruled)');
