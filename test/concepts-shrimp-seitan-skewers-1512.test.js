@@ -29,8 +29,9 @@ test('seitan: its own concept in the vegan department; a chocolate that only con
 });
 
 test('skewers: a meat skewer is meat, a bamboo skewer stays a kitchen item', () => {
-  for (const n of ['שיפודי אנטריקוט טרי', 'שיפודי אנטריקוט קפוא', 'קוביות שייטל לשיפודי']) assert.equal(concept(n), 'meat-skewers', n);
+  for (const n of ['שיפודי אנטריקוט טרי', 'קוביות שייטל לשיפודי']) assert.equal(concept(n), 'meat-skewers', n);
   assert.equal(dept('שיפודי אנטריקוט טרי'), 'בשר ועוף');
+  assert.equal(concept('שיפודי אנטריקוט קפוא'), 'meat-skewers-frozen'); // 22.12.2026: skewers got their frozen twin
   assert.equal(concept('שיפודי במבוק 100 יח'), 'bamboo-skewers');
   assert.equal(concept('שיפודי פרגית'), 'chicken-thigh-fillet');
   assert.notEqual(concept('שיפוד גומיבורגר 20 י'), 'bamboo-skewers');
