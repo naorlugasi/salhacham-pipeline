@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generatedAt": "2026-12-22T04:21:35.210Z",
- "count": 2199,
+ "generatedAt": "2026-12-22T04:48:08.990Z",
+ "count": 2200,
  "byRule": {
   "label-vs-rules": 436,
   "concept-category": 167,
@@ -11,7 +11,7 @@
   "type-word": 31,
   "department-contradiction": 15,
   "attrs-conflict": 37,
-  "typed-minority-lost": 262,
+  "typed-minority-lost": 263,
   "typed-majority-lost": 61
  },
  "items": [
@@ -49769,6 +49769,44 @@
    ]
   },
   {
+   "id": "g7290002972426",
+   "name": "קמח מלא% 80 ללא צורך בניפוי 1 קג שטיבל",
+   "category": "שימורים",
+   "conceptId": "flour-white",
+   "chains": 6,
+   "names": [
+    "hazihinam: קמח חיטה 80% 1 ק\"ג",
+    "keshet: קמח שטיבל 80% ללא צו",
+    "tivtaam: קמח שטיבל 80% ללא ניפוי 1 ק\"ג",
+    "victory: קמח מלא% 80 ללא צורך בניפוי 1 קג שטיבל",
+    "yochananof: קמח שטיבל 80% ל.צ.נ",
+    "yochananof_b: קמח שטיבל 80% ל.צ.נ"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner flour-white (5 chain(s): hazihinam, keshet, tivtaam, yochananof, yochananof_b) rejected by flour-whole-wheat (1 chain(s): victory)",
+     "gtin": "7290002972426",
+     "winner": "flour-white",
+     "rejecting": [
+      "flour-whole-wheat"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "keshet",
+      "tivtaam",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "victory"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290017023809",
    "name": "ספרינג תפ אגס סב 250(4)",
    "category": "משקאות",
@@ -52833,14 +52871,14 @@
   },
   {
    "id": "g7290019035084",
-   "name": "אוכמניות כחולות קפוא 400 גר`פילגוד",
+   "name": "אוכמניות כחולות קפוא 400 גר` פילגוד",
    "category": "מעדנייה",
    "conceptId": "blueberry-frozen",
    "chains": 3,
    "names": [
     "mck: אוכמניות כחולות",
     "ramilevy: אוכמניות כחולות 400",
-    "victory: אוכמניות כחולות קפוא 400 גר`פילגוד"
+    "victory: אוכמניות כחולות קפוא 400 גר` פילגוד"
    ],
    "checks": [
     {
