@@ -351,7 +351,7 @@
   "id": "g7290014867956",
   "name": "אבקה להכנת שוקו אינד",
   "category": "שימורים",
-  "brand": "דרומה י.א.ט בעמ",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014867956",
@@ -362,15 +362,11 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 1300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "דרומה י.א.ט",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -1205,7 +1201,7 @@
   "id": "g7290014017320",
   "name": "אבקת מרק בטעם עוף ל.",
   "category": "שימורים",
-  "brand": null,
+  "brand": "נטורל קייקס",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014017320",
@@ -1222,11 +1218,15 @@
    "id": "pantry-soups",
    "name": "מרקים ותבשילים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "נטורל קייקס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -1265,7 +1265,7 @@
   "id": "g7290014017337",
   "name": "אבקת מרק בצל ל.גלוטן",
   "category": "שימורים",
-  "brand": null,
+  "brand": "נטורל קייקס",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014017337",
@@ -1282,11 +1282,15 @@
    "id": "pantry-soups",
    "name": "מרקים ותבשילים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "נטורל קייקס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -1329,10 +1333,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112965264",
-  "basePrice": 5.9,
+  "basePrice": 6.3,
   "aliases": [],
   "icon": "🥫",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "soup-instant",
   "conceptFamily": {
    "id": "soup",
@@ -2280,7 +2284,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "curry-powder",
   "conceptFamily": {
    "id": "curry",
@@ -4354,7 +4358,7 @@
   "id": "g693493305587",
   "name": "אורגנו טרי מהשורש אר",
   "category": "שימורים",
-  "brand": null,
+  "brand": "בוסתן עשבי תיבול",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "693493305587",
@@ -4368,8 +4372,8 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "בוסתן עשבי תיבול",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -5732,7 +5736,39 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "SULSON",
+  "manufacturer": "שקדיה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g8906099460423",
+  "name": "אורז בסמטי הר הכרמל",
+  "category": "שימורים",
+  "brand": "גי אר אם אוברסיס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8906099460423",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "rice-basmati",
+  "conceptFamily": {
+   "id": "rice",
+   "name": "אורז"
+  },
+  "conceptGroup": {
+   "id": "pantry-rice-legumes-grains",
+   "name": "אורז, קטניות ודגנים"
+  },
+  "size": {
+   "value": 5000,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גי אר אם אוברסיס",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -6414,38 +6450,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g8906012002457",
-  "name": "אורז בסמטי פרימו 5 ק",
-  "category": "שימורים",
-  "brand": "PRIMO",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8906012002457",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "rice-basmati",
-  "conceptFamily": {
-   "id": "rice",
-   "name": "אורז"
-  },
-  "conceptGroup": {
-   "id": "pantry-rice-legumes-grains",
-   "name": "אורז, קטניות ודגנים"
-  },
-  "size": {
-   "value": 5000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "וינדו רייס מיילז",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -7267,7 +7271,7 @@
   "id": "g7290117909645",
   "name": "אורז יסמין שקדיה 2 ק",
   "category": "שימורים",
-  "brand": "טאומי פוד",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117909645",
@@ -7284,15 +7288,11 @@
    "id": "pantry-rice-legumes-grains",
    "name": "אורז, קטניות ודגנים"
   },
-  "size": {
-   "value": 2000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "טאומי פוד",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -8690,7 +8690,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "835811004714",
-  "basePrice": 7.9,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -11993,7 +11993,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "noodles",
   "conceptFamily": {
    "id": "noodles",
@@ -12010,7 +12010,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פי.פי.איג' ארטלקס",
+  "manufacturer": "פי פי אייג",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -12778,8 +12778,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קינגדאו ספרינג",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -12952,7 +12952,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קינגדאו ספרינג",
+  "manufacturer": "ישראל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -17490,10 +17490,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290004219284",
-  "basePrice": 16.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "anchovy",
   "conceptFamily": {
    "id": "anchovy",
@@ -17510,7 +17510,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וילי פוד",
+  "manufacturer": "פילוט אס פי אי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -17820,7 +17820,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פרינסס ניולאט",
+  "manufacturer": "אסם",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -18187,7 +18187,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "soy-sauce",
   "conceptFamily": {
    "id": "soy-sauce",
@@ -19784,10 +19784,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002111474",
-  "basePrice": 9.9,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -25266,10 +25266,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290113192997",
-  "basePrice": 16.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "olives",
   "conceptFamily": {
    "id": "olives",
@@ -25448,10 +25448,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019333616",
-  "basePrice": 18.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "pickled-vegetables-mix",
   "conceptFamily": {
    "id": "pickled",
@@ -25468,8 +25468,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "בית השיטה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -25782,10 +25782,32 @@
   "id": "g840762018017",
   "name": "בסיס להכנת פאי גליקס",
   "category": "שימורים",
-  "brand": "Gilster Mary Lee",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "840762018017",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g710069811126",
+  "name": "בסיס להכנת פאי הדר 1",
+  "category": "שימורים",
+  "brand": "גליקס פוד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069811126",
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
@@ -25800,30 +25822,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "Gilster Mary Lee",
+  "manufacturer": "גליקס פוד",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g710069811126",
-  "name": "בסיס להכנת פאי הדר 1",
-  "category": "שימורים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "710069811126",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -25853,7 +25853,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "ריץ",
+  "manufacturer": "ריצ' פרודקטס קורפריי",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -25969,7 +25969,7 @@
   "id": "g25675705654",
   "name": "בצל מטוגן פריך שקית",
   "category": "שימורים",
-  "brand": null,
+  "brand": "TOP TASTE B.V.",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "25675705654",
@@ -25986,11 +25986,47 @@
    "id": "pantry-spices",
    "name": "תבלינים ומלח"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "TOP TASTE B.V.",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427100403",
+  "name": "בצל מטוגן קריספי ליב",
+  "category": "שימורים",
+  "brand": "וו.אף.",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427100403",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "fried-onion-crispy",
+  "conceptFamily": {
+   "id": "fried-onion-crispy",
+   "name": "שביבי בצל (קריספי)"
+  },
+  "conceptGroup": {
+   "id": "pantry-spices",
+   "name": "תבלינים ומלח"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וו.אף.",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -26237,7 +26273,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "ברילה",
+  "manufacturer": "ברילה ג'י.אי.אר. פרט",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -28559,7 +28595,7 @@
   "id": "g8410376033267",
   "name": "גולון ביסקויט דגנים",
   "category": "שימורים",
-  "brand": null,
+  "brand": "גולון",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8410376033267",
@@ -28585,7 +28621,7 @@
   "id": "g8410376064469",
   "name": "גולון-ביסקויט דגנים לל\"ס עם ש.מריר 150 ג",
   "category": "שימורים",
-  "brand": null,
+  "brand": "גולון",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8410376064469",
@@ -36470,7 +36506,7 @@
   "id": "g7290012359507",
   "name": "דבש טבע הדבש 350 גרם",
   "category": "שימורים",
-  "brand": "מכוורת עמק חפר",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012359507",
@@ -36494,8 +36530,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מכוורת עמק חפר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -37358,7 +37394,7 @@
   "id": "g7290112128348",
   "name": "דבש לחיץ מפרחי בר מל",
   "category": "שימורים",
-  "brand": "מאיס דבש בע\"מ",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112128348",
@@ -37375,15 +37411,11 @@
    "id": "pantry-sweet-spreads",
    "name": "ריבה, דבש וממרחים מתוקים"
   },
-  "size": {
-   "value": 680,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "מאיס דבש",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -38455,6 +38487,70 @@
   "verified": false
  },
  {
+  "id": "g30000063224",
+  "name": "דגני בוקר אוריגנל בט",
+  "category": "שימורים",
+  "brand": "קוואקר אוטס קומפני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "30000063224",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 370,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קוואקר אוטס קומפני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g30000063545",
+  "name": "דגני בוקר אוריגנל לי",
+  "category": "שימורים",
+  "brand": "קוואקר אוטס קומפני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "30000063545",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 370,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קוואקר אוטס קומפני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g4005528126092",
   "name": "דגני בוקר בוב ספוג 385 גר",
   "category": "שימורים",
@@ -38897,6 +38993,38 @@
   "verified": true
  },
  {
+  "id": "g7290020077370",
+  "name": "דגני בוקר האני בנצ",
+  "category": "שימורים",
+  "brand": "פוסט לקיוויל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020077370",
+  "basePrice": 22.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-honey-bunches",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט לקיוויל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290020077387",
   "name": "דגני בוקר האני בנצ",
   "category": "שימורים",
@@ -38904,6 +39032,38 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020077387",
+  "basePrice": 22.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-honey-bunches",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט לקיוויל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290020077394",
+  "name": "דגני בוקר האני בנצ",
+  "category": "שימורים",
+  "brand": "פוסט לקיוויל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020077394",
   "basePrice": 22.9,
   "aliases": [],
   "icon": "🥫",
@@ -38961,6 +39121,38 @@
   "verified": false
  },
  {
+  "id": "g6009606260218",
+  "name": "דגני בוקר וויטביקס 4",
+  "category": "שימורים",
+  "brand": "ויטביקס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6009606260218",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-weetabix",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 450,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ויטביקס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g5010029000061",
   "name": "דגני בוקר וויטביקס מחיטה מלאה 430 גר",
   "category": "שימורים",
@@ -38971,7 +39163,7 @@
   "basePrice": 25.2,
   "aliases": [],
   "icon": "🥫",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "cereal-weetabix",
   "conceptFamily": {
    "id": "cereal",
@@ -38988,7 +39180,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "ויטהביקס לימיטד",
+  "manufacturer": "ויטביקס",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -39015,6 +39207,38 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "post consumer brands",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g78328171818",
+  "name": "דגני בוקר חיטה מלאה",
+  "category": "שימורים",
+  "brand": "פוסט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "78328171818",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 439,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט פודס",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -39929,6 +40153,102 @@
   "verified": true
  },
  {
+  "id": "g65633197978",
+  "name": "דגני בוקר צ'קס אורז",
+  "category": "שימורים",
+  "brand": "ג'נרל מילס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "65633197978",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ג'נרל מילס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g65633400139",
+  "name": "דגני בוקר צ'קס בטעם",
+  "category": "שימורים",
+  "brand": "ג'נרל מילס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "65633400139",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 345,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ג'נרל מילס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g65633198234",
+  "name": "דגני בוקר צ'קס בטעם",
+  "category": "שימורים",
+  "brand": "גנרל מילס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "65633198234",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 354,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גנרל מילס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g42400108153",
   "name": "דגני בוקר צבעוניים בטעם פירות טוטי פרוטיס",
   "category": "שימורים",
@@ -40025,6 +40345,38 @@
   "verified": false
  },
  {
+  "id": "g7290020077448",
+  "name": "דגני בוקר קוקו פאבלס",
+  "category": "שימורים",
+  "brand": "פוסט לקיוויל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020077448",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 311,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט לקיוויל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g8445290964595",
   "name": "דגני בוקר קיטקט 330 גרם",
   "category": "שימורים",
@@ -40057,6 +40409,38 @@
   "verified": true
  },
  {
+  "id": "g7290020077424",
+  "name": "דגני בוקר קינמון פאב",
+  "category": "שימורים",
+  "brand": "פוסט לקיוויל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020077424",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 311,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט לקיוויל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290123640051",
   "name": "דגני בוקר קינמוני 50",
   "category": "שימורים",
@@ -40085,6 +40469,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "סררה פודס, יו איי בי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g21859046209",
+  "name": "דגני בוקר קירספי ריי",
+  "category": "שימורים",
+  "brand": "KEMOCH FOOD",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "21859046209",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 369,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "KEMOCH FOOD",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -40283,6 +40699,70 @@
   "verified": false
  },
  {
+  "id": "g78328031006",
+  "name": "דגני בוקר קריספי ריי",
+  "category": "שימורים",
+  "brand": "פוסט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "78328031006",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g78328031013",
+  "name": "דגני בוקר ריבועי אור",
+  "category": "שימורים",
+  "brand": "פוסט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "78328031013",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פוסט פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g884912378118",
   "name": "דגני בוקר רייזן ברן 471 גר",
   "category": "שימורים",
@@ -40293,7 +40773,7 @@
   "basePrice": 26.2,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "cereal-raisin-bran",
   "conceptFamily": {
    "id": "cereal",
@@ -40310,8 +40790,40 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "פוסט לקיוויל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g65633132856",
+  "name": "דגני בוקר ריסיס פאפס",
+  "category": "שימורים",
+  "brand": "גנרל מילס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "65633132856",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-sweetened-other",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 326,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גנרל מילס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -41747,8 +42259,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "אסם",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -42333,6 +42845,32 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אובלקה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290000446394",
+  "name": "דייסת שיבולת שועל ב.",
+  "category": "שימורים",
+  "brand": "בטר אנד דיפרנט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000446394",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "בטר אנד דיפרנט",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -47252,7 +47790,7 @@
   "basePrice": 6.3,
   "aliases": [],
   "icon": "🥫",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "soup-instant",
   "conceptFamily": {
    "id": "soup",
@@ -47263,11 +47801,11 @@
    "name": "מרקים ותבשילים"
   },
   "size": {
-   "value": 52,
+   "value": 38,
    "unit": "g",
-   "count": 1
+   "count": 2
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אסם",
   "manufacturerKnown": true,
@@ -48903,7 +49441,7 @@
   "id": "g7290018776896",
   "name": "זית סורי מבוקע ג'הא",
   "category": "שימורים",
-  "brand": null,
+  "brand": "גהשאן",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018776896",
@@ -48920,11 +49458,15 @@
    "id": "pantry-canned",
    "name": "שימורים, חמוצים וזיתים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1000,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "גהשאן",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -49061,14 +49603,14 @@
    "name": "שימורים, חמוצים וזיתים"
   },
   "size": {
-   "value": 600,
+   "value": 1000,
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "web",
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "גהשאן",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -53564,7 +54106,7 @@
   "id": "g7290015321228",
   "name": "זנגוויל פרג 200 גרם",
   "category": "שימורים",
-  "brand": "תבליני הדור השלישי",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015321228",
@@ -53582,8 +54124,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "תבליני הדור השלישי",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -58715,6 +59257,38 @@
   "verified": false
  },
  {
+  "id": "g7290112122919",
+  "name": "חומץ אצטית סינטטי אי",
+  "category": "שימורים",
+  "brand": "הלל תעשיות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112122919",
+  "basePrice": 4.2,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "vinegar",
+  "conceptFamily": {
+   "id": "vinegar",
+   "name": "חומץ"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g8004250092046",
   "name": "חומץ בין יין אדום 50",
   "category": "שימורים",
@@ -59467,6 +60041,70 @@
   "verified": false
  },
  {
+  "id": "g73490000065",
+  "name": "חומץ בן יין קדם אדום",
+  "category": "שימורים",
+  "brand": "קדם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "73490000065",
+  "basePrice": 17.2,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "vinegar",
+  "conceptFamily": {
+   "id": "vinegar",
+   "name": "חומץ"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 375,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "קנובר מרקטינג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g73490129261",
+  "name": "חומץ בן יין קדם לבן",
+  "category": "שימורים",
+  "brand": "קדם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "73490129261",
+  "basePrice": 7.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "vinegar",
+  "conceptFamily": {
+   "id": "vinegar",
+   "name": "חומץ"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 375,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "קנובר מרקטינג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g4607002994328",
   "name": "חומץ דיאדיה וניה 1 ליטר",
   "category": "שימורים",
@@ -59726,7 +60364,7 @@
   "id": "g43427241007",
   "name": "חומץ יין אדום כשל\"פ 500מ\"ל ליברס",
   "category": "שימורים",
-  "brand": null,
+  "brand": "ליברס",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "43427241007",
@@ -59750,8 +60388,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -59848,6 +60486,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g43427002424",
+  "name": "חומץ יין לבן ליברס 5",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427002424",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "vinegar",
+  "conceptFamily": {
+   "id": "vinegar",
+   "name": "חומץ"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "אקובינאל",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -60508,6 +61178,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g43427199001",
+  "name": "חומץ תפוחים אורגני",
+  "category": "שימורים",
+  "brand": "Libers",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427199001",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "vinegar",
+  "conceptFamily": {
+   "id": "vinegar",
+   "name": "חומץ"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "אקווינאל אס. אל.",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -64181,7 +64883,7 @@
  },
  {
   "id": "g7290013677075",
-  "name": "חיטה סלקטד 500 גרם",
+  "name": "חיטה סלקטד וואקום",
   "category": "שימורים",
   "brand": "מיה",
   "unit": "יח'",
@@ -64190,7 +64892,7 @@
   "basePrice": 9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "wheat-whole-grain",
   "conceptFamily": {
    "id": "wheat-whole-grain",
@@ -65044,6 +65746,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290019230014",
+  "name": "חלה קמח מלא 500 גרם",
+  "category": "שימורים",
+  "brand": "ספיישל בייקרי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019230014",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "flour-whole-wheat",
+  "conceptFamily": {
+   "id": "flour",
+   "name": "קמח"
+  },
+  "conceptGroup": {
+   "id": "pantry-flour-sugar",
+   "name": "קמח, סוכר ופירורי לחם"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ספיישל בייקרי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -66401,7 +67135,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "37600165662",
-  "basePrice": 14.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -67509,8 +68243,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סופ נוטרי פודס",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": true
  },
  {
@@ -68192,7 +68926,7 @@
   "basePrice": 10,
   "aliases": [],
   "icon": "🥫",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "canned-peaches",
   "conceptFamily": {
    "id": "canned",
@@ -68598,6 +69332,38 @@
   "verified": true
  },
  {
+  "id": "g633710238540",
+  "name": "חרדל אמריקאי מתובל ב",
+  "category": "שימורים",
+  "brand": "וואברס מנפקטורינג קו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "633710238540",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mustard",
+  "conceptFamily": {
+   "id": "mustard",
+   "name": "חרדל"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וואברס מנפקטורינג קו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290003054725",
   "name": "חרדל אנגלי קולמנט 100 גרם",
   "category": "שימורים",
@@ -68694,6 +69460,38 @@
   "verified": false
  },
  {
+  "id": "g710069082229",
+  "name": "חרדל בסגנון ניו יורק",
+  "category": "שימורים",
+  "brand": "Woeber Mustard Manuf",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069082229",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mustard",
+  "conceptFamily": {
+   "id": "mustard",
+   "name": "חרדל"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "Woeber Mustard Manuf",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g4810389007714",
   "name": "חרדל בסגנון רוסי קמא",
   "category": "שימורים",
@@ -68755,6 +69553,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g710069082236",
+  "name": "חרדל גפן 454 גרם",
+  "category": "שימורים",
+  "brand": "Woeber Mustard Manuf",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069082236",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mustard",
+  "conceptFamily": {
+   "id": "mustard",
+   "name": "חרדל"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 454,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "Woeber Mustard Manuf",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -68864,7 +69694,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "mustard",
   "conceptFamily": {
    "id": "mustard",
@@ -69075,6 +69905,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g43427003360",
+  "name": "חרדל דיז'ון קרמי ליב",
+  "category": "שימורים",
+  "brand": "וואברס מנפקטורינג קו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427003360",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mustard",
+  "conceptFamily": {
+   "id": "mustard",
+   "name": "חרדל"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וואברס מנפקטורינג קו",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -70307,8 +71169,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פ.ת גרייט פנאפל",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -72268,6 +73130,38 @@
   "verified": false
  },
  {
+  "id": "g7290121132466",
+  "name": "טונה בעישון חם פיש ד",
+  "category": "שימורים",
+  "brand": "סלטי שמיר 2006 בעמ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290121132466",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tuna-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290121132411",
   "name": "טונה בעישון קר פיש ד",
   "category": "שימורים",
@@ -72864,8 +73758,8 @@
   },
   "sizeSource": "web",
   "privateLabelOf": null,
-  "manufacturer": "דיאמוד פוד פרודקט סי",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -73256,7 +74150,7 @@
   "id": "g7290020244765",
   "name": "טונה בשמן רביעייה 560 גרם",
   "category": "שימורים",
-  "brand": null,
+  "brand": "מונקרון",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020244765",
@@ -73280,8 +74174,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מונקרון",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -73313,6 +74207,38 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אר.מונקרן פרוזן פוד",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290019587897",
+  "name": "טונה בשמן תומר 4*140",
+  "category": "שימורים",
+  "brand": "א. מיוגנג",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019587897",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tuna-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 140,
+   "unit": "g",
+   "count": 4
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "א. מיוגנג",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -73595,6 +74521,62 @@
   "sizeSource": "name",
   "privateLabelOf": "shufersal",
   "manufacturer": "אס.קי פודס פבליק קומפני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002035312",
+  "name": "טונה מעושנת אלדג במש",
+  "category": "שימורים",
+  "brand": "אלדג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002035312",
+  "basePrice": 207,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tuna-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אלדג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290001342015",
+  "name": "טונה מעושנת בסגנון ר",
+  "category": "שימורים",
+  "brand": "אלדג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001342015",
+  "basePrice": 240,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tuna-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אלדג",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -75547,7 +76529,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "tahini-raw",
   "conceptFamily": {
    "id": "tahini-raw",
@@ -76678,6 +77660,38 @@
   "privateLabelOf": "shufersal",
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g655160628863",
+  "name": "טחינה של סבתא דיפ די",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "655160628863",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tahini-raw",
+  "conceptFamily": {
+   "id": "tahini-raw",
+   "name": "טחינה גולמית"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 230,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -85719,6 +86733,38 @@
   "verified": false
  },
  {
+  "id": "g7290015339223",
+  "name": "לזניה טעמן 500 גרם",
+  "category": "שימורים",
+  "brand": "Paskesz Candy Comp.",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290015339223",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "lasagna",
+  "conceptFamily": {
+   "id": "lasagna",
+   "name": "לזניה (דפי לזניה)"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "Paskesz Candy Comp.",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290020505453",
   "name": "לזניה יוחננוף 500 גר",
   "category": "שימורים",
@@ -87242,7 +88288,7 @@
   "id": "g7290019981817",
   "name": "לקט ירקות למרק קוסקו",
   "category": "שימורים",
-  "brand": "הוראפרוסט",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019981817",
@@ -87253,15 +88299,11 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 800,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "הוראפרוסט",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -89374,7 +90416,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122632569",
-  "basePrice": 9.9,
+  "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -91623,6 +92665,58 @@
   "verified": false
  },
  {
+  "id": "g43427260589",
+  "name": "מחית דובדבנים לייט ל",
+  "category": "שימורים",
+  "brand": "בורנייט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427260589",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 595,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "בורנייט פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427260381",
+  "name": "מחית דובדבנים לפאי ל",
+  "category": "שימורים",
+  "brand": "בורנייט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427260381",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 595,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "בורנייט פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g6922276100083",
   "name": "מחית וואסבי - חזרת 43 גרם דליאן",
   "category": "שימורים",
@@ -91867,6 +92961,32 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "גורי ע.ע.ע",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290013302328",
+  "name": "מחית משמש תפוח שלב 3",
+  "category": "שימורים",
+  "brand": "פרוטה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290013302328",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 1140,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פרוטה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -93421,14 +94541,14 @@
   "verified": false
  },
  {
-  "id": "g43427245005",
-  "name": "מחית תפו\"ע עם פקק לי",
+  "id": "g43427003384",
+  "name": "מחית תפו\"ע קיווי ותו",
   "category": "שימורים",
   "brand": "ליברס",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "43427245005",
-  "basePrice": 7.9,
+  "gtin": "43427003384",
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -93443,6 +94563,32 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "ליברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427339018",
+  "name": "מחית תפו\"עודובדבן עם",
+  "category": "שימורים",
+  "brand": "מדאליון",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427339018",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 360,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מדאליון",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -95133,6 +96279,38 @@
   "verified": false
  },
  {
+  "id": "g7290002319580",
+  "name": "מיה מלח לימון צנצנת",
+  "category": "שימורים",
+  "brand": "מיה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002319580",
+  "basePrice": 6.3,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 3,
+  "conceptId": "spice-lemon-salt",
+  "conceptFamily": {
+   "id": "spice",
+   "name": "תבלינים"
+  },
+  "conceptGroup": {
+   "id": "pantry-spices",
+   "name": "תבלינים ומלח"
+  },
+  "size": {
+   "value": 100,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290013677099",
   "name": "מיה סלקטד גריסי פנינה 500 גרם",
   "category": "שימורים",
@@ -96189,6 +97367,38 @@
   "verified": false
  },
  {
+  "id": "g710069811089",
+  "name": "מיונז גפן 854 גרם",
+  "category": "שימורים",
+  "brand": "די.אנד.אל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069811089",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mayonnaise",
+  "conceptFamily": {
+   "id": "mayonnaise",
+   "name": "מיונז"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 854,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "די.אנד.אל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g8710448580089",
   "name": "מיונז הולנדי 500 מל לחיץ",
   "category": "שימורים",
@@ -96452,7 +97662,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "68400004530",
-  "basePrice": 9.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -96473,6 +97683,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "יוניליוור",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g701980285271",
+  "name": "מיונז זיתים דיפ דיפ",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "701980285271",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mayonnaise",
+  "conceptFamily": {
+   "id": "mayonnaise",
+   "name": "מיונז"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 210,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -97117,6 +98359,38 @@
   "verified": false
  },
  {
+  "id": "g710069811041",
+  "name": "מיונז מופחת שומן גפן",
+  "category": "שימורים",
+  "brand": "די.אנד.אל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069811041",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mayonnaise",
+  "conceptFamily": {
+   "id": "mayonnaise",
+   "name": "מיונז"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 850,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "די.אנד.אל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g4601576004025",
   "name": "מיונז מצטה חוזייקי זיתים רוטב לסלט 466 ג",
   "category": "שימורים",
@@ -97414,6 +98688,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g717410697958",
+  "name": "מיונז פיקנטי דיפ די",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "717410697958",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mayonnaise",
+  "conceptFamily": {
+   "id": "mayonnaise",
+   "name": "מיונז"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 210,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -97926,6 +99232,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g700600862786",
+  "name": "מיונז שום שמיר דיפ ד",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "700600862786",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mayonnaise",
+  "conceptFamily": {
+   "id": "mayonnaise",
+   "name": "מיונז"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 210,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -99883,6 +101221,34 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "יורופוד ס.ר.ל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004030148",
+  "name": "מיץ לימון טבעי פרי ה",
+  "category": "שימורים",
+  "brand": "פריניב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004030148",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "juice-lemon",
+  "conceptFamily": {
+   "id": "juice-lemon",
+   "name": "מיץ לימון"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "פריניב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -103537,38 +104903,6 @@
   "verified": false
  },
  {
-  "id": "g7290002319580",
-  "name": "מלח לימון מיה 100 גר",
-  "category": "שימורים",
-  "brand": "מיה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002319580",
-  "basePrice": 6.3,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 4,
-  "conceptId": "spice-lemon-salt",
-  "conceptFamily": {
-   "id": "spice",
-   "name": "תבלינים"
-  },
-  "conceptGroup": {
-   "id": "pantry-spices",
-   "name": "תבלינים ומלח"
-  },
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290013677662",
   "name": "מלח לימון מיה 300 גר",
   "category": "שימורים",
@@ -103867,7 +105201,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "salt",
   "conceptFamily": {
    "id": "salt",
@@ -103884,7 +105218,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מלח הארץ",
+  "manufacturer": "חברת מלח הארץ אילת",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -105806,6 +107140,38 @@
   "verified": false
  },
  {
+  "id": "g43427189019",
+  "name": "מלפפון חמוץ קטן ליבר",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427189019",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pickles",
+  "conceptFamily": {
+   "id": "pickled",
+   "name": "חמוצים וכבושים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 670,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g645173911458",
   "name": "מלפפון פולני בחומץ 1",
   "category": "שימורים",
@@ -105944,7 +107310,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "pickles",
   "conceptFamily": {
    "id": "pickled",
@@ -105961,8 +107327,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "א. אדמה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -108144,7 +109510,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "pickles",
   "conceptFamily": {
    "id": "pickled",
@@ -108161,8 +109527,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "בית השיטה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": true
  },
  {
@@ -108176,7 +109542,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "pickles",
   "conceptFamily": {
    "id": "pickled",
@@ -108193,8 +109559,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "בית השיטה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": true
  },
  {
@@ -109084,7 +110450,7 @@
  },
  {
   "id": "g7290117268643",
-  "name": "מלפפונים כבושים במי",
+  "name": "מלפפונים כבושים במי מלח 700 גרם גודל 17-23 SERA",
   "category": "שימורים",
   "brand": "SERA",
   "unit": "יח'",
@@ -109093,7 +110459,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "pickles",
   "conceptFamily": {
    "id": "pickled",
@@ -110784,6 +112150,32 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g633710238458",
+  "name": "ממרח בטעם חרדל ליברס",
+  "category": "שימורים",
+  "brand": "וואברס מנפקטורינג קו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "633710238458",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 397,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וואברס מנפקטורינג קו",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -114306,6 +115698,38 @@
   "verified": false
  },
  {
+  "id": "g838948001670",
+  "name": "ממרח פסטו שניידרס 19",
+  "category": "שימורים",
+  "brand": "SHNEIDER'S",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "838948001670",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pesto",
+  "conceptFamily": {
+   "id": "pesto",
+   "name": "פסטו"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 190,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "SHNEIDER'S",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g838948004596",
   "name": "ממרח פסטו שניידרס 5",
   "category": "שימורים",
@@ -115053,7 +116477,7 @@
   "id": "g7290002781691",
   "name": "ממרח קקאו בטעם שוקול",
   "category": "שימורים",
-  "brand": "מיטב",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002781691",
@@ -115070,15 +116494,11 @@
    "id": "pantry-sweet-spreads",
    "name": "ריבה, דבש וממרחים מתוקים"
   },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "מיטב",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -116746,7 +118166,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "instant-rice",
   "conceptFamily": {
    "id": "instant",
@@ -116763,8 +118183,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "טאי רזידנט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -117356,7 +118776,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "instant-mashed-potato",
   "conceptFamily": {
    "id": "instant",
@@ -119533,38 +120953,6 @@
   "verified": false
  },
  {
-  "id": "g744664092123",
-  "name": "מקלות קינמון פרימה 3",
-  "category": "שימורים",
-  "brand": "פרימה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "744664092123",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "spice-cinnamon",
-  "conceptFamily": {
-   "id": "spice",
-   "name": "תבלינים"
-  },
-  "conceptGroup": {
-   "id": "pantry-spices",
-   "name": "תבלינים ומלח"
-  },
-  "size": {
-   "value": 37,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "פרימה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g4793000637005",
   "name": "מקלות קינמון ציילון אורגני 50 גרם",
   "category": "שימורים",
@@ -119626,6 +121014,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g810487002127",
+  "name": "מקלות קרוטוני ירקות",
+  "category": "שימורים",
+  "brand": "hwauen & earth",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "810487002127",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "croutons",
+  "conceptFamily": {
+   "id": "croutons",
+   "name": "קרוטונים"
+  },
+  "conceptGroup": {
+   "id": "pantry-soups",
+   "name": "מרקים ותבשילים"
+  },
+  "size": {
+   "value": 142,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "hwauen & earth",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -120513,6 +121933,28 @@
   "manufacturer": "אסם השקעות",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290118428695",
+  "name": "מרק בטעם עוף זך עדיף",
+  "category": "שימורים",
+  "brand": "אסם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290118428695",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 2,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אסם",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290017894492",
@@ -122754,10 +124196,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112961181",
-  "basePrice": 8.9,
+  "basePrice": 11,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "noodles-rice",
   "conceptFamily": {
    "id": "noodles",
@@ -122774,7 +124216,7 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "אסם",
+  "manufacturer": "תאי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -122846,7 +124288,7 @@
   "id": "g7290108508635",
   "name": "נודלס אטריות ביצים ל",
   "category": "שימורים",
-  "brand": null,
+  "brand": "אקר",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108508635",
@@ -122863,11 +124305,15 @@
    "id": "pantry-pasta",
    "name": "פסטה, אטריות ופתיתים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1000,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אקר",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -125230,7 +126676,7 @@
   "id": "g7290121229906",
   "name": "ניוקי תפו\"א ל.גלוטן",
   "category": "שימורים",
-  "brand": "Ciemme Alimentari SR",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290121229906",
@@ -125247,15 +126693,11 @@
    "id": "pantry-pasta",
    "name": "פסטה, אטריות ופתיתים"
   },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "Ciemme Alimentari SR",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -126289,7 +127731,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "soup-nuts",
   "conceptFamily": {
    "id": "soup-nuts",
@@ -128509,6 +129951,38 @@
   "verified": false
  },
  {
+  "id": "g7290120871465",
+  "name": "נתחי טונה בהירה בשמן",
+  "category": "שימורים",
+  "brand": "טונה וייטנאם קומפני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290120871465",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tuna-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 560,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "טונה וייטנאם קומפני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290109847948",
   "name": "נתחי טונה בהירה בשמן",
   "category": "שימורים",
@@ -128537,38 +130011,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "R.MONKHORN FROZEN FOOD",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290120871465",
-  "name": "נתחי טונה בהירה בשמן",
-  "category": "שימורים",
-  "brand": "טונה וייטנאם קומפני",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120871465",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "tuna-canned",
-  "conceptFamily": {
-   "id": "fish-canned",
-   "name": "דגים בשימורים"
-  },
-  "conceptGroup": {
-   "id": "pantry-canned",
-   "name": "שימורים, חמוצים וזיתים"
-  },
-  "size": {
-   "value": 560,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "טונה וייטנאם קומפני",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -129309,6 +130751,38 @@
   "verified": false
  },
  {
+  "id": "g7290019981213",
+  "name": "נתחי טונה בשמן בסט 4",
+  "category": "שימורים",
+  "brand": "NINGBO",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019981213",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tuna-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 560,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "NINGBO",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g3560071400552",
   "name": "נתחי טונה בשמן זית 3",
   "category": "שימורים",
@@ -129404,11 +130878,11 @@
   "id": "g7290019981312",
   "name": "נתחי טונה בשמן צמחי",
   "category": "שימורים",
-  "brand": null,
+  "brand": "גוואנגדונג איגל",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019981312",
-  "basePrice": 19.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -129421,11 +130895,15 @@
    "id": "pantry-canned",
    "name": "שימורים, חמוצים וזיתים"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 900,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "גוואנגדונג איגל",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -129945,7 +131423,7 @@
   "basePrice": 25.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "tuna-canned",
   "conceptFamily": {
    "id": "fish-canned",
@@ -133157,6 +134635,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "תבואות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g49200906002",
+  "name": "סוכר קוביות דומינו 4",
+  "category": "שימורים",
+  "brand": "אמריקן שוגר ריפינינג",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "49200906002",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "sugar-white",
+  "conceptFamily": {
+   "id": "sugar",
+   "name": "סוכר"
+  },
+  "conceptGroup": {
+   "id": "pantry-flour-sugar",
+   "name": "קמח, סוכר ופירורי לחם"
+  },
+  "size": {
+   "value": 453,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אמריקן שוגר ריפינינג",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -136803,6 +138313,38 @@
   "verified": false
  },
  {
+  "id": "g655160628917",
+  "name": "סחוג ירוק דיפ דיפ 15",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "655160628917",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "skhug-green",
+  "conceptFamily": {
+   "id": "skhug",
+   "name": "סחוג"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g877300004157",
   "name": "סחוג ירוק חריף אש נפטון",
   "category": "שימורים",
@@ -138321,7 +139863,7 @@
   "basePrice": 22.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "silan",
   "conceptFamily": {
    "id": "silan",
@@ -138404,38 +139946,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290110000448",
-  "name": "סילאן טבעי לחיץ ב.ד",
-  "category": "שימורים",
-  "brand": "עין חרוד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290110000448",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "silan",
-  "conceptFamily": {
-   "id": "silan",
-   "name": "סילאן"
-  },
-  "conceptGroup": {
-   "id": "pantry-sweet-spreads",
-   "name": "ריבה, דבש וממרחים מתוקים"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "עין חרוד",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -141218,7 +142728,7 @@
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "tuna-meal-ready",
   "conceptFamily": {
    "id": "tuna-meal-ready",
@@ -141315,7 +142825,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "salmon-canned",
   "conceptFamily": {
    "id": "fish-canned",
@@ -141332,8 +142842,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אס איי איי בנגה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -144492,6 +146002,38 @@
   "verified": false
  },
  {
+  "id": "g7290002353836",
+  "name": "סרדין בשמן זית רוברט",
+  "category": "שימורים",
+  "brand": "רוברט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002353836",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 4,
+  "conceptId": "sardines-canned",
+  "conceptFamily": {
+   "id": "fish-canned",
+   "name": "דגים בשימורים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 120,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "רמירז",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290008461221",
   "name": "סרדין בשמן חמניות 120 גר רוברט",
   "category": "שימורים",
@@ -145542,7 +147084,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "sardines-canned",
   "conceptFamily": {
    "id": "fish-canned",
@@ -145559,8 +147101,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פיטי",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": true
  },
  {
@@ -145688,38 +147230,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אינטרנשיונל קאנינג קומפני סארל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002353836",
-  "name": "סרדינים רוברט בשמן זית 120 גר",
-  "category": "שימורים",
-  "brand": "רוברט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002353836",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 3,
-  "conceptId": "sardines-canned",
-  "conceptFamily": {
-   "id": "fish-canned",
-   "name": "דגים בשימורים"
-  },
-  "conceptGroup": {
-   "id": "pantry-canned",
-   "name": "שימורים, חמוצים וזיתים"
-  },
-  "size": {
-   "value": 120,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קונסרבס פורטוגל נורטה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -147798,7 +149308,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "tomato-crushed",
   "conceptFamily": {
    "id": "tomato",
@@ -148605,6 +150115,34 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290117767887",
+  "name": "עגבניות קוביות אלטו",
+  "category": "שימורים",
+  "brand": "פגר די ג'ררדו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117767887",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tomato-diced",
+  "conceptFamily": {
+   "id": "tomato",
+   "name": "עגבניות"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "פגר די ג'ררדו",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -152314,6 +153852,38 @@
   "verified": false
  },
  {
+  "id": "g6902412100177",
+  "name": "עלי גפן ממולאים באור",
+  "category": "שימורים",
+  "brand": "גוואנגדונג ארטג'וס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6902412100177",
+  "basePrice": 47.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "stuffed-grape-leaves",
+  "conceptFamily": {
+   "id": "stuffed-grape-leaves",
+   "name": "עלי גפן ממולאים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 1800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גוואנגדונג ארטג'וס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290003882922",
   "name": "עלי גפן ממולאים באורז",
   "category": "שימורים",
@@ -152385,7 +153955,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020608215",
-  "basePrice": 13.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 3,
@@ -152701,7 +154271,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "6902412100375",
-  "basePrice": 21.9,
+  "basePrice": 23.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -152722,6 +154292,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "שאנדונג ארטג'וס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290011102023",
+  "name": "עלי גפן ממולאים ממו",
+  "category": "שימורים",
+  "brand": "ילדיז",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011102023",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "stuffed-grape-leaves",
+  "conceptFamily": {
+   "id": "stuffed-grape-leaves",
+   "name": "עלי גפן ממולאים"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ילדיז",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -154312,6 +155914,38 @@
   "manufacturer": "אסם",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290000067742",
+  "name": "פודינג אינסטנט וניל",
+  "category": "שימורים",
+  "brand": "אסם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000067742",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pudding-powder",
+  "conceptFamily": {
+   "id": "pudding-powder",
+   "name": "אבקת פודינג (אינסטנט)"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 80,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אסם",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290013145826",
@@ -158923,7 +160557,7 @@
   "id": "g7290019196167",
   "name": "פילה דג אנשובי בשמן חמניות",
   "category": "שימורים",
-  "brand": "קורפורשיון לריבה ס.א.ק.",
+  "brand": "קורפורשיין לריבה סאק",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019196167",
@@ -158955,7 +160589,7 @@
   "id": "g7290019196174",
   "name": "פילה דג אנשובי בשמן חמניות",
   "category": "שימורים",
-  "brand": "קורפורשיון לריבה ס.א.ק.",
+  "brand": "קורפורשיין לריבה סאק",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019196174",
@@ -159372,13 +161006,13 @@
   "verified": true
  },
  {
-  "id": "g7290001934098",
+  "id": "g7290001934265",
   "name": "פילה טונה צהובה סנפי",
   "category": "שימורים",
   "brand": "מזון מן הטבע",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001934098",
+  "gtin": "7290001934265",
   "basePrice": 79.9,
   "aliases": [],
   "icon": "🥫",
@@ -159400,13 +161034,13 @@
   "verified": false
  },
  {
-  "id": "g7290001934265",
+  "id": "g7290001934098",
   "name": "פילה טונה צהובה סנפי",
   "category": "שימורים",
   "brand": "מזון מן הטבע",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001934265",
+  "gtin": "7290001934098",
   "basePrice": 79.9,
   "aliases": [],
   "icon": "🥫",
@@ -162102,6 +163736,32 @@
   "verified": false
  },
  {
+  "id": "g43427214001",
+  "name": "פירורי תירס לציפוי ל",
+  "category": "שימורים",
+  "brand": "סנטי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427214001",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סנטי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290100680728",
   "name": "פירורית אסם 350 גרם",
   "category": "שימורים",
@@ -162902,7 +164562,7 @@
   "id": "g7290003424344",
   "name": "פלמידה בשמן צ'ירינה",
   "category": "שימורים",
-  "brand": null,
+  "brand": "צירינה צח סרוסי בע\"מ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003424344",
@@ -162913,11 +164573,15 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 180,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "צירינה צח סרוסי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -170882,6 +172546,38 @@
   "verified": false
  },
  {
+  "id": "g748935980034",
+  "name": "פסטה מסולסל אורז חום",
+  "category": "שימורים",
+  "brand": "ריזופיה פוד פרודקטס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "748935980034",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-fusilli",
+  "conceptFamily": {
+   "id": "pasta",
+   "name": "פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 454,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ריזופיה פוד פרודקטס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290113865457",
   "name": "פסטה מסולסלים 400גר בייסיק.",
   "category": "שימורים",
@@ -171610,6 +173306,38 @@
   "verified": false
  },
  {
+  "id": "g748935980058",
+  "name": "פסטה ספגטי אורז חום",
+  "category": "שימורים",
+  "brand": "ריזופיה פוד פרודקטס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "748935980058",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-spaghetti",
+  "conceptFamily": {
+   "id": "pasta",
+   "name": "פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 454,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ריזופיה פוד פרודקטס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290121220606",
   "name": "פסטה ספגטי דורומי 90",
   "category": "שימורים",
@@ -171617,7 +173345,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290121220606",
-  "basePrice": 4.9,
+  "basePrice": 5.5,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -171734,6 +173462,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "אל.אל.סי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290117768822",
+  "name": "פסטה ספגטי מונו פוד",
+  "category": "שימורים",
+  "brand": "אורורה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117768822",
+  "basePrice": 2.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-spaghetti",
+  "conceptFamily": {
+   "id": "pasta",
+   "name": "פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אורורה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -173118,7 +174878,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290121220705",
-  "basePrice": 4.9,
+  "basePrice": 5.5,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -173524,6 +175284,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g748935980010",
+  "name": "פסטה פנה אורז חום מל",
+  "category": "שימורים",
+  "brand": "ריזופיה פוד פרודקטס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "748935980010",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-penne",
+  "conceptFamily": {
+   "id": "pasta",
+   "name": "פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 454,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ריזופיה פוד פרודקטס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -173950,7 +175742,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290121220651",
-  "basePrice": 4.9,
+  "basePrice": 5.5,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -178444,10 +180236,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002319412",
-  "basePrice": 6.3,
+  "basePrice": 6.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "spice-paprika",
   "conceptFamily": {
    "id": "spice",
@@ -178564,7 +180356,7 @@
   "id": "g7290016492118",
   "name": "פפריקה מעושנת 120 גר",
   "category": "שימורים",
-  "brand": null,
+  "brand": "תבליני הדור השלישי",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016492118",
@@ -178588,8 +180380,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "תבליני הדור השלישי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -183070,10 +184862,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002019114",
-  "basePrice": 10.9,
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "pasta-sauce-tomato",
   "conceptFamily": {
    "id": "pasta-sauce",
@@ -197719,6 +199511,38 @@
   "verified": true
  },
  {
+  "id": "g7290116535388",
+  "name": "קורנפלקס בטעם דבש תל",
+  "category": "שימורים",
+  "brand": "מולינו ניקולי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290116535388",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cereal-cornflakes",
+  "conceptFamily": {
+   "id": "cereal",
+   "name": "דגני בוקר"
+  },
+  "conceptGroup": {
+   "id": "pantry-cereal",
+   "name": "דגני בוקר"
+  },
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מולינו ניקולי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290112495228",
   "name": "קורנפלקס דבש 448 גרם",
   "category": "שימורים",
@@ -198074,7 +199898,7 @@
   "id": "g7290018978320",
   "name": "קורנפלקס מצופה שוקול",
   "category": "שימורים",
-  "brand": null,
+  "brand": "נטורל קייקס",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018978320",
@@ -198091,11 +199915,15 @@
    "id": "pantry-cereal",
    "name": "דגני בוקר"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 64,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "נטורל קייקס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -198999,7 +200827,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "ketchup",
   "conceptFamily": {
    "id": "ketchup",
@@ -199016,7 +200844,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "אסם השקעות",
+  "manufacturer": "אסם",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -203326,6 +205154,38 @@
   "verified": false
  },
  {
+  "id": "g7290014017009",
+  "name": "קמח אורז ל.גלוטן רי",
+  "category": "שימורים",
+  "brand": "נטורל קייקס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014017009",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "flour-rice",
+  "conceptFamily": {
+   "id": "flour",
+   "name": "קמח"
+  },
+  "conceptGroup": {
+   "id": "pantry-flour-sugar",
+   "name": "קמח, סוכר ופירורי לחם"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "נטורל קייקס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290019137801",
   "name": "קמח אורז לבן ללא גלוטן 400 גרם",
   "category": "שימורים",
@@ -203976,8 +205836,8 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
-  "conceptId": "flour-whole-wheat",
+  "chains": 5,
+  "conceptId": "flour-white",
   "conceptFamily": {
    "id": "flour",
    "name": "קמח"
@@ -208350,38 +210210,6 @@
   "verified": false
  },
  {
-  "id": "g7290002405900",
-  "name": "קמח מצה כרמל 500 גרם",
-  "category": "שימורים",
-  "brand": "מצות כרמל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002405900",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "flour-white",
-  "conceptFamily": {
-   "id": "flour",
-   "name": "קמח"
-  },
-  "conceptGroup": {
-   "id": "pantry-flour-sugar",
-   "name": "קמח, סוכר ופירורי לחם"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מצות כרמל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002319528",
   "name": "קמח מצה מיה 200 גרם",
   "category": "שימורים",
@@ -210552,7 +212380,7 @@
   "basePrice": 10,
   "aliases": [],
   "icon": "🥫",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "flour-white",
   "conceptFamily": {
    "id": "flour",
@@ -210981,7 +212809,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פוראטוס ישראל לל\"ג",
+  "manufacturer": "דרך לחיות",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -211079,6 +212907,38 @@
   "privateLabelOf": null,
   "manufacturer": "טחנת קמח טל",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290015347020",
+  "name": "קמח תפו\"א מיה 800 גר",
+  "category": "שימורים",
+  "brand": "מיה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290015347020",
+  "basePrice": 9.5,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "flour-potato",
+  "conceptFamily": {
+   "id": "flour",
+   "name": "קמח"
+  },
+  "conceptGroup": {
+   "id": "pantry-flour-sugar",
+   "name": "קמח, סוכר ופירורי לחם"
+  },
+  "size": {
+   "value": 800,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -211502,7 +213362,7 @@
   "basePrice": 26.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "bouillon-stock",
   "conceptFamily": {
    "id": "soup",
@@ -212532,28 +214392,6 @@
   "verified": false
  },
  {
-  "id": "g7290120320628",
-  "name": "קקאו",
-  "category": "שימורים",
-  "brand": "הנמל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120320628",
-  "basePrice": 33.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g835811001294",
   "name": "קקאו 150 גר`דל שומן הנמל",
   "category": "שימורים",
@@ -212731,6 +214569,32 @@
   },
   "sizeSource": "name",
   "privateLabelOf": "ramilevy",
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290120320628",
+  "name": "קקאו הנמל 450 גרם",
+  "category": "שימורים",
+  "brand": "הנמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290120320628",
+  "basePrice": 33.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 2,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 450,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
@@ -219220,7 +221084,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011725174",
-  "basePrice": 6.9,
+  "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 2,
@@ -220368,6 +222232,38 @@
   "verified": true
  },
  {
+  "id": "g43427055802",
+  "name": "רוטב ברביקיו ליברס 5",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427055802",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "bbq-sauce",
+  "conceptFamily": {
+   "id": "bbq-sauce",
+   "name": "רוטב ברביקיו"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 510,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290114604949",
   "name": "רוטב ברביקיו מאסטר שף 524 גרם",
   "category": "שימורים",
@@ -220560,6 +222456,35 @@
   "verified": false
  },
  {
+  "id": "g43427017008",
+  "name": "רוטב ברווז חמוץ מתוק",
+  "category": "שימורים",
+  "brand": "ווברס קומפני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427017008",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "sweet-sour-sauce",
+  "conceptFamily": {
+   "id": "sweet-sour-sauce",
+   "name": "רוטב חמוץ מתוק"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 793,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ווברס קומפני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g710069075368",
   "name": "רוטב ברווז חמוץ מתוק",
   "category": "שימורים",
@@ -220567,7 +222492,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "710069075368",
-  "basePrice": 4.9,
+  "basePrice": 26.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -220585,6 +222510,35 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "אליד פורט רצינג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g710069074118",
+  "name": "רוטב ברווז חמוץ מתוק",
+  "category": "שימורים",
+  "brand": "אימפריאל פודס אינק",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069074118",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "sweet-sour-sauce",
+  "conceptFamily": {
+   "id": "sweet-sour-sauce",
+   "name": "רוטב חמוץ מתוק"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1130,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אימפריאל פודס אינק",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -221228,6 +223182,32 @@
   "verified": false
  },
  {
+  "id": "g77028855820",
+  "name": "רוטב ורצסטרשיר הדר 2",
+  "category": "שימורים",
+  "brand": "קליד פוד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "77028855820",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 296,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "קליד פוד",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g5000111041065",
   "name": "רוטב ורשסטייר היינץ 150 מ\"ל",
   "category": "שימורים",
@@ -221328,10 +223308,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8858271004126",
-  "basePrice": 15.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "sweet-sour-sauce",
   "conceptFamily": {
    "id": "sweet-sour-sauce",
@@ -224923,6 +226903,38 @@
   "verified": false
  },
  {
+  "id": "g840762007509",
+  "name": "רוטב סויה גליקס 300",
+  "category": "שימורים",
+  "brand": "אלייד פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "840762007509",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "soy-sauce",
+  "conceptFamily": {
+   "id": "soy-sauce",
+   "name": "רוטב סויה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 300,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אלייד פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g4903001904192",
   "name": "רוטב סויה יאמאסה 500 מ\"ל",
   "category": "שימורים",
@@ -225781,6 +227793,32 @@
   "verified": false
  },
  {
+  "id": "g43427001496",
+  "name": "רוטב ספייסי מיו ליבר",
+  "category": "שימורים",
+  "brand": "באיו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427001496",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 451,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "באיו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000122830",
   "name": "רוטב סצ'ואן בד\"צ קנור 370 גרם",
   "category": "שימורים",
@@ -226292,6 +228330,38 @@
   "verified": false
  },
  {
+  "id": "g43427148092",
+  "name": "רוטב סרירצ'ה ליברס 4",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427148092",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "sriracha",
+  "conceptFamily": {
+   "id": "sriracha",
+   "name": "רוטב סריראצ'ה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 454,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g43427150101",
   "name": "רוטב סרירצ'ה מיו ליב",
   "category": "שימורים",
@@ -226299,7 +228369,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "43427150101",
-  "basePrice": 19.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -226823,6 +228893,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g710069812017",
+  "name": "רוטב עגבניות ובזילקו",
+  "category": "שימורים",
+  "brand": "גיובאני קומפני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069812017",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-sauce-tomato",
+  "conceptFamily": {
+   "id": "pasta-sauce",
+   "name": "רוטבי פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 680,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גיובאני קומפני",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -228203,7 +230305,7 @@
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "pasta-sauce-tomato",
   "conceptFamily": {
    "id": "pasta-sauce",
@@ -229031,7 +231133,7 @@
   "basePrice": 13.5,
   "aliases": [],
   "icon": "🥫",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "pizza-sauce",
   "conceptFamily": {
    "id": "pizza-sauce",
@@ -229213,6 +231315,70 @@
   "verified": false
  },
  {
+  "id": "g655160628986",
+  "name": "רוטב פיצה דיפ דיפ 21",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "655160628986",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pizza-sauce",
+  "conceptFamily": {
+   "id": "pizza-sauce",
+   "name": "רוטב פיצה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 210,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g655160628993",
+  "name": "רוטב פיצה חריף דיפ ד",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "655160628993",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pizza-sauce",
+  "conceptFamily": {
+   "id": "pizza-sauce",
+   "name": "רוטב פיצה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 210,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290017297828",
   "name": "רוטב פיצה טוני",
   "category": "שימורים",
@@ -229242,6 +231408,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g43427003278",
+  "name": "רוטב פיצה ליברס 680",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427003278",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pizza-sauce",
+  "conceptFamily": {
+   "id": "pizza-sauce",
+   "name": "רוטב פיצה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 680,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -229305,6 +231503,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "זנלכל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427328012",
+  "name": "רוטב פיצה עם אורגנו",
+  "category": "שימורים",
+  "brand": "פי.אל פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427328012",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pizza-sauce",
+  "conceptFamily": {
+   "id": "pizza-sauce",
+   "name": "רוטב פיצה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 680,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פי.אל פודס",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -229637,6 +231867,32 @@
   "verified": false
  },
  {
+  "id": "g43427003216",
+  "name": "רוטב פסטה מרינרה קלא",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427003216",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 680,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g43427321006",
   "name": "רוטב פסטה מרינרה קלא",
   "category": "שימורים",
@@ -229727,6 +231983,32 @@
   "verified": false
  },
  {
+  "id": "g43427322003",
+  "name": "רוטב פסטה עם בזיליקו",
+  "category": "שימורים",
+  "brand": "פי.אל פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427322003",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 680,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פי.אל פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7296073180425",
   "name": "רוטב פסטה שום+אורגנו350ג",
   "category": "שימורים",
@@ -229788,6 +232070,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g655160628955",
+  "name": "רוטב פסטו דיפ דיפ 15",
+  "category": "שימורים",
+  "brand": "לימון מילה של איכות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "655160628955",
+  "basePrice": 17.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pesto",
+  "conceptFamily": {
+   "id": "pesto",
+   "name": "פסטו"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לימון מילה של איכות",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -231366,7 +233680,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117909775",
-  "basePrice": 7.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -231883,6 +234197,70 @@
   "manufacturer": "יוניליוור ישראל מזון",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g710069127203",
+  "name": "רוטב קרנברי גלי גפן",
+  "category": "שימורים",
+  "brand": "קדם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069127203",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cranberry-sauce",
+  "conceptFamily": {
+   "id": "cranberry-sauce",
+   "name": "רוטב חמוציות"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 397,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קדם",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g710069127258",
+  "name": "רוטב קרנברי שלם גפן",
+  "category": "שימורים",
+  "brand": "קדם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069127258",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "cranberry-sauce",
+  "conceptFamily": {
+   "id": "cranberry-sauce",
+   "name": "רוטב חמוציות"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 397,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קדם",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g60903441089",
@@ -232912,7 +235290,7 @@
   "id": "g7290001901410",
   "name": "רולדה גפילטע פיש הונ",
   "category": "שימורים",
-  "brand": "דג טעים בעמ",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001901410",
@@ -232929,15 +235307,11 @@
    "id": "pantry-canned",
    "name": "שימורים, חמוצים וזיתים"
   },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "דג טעים",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -235268,12 +237642,9 @@
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
-  "conceptId": "tuna-meal-ready",
-  "conceptFamily": {
-   "id": "tuna-meal-ready",
-   "name": "ארוחת טונה מוכנה"
-  },
+  "chains": 10,
+  "conceptId": null,
+  "conceptFamily": null,
   "conceptGroup": null,
   "size": {
    "value": 160,
@@ -235297,7 +237668,7 @@
   "basePrice": 35.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "tuna-canned",
   "conceptFamily": {
    "id": "fish-canned",
@@ -235314,8 +237685,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "בולטון",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -235833,6 +238204,38 @@
   "verified": false
  },
  {
+  "id": "g710069812109",
+  "name": "רסק עגבניות גפן 425",
+  "category": "שימורים",
+  "brand": "גיובאני קומפני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069812109",
+  "basePrice": 7.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "tomato-paste",
+  "conceptFamily": {
+   "id": "tomato",
+   "name": "עגבניות"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 425,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גיובאני קומפני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g8005110191015",
   "name": "רסק עגבניות ובזיליקום MUTTI{ירוק } 700 גרם",
   "category": "שימורים",
@@ -236195,6 +238598,84 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "קונזו פודס - Knouse",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427791007",
+  "name": "רסק תפו\"ע לל\"ס ליברס",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427791007",
+  "basePrice": 28.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 1360,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אינדיאן סאמר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427351003",
+  "name": "רסק תפו\"ע ללא סוכר 6",
+  "category": "שימורים",
+  "brand": "בורנייט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427351003",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 678,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "בורנייט פודס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g43427019002",
+  "name": "רסק תפו\"ע ללא סוכר ל",
+  "category": "שימורים",
+  "brand": "בורנייט פודס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427019002",
+  "basePrice": 28.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 1300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "בורנייט פודס",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -236629,6 +239110,32 @@
   "verified": false
  },
  {
+  "id": "g43427201438",
+  "name": "רסק תפוחים בטעם תות",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427201438",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 680,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g710069812161",
   "name": "רסק תפוחים גפן 6*112",
   "category": "שימורים",
@@ -236664,7 +239171,7 @@
   "id": "g710069105058",
   "name": "רסק תפוחים גפן 6*112",
   "category": "שימורים",
-  "brand": null,
+  "brand": "קונזו פודס - Knouse",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "710069105058",
@@ -236688,8 +239195,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "קונזו פודס - Knouse",
+  "manufacturerKnown": true,
   "verified": true
  },
  {
@@ -236789,17 +239296,49 @@
   "verified": true
  },
  {
+  "id": "g710069105157",
+  "name": "רסק תפוחים ללא סוכר",
+  "category": "שימורים",
+  "brand": "קונזו פודס - Knouse",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "710069105157",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "applesauce",
+  "conceptFamily": {
+   "id": "applesauce",
+   "name": "רסק תפוחים"
+  },
+  "conceptGroup": {
+   "id": "pantry-sweet-spreads",
+   "name": "ריבה, דבש וממרחים מתוקים"
+  },
+  "size": {
+   "value": 672,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קונזו פודס - Knouse",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g43427181006",
   "name": "רסק תפוחים ללא תוספת סוכר שישיות 680ג",
   "category": "שימורים",
-  "brand": null,
+  "brand": "אינדיאן סאמר",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "43427181006",
   "basePrice": 20.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "applesauce",
   "conceptFamily": {
    "id": "applesauce",
@@ -236816,8 +239355,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אינדיאן סאמר",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -239412,7 +241951,7 @@
   "id": "g7290014867659",
   "name": "שומשום דרומה 800 גרם",
   "category": "שימורים",
-  "brand": "חברת המשווק טיפנברון",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014867659",
@@ -239436,8 +241975,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "חברת המשווק טיפנברון",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -246278,7 +248817,7 @@
   "id": "g23005001544",
   "name": "שמן אבוקדו אונגרס 1",
   "category": "שימורים",
-  "brand": null,
+  "brand": "איטוס",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "23005001544",
@@ -246295,11 +248834,15 @@
    "id": "pantry-oil-vinegar",
    "name": "שמן, חומץ ומיץ לימון"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "איטוס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -246395,6 +248938,38 @@
   "verified": false
  },
  {
+  "id": "g859844005647",
+  "name": "שמן אבוקדו גולדבאומס",
+  "category": "שימורים",
+  "brand": "איטוס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "859844005647",
+  "basePrice": 74.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "oil-avocado",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "איטוס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g77028164991",
   "name": "שמן אבוקדו טונלי 1 ל",
   "category": "שימורים",
@@ -246456,6 +249031,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g43427176002",
+  "name": "שמן אבוקדו ליברס 500",
+  "category": "שימורים",
+  "brand": "ליברס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "43427176002",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "oil-avocado",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ליברס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -247939,66 +250546,6 @@
   "verified": false
  },
  {
-  "id": "g7290120348004",
-  "name": "שמן זית כתית מזוכך א",
-  "category": "שימורים",
-  "brand": "אדן דג דטינאג פבריקה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120348004",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 2,
-  "conceptId": "oil-olive",
-  "conceptFamily": {
-   "id": "oil",
-   "name": "שמן"
-  },
-  "conceptGroup": {
-   "id": "pantry-oil-vinegar",
-   "name": "שמן, חומץ ומיץ לימון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "אדן דג דטינאג פבריקה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290117909799",
-  "name": "שמן זית כתית מעולה",
-  "category": "שימורים",
-  "brand": "ACEITES DEL SUR",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117909799",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "oil-olive",
-  "conceptFamily": {
-   "id": "oil",
-   "name": "שמן"
-  },
-  "conceptGroup": {
-   "id": "pantry-oil-vinegar",
-   "name": "שמן, חומץ ומיץ לימון"
-  },
-  "size": {
-   "value": 1000,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ACEITES DEL SUR",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290120344662",
   "name": "שמן זית כתית מעולה",
   "category": "שימורים",
@@ -248028,6 +250575,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290117909799",
+  "name": "שמן זית כתית מעולה",
+  "category": "שימורים",
+  "brand": "ACEITES DEL SUR",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117909799",
+  "basePrice": 44.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "oil-olive",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "ACEITES DEL SUR",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -249423,6 +252002,34 @@
   "verified": false
  },
  {
+  "id": "g7290120348004",
+  "name": "שמן זית מזוכך 750 מ",
+  "category": "שימורים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290120348004",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "oil-olive",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290113865600",
   "name": "שמן זית מזוכך 750 מ\"ל בייסיק",
   "category": "שימורים",
@@ -249507,6 +252114,38 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "אומאי זיתיניא דוש",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290020449221",
+  "name": "שמן זית מזוכך קבר רח",
+  "category": "שימורים",
+  "brand": "סובנה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020449221",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "oil-olive",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סובנה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -252535,6 +255174,38 @@
   "verified": false
  },
  {
+  "id": "g721688099703",
+  "name": "שמן קנולה 1 ליטר",
+  "category": "שימורים",
+  "brand": "אגריקולטורל פרודקשיי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "721688099703",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "oil-canola",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אגריקולטורל פרודקשיי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290006941466",
   "name": "שמן קנולה 1 ליטר",
   "category": "שימורים",
@@ -253503,7 +256174,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "oil-canola",
   "conceptFamily": {
    "id": "oil",
@@ -255103,6 +257774,38 @@
   "verified": false
  },
  {
+  "id": "g7290002769354",
+  "name": "שנייק שמרים בטעם וני",
+  "category": "שימורים",
+  "brand": "עוגיות הזהב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002769354",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "yeast",
+  "conceptFamily": {
+   "id": "yeast",
+   "name": "שמרים"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "עוגיות הזהב",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002767138",
   "name": "שנייק שמרים בטעם קינ",
   "category": "שימורים",
@@ -256435,7 +259138,7 @@
   "basePrice": 7.5,
   "aliases": [],
   "icon": "🥫",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "beans-brown",
   "conceptFamily": {
    "id": "beans",
@@ -258035,7 +260738,7 @@
   "basePrice": 11.7,
   "aliases": [],
   "icon": "🥫",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "beans-white",
   "conceptFamily": {
    "id": "beans",
@@ -258060,7 +260763,7 @@
   "id": "g7290019981770",
   "name": "שעועית לבנה ערוגות 8",
   "category": "שימורים",
-  "brand": "י.ש ירקות עליים בע\"מ",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019981770",
@@ -258071,15 +260774,11 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 800,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "י.ש ירקות עליים",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -259819,6 +262518,38 @@
   "verified": false
  },
  {
+  "id": "g7290014867321",
+  "name": "שקד טחון דרומה 400 ג",
+  "category": "שימורים",
+  "brand": "דרומה י.א.ט בעמ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014867321",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "almonds-baking",
+  "conceptFamily": {
+   "id": "almonds-baking",
+   "name": "שקדים לאפייה (מולבנים / פרוסים / טחונים)"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "דרומה י.א.ט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290017068794",
   "name": "שקד טחון מיה 400 גרם",
   "category": "שימורים",
@@ -260187,6 +262918,38 @@
   "verified": true
  },
  {
+  "id": "g7290014867338",
+  "name": "שקד מולבן טחון דרומה",
+  "category": "שימורים",
+  "brand": "דרומה י.א.ט בעמ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014867338",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "almonds-baking",
+  "conceptFamily": {
+   "id": "almonds-baking",
+   "name": "שקדים לאפייה (מולבנים / פרוסים / טחונים)"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "דרומה י.א.ט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290013145116",
   "name": "שקד מולבן מקלות 100 גר",
   "category": "שימורים",
@@ -260315,6 +263078,38 @@
   "verified": false
  },
  {
+  "id": "g7290014867345",
+  "name": "שקד מולבן פרוס דרומה",
+  "category": "שימורים",
+  "brand": "דרומה י.א.ט בעמ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014867345",
+  "basePrice": 32.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "almonds-baking",
+  "conceptFamily": {
+   "id": "almonds-baking",
+   "name": "שקדים לאפייה (מולבנים / פרוסים / טחונים)"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "דרומה י.א.ט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290017068596",
   "name": "שקד מולבן פרוס מיה 3",
   "category": "שימורים",
@@ -260344,6 +263139,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290014867369",
+  "name": "שקד מולבן שבבים 400",
+  "category": "שימורים",
+  "brand": "דרומה י.א.ט בעמ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014867369",
+  "basePrice": 32.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "almonds-baking",
+  "conceptFamily": {
+   "id": "almonds-baking",
+   "name": "שקדים לאפייה (מולבנים / פרוסים / טחונים)"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "דרומה י.א.ט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -268347,7 +271174,7 @@
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "corn-canned",
   "conceptFamily": {
    "id": "corn",
@@ -268364,8 +271191,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "לונגאי יונלילי פודס",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -268641,6 +271468,38 @@
   "verified": false
  },
  {
+  "id": "g7290118241492",
+  "name": "תירס גמדי רויאטייסט",
+  "category": "שימורים",
+  "brand": "סאני",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290118241492",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "corn-canned",
+  "conceptFamily": {
+   "id": "corn",
+   "name": "תירס"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 425,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "סאני",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g8850788718077",
   "name": "תירס גמדי שלם 220 גר",
   "category": "שימורים",
@@ -268904,10 +271763,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002348160",
-  "basePrice": 8,
+  "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "corn-canned",
   "conceptFamily": {
    "id": "corn",
@@ -269096,7 +271955,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016806168",
-  "basePrice": 2.9,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -269121,6 +271980,38 @@
   "verified": false
  },
  {
+  "id": "g7290020427007",
+  "name": "תירס גרעינים פאם פיל",
+  "category": "שימורים",
+  "brand": "דאליאן הייפנג",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020427007",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "corn-canned",
+  "conceptFamily": {
+   "id": "corn",
+   "name": "תירס"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "דאליאן הייפנג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000000848",
   "name": "תירס החוף ארוז",
   "category": "שימורים",
@@ -269131,7 +272022,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -269905,7 +272796,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פוראטוס ישראל לל\"ג",
+  "manufacturer": "דרך לחיות",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -271604,6 +274495,28 @@
   "verified": false
  },
  {
+  "id": "g7290009069990",
+  "name": "תערובות לאורז - תערו",
+  "category": "שימורים",
+  "brand": "דין שיווק וקלייה בע\"מ",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290009069990",
+  "basePrice": 119,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 3,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290014693487",
   "name": "תערובת 14 ירקות 30 ג",
   "category": "שימורים",
@@ -272408,32 +275321,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "DFS",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290003078004",
-  "name": "תערובת לביבות תפו\"א",
-  "category": "שימורים",
-  "brand": "תבליני הדור השלישי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003078004",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "תבליני הדור השלישי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -273332,7 +276219,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "baking-mix",
   "conceptFamily": {
    "id": "baking",
@@ -273697,6 +276584,32 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g744664093083",
+  "name": "תערובת לחלות פרימה 2",
+  "category": "שימורים",
+  "brand": "פרימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "744664093083",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 227,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פרימה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -274690,6 +277603,32 @@
   "verified": false
  },
  {
+  "id": "g744664060207",
+  "name": "תערובת מתוקה לציפוי",
+  "category": "שימורים",
+  "brand": "פרימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "744664060207",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 227,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פרימה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g52100004440",
   "name": "תערובת סוכר קינמון 102.6 גרם",
   "category": "שימורים",
@@ -274971,6 +277910,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g744664092093",
+  "name": "תערובת עשבי תיבול בס",
+  "category": "שימורים",
+  "brand": "פרימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "744664092093",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "spice-mix",
+  "conceptFamily": {
+   "id": "spice",
+   "name": "תבלינים"
+  },
+  "conceptGroup": {
+   "id": "pantry-spices",
+   "name": "תבלינים ומלח"
+  },
+  "size": {
+   "value": 28,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פרימה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -275610,6 +278581,32 @@
   "verified": true
  },
  {
+  "id": "g744664060191",
+  "name": "תערובת קראנצית עם פש",
+  "category": "שימורים",
+  "brand": "פרימה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "744664060191",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 227,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "פרימה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290014217140",
   "name": "תערובת ראס אל חנות100ג",
   "category": "שימורים",
@@ -276125,7 +279122,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "52100106526",
-  "basePrice": 14.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -277958,7 +280955,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "66200912987",
-  "basePrice": 39.9,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -278301,7 +281298,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "oil-canola",
   "conceptFamily": {
    "id": "oil",
@@ -278318,7 +281315,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פאם",
+  "manufacturer": "קונגרה",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -281267,7 +284264,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 8,
+  "chains": 9,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
