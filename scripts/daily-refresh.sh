@@ -75,6 +75,7 @@ NEWER=""
 FAILED_TARGETS=""
 QUIET_REPORT=0
 SEEN_FILE="$LOG_DIR/.seen-files.json"
+CHECK_MARK="$LOG_DIR/.check-published-at" # a --newer run's last data commit, for the 60-minute gap of scripts/check-and-publish.sh
 for arg in "$@"; do
   case "$arg" in
     --only-failed) MODE="retry" ;;
@@ -513,10 +514,13 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
     log "changed files:"; git diff --cached --stat | tail -20 | tee -a "$LOG"
     run "git commit" git -c user.name="${GIT_AUTHOR_NAME:-$(git config user.name)}" -c user.email="${GIT_AUTHOR_EMAIL:-$(git config user.email)}" \
         commit --quiet -m "data: daily price refresh $DATE" || return 1
+    DATA_COMMITTED=1
   fi
   # Push whatever is ahead of origin - today's commit, or one a previous run committed but could not
   # push (network hiccup). A short retry covers DNS/Wi-Fi blips.
   push_branch || return 1
+  # The 60-minute gap of the 30-minute check counts from a publish it caused (main session 23.12.2026).
+  [ -n "$NEWER" ] && [ "${DATA_COMMITTED:-0}" = 1 ] && date +%s > "$CHECK_MARK"
   return 0
 }
 

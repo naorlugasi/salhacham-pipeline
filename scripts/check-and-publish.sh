@@ -7,7 +7,8 @@
 #     later than the one their published catalogue was built from (or than a file already found unchanged).
 #   heavy (only when a chain is newer): scripts/daily-refresh.sh --newer=<chains> - fetch those chains (plus any failed
 #     one), and when their prices or promotions really changed: products:build, npm test, commit, push. A newer file
-#     with the same content builds nothing, commits nothing and writes no run report.
+#     with the same content builds nothing, commits nothing and writes no run report. At most one publish per 60 minutes
+#     from this check (CHECK_MIN_GAP_MIN), except for a chain whose published file is from an earlier day.
 #
 # One run at a time: a tick while any run holds its lock does nothing (the every-store stage of the daily run excepted,
 # as for the --only-failed job: that stage touches no catalogue). Healthchecks are those of the --only-failed job.
@@ -39,7 +40,23 @@ case "$rc" in
   *) say "check failed (exit $rc) - $(printf '%s\n' "$out" | tail -3 | tr '\n' ' ')"; exit 0 ;;
 esac
 NEWER="$(printf '%s\n' "$out" | sed -n 's/^newer: //p' | tail -1)"
-say "newer: $NEWER - $(printf '%s\n' "$out" | grep ' NEWER ' | sed -E 's/ +/ /g; s/ \([0-9.]+s\)$//' | tr '\n' ';')"
+STALE="$(printf '%s\n' "$out" | sed -n 's/^stale: //p' | tail -1)"
+# At most one publish per CHECK_MIN_GAP_MIN from this check (main session 23.12.2026: 60 minutes, for the commit volume -
+# every data commit adds ~14 MB to the repository). daily-refresh.sh --newer writes the time of its last data commit to
+# $CHECK_MARK. A chain whose published file is from an earlier day (stale) publishes at once. The 05:55 run and the
+# --only-failed slots do not read or write the mark.
+CHECK_MARK="$LOG_DIR/.check-published-at"
+GAP_MIN="${CHECK_MIN_GAP_MIN:-60}"
+if [ -z "$STALE" ] && [ -r "$CHECK_MARK" ]; then
+  last="$(cat "$CHECK_MARK" 2>/dev/null)"; now="$(date +%s)"
+  case "$last" in ''|*[!0-9]*) last=0 ;; esac
+  # A mark from the future (the clock was set back) holds nothing: it would otherwise hold every publish until then.
+  if [ "$now" -ge "$last" ] && [ $(( now - last )) -lt $(( GAP_MIN * 60 )) ]; then
+    say "held: newer $NEWER, but this check published $(( (now - last) / 60 )) min ago (minimum ${GAP_MIN} min) - the next tick looks again"
+    exit 0
+  fi
+fi
+say "newer: $NEWER${STALE:+ (from an earlier day: $STALE)} - $(printf '%s\n' "$out" | grep ' NEWER ' | sed -E 's/ +/ /g; s/ \([0-9.]+s\)$//' | tr '\n' ';')"
 "$REFRESH" --newer="$(printf '%s' "$NEWER" | tr ' ' ',')"
 rrc=$?
 say "refresh exit $rrc"

@@ -8,7 +8,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { largestStoreFile } from '../scripts/fetch-prices.mjs';
-import { compareFiles } from '../scripts/check-newer.mjs';
+import { compareFiles, publishedBefore } from '../scripts/check-newer.mjs';
 import { fingerprint, remember } from '../scripts/lib/catalog-fingerprint.mjs';
 
 const RL = (store, ts, size) => ({ fname: `PriceFull7290058140886-001-${store}-${ts}.gz`, size });
@@ -72,9 +72,13 @@ test('content gate: the fingerprint follows the items, not the stamps; remember 
 
 const SCRIPT = new URL('../scripts/check-and-publish.sh', import.meta.url).pathname;
 
-function tick({ checkExit, checkOut = '', lock = null }) {
+function tick({ checkExit, checkOut = '', lock = null, publishedMinAgo = null }) {
   const dir = mkdtempSync(path.join(tmpdir(), 'checktick-'));
   const logs = path.join(dir, 'logs'); mkdirSync(logs);
+  // The script compares with bash's `date +%s`, so the mark is written on that clock, not on this process's Date
+  // (npm run test:future shifts Date only).
+  const shellNow = Number(spawnSync('date', ['+%s']).stdout.toString().trim());
+  if (publishedMinAgo != null) writeFileSync(path.join(logs, '.check-published-at'), String(shellNow - publishedMinAgo * 60));
   if (lock) { mkdirSync(path.join(logs, lock.dir)); if (lock.stage) writeFileSync(path.join(logs, lock.dir, 'stage'), lock.stage); }
   const check = path.join(dir, 'check.cjs');
   writeFileSync(check, `require('fs').writeFileSync(${JSON.stringify(path.join(dir, 'checked'))}, process.env.CHECK_SEEN_FILE || '');\nprocess.stdout.write(${JSON.stringify(checkOut)});\nprocess.exit(${checkExit});\n`);
@@ -142,4 +146,35 @@ test('launchd: the check plist runs check-and-publish.sh every 1800s with the ru
   assert.match(plist, /<string>\/Users\/naor\/Projects\/SalHacham\/pipeline\/scripts\/check-and-publish\.sh<\/string>/);
   assert.match(plist, /<string>com\.salhacham\.check<\/string>/);
   assert.match(plist, /node@22\/bin/);
+});
+
+test('gap: a publish by this check less than 60 minutes ago holds the next one; later, it goes', () => {
+  const out = 'checked 14/14 portals in 7.8s\nnewer: hazihinam\n';
+  const held = tick({ checkExit: 0, checkOut: out, publishedMinAgo: 25 });
+  assert.equal(held.refreshed, null);
+  assert.match(held.log, /held: newer hazihinam, but this check published 25 min ago \(minimum 60 min\)/);
+  assert.equal(tick({ checkExit: 0, checkOut: out, publishedMinAgo: 61 }).refreshed?.trim(), '--newer=hazihinam');
+  assert.equal(tick({ checkExit: 0, checkOut: out }).refreshed?.trim(), '--newer=hazihinam', 'no publish by the check yet');
+  assert.equal(tick({ checkExit: 0, checkOut: out, publishedMinAgo: -600 }).refreshed?.trim(), '--newer=hazihinam', 'a mark from the future holds nothing');
+});
+
+test('gap: a chain whose published file is from an earlier day publishes at once', () => {
+  const t = tick({ checkExit: 0, checkOut: 'stale: ramilevy\nnewer: ramilevy hazihinam\n', publishedMinAgo: 5 });
+  assert.equal(t.refreshed?.trim(), '--newer=ramilevy,hazihinam');
+  assert.match(t.log, /newer: ramilevy hazihinam \(from an earlier day: ramilevy\)/);
+});
+
+test('gap: publishedBefore is a published price file from an earlier Israel day, or none', () => {
+  assert.equal(publishedBefore({ price: F('Price', '20261221-011016') }, '2026-12-23'), true);
+  assert.equal(publishedBefore({ price: F('Price', '20261223-001016') }, '2026-12-23'), false);
+  assert.equal(publishedBefore(null, '2026-12-23'), true);
+});
+
+test('gap: daily-refresh.sh --newer writes the mark only after a data commit was pushed', () => {
+  const src = readFileSync(new URL('../scripts/daily-refresh.sh', import.meta.url), 'utf8');
+  assert.match(src, /commit --quiet -m "data: daily price refresh \$DATE" \|\| return 1\n\s*DATA_COMMITTED=1/);
+  assert.match(src, /push_branch \|\| return 1\n[^\n]*\n\s*\[ -n "\$NEWER" \] && \[ "\$\{DATA_COMMITTED:-0\}" = 1 \] && date \+%s > "\$CHECK_MARK"/);
+  assert.match(src, /CHECK_MARK="\$LOG_DIR\/\.check-published-at"/);
+  const tickSrc = readFileSync(SCRIPT, 'utf8');
+  assert.match(tickSrc, /CHECK_MARK="\$LOG_DIR\/\.check-published-at"/, 'the tick reads the same file');
 });

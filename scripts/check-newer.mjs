@@ -15,13 +15,15 @@
  * prices as the published catalogue (scripts/lib/catalog-fingerprint.mjs remember). A file is newer only when it is newer
  * than both the published one and the seen one, so an unchanged re-publication is fetched once, not at every tick.
  *
- * Output: one line per chain, then "newer: <chain ...>" when there is something to publish.
+ * Output: one line per chain, then "stale: <chain ...>" for the newer chains whose published file is from an earlier day,
+ * and "newer: <chain ...>" when there is something to publish.
  * Exit 0 = at least one chain is newer, 10 = nothing newer anywhere, 1 = no portal could be listed.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SOURCES, listChainFiles, sourceDateFromName } from './fetch-prices.mjs';
+import { nowIsraelISO } from './lib/pipelineStatus.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LIST_TIMEOUT_MS = Number(process.env.CHECK_LIST_TIMEOUT_MS ?? 180000);
@@ -45,6 +47,13 @@ export function compareFiles(ours, portal, seen = null) {
   if (p != null && (at(op) == null || p > at(op))) why.push(`price ${stampOf(op)} -> ${stampOf(portal.price)}`);
   if (m != null && (at(om) == null || m > at(om))) why.push(`promo ${stampOf(om)} -> ${stampOf(portal.promo)}`);
   return why.length ? { newer: true, why: why.join(', ') } : { newer: false, why: `price ${stampOf(ours.price)}, promo ${stampOf(ours.promo)}` };
+}
+/** Pure: is the published catalogue's price file from a day before `today` ('YYYY-MM-DD', Israel), or missing? Such a
+ *  chain is behind by a day or more, and scripts/check-and-publish.sh publishes it at once, past the 60-minute gap. */
+export function publishedBefore(ours, today) {
+  if (!ours?.price) return true;
+  const d = sourceDateFromName(ours.price);
+  return d != null && d.slice(0, 10) < today;
 }
 const stampOf = (name) => (String(name ?? '').match(/-(\d{8}-?\d{4,6})/) ?? [])[1] ?? '-';
 
@@ -81,6 +90,9 @@ if (isMain) {
   console.log(`checked ${listed}/${results.length} portals in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
   if (!listed) process.exit(1);
   if (!newer.length) { console.log('nothing newer than what we published'); process.exit(10); }
+  const today = nowIsraelISO().slice(0, 10);
+  const stale = newer.filter((c) => publishedBefore(published(c), today));
+  if (stale.length) console.log(`stale: ${stale.join(' ')}`);
   console.log(`newer: ${newer.join(' ')}`);
   process.exit(0);
 }
