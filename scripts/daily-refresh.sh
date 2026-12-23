@@ -51,7 +51,8 @@ if [ -r "$REPO/scripts/lib/publish-failing-marker.sh" ]; then . "$REPO/scripts/l
 else update_publish_failing_marker() { cat >/dev/null; echo "warn: scripts/lib/publish-failing-marker.sh missing - marker not updated"; }; fi
 # shellcheck source=lib/retry-fail-ping.sh
 if [ -r "$REPO/scripts/lib/retry-fail-ping.sh" ]; then . "$REPO/scripts/lib/retry-fail-ping.sh"
-else retry_day_failed_ping() { return 1; }; fi
+else retry_day_failed_ping() { return 1; }; test_fail_ping_due() { return 1; }; fi
+TESTS_FAILED=0 # set to 1 when npm test fails in this run: see test_fail_ping_due in scripts/lib/retry-fail-ping.sh
 STATUS_FILE="data/pipeline-status.json"
 DATA_PATHS=(data/products.json data/products data/products-index.json data/catalogs "$STATUS_FILE" data/sal-israel.json data/sal-israel-history.jsonl data/review-queue.json data/branch-index.json data/piece-weights.json)
 # (data/piece-weights.json, contract §2.7, 14.12.2026: build-products writes it on every build. It is not in DISCARD_PATHS
@@ -86,10 +87,17 @@ ping_hc() { # $1 = "" (success) | start | fail
   # reset its "expected every ~24h" timer and could hide a real failure of the next 05:55 run.
   # One exception, at the last retry slot of a day that published nothing: see scripts/lib/retry-fail-ping.sh.
   local kind="${1:-}"
+  local test_mark="$LOG_DIR/.test-fail-pinged-$DATE"
   if [ "$MODE" = "retry" ]; then
-    retry_day_failed_ping "$kind" "$(date +%H)" "$(git -C "$REPO" log -1 --format=%cd --date=format:%Y-%m-%d -- data/products.json 2>/dev/null)" "$DATE" || return 0
-    log "--only-failed: last retry slot and nothing published today - sending healthchecks /fail"
+    if [ "$kind" = fail ] && test_fail_ping_due "$TESTS_FAILED" "$test_mark"; then
+      log "npm test failed - sending healthchecks /fail now (no retry can fix a red suite; once a day)"
+    else
+      retry_day_failed_ping "$kind" "$(date +%H)" "$(git -C "$REPO" log -1 --format=%cd --date=format:%Y-%m-%d -- data/products.json 2>/dev/null)" "$DATE" || return 0
+      log "--only-failed: last retry slot and nothing published today - sending healthchecks /fail"
+    fi
   fi
+  # The daily run pings /fail on any failure; a red suite it reported is not reported again by the retries.
+  [ "$kind" = fail ] && [ "$TESTS_FAILED" = 1 ] && touch "$test_mark" 2>/dev/null
   [ -n "${HEALTHCHECK_URL:-}" ] || return 0
   # DNS on this Mac occasionally stalls for tens of seconds, so allow generous retries.
   curl -fsS -m 20 --retry 5 --retry-delay 5 --retry-all-errors -o /dev/null "${HEALTHCHECK_URL}${kind:+/$kind}" 2>&1 | tee -a "$LOG" >/dev/null
@@ -243,6 +251,7 @@ push_branch() {
           break
         fi
         if ! npm test --silent >/dev/null 2>&1; then
+          TESTS_FAILED=1
           log "ERROR: the tests fail against the rebased branch - not pushing today's data"
           break
         fi
@@ -460,7 +469,7 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
   # תחת --only-failed. כישלון שלו הוא אזהרה בלבד, לפי הכלל "מוצר/שלב לא חוסם פרסום": האתר ממשיך להציג
   # את data/sal-israel.json האחרון שפורסם.
   node scripts/sal-israel.mjs 2>&1 | tee -a "$LOG"; [ "${PIPESTATUS[0]}" = 0 ] || log "warn: sal-israel: not computed (exit ${PIPESTATUS[0]}) - the site keeps the last published file"
-  run "npm test" npm test --silent || return 1
+  run "npm test" npm test --silent || { TESTS_FAILED=1; return 1; }
 
   if [ -z "$(git status --porcelain -- "${DATA_PATHS[@]}")" ]; then
     log "no change in ${DATA_PATHS[*]} - nothing to commit"

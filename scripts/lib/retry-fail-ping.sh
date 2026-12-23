@@ -18,3 +18,11 @@ retry_day_failed_ping() {
   [ "$hour" -ge "$RETRY_LAST_SLOT_HOUR" ] || return 1
   [ "$last" != "$today" ]
 }
+
+# A red `npm test` is a code fault: no retry can fix it, so waiting for the 20:00 slot only hides it (23.12.2026: nine
+# failed runs from 06:49, the first alert would have come at 20:00). A run - daily or retry - whose npm test failed
+# sends /fail at once, once a day for this cause (the marker file). Chain-down retries stay silent (17.12).
+# Main session's decision, 23.12.2026.
+# test_fail_ping_due <tests failed: 1|0> <marker file of today>
+#   exit 0 = send /fail now; exit 1 = this cause was already sent today, or the tests did not fail.
+test_fail_ping_due() { [ "$1" = 1 ] && [ ! -e "$2" ]; }
