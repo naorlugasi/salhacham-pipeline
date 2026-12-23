@@ -4,6 +4,6 @@ Written by scripts/daily-refresh.sh after every run that did not publish or refu
 Read the day's report in ops/runs/ for the details.
 
 since: 2026-12-23 06:49
-failed runs: 3
-last run: 2026-12-23 07:33 (retry)
-last error: 07:33:31 ERROR: prices:fetch: every chain failed - nothing to publish
+failed runs: 4
+last run: 2026-12-23 07:56 (daily)
+last error: 06:23:34 ERROR: npm test failed with exit 1
