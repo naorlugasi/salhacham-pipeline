@@ -847,7 +847,7 @@ export function conceptVote(named, conceptList = defaultConcepts(), gtin = null)
   const texts = []; // every full name, stripped and normalized, with the concept it reads as, for the product-level veto below
   for (const n of (full.length ? full : clean)) {
     const ownBrand = byName.get(n);
-    const candidates = isUsableManufacturer(ownBrand) ? [ownBrand] : [ownBrand, reviewedCompanyBrand];
+    const candidates = isUsableManufacturer(ownBrand) ? [ownBrand] : [ownBrand, reviewedCompanyBrand, trailingKnownMaker(n)];
     const stripped = stripManufacturer(n, candidates, conceptList);
     const { hits, refused, scoped } = readConcepts(stripped, conceptList);
     const own = hits.length === 1 ? hits[0] : null;
@@ -950,17 +950,27 @@ const pickConcept = (named, conceptList, gtin, reviewedNames = [], undecided = n
   const vote = conceptVote(named, conceptList, gtin);
   const { winner: voted, tied, out, stated, against, read, reviewedCompanyBrand } = vote;
   if (tied.length && gtin) conceptVoteTies.set(gtin, tied);
-  if (gtin) { const rej = typedRejection(named, vote); if (rej) conceptVoteRejected.set(gtin, rej); }
+  const rej = gtin ? typedRejection(named, vote) : null;
+  const keepRejection = () => { if (rej) conceptVoteRejected.set(gtin, rej); };
   if (undecided) { undecided.tied = tied; undecided.out = out; }
-  if (!voted) return null;
+  if (!voted) { keepRejection(); return null; }
   const winner = yieldToStatedKind(voted, stated, conceptList, against);
-  if (!statePairs(conceptList).has(winner)) return winner;
+  if (!statePairs(conceptList).has(winner)) { keepRejection(); return winner; }
   for (const n of reviewedNames) {
     if (!n || n.length <= 2) continue;
     const stripped = stripManufacturer(n, [reviewedCompanyBrand], conceptList);
     read.push({ stripped, conceptId: assignConcept(stripped, conceptList) });
   }
-  return conceptInState(winner, statedState(read, conceptList, winner), conceptList);
+  const state = statedState(read, conceptList, winner);
+  // A fresh name "rejecting" its own frozen twin (or the reverse) is not a disagreement about what the product is:
+  // the pair is one candidate and the state word settles the side after the vote (products session, 23.12.2026:
+  // about 30 of 49 typed-majority-lost items were chicken-drumstick vs chicken-drumstick-frozen and the like, every
+  // one already published on the side its state word chose). Marked here, dropped where the product's final concept is
+  // known (report.typedRejections in buildProducts): a product a later step left with no concept stays listed.
+  const pair = statePairs(conceptList).get(winner);
+  if (rej && state && [vote.winner, ...rej.rejecting].every((c) => statePairs(conceptList).get(c) === pair)) rej.settledPair = pair;
+  keepRejection();
+  return conceptInState(winner, state, conceptList);
 };
 
 /**
@@ -1068,7 +1078,39 @@ export const companyLikeReviewedBrand = (gtin) => {
  * (src/catalog/priceXml.js ManufacturerName) alone when usable, else that field plus the reviewed brand
  * for its gtin (gated as above) - the reviewed brand is a fallback for a silent row, not a second
  * candidate alongside one that already says something. */
-const manufacturerCandidates = (item) => isUsableManufacturer(item.brand) ? [item.brand] : [item.brand, companyLikeReviewedBrand(item.gtin)];
+const manufacturerCandidates = (item) => isUsableManufacturer(item.brand) ? [item.brand] : [item.brand, companyLikeReviewedBrand(item.gtin), trailingKnownMaker(item.name)];
+
+/**
+ * A maker written at the END of a name by a chain that leaves ManufacturerName empty (products session, 23.12.2026):
+ * Victory writes "טחון בקר 1 קג מחפוד קפוא עוף ירושלים" - the company, עוף ירושלים, after the product - and the word
+ * עוף sent ground beef to chicken-ground or to no concept. The company is published as ManufacturerName by other
+ * chains, so the candidates are the multi-word ManufacturerName values (legal-form tail removed) that at least two
+ * chain families publish; a row with no usable field of its own offers the one its name ends with to stripManufacturer,
+ * whose guards (a concept's own identity, a type-word signal, a stripped name that a concept's own `none` refuses)
+ * apply as for any maker. One word is never enough: a one-word maker is too often a brand line or a product word.
+ * Filled from the chains by setKnownMakers (main and buildProducts); empty until then.
+ */
+let knownMakers = [];
+export function setKnownMakers(chains) {
+  const families = new Map(); // normalized maker -> Set(chain family)
+  for (const [chainId, { catalog } = {}] of Object.entries(chains ?? {})) {
+    for (const item of catalog?.items ?? []) {
+      const m = cleanManufacturerName(item.brand);
+      if (!m) continue;
+      const core = normalizeText(m);
+      if (core.split(' ').filter(Boolean).length < 2) continue;
+      if (!families.has(core)) families.set(core, new Set());
+      families.get(core).add(familyHead(chainId));
+    }
+  }
+  knownMakers = [...families].filter(([, f]) => f.size >= 2).map(([m]) => m).sort((a, b) => b.length - a.length);
+  return knownMakers;
+}
+/** The known maker the name ends with (longest first), or null. */
+export const trailingKnownMaker = (name) => {
+  const text = normalizeText(name ?? '');
+  return knownMakers.find((m) => text.endsWith(` ${m}`)) ?? null;
+};
 
 const SIZES_PATH = path.join(ROOT, 'config', 'products', 'sizes.json');
 /** Reviewed size per barcode (config/products/sizes.json, scripts/sizes-import.mjs, 10.10.2026): the THIRD
@@ -1854,6 +1896,7 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
   const list = conceptList ?? defaultConcepts();
   conceptVoteTies.clear();
   conceptVoteRejected.clear();
+  setKnownMakers(chains);
   const salBasketGtins = salIsraelGtins ?? loadSalIsraelGtins();
   // gtin -> alias codes folded into it (config/products/aliases.json, docs/ALIASES.md). The rewrite that
   // actually merges the rows happens earlier, per chain, in loadChains() (applyGtinAliases); by the time
@@ -1936,7 +1979,12 @@ export function buildProducts(chains, { minChains = MIN_CHAINS, max = MAX, conce
     // without a concept, listed so a person can settle each in the concept rules or in verified.json.
     report.conceptVoteTies = products.filter((p) => p.gtin && !p.conceptId && conceptVoteTies.has(p.gtin)).map((p) => ({ id: p.id, name: p.name, tied: conceptVoteTies.get(p.gtin) }));
     // Products whose concept vote was won against typed names (typedRejection): review-queue items, one per product.
-    report.typedRejections = products.filter((p) => p.gtin && conceptVoteRejected.has(p.gtin)).map((p) => ({ product: p, ...conceptVoteRejected.get(p.gtin) }));
+    // A fresh/frozen twin "rejection" settled by a state word is dropped when the product is published on that pair
+    // (settledPair, pickConcept; products session 23.12.2026). Kept when no name stated a state, or when the product
+    // ended with no concept or another one.
+    report.typedRejections = products.filter((p) => p.gtin && conceptVoteRejected.has(p.gtin))
+      .map((p) => ({ product: p, ...conceptVoteRejected.get(p.gtin) }))
+      .filter((r) => !(r.settledPair && statePairs(list).get(r.product.conceptId) === r.settledPair));
     report.conceptBand = concept.band;
     // Every chain's raw name per published barcode, for the cross-checks (src/catalog/productChecks.js).
     report.namesByGtin = new Map(candidates.map(([gtin, g]) => [gtin, g.named]));
@@ -2783,6 +2831,7 @@ const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPat
 if (isMain) {
   const gtinAliases = loadGtinAliases();
   const chains = loadChains(gtinAliases);
+  setKnownMakers(chains); // before splitForeignWeighedCodes reads rows (trailingKnownMaker)
   if (!Object.keys(chains).length) { console.error('no downloaded price data in data/prices - run scripts/fetch-prices.mjs first'); process.exit(1); }
   const demotedCodes = demoteClashingSharedCodes(chains);
   if (demotedCodes.length) console.log(`shared produce codes a chain reuses for something else, kept internal there: ${demotedCodes.length} row(s) - ${demotedCodes.slice(0, 8).map((d) => `${d.chain} ${d.code.slice(-3)} "${d.name}"`).join(', ')}`);
