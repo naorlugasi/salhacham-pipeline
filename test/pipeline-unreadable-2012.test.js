@@ -25,20 +25,22 @@ test('fetchRetailer: an unreadable file is counted once, kept out of the load, a
   const realFetch = globalThis.fetch;
   const root = mkdtempSync(path.join(tmpdir(), 'unreadable-'));
   const date = '20261220';
+  // The files are dated 20261220 and listRetailer drops files older than 3 days: pin the clock to that day.
+  const now = new Date('2026-12-20T12:00:00').getTime();
   const names = ['PriceFull7290785400000-001-120-20261220-001017.gz.locked', 'PriceFull7290785400000-001-121-20261220-001017.gz'];
   const orig = portals.test;
   portals.test = async () => names.map((name) => ({ ...parseFileName(name), name, url: `https://files.test/${name}` }));
   let downloads = 0;
   globalThis.fetch = async (url) => { downloads++; return new Response(String(url).includes('locked') ? LOCKED : gzipSync('<Root><Item/></Root>'), { status: 200 }); };
   try {
-    const m = await fetchRetailer({ root, chainId: 'keshet', src: { portal: 'test' }, date, concurrency: 1, log: () => {} });
+    const m = await fetchRetailer({ root, chainId: 'keshet', src: { portal: 'test' }, date, concurrency: 1, log: () => {}, now });
     assert.equal(m.summary.unreadable, 1);
     assert.equal(m.summary.failed, 0, 'not a failure');
     assert.equal(m.summary.downloaded, 1);
     assert.equal(downloads, 2, 'no 3x re-download of an encrypted file');
     assert.equal(m.files[names[0]].sha1, undefined, 'never handed to the loader');
     downloads = 0;
-    const again = await fetchRetailer({ root, chainId: 'keshet', src: { portal: 'test' }, date, concurrency: 1, log: () => {} });
+    const again = await fetchRetailer({ root, chainId: 'keshet', src: { portal: 'test' }, date, concurrency: 1, log: () => {}, now });
     assert.equal(downloads, 0);
     assert.equal(again.summary.unreadable, 1);
   } finally {

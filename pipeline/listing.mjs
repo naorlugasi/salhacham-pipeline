@@ -254,9 +254,10 @@ export function tsDate(ts) {
 
 /** All files of a retailer, newest per (kind, store), Stores included. Files older than `maxAgeDays`
  *  are ignored: portals keep stale files of stores that no longer publish (Yochananof 7999, 12/2024). */
-export async function listRetailer(src, { maxAgeDays = 3, kinds, ...opts } = {}) {
+export async function listRetailer(src, { maxAgeDays = 3, kinds, now = Date.now(), ...opts } = {}) {
   const all = await portals[src.portal](src, { kinds, ...opts });
-  const cutoff = Date.now() - maxAgeDays * 86400e3;
+  // `now` is a parameter so a test with dated fixture files pins its clock (23.12.2026: a 20.12 fixture aged out).
+  const cutoff = now - maxAgeDays * 86400e3;
   // Stores files can be weekly: the newest one is kept whatever its age.
   return latestPerStore(all.filter((f) => f.kind === 'Stores' || (['PriceFull', 'PromoFull'].includes(f.kind) && tsDate(f.ts).getTime() >= cutoff)));
 }
