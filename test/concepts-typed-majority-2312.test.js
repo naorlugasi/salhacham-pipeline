@@ -48,3 +48,20 @@ test('cut names: a mac and cheese pasta is not plain pasta, jam butter cookies a
   assert.notEqual(c('עוגיות בטעם חמאה ריב'), 'cookies-butter');
   assert.equal(c('עוגיות חמאה 400 גרם'), 'cookies-butter');
 });
+
+// 23.12.2026, after the pipeline's settled-twin report left five concept-null products in the queue.
+test('ground fish is not the fillet or the whole fish it is made of', () => {
+  for (const [name, wrong] of [['נילוס טחון 1 ק"ג קפוא רוזנרס', 'nile-perch-frozen'], ['נילוס טחון 500 גרם', 'nile-perch'],
+    ['סלמון טחון 500 גרם ש', 'salmon'], ['טונה אלבקור טחון 500 גרם קפוא רוזנרס', 'tuna-fish-frozen'],
+    ['קרפיון טחון 500 גרם', 'carp'], ['בקלה טחון 500 גרם', 'cod']]) assert.notEqual(c(name), wrong, name);
+  assert.equal(c('פילה נסיכת הנילוס טרי'), 'nile-perch');
+  assert.equal(c('פילה סלמון טרי'), 'salmon');
+});
+
+test('a schnitzel in animal shapes is the shaped-nuggets concept, not a plain schnitzel', () => {
+  assert.equal(c("שניצל ג'ונגל - חזה עוף בצורת חיות בציפוי פירורי לחם מעודנים"), 'chicken-nugget-shapes');
+  assert.equal(c('שניצל גונגל 700 גר מאמא עוף'), 'chicken-nugget-shapes');
+  assert.equal(c('שניצל בצורת חיות 700 גרם'), 'chicken-nugget-shapes');
+  assert.equal(c('שניצל עוף טרי'), 'schnitzel-chicken');
+  assert.notEqual(c('פסטה בצורת חיות'), 'chicken-nugget-shapes');
+});
