@@ -20,6 +20,22 @@ jobs:
           node-version: 22
       - run: npm test
 
+  # The suite again with the wall clock moved forward (scripts/test-future.mjs): a fixture dated "today" that does
+  # not pin its clock fails here on the day it is written. 23.12.2026: one such fixture went red three days after
+  # it shipped and cancelled the day's price publish. CI only - מרלוג's daily-refresh runs plain `npm test`.
+  future-clock:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        days: [30, 400]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/test-future.mjs ${{ matrix.days }}
+
   # Manual only. The script drives the whole flow through the demo store, but it was written against the
   # frozen demo fixture (product ids cucumber / milk-3 / bamba, a "3 ב-10" promo, a missing beer) and
   # production has served the real catalogs since 9.9 - so it failed on every push from then on and mailed

@@ -11,6 +11,7 @@
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "test": "node --test \"test/**/*.test.js\"",
+    "test:future": "node scripts/test-future.mjs",
     "seed": "node scripts/seed-chains.js",
     "build:extension": "node scripts/build-extension.js",
     "import:prices": "node scripts/import-prices.js",
