@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <!-- סל חכם 30-minute check (Naor 23.12.2026: "צריך לבדוק עדכונים כל חצי שעה"). Installed copy:
+       ~/Library/LaunchAgents/com.salhacham.check.plist (see docs/RUNNER-MAC.md). Every 1800s it runs
+       scripts/check-and-publish.sh: a ~10s listing of the price portals, and only when a chain published a newer file,
+       scripts/daily-refresh.sh --newer=<chains> (fetch; build, test, commit and push only when prices or promotions
+       changed). A tick while another run holds the lock does nothing. The 05:55 daily job and the retry slots stay as
+       they are. Same PATH/HOME/env as com.salhacham.prices.plist (node@22, the git/osxkeychain push credentials). -->
+  <key>Label</key>
+  <string>com.salhacham.check</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/naor/Projects/SalHacham/pipeline/scripts/check-and-publish.sh</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/naor/Projects/SalHacham/pipeline</string>
+  <key>StartInterval</key>
+  <integer>1800</integer>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>/Users/naor/Library/Logs/salhacham/launchd.check.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/naor/Library/Logs/salhacham/launchd.check.err.log</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>HOME</key>
+    <string>/Users/naor</string>
+    <key>LANG</key>
+    <string>en_US.UTF-8</string>
+  </dict>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>Nice</key>
+  <integer>5</integer>
+</dict>
+</plist>

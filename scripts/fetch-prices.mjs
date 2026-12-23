@@ -185,6 +185,36 @@ export function standInChoice({ listed, chain, stores, today, lastGood = null, m
   return { largest: `warn: stand-in: no file of stores ${stores.join(', ')} from ${today} and ${why} - taking the largest file listed` };
 }
 
+/**
+ * The fallback file of a publishedprices chain whose configured store publishes nothing (Rami Levy's 039 since
+ * December 2026): each store's NEWEST PriceFull, then the largest of those. Pure. Until 23.12.2026 the largest file of
+ * a store over every day the portal lists was taken - the portal keeps about three days, so Rami Levy stood on store
+ * 029's file of 21.12 01:10 (1,198,199 bytes, larger than any later one) for three days while 029 published five
+ * newer files a day: the published catalogue was two days old and every retry fetched the same file again.
+ * Only stores that published on the newest day listed take part, and the last good catalogue's store (`prefer`) is
+ * kept while it is one of them.
+ *   rows: [{ fname, size }] as the portal's directory listing returns them.
+ */
+export function largestStoreFile(rows, { prefer = null } = {}) {
+  const newest = new Map();
+  for (const r of rows ?? []) {
+    const m = String(r.fname ?? '').match(/-(\d{3})-(\d{3})-/);
+    if (!m) continue;
+    const key = `${m[1]}-${m[2]}`;
+    const prev = newest.get(key);
+    if (!prev || stamp(r.fname).localeCompare(stamp(prev.fname)) > 0 || (stamp(r.fname) === stamp(prev.fname) && isLocked(prev.fname) && !isLocked(r.fname))) newest.set(key, r);
+  }
+  // A store whose newest file is from an earlier day than the chain's newest has stopped publishing (closed, or late):
+  // its old file must not win on size either.
+  const day = (r) => stamp(r.fname).replace('-', '').slice(0, 8);
+  const lastDay = [...newest.values()].map(day).sort().pop();
+  const fresh = [...newest.values()].filter((r) => day(r) === lastDay);
+  // The store the last good catalogue came from keeps the chain while it still publishes: branch files differ in range, and
+  // a catalogue that hops between branches makes products come and go (Osher Ad, 2.12.2026).
+  const kept = prefer != null ? fresh.find((r) => String(r.fname).match(/-(\d{3})-(\d{3})-/)[2] === String(prefer)) : null;
+  return kept ?? fresh.sort((a, b) => Number(b.size) - Number(a.size))[0] ?? null;
+}
+
 const STAND_IN = JSON.parse(readFileSync(path.join(ROOT, 'config', 'stand-in-stores.json'), 'utf8'));
 
 // ---------------------------------------------------------------- portals
@@ -238,9 +268,7 @@ export const portals = {
       } else console.log(`${choice.largest} (${src.chainId})`);
     }
     if (!priceName) {
-      const sizes = new Map();
-      for (const r of allRows) { const m = r.fname.match(/-(\d{3})-(\d{3})-/); if (m && (!sizes.has(m[1] + '-' + m[2]) || sizes.get(m[1] + '-' + m[2]).size < r.size)) sizes.set(m[1] + '-' + m[2], r); }
-      const biggest = [...sizes.values()].sort((a, b) => b.size - a.size)[0];
+      const biggest = largestStoreFile(allRows, { prefer: src.lastGoodStore });
       if (!biggest) return { price: null, promo: null, listed: allRows.length };
       priceName = biggest.fname;
       src.store = biggest.fname.match(/-(\d{3})-(\d{3})-/)[2];
@@ -375,18 +403,37 @@ export function catalogueRefusal({ items, lastGoodItems = null, file = null }) {
 }
 
 /** `offline`: rebuild catalog.full.json from the PriceFull/PromoFull already on disk (no portal access). */
-export async function fetchChain(chainId, { offline = false } = {}) {
+/** The source a fetch of `chainId` lists from: SOURCES plus what the last good catalogue on disk says (its store, and the
+ *  stand-in rule's inputs). Shared by fetchChain and listChainFiles so a check lists exactly the files a fetch would take. */
+function sourceFor(chainId, { offline = false } = {}) {
   if (!SOURCES[chainId]) throw new Error(`unknown chain ${chainId}`);
   const src = { ...SOURCES[chainId], chainId };
-  if (!src) throw new Error(`unknown chain ${chainId}`);
   const dir = path.join(OUT, chainId);
-  mkdirSync(dir, { recursive: true });
+  let prev = null;
+  try { prev = JSON.parse(readFileSync(path.join(dir, 'catalog.full.json'), 'utf8')); } catch { /* none on disk */ }
+  src.lastGoodStore = prev?.source?.store ?? null;
   const standIn = STAND_IN.chains?.[chainId];
   if (standIn && !offline) {
-    let lastGood = null;
-    try { const prev = JSON.parse(readFileSync(path.join(dir, 'catalog.full.json'), 'utf8')); lastGood = { store: prev.source?.store ?? null, sourceDate: prev.sourceDate ?? null }; } catch { /* none on disk */ }
+    const lastGood = prev ? { store: prev.source?.store ?? null, sourceDate: prev.sourceDate ?? null } : null;
     src.standIn = { stores: standIn.stores, maxAgeHours: Number(STAND_IN.maxAgeHours), today: nowIsraelISO().slice(0, 10), lastGood };
   }
+  return { src, dir };
+}
+
+/**
+ * Which PriceFull/PromoFull a fetch of `chainId` would take right now, without downloading them (scripts/check-newer.mjs,
+ * the 30-minute check, 23.12.2026). Returns { price, promo, store } as file names; throws like a fetch would.
+ */
+export async function listChainFiles(chainId) {
+  const { src } = sourceFor(chainId);
+  const files = await portals[src.portal](src);
+  const name = (t) => (t ? String(typeof t === 'string' ? t : t.url).split('?')[0].split('/').pop() : null);
+  return { price: name(files.price), promo: name(files.promo), store: src.store ?? null, listed: files.listed ?? null };
+}
+
+export async function fetchChain(chainId, { offline = false } = {}) {
+  const { src, dir } = sourceFor(chainId, { offline });
+  mkdirSync(dir, { recursive: true });
   let files, priceXml, promoXml;
   if (offline) {
     const pricePath = path.join(dir, 'PriceFull.xml');

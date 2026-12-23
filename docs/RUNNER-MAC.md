@@ -19,6 +19,7 @@
 | `scripts/daily-refresh.sh` | בריפו | הסקריפט של הריצה (פירוט למטה). גם מריץ הניסיון החוזר, עם `--only-failed`. |
 | LaunchAgent (יומי) | `~/Library/LaunchAgents/com.salhacham.prices.plist` (עותק ב-`ops/launchd/`) | **05:55 כל יום** (הוחלט 20.9; קודם 06:00 ו-12:00), `RunAtLoad=false`. |
 | LaunchAgent (ניסיון חוזר) | `~/Library/LaunchAgents/com.salhacham.retry.plist` (עותק ב-`ops/launchd/`, הוחלט 22.9) | **06:30, 07:00, 07:30, כל שעה 08:00-12:00, ואז כל שעתיים עד 20:00** (הוחלט 22.9; משבצות הבוקר נוספו 1.12 - ויקטורי, מחסני השוק ואושר עד מפרסמות אחרי 05:55). מ-12:00, פעם ביום, ריצה כזו משלימה גם את שלב כל-הסניפים לרשתות שעדיין מתחת ל-90% מהסניפים (אושר עד מפרסמת סניפים אחרי הבוקר), `RunAtLoad=false`. מריץ `daily-refresh.sh --only-failed`; יוצא מיד ובלי לנעול אם אין רשת ב-`failed`/`missing`. התקנה: ראו "ניסיון חוזר לרשת בודדת במהלך היום" למטה. |
+| LaunchAgent (בדיקה כל חצי שעה) | `~/Library/LaunchAgents/com.salhacham.check.plist` (עותק ב-`ops/launchd/`, נאור 23.12.2026) | **כל 1800 שניות**, `RunAtLoad=false`. מריץ `scripts/check-and-publish.sh`: רשימת הפורטלים בלבד (כ-10 שניות), ורק כשרשת פרסמה קובץ חדש יותר - `daily-refresh.sh --newer=<רשתות>`. פירוט: "בדיקת עדכונים כל חצי שעה" למטה. **עוד לא מותקן**: ממתין לאישור הסשן הראשי. |
 | הגדרות/סודות | `~/.config/salhacham/pipeline.env` (600, לא בריפו) | `HEALTHCHECK_URL` (נדרש; ה-ping URL של ה-check ב-healthchecks.io, הוגדר 17.9), `FETCH_RETRIES`, `FETCH_RETRY_WAIT`. |
 | לוגים | `~/Library/Logs/salhacham/` | `<YYYY-MM-DD>.log` (כל הריצות של אותו יום, כולל הניסיונות החוזרים, באותו קובץ), `launchd.out.log` / `launchd.err.log` (יומי), `launchd.retry.out.log` / `launchd.retry.err.log` (ניסיון חוזר). |
 
@@ -77,6 +78,32 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.salhacham.retry.plis
 ```
 
 הסרה: `launchctl bootout gui/$(id -u)/com.salhacham.retry` ואז מחיקת ה-plist מ-`~/Library/LaunchAgents` (כמו ליומי, "איך מכבים" למטה).
+
+## בדיקת עדכונים כל חצי שעה (`--newer`, נאור 23.12.2026)
+
+נאור: "צריך לבדוק עדכונים כל חצי שעה". שתי שכבות:
+
+1. **בדיקה קלה, כל 30 דקות** (`scripts/check-and-publish.sh`, מופעל מ-`com.salhacham.check.plist`). אם ריצה אחרת מחזיקה נעילה, הוא רושם שורה ויוצא; ריצה בשלב כל-הסניפים לא חוסמת אותו, כמו ב-`--only-failed`. אחרת הוא מריץ את `scripts/check-newer.mjs`.
+   - הסקריפט עושה לכל רשת את **אותה רשימת קבצים שה-fetch עושה** (`listChainFiles` ב-`scripts/fetch-prices.mjs`): רק פורטלי השקיפות, בלי הורדה, ואף פעם לא אתר של רשת.
+   - הוא משווה את חותמת ה-PriceFull וה-PromoFull שה-fetch היה לוקח עכשיו לחותמות של `data/catalogs/<chain>.json` שפורסם (`source.price` / `source.promo`). כל הרשתות יחד: כ-8 שניות (23.12).
+   - כל בדיקה כותבת שורה אחת ל-`~/Library/Logs/salhacham/checks-<date>.log`. לגיט לא נכנס כלום.
+2. **ריצה כבדה, רק כשרשת חדשה יותר**: `daily-refresh.sh --newer=<רשתות>`.
+   - זה מצב `--only-failed` (אותה נעילה, אותם healthchecks: שקט, חוץ מ-/fail מיידי על `npm test` אדום ו-/fail של יום בלי פרסום אחרי 20:00). הוא מוריד את הרשתות החדשות יחד עם רשתות שנכשלו.
+   - **שער תוכן**: כשאין רשת שנכשלה ואין פרסום תלוי, ה-`items` של הקטלוג החדש מושווים לקודם (`scripts/lib/catalog-fingerprint.mjs`).
+     - אם המחירים והמבצעים זהים: אין בנייה, אין commit ואין דוח ריצה. הקבצים נרשמים ב-`~/Library/Logs/salhacham/.seen-files.json`, והבדיקה הבאה לא מורידה אותם שוב.
+     - הסיבה: רמי לוי פרסמה ב-23.12 את סניף 029 ב-00:10, 01:10 ו-06:00 עם 0 מחירים שהשתנו. חצי חינם 103 שינתה 93 מחירים בין 12:40 ל-18:44, ולכן היא עוברת את השער.
+   - אם משהו השתנה: `products:build`, `npm test`, ואז commit ו-push כרגיל.
+
+הריצה היומית של 05:55 ומשבצות ה-retry נשארות כמו שהן.
+
+התקנה (רק אחרי אישור הסשן הראשי):
+
+```bash
+cp ops/launchd/com.salhacham.check.plist ~/Library/LaunchAgents/com.salhacham.check.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.salhacham.check.plist
+```
+
+בדיקה ידנית: `scripts/check-newer.mjs` (רק רשימה, לא משנה כלום) או `scripts/check-and-publish.sh` (בדיקה אחת אמיתית). הסרה: `launchctl bootout gui/$(id -u)/com.salhacham.check`, ואז מחיקת ה-plist.
 
 ## איך מריצים ידנית
 

@@ -816,3 +816,24 @@
     - `data/catalogs/*.json` אחרי הריצה (מספר ה-`items` אחרי בניית הקטלוג, גבוה קצת מהשורות ששוחזרו): yochananof 13,140; yochananof_b 7,145; keshet 11,884; tivtaam 15,782. בכולם `fetchStatus: failed`, `failedSince: 2026-12-19T06:20:33+02:00`, `sourceDate` 18.12.
     - `ops/runs/PUBLISH-FAILING.md` נוצר (since 22:57) ולא נגעתי בו.
     - אזהרות בבנייה (לא חוסמות): מזהה מוצר אחד נעלם, `g7290011133450`; 2,015 פריטים בתור סקירה.
+
+## 23.12.2026 - מסשן הצינור: בדיקת עדכונים כל חצי שעה (נאור: "צריך לבדוק עדכונים כל חצי שעה")
+**עדיין לא לבצע את (ב): ממתין לאישור הסשן הראשי.** כשהאישור יגיע, הוא יירשם כאן בשורה "אושר" עם תאריך.
+
+- [ ] **(א) אין צורך בפעולה.** תיקון הבחירה של קובץ רמי לוי (`scripts/fetch-prices.mjs`, `largestStoreFile`) מגיע אליך ב-`git pull` של הריצה הבאה.
+  - **הבעיה:** סניף 039 (אינטרנט) לא מפרסם בכלל, ולכן נלקח קובץ גיבוי. עד היום נבחר הקובץ הגדול ביותר מכל שלושת הימים שהפורטל מציג. זה היה הקובץ של סניף 029 מ-21.12 01:10, וכך הקטלוג נשאר מ-21.12.
+  - **מעכשיו:** לכל סניף נלקח הקובץ החדש ביותר שלו. הסניף של הקטלוג הקודם (029) נשאר כל עוד הוא מפרסם באותו יום.
+  - **מה לדווח כאן אחרי הריצה הראשונה שמביאה את התיקון:** ה-`sourceDate` של רמי לוי ב-`data/pipeline-status.json`. הוא אמור להיות של היום ולא `2026-12-21T01:10:16`.
+- [ ] **(ב) התקנת הבדיקה של כל חצי שעה. לבצע רק אחרי שורת "אושר".**
+  ```
+  cd ~/Projects/SalHacham/pipeline && git pull --ff-only
+  cp ops/launchd/com.salhacham.check.plist ~/Library/LaunchAgents/com.salhacham.check.plist
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.salhacham.check.plist
+  scripts/check-and-publish.sh; tail -3 ~/Library/Logs/salhacham/checks-$(date +%Y-%m-%d).log
+  ```
+  מה לדווח כאן:
+  - שורת הבדיקה הידנית;
+  - אחרי שעה, `wc -l` של `checks-<date>.log`: אמורות להיות לפחות 2 שורות מ-launchd;
+  - כל ריצה כבדה שהתחילה מהבדיקה: לפי `grep -- "--newer\|30-minute check" ~/Library/Logs/salhacham/<date>.log`.
+
+  פירוט ב-`docs/RUNNER-MAC.md`, בסעיף "בדיקת עדכונים כל חצי שעה". הסרה: `launchctl bootout gui/$(id -u)/com.salhacham.check`.

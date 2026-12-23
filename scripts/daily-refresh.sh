@@ -67,7 +67,20 @@ PULL_RETRY_WAIT="${PULL_RETRY_WAIT:-30}"
 FETCH_RETRIES="${FETCH_RETRIES:-3}"
 FETCH_RETRY_WAIT="${FETCH_RETRY_WAIT:-60}"
 MODE="daily"
-for arg in "$@"; do [ "$arg" = "--only-failed" ] && MODE="retry"; done
+# --newer=<chain,chain>: retry mode for chains scripts/check-and-publish.sh found newer on their portal (Naor 23.12.2026,
+# "check for updates every half hour"). Those chains are fetched with any failed ones; when nothing failed and nothing is
+# pending, a fetch that brought the same prices and promotions as the published catalogue builds and publishes nothing
+# and writes no run report (the content gate in publish_catalog).
+NEWER=""
+FAILED_TARGETS=""
+QUIET_REPORT=0
+SEEN_FILE="$LOG_DIR/.seen-files.json"
+for arg in "$@"; do
+  case "$arg" in
+    --only-failed) MODE="retry" ;;
+    --newer=*) MODE="retry"; NEWER="$(printf '%s' "${arg#--newer=}" | tr ',' ' ' | sed 's/^ *//; s/ *$//')" ;;
+  esac
+done
 mkdir -p "$LOG_DIR"
 DATE="$(date +%Y-%m-%d)"
 LOG="$LOG_DIR/$DATE.log"
@@ -117,6 +130,9 @@ if [ "$MODE" = "retry" ]; then
   command -v node >/dev/null || { echo "node not found on PATH ($PATH)" >&2; exit 1; }
   # shellcheck disable=SC2046
   RETRY_TARGETS="$({ node scripts/lib/pipelineStatus.mjs bad-chains "$STATUS_FILE" $(all_price_chains) 2>/dev/null | awk '{print $1}'; empty_catalog_chains $(all_price_chains); } | awk '!seen[$0]++' | tr '\n' ' ' | sed 's/ *$//')"
+  FAILED_TARGETS="$RETRY_TARGETS"
+  # shellcheck disable=SC2086
+  [ -n "$NEWER" ] && RETRY_TARGETS="$(printf '%s\n' $RETRY_TARGETS $NEWER | awk 'NF && !seen[$0]++' | tr '\n' ' ' | sed 's/ *$//')"
   # A run that fetched but did not publish (red test, push failure) leaves PENDING_MARK behind; the
   # retry then publishes even when no chain is down - otherwise a test fixed at 11:42 would wait for
   # tomorrow's 05:55 (it happened on 22.9: four runs, nothing published, every chain fine).
@@ -152,6 +168,7 @@ if [ "$MODE" = "retry" ]; then
     log "--only-failed: another run holds $LOCK_DIR (started $(stat -f %Sm "$LOCK_DIR" 2>/dev/null)) - not retrying $RETRY_TARGETS"
     exit 75
   fi
+  [ -n "$NEWER" ] && log "--only-failed: the 30-minute check found newer files for $NEWER"
   [ -n "$RETRY_TARGETS" ] && log "--only-failed: retrying $RETRY_TARGETS"
   [ -e "$PENDING_MARK" ] && log "--only-failed: a previous run did not publish (since $(stat -f %Sm "$PENDING_MARK" 2>/dev/null)) - publishing"
 fi
@@ -181,8 +198,11 @@ finish() {
         | update_publish_failing_marker "$([ -n "$REFUSED_NOW" ] && echo 1 || echo "$rc")" "$FAIL_MARKER" "${PENDING_MARK:-/nonexistent}" "$MODE" \
         | while IFS= read -r l; do log "$l"; done
     fi
-    write_report "$([ "$rc" = 0 ] && echo "done OK" || echo "FAILED (exit $rc)")"
-    commit_report
+    # A 30-minute check whose newer files changed nothing leaves no report and no commit (see QUIET_REPORT).
+    if [ "${QUIET_REPORT:-0}" != 1 ]; then
+      write_report "$([ "$rc" = 0 ] && echo "done OK" || echo "FAILED (exit $rc)")"
+      commit_report
+    fi
   fi
   # A run that ended without publishing must leave the pending mark, even when it died before it ever
   # reached the publish stage - that mark is what makes the --only-failed job try again the same day.
@@ -372,6 +392,14 @@ log "--- git pull finished in $(( $(date +%s) - t0 ))s"
 # daily on the portals, so a blocked publish must not cost a day of store prices as well.
 publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/unset = every chain
   local targets="${1:-}"
+  local GATE=0 FP_BEFORE=""
+  # The content gate of a --newer run: only when the run fetches nothing but the newer chains (no failed chain, nothing
+  # pending) - those cases publish whatever they fetched, as before.
+  if [ -n "$NEWER" ] && [ -z "$FAILED_TARGETS" ] && [ "$PENDING_AT_START" = 0 ]; then
+    GATE=1
+    # shellcheck disable=SC2086
+    FP_BEFORE="$(node scripts/lib/catalog-fingerprint.mjs hash $NEWER 2>/dev/null)"
+  fi
   local attempt t0 FETCH_LOG FAILED AHEAD pushed i BAD BAD_IDS TOTAL BAD_COUNT OK_COUNT ALL_CHAINS
   FETCH_LOG="$(mktemp -t salhacham-fetch)"
   log "--- prices:fetch${targets:+ ($targets)}"
@@ -438,6 +466,13 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
     log "warn: chains still failing, publishing with each one's last good catalog.full.json:"$'\n'"$BAD"
   fi
   log "chains ok: $OK_COUNT, failed: $BAD_COUNT${BAD_IDS:+ ($BAD_IDS)}"
+  # shellcheck disable=SC2086
+  if [ "$GATE" = 1 ] && [ -n "$FP_BEFORE" ] && [ "$(node scripts/lib/catalog-fingerprint.mjs hash $NEWER 2>/dev/null)" = "$FP_BEFORE" ]; then
+    node scripts/lib/catalog-fingerprint.mjs remember "$SEEN_FILE" $NEWER 2>&1 | tee -a "$LOG"
+    log "30-minute check: the newer files of $NEWER carry the same prices and promotions as the published catalogue - nothing to build or publish"
+    [ "$BAD_COUNT" = 0 ] && QUIET_REPORT=1
+    return 2
+  fi
 
   # אינדקס הזיהוי של קבצי הסניפים (docs/PIPELINE-CONTRACT.md §2.6): נבנה מה-DuckDB של כל הסניפים, שברגע הזה
   # עדיין מחזיק את הטעינה של הריצה הקודמת - וזה בדיוק מה שרוצים. כישלון = אזהרה בלבד, הקובץ האחרון נשאר.
