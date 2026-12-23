@@ -4,6 +4,6 @@ Written by scripts/daily-refresh.sh after every run that did not publish or refu
 Read the day's report in ops/runs/ for the details.
 
 since: 2026-12-23 06:49
-failed runs: 6
-last run: 2026-12-23 09:20 (retry)
-last error: 09:20:10 ERROR: npm test failed with exit 1
+failed runs: 7
+last run: 2026-12-23 10:25 (retry)
+last error: 10:25:09 ERROR: npm test failed with exit 1
