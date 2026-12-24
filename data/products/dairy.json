@@ -61,14 +61,14 @@
   "id": "g7296082000134",
   "name": "12 יח' ביצים גודל L רגילות רמות השבים",
   "category": "חלב וביצים",
-  "brand": "הפריט בפיקוח",
+  "brand": "רמות השבים",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296082000134",
   "basePrice": 14.54,
   "aliases": [],
   "icon": "🥛",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "egg-regular",
   "conceptFamily": {
    "id": "egg",
@@ -82,7 +82,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "הפריט בפיקוח",
+  "manufacturer": "רמות השבים",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -90,14 +90,14 @@
   "id": "g7296082000141",
   "name": "12 יח' ביצים גודל M רגילות רמות השבים",
   "category": "חלב וביצים",
-  "brand": "הפריט בפיקוח",
+  "brand": "רמות השבים",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296082000141",
   "basePrice": 13.4,
   "aliases": [],
   "icon": "🥛",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "egg-regular",
   "conceptFamily": {
    "id": "egg",
@@ -111,7 +111,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "הפריט בפיקוח",
+  "manufacturer": "רמות השבים",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -1044,10 +1044,10 @@
   "gtin": "7290116933894",
   "basePrice": 13.9,
   "aliases": [
-   "שיבולת שועל וויט 1 ליטר אלטרנטיב"
+   "משקה שיבולת שועל וויט 1 ליטר תנובה אלטרנ"
   ],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "oat-milk-drink",
   "conceptFamily": {
    "id": "oat-milk-drink",
@@ -1531,7 +1531,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "soy-milk-drink",
   "conceptFamily": {
    "id": "soy",
@@ -1627,7 +1627,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "almond-milk",
   "conceptFamily": {
    "id": "almond-milk",
@@ -1716,14 +1716,14 @@
   "id": "g712963002921",
   "name": "אלפרוז נפוליטנים מעו",
   "category": "חלב וביצים",
-  "brand": null,
+  "brand": "אלפרוז",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "712963002921",
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -1734,8 +1734,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אלפרוז",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -1749,7 +1749,7 @@
   "basePrice": 23.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "emmental-cheese",
   "conceptFamily": {
    "id": "emmental-cheese",
@@ -2018,7 +2018,7 @@
   "id": "g651219102018",
   "name": "אצבעות גבינת מוצרלה",
   "category": "חלב וביצים",
-  "brand": null,
+  "brand": "אנדרסון אינטנשיונל",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "651219102018",
@@ -2035,11 +2035,15 @@
    "id": "cheeses",
    "name": "גבינות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 255,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "אנדרסון אינטנשיונל",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -2298,6 +2302,28 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290000059488",
+  "name": "ארגז גבינות קשות - ת",
+  "category": "חלב וביצים",
+  "brand": "תנובה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000059488",
+  "basePrice": 16,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "תנובה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -3337,7 +3363,7 @@
    "פיראוס בולגרית מעודנת 24% 250 גרם"
   ],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "bulgarian-cheese-24",
   "conceptFamily": {
    "id": "bulgarian-cheese",
@@ -3485,7 +3511,7 @@
   "basePrice": 18.4,
   "aliases": [],
   "icon": "🥛",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "bulgarian-cheese-24",
   "conceptFamily": {
    "id": "bulgarian-cheese",
@@ -3733,7 +3759,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "mozzarella",
   "conceptFamily": {
    "id": "mozzarella",
@@ -4489,6 +4515,35 @@
   "verified": false
  },
  {
+  "id": "g693493255363",
+  "name": "ביצים 12 יח' גדול זג",
+  "category": "חלב וביצים",
+  "brand": "שבתאי זג זג",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "693493255363",
+  "basePrice": 14.09,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "egg-regular",
+  "conceptFamily": {
+   "id": "egg",
+   "name": "ביצים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 12
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "שבתאי זג זג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290001201596",
   "name": "ביצים 12 יחידות M פיקוח מ.לסר",
   "category": "חלב וביצים",
@@ -4605,6 +4660,64 @@
   "verified": false
  },
  {
+  "id": "g7290011778187",
+  "name": "ביצים 18 יח' בינוני",
+  "category": "חלב וביצים",
+  "brand": "מן הטבע בארותיים",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011778187",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "egg-regular",
+  "conceptFamily": {
+   "id": "egg",
+   "name": "ביצים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 18
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מן הטבע בארותיים",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290011778422",
+  "name": "ביצים 18 יח' גדול מן",
+  "category": "חלב וביצים",
+  "brand": "מן הטבע בארותיים",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011778422",
+  "basePrice": 21.7,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "egg-regular",
+  "conceptFamily": {
+   "id": "egg",
+   "name": "ביצים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 18
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מן הטבע בארותיים",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g742259241925",
   "name": "ביצים 18יח בנוני M",
   "category": "חלב וביצים",
@@ -4663,10 +4776,40 @@
   "verified": false
  },
  {
+  "id": "g7290011778477",
+  "name": "ביצים 2*30 יח' בינונ",
+  "category": "חלב וביצים",
+  "brand": "מן הטבע מילובר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011778477",
+  "basePrice": 66.8,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "egg-regular",
+  "conceptFamily": {
+   "id": "egg",
+   "name": "ביצים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 2,
+   "perPack": 30
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מן הטבע מילובר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290001201527",
   "name": "ביצים 30 יח גדול לס",
   "category": "חלב וביצים",
-  "brand": "לסר",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001201527",
@@ -4687,8 +4830,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "לסר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -4837,6 +4980,64 @@
   "verified": false
  },
  {
+  "id": "g7290011778200",
+  "name": "ביצים 30 יח' בינוני",
+  "category": "חלב וביצים",
+  "brand": "מן הטבע בארותיים",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011778200",
+  "basePrice": 33.4,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "egg-regular",
+  "conceptFamily": {
+   "id": "egg",
+   "name": "ביצים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 30
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מן הטבע בארותיים",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290011778323",
+  "name": "ביצים 30 יח' גדול מן",
+  "category": "חלב וביצים",
+  "brand": "מן הטבע בארותיים",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290011778323",
+  "basePrice": 35.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "egg-regular",
+  "conceptFamily": {
+   "id": "egg",
+   "name": "ביצים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 30
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מן הטבע בארותיים",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290001201510",
   "name": "ביצים 30 יח`ארוזות M פיקוח",
   "category": "חלב וביצים",
@@ -4924,17 +5125,17 @@
   "verified": false
  },
  {
-  "id": "g7290001201893",
-  "name": "ביצים אומגה 12 יח בי",
+  "id": "g7290001201855",
+  "name": "ביצים אומגה 12 יח גד",
   "category": "חלב וביצים",
   "brand": "לסר",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290001201893",
-  "basePrice": 22.9,
+  "gtin": "7290001201855",
+  "basePrice": 23.2,
   "aliases": [],
   "icon": "🥛",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "egg-omega",
   "conceptFamily": {
    "id": "egg",
@@ -4948,7 +5149,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מ.לסר",
+  "manufacturer": "לסר",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -4982,17 +5183,17 @@
   "verified": false
  },
  {
-  "id": "g7290001201855",
-  "name": "ביצים אומגה 12 יח L מ.לסר",
+  "id": "g7290001201893",
+  "name": "ביצים אומגה 12 יח' ב",
   "category": "חלב וביצים",
   "brand": "לסר",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290001201855",
-  "basePrice": 23.9,
+  "gtin": "7290001201893",
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "egg-omega",
   "conceptFamily": {
    "id": "egg",
@@ -5191,7 +5392,7 @@
   "basePrice": 27.5,
   "aliases": [],
   "icon": "🥛",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "egg-organic",
   "conceptFamily": {
    "id": "egg",
@@ -5205,8 +5406,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "לסר",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -6519,34 +6720,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290005992889",
-  "name": "ג.שמנת ח.נוכרי 30% שום שמיר גד",
-  "category": "חלב וביצים",
-  "brand": "מחלבות גד",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290005992889",
-  "basePrice": 56,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 4,
-  "conceptId": "cream-cheese",
-  "conceptFamily": {
-   "id": "cream",
-   "name": "שמנת, רטבי שמנת וגבינת שמנת"
-  },
-  "conceptGroup": {
-   "id": "cream-butter",
-   "name": "שמנת וחמאה"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מחלבות גד",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -11296,6 +11469,38 @@
   "verified": true
  },
  {
+  "id": "g7290110320591",
+  "name": "גבינה בולגרית במרקם מעודן 16% פיראוס",
+  "category": "חלב וביצים",
+  "brand": "פיראוס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290110320591",
+  "basePrice": 25.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 11,
+  "conceptId": "bulgarian-cheese-16",
+  "conceptFamily": {
+   "id": "bulgarian-cheese",
+   "name": "בולגרית"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "תנובה",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290011064020",
   "name": "גבינה בולגרית בעיר 200 גרם",
   "category": "חלב וביצים",
@@ -11391,7 +11596,7 @@
   "id": "g7290117268704",
   "name": "גבינה בולגרית הכפר ה",
   "category": "חלב וביצים",
-  "brand": "N-F",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117268704",
@@ -11408,12 +11613,8 @@
    "id": "cheeses",
    "name": "גבינות"
   },
-  "size": {
-   "value": 350,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -11677,7 +11878,7 @@
  },
  {
   "id": "g7290002107798",
-  "name": "גבינה בולגרית מעודנת 5%",
+  "name": "גבינה בולגרית מעודנת 5% משק צוריאל 250 גרם",
   "category": "חלב וביצים",
   "brand": "משק צוריאל",
   "unit": "יח'",
@@ -11686,7 +11887,7 @@
   "basePrice": 26.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "bulgarian-cheese-5",
   "conceptFamily": {
    "id": "bulgarian-cheese",
@@ -15309,7 +15510,7 @@
   "basePrice": 13.5,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "processed-cheese",
   "conceptFamily": {
    "id": "processed-cheese",
@@ -16721,10 +16922,42 @@
   "verified": false
  },
  {
+  "id": "g7290014890718",
+  "name": "גבינה פקורינו יעקבס",
+  "category": "חלב וביצים",
+  "brand": "גבינות משק יעקבס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014890718",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "pecorino-cheese",
+  "conceptFamily": {
+   "id": "pecorino-cheese",
+   "name": "פקורינו"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 160,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גבינות משק יעקבס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g651219201148",
   "name": "גבינה פרוסה מסוג אדם",
   "category": "חלב וביצים",
-  "brand": "אנדרסון אינטנשיונל",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "651219201148",
@@ -16741,15 +16974,11 @@
    "id": "cheeses",
    "name": "גבינות"
   },
-  "size": {
-   "value": 170,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "אנדרסון אינטנשיונל",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -18840,6 +19069,38 @@
   "verified": false
  },
  {
+  "id": "g7290117268629",
+  "name": "גבינה קשה 200 גרם 35% שומן עם רוטב פסטו UHKHPUS",
+  "category": "חלב וביצים",
+  "brand": "דלה פולבורוסה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117268629",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 8,
+  "conceptId": "hard-cheese-flavored",
+  "conceptFamily": {
+   "id": "hard-cheese-flavored",
+   "name": "קשה עם תוספת"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "יורו מחלבות אירופה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290117268957",
   "name": "גבינה קשה 34% שומן עם רוטב פיקנטי 200 גרם",
   "category": "חלב וביצים",
@@ -18932,38 +19193,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אל פסטור",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290117268629",
-  "name": "גבינה קשה 35% שומן עם רוטב פסטו 200 גרם",
-  "category": "חלב וביצים",
-  "brand": "דלה פולבורוסה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117268629",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 7,
-  "conceptId": "hard-cheese-flavored",
-  "conceptFamily": {
-   "id": "hard-cheese-flavored",
-   "name": "קשה עם תוספת"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "יורו מחלבות אירופה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -20354,7 +20583,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "גבינת ברי צרפתית שקי",
+    "name": "משולש ברי צרפתי שקיל",
     "price": 110
    },
    {
@@ -20393,9 +20622,9 @@
    "g7290000461047",
    "g7290000480486",
    "g7290002370130",
-   "g7290002370642",
    "g7290002623311",
    "g7290003024001",
+   "g7290004480493",
    "g7290008403238",
    "g7290008438544"
   ]
@@ -20606,6 +20835,34 @@
   "privateLabelOf": null,
   "manufacturer": "סאסו פטוראג'י",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002370642",
+  "name": "גבינת ברי צרפתית שקי",
+  "category": "חלב וביצים",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002370642",
+  "basePrice": 110,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "brie-cheese",
+  "conceptFamily": {
+   "id": "brie-cheese",
+   "name": "ברי"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -21676,7 +21933,7 @@
   "id": "g7290112127860",
   "name": "גבינת גאודה פרוסה 28",
   "category": "חלב וביצים",
-  "brand": null,
+  "brand": "או.אס.אם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112127860",
@@ -21693,11 +21950,15 @@
    "id": "cheeses",
    "name": "גבינות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1000,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "או.אס.אם",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -21804,10 +22065,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108502725",
-  "basePrice": 20.2,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "gouda-cheese",
   "conceptFamily": {
    "id": "gouda-cheese",
@@ -22739,7 +23000,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "tvorog-cheese",
   "conceptFamily": {
    "id": "tvorog-cheese",
@@ -22771,7 +23032,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "tvorog-cheese",
   "conceptFamily": {
    "id": "tvorog-cheese",
@@ -22791,6 +23052,38 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g7290002107965",
+  "name": "גבינת טבורוג 5% שומן משק צוריאל",
+  "category": "חלב וביצים",
+  "brand": "משק צוריאל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002107965",
+  "basePrice": 31.8,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 13,
+  "conceptId": "tvorog-cheese",
+  "conceptFamily": {
+   "id": "tvorog-cheese",
+   "name": "טבורוג"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מחלבת משק צוריאל",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7296073593294",
@@ -22819,38 +23112,6 @@
   "manufacturer": "מחלבת מושבה",
   "manufacturerKnown": true,
   "verified": false
- },
- {
-  "id": "g7290002107965",
-  "name": "גבינת טבורוג לאפייה 5% משק צוריאל 500 גרם",
-  "category": "חלב וביצים",
-  "brand": "משק צוריאל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002107965",
-  "basePrice": 31.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 14,
-  "conceptId": "tvorog-cheese",
-  "conceptFamily": {
-   "id": "tvorog-cheese",
-   "name": "טבורוג"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מחלבת משק צוריאל",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290102301881",
@@ -22964,28 +23225,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290006578853",
-  "name": "גבינת טרמנדס כמהין הנרי וויליך משקל",
-  "category": "חלב וביצים",
-  "brand": "kaasmakerij henri willig b.v",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290006578853",
-  "basePrice": 210,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 3,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "kaasmakerij henri willig b.v",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -23702,6 +23941,38 @@
   "verified": false
  },
  {
+  "id": "g7290117268759",
+  "name": "גבינת מוצרלה מגורדת",
+  "category": "חלב וביצים",
+  "brand": "גולד פרוסט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117268759",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "mozzarella",
+  "conceptFamily": {
+   "id": "mozzarella",
+   "name": "מוצרלה"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 700,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גולד פרוסט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290117267967",
   "name": "גבינת מוצרלה מגורדת",
   "category": "חלב וביצים",
@@ -23734,14 +24005,14 @@
   "verified": false
  },
  {
-  "id": "g7290117268759",
+  "id": "g651219205535",
   "name": "גבינת מוצרלה מגורדת",
   "category": "חלב וביצים",
-  "brand": "גולד פרוסט",
+  "brand": "אנדרסון אינטנשיונל",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290117268759",
-  "basePrice": 29.9,
+  "gtin": "651219205535",
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🥛",
   "chains": 1,
@@ -23755,13 +24026,13 @@
    "name": "גבינות"
   },
   "size": {
-   "value": 700,
+   "value": 901,
    "unit": "g",
    "count": 1
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "גולד פרוסט",
+  "manufacturer": "אנדרסון אינטנשיונל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -24111,7 +24382,7 @@
    "מנצגו"
   ],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "manchego-cheese",
   "conceptFamily": {
    "id": "manchego-cheese",
@@ -24170,11 +24441,6 @@
     "price": 142
    },
    {
-    "chain": "osherad",
-    "name": "גבינה מנצגו גד במשקל",
-    "price": 162
-   },
-   {
     "chain": "carrefour",
     "name": "גבינת מנצ'גו חצי קשה",
     "price": 183
@@ -24187,7 +24453,6 @@
    "g7290000403450",
    "g7290002208266",
    "g7290002370543",
-   "g7290002385738",
    "g7290008175760"
   ]
  },
@@ -24397,12 +24662,12 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 189,
+  "basePrice": 200,
   "aliases": [
    "סנט מור"
   ],
   "icon": "🥛",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "saint-maure-cheese",
   "conceptFamily": {
    "id": "saint-maure-cheese",
@@ -24439,6 +24704,11 @@
     "chain": "yochananof",
     "name": "גבינת סנט מור קטן 2",
     "price": 189
+   },
+   {
+    "chain": "shukcity",
+    "name": "סנט מור עיזים מעדניה-צרפת",
+    "price": 200
    },
    {
     "chain": "victory",
@@ -25094,7 +25364,7 @@
   "basePrice": 22.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "camembert-cheese",
   "conceptFamily": {
    "id": "camembert-cheese",
@@ -25182,7 +25452,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "yellow-cheese-sliced",
   "conceptFamily": {
    "id": "yellow-cheese",
@@ -25707,7 +25977,7 @@
    "גד פטה עיזים מעודנת 16% 250 גרם"
   ],
   "icon": "🥛",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "feta-cheese",
   "conceptFamily": {
    "id": "feta",
@@ -26009,7 +26279,7 @@
    "פקורינו"
   ],
   "icon": "🥛",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "pecorino-cheese",
   "conceptFamily": {
    "id": "pecorino-cheese",
@@ -26046,11 +26316,6 @@
     "chain": "yochananof_b",
     "name": "גבינת פקורינו מחלב כ",
     "price": 140
-   },
-   {
-    "chain": "osherad",
-    "name": "גבינה פקורינו גד במש",
-    "price": 162
    },
    {
     "chain": "keshet",
@@ -26320,7 +26585,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 102,
+  "basePrice": 107,
   "aliases": [
    "פרמזן",
    "פרמזנו",
@@ -26366,11 +26631,6 @@
     "price": 100
    },
    {
-    "chain": "shukcity",
-    "name": "גבינת פרמז'ן ויליפוד",
-    "price": 100
-   },
-   {
     "chain": "victory",
     "name": "פרמז`ן מעדניה",
     "price": 102
@@ -26384,6 +26644,11 @@
     "chain": "carrefour",
     "name": "פרמז`נו בגלגל ויליפו",
     "price": 110
+   },
+   {
+    "chain": "shukcity",
+    "name": "קולאז' פרמזן פלח תנובה",
+    "price": 116
    },
    {
     "chain": "yochananof_b",
@@ -26414,8 +26679,8 @@
   "formerIds": [
    "g7290000511010",
    "g7290002370512",
-   "g7290002370987",
-   "g7290002837039"
+   "g7290002837039",
+   "g7290004122850"
   ]
  },
  {
@@ -26989,7 +27254,7 @@
   "id": "g7290117268308",
   "name": "גבינת צ'דר פרוסות הכ",
   "category": "חלב וביצים",
-  "brand": "וילי פוד",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290117268308",
@@ -27006,15 +27271,11 @@
    "id": "cheeses",
    "name": "גבינות"
   },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "וילי פוד",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -28361,38 +28622,6 @@
   "verified": false
  },
  {
-  "id": "g7290000554822",
-  "name": "גבינת ריקוטה בסגנון איטלקי 5% גד 250 גרם",
-  "category": "חלב וביצים",
-  "brand": "מחלבות גד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000554822",
-  "basePrice": 18.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 12,
-  "conceptId": "ricotta-cheese",
-  "conceptFamily": {
-   "id": "ricotta-cheese",
-   "name": "ריקוטה"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 250,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מחלבות גד",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7296073719779",
   "name": "גבינת ריקוטה5% כ-250ג א",
   "category": "חלב וביצים",
@@ -28751,6 +28980,34 @@
   "verified": false
  },
  {
+  "id": "g7290005992889",
+  "name": "גבינת שמנת 30% בטעם שום שמיר",
+  "category": "חלב וביצים",
+  "brand": "מחלבות גד",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290005992889",
+  "basePrice": 53,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 3,
+  "conceptId": "cream-cheese",
+  "conceptFamily": {
+   "id": "cream",
+   "name": "שמנת, רטבי שמנת וגבינת שמנת"
+  },
+  "conceptGroup": {
+   "id": "cream-butter",
+   "name": "שמנת וחמאה"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מחלבות גד",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000002934",
   "name": "גבינת שמנת 30% טבעי",
   "category": "חלב וביצים",
@@ -28873,7 +29130,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "cream-cheese",
   "conceptFamily": {
    "id": "cream",
@@ -29298,7 +29555,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017065304",
-  "basePrice": 15.2,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🥛",
   "chains": 1,
@@ -29677,7 +29934,7 @@
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "cream-cheese",
   "conceptFamily": {
    "id": "cream",
@@ -30270,6 +30527,70 @@
   "manufacturer": "תנובה",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "g7290005992018",
+  "name": "גד יוגורט לשתיה מחלב עיזים לפחות 2.8% שומן",
+  "category": "חלב וביצים",
+  "brand": "גד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290005992018",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 11,
+  "conceptId": "yogurt-goat",
+  "conceptFamily": {
+   "id": "yogurt",
+   "name": "יוגורט"
+  },
+  "conceptGroup": {
+   "id": "yogurt-desserts",
+   "name": "יוגורטים ומעדנים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מיוצר ע\"י קוד יצרן M",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
+  "id": "g7290004068172",
+  "name": "גד יוגורט מחלב עיזים לפחות 2.8% שומן",
+  "category": "חלב וביצים",
+  "brand": "גד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004068172",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 12,
+  "conceptId": "yogurt-goat",
+  "conceptFamily": {
+   "id": "yogurt",
+   "name": "יוגורט"
+  },
+  "conceptGroup": {
+   "id": "yogurt-desserts",
+   "name": "יוגורטים ומעדנים"
+  },
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "קוד יצרן MKN",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7290014455467",
@@ -32225,10 +32546,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119374953",
-  "basePrice": 7.6,
+  "basePrice": 7.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "yogurt-protein",
   "conceptFamily": {
    "id": "yogurt",
@@ -32416,7 +32737,7 @@
   "basePrice": 6.5,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "yogurt-protein",
   "conceptFamily": {
    "id": "yogurt",
@@ -32842,6 +33163,28 @@
    "id": "cheeses",
    "name": "גבינות"
   },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "kaasmakerij henri willig b.v",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290006578853",
+  "name": "הנרי ויליך גבינת טרמנדס כמהין -הולנד",
+  "category": "חלב וביצים",
+  "brand": "kaasmakerij henri willig b.v",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290006578853",
+  "basePrice": 211.8,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 4,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
@@ -33377,7 +33720,7 @@
   "basePrice": 6.41,
   "aliases": [],
   "icon": "🥛",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "milk-3",
   "conceptFamily": {
    "id": "milk",
@@ -33394,8 +33737,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "תנובה מרכז שיתופי לש",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -33885,7 +34228,7 @@
   "basePrice": 6.92,
   "aliases": [],
   "icon": "🥛",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "milk-1",
   "conceptFamily": {
    "id": "milk",
@@ -34761,38 +35104,6 @@
   "verified": false
  },
  {
-  "id": "g4820034600870",
-  "name": "חלב מרוכז ממותק 370 גרם",
-  "category": "חלב וביצים",
-  "brand": "פרוטרי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4820034600870",
-  "basePrice": 10,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 3,
-  "conceptId": "condensed-milk",
-  "conceptFamily": {
-   "id": "condensed-milk",
-   "name": "חלב מרוכז"
-  },
-  "conceptGroup": {
-   "id": "milk-drinks",
-   "name": "חלב ומשקאות חלב"
-  },
-  "size": {
-   "value": 370,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g4820034600863",
   "name": "חלב מרוכז ממותק 8.5% 370 גר SLADOSVIT",
   "category": "חלב וביצים",
@@ -34976,6 +35287,38 @@
   "size": {
    "value": 1000,
    "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g4820034600870",
+  "name": "חלב מרוכז ממותק בתוספת שומן צמחי פרוטרי 370 גרם",
+  "category": "חלב וביצים",
+  "brand": "פרוטרי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4820034600870",
+  "basePrice": 10,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 4,
+  "conceptId": "condensed-milk",
+  "conceptFamily": {
+   "id": "condensed-milk",
+   "name": "חלב מרוכז"
+  },
+  "conceptGroup": {
+   "id": "milk-drinks",
+   "name": "חלב ומשקאות חלב"
+  },
+  "size": {
+   "value": 370,
+   "unit": "g",
    "count": 1
   },
   "sizeSource": "name",
@@ -35975,7 +36318,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "butter",
   "conceptFamily": {
    "id": "butter",
@@ -36836,12 +37179,12 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108507997",
-  "basePrice": 14.9,
+  "basePrice": 16.9,
   "aliases": [
    "ממרח חמאה מופחת שומן 20% שומן 200 גרם"
   ],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "butter",
   "conceptFamily": {
    "id": "butter",
@@ -37003,38 +37346,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "פריסלנד",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000416809",
-  "name": "חצי חצי קרם למריחה וממרח חלב השחר 350 ג",
-  "category": "חלב וביצים",
-  "brand": "השחר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000416809",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 5,
-  "conceptId": "milk-jam",
-  "conceptFamily": {
-   "id": "milk",
-   "name": "חלב"
-  },
-  "conceptGroup": {
-   "id": "milk-drinks",
-   "name": "חלב ומשקאות חלב"
-  },
-  "size": {
-   "value": 350,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "השחר העולה תעשייות ממתקים",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -38321,7 +38632,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "טרה",
+  "manufacturer": "מילקו",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -38384,38 +38695,6 @@
   "manufacturer": "מחלבת אלון תבור",
   "manufacturerKnown": true,
   "verified": false
- },
- {
-  "id": "g7290112341686",
-  "name": "יוגורט 3% דנונה 150x8 גר אקטיביה",
-  "category": "חלב וביצים",
-  "brand": "אקטיביה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290112341686",
-  "basePrice": 24,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 12,
-  "conceptId": "yogurt-plain",
-  "conceptFamily": {
-   "id": "yogurt",
-   "name": "יוגורט"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": {
-   "value": 150,
-   "unit": "g",
-   "count": 8
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "שטראוס בריאות",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290106668713",
@@ -38515,7 +38794,7 @@
  },
  {
   "id": "g7290112341679",
-  "name": "יוגורט אקטיביה 3% 200 גר",
+  "name": "יוגורט אקטיביה 3% 200 גרם.",
   "category": "חלב וביצים",
   "brand": "שטראוס בריאות בע\"מ",
   "unit": "יח'",
@@ -38524,7 +38803,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "yogurt-plain",
   "conceptFamily": {
    "id": "yogurt",
@@ -38924,38 +39203,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290102393060",
-  "name": "יוגורט ביו קרמי גליליות קרם אגוזים מולר מיקס 170 גרם",
-  "category": "חלב וביצים",
-  "brand": "מולר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290102393060",
-  "basePrice": 7,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 14,
-  "conceptId": "yogurt-natural",
-  "conceptFamily": {
-   "id": "yogurt",
-   "name": "יוגורט"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": {
-   "value": 170,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טרה",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290107958035",
@@ -39704,7 +39951,7 @@
   "basePrice": 6.5,
   "aliases": [],
   "icon": "🥛",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "yogurt-protein",
   "conceptFamily": {
    "id": "yogurt",
@@ -40374,7 +40621,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "yogurt-protein",
   "conceptFamily": {
    "id": "yogurt",
@@ -41512,18 +41759,18 @@
   "verified": true
  },
  {
-  "id": "g7290004068172",
-  "name": "יוגורט עזים2.8% גד 600 גרם",
+  "id": "g7290102393169",
+  "name": "יוגורט סימפלי תות שדה 3% מולר 150 גרם",
   "category": "חלב וביצים",
-  "brand": "גד",
+  "brand": "מולר",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290004068172",
-  "basePrice": 21.9,
+  "gtin": "7290102393169",
+  "basePrice": 6.2,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
-  "conceptId": "yogurt-goat",
+  "chains": 13,
+  "conceptId": "yogurt-fruit",
   "conceptFamily": {
    "id": "yogurt",
    "name": "יוגורט"
@@ -41533,13 +41780,13 @@
    "name": "יוגורטים ומעדנים"
   },
   "size": {
-   "value": 600,
+   "value": 150,
    "unit": "g",
    "count": 1
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קוד יצרן MKN",
+  "manufacturer": "טרה",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -41862,38 +42109,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290005992018",
-  "name": "יוגורט עיזים מלא 3% 500מ",
-  "category": "חלב וביצים",
-  "brand": "גד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290005992018",
-  "basePrice": 16.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 11,
-  "conceptId": "yogurt-goat",
-  "conceptFamily": {
-   "id": "yogurt",
-   "name": "יוגורט"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מיוצר ע\"י קוד יצרן M",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290112346629",
@@ -42250,7 +42465,7 @@
   "basePrice": 5.8,
   "aliases": [],
   "icon": "🥛",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "yogurt-plain",
   "conceptFamily": {
    "id": "yogurt",
@@ -42759,10 +42974,10 @@
   "gtin": "7290000057132",
   "basePrice": 3.9,
   "aliases": [
-   "יוגורט 1.5% ביו טבעי תנובה 200 גרם"
+   "תנובה יוגורט ביו 1.5% שומן"
   ],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "yogurt-natural",
   "conceptFamily": {
    "id": "yogurt",
@@ -42951,10 +43166,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290110321697",
-  "basePrice": 6.8,
+  "basePrice": 6.7,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "yogurt-protein",
   "conceptFamily": {
    "id": "yogurt",
@@ -43422,7 +43637,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "yogurt-fruit",
   "conceptFamily": {
    "id": "yogurt",
@@ -44095,10 +44310,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000043944",
-  "basePrice": 21.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "yogurt-plain",
   "conceptFamily": {
    "id": "yogurt",
@@ -44984,7 +45199,7 @@
    "לאבנה עם שמן זית"
   ],
   "icon": "🥛",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "labaneh",
   "conceptFamily": {
    "id": "labaneh",
@@ -45003,6 +45218,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "ramilevy",
+    "name": "לאבנה בקר 5%",
+    "price": 29
+   },
+   {
     "chain": "hazihinam",
     "name": "לאבנה שמן זית",
     "price": 36
@@ -45010,11 +45230,6 @@
    {
     "chain": "keshet",
     "name": "לאבנה טבעי",
-    "price": 39
-   },
-   {
-    "chain": "ramilevy",
-    "name": "לאבנה בקר 5%",
     "price": 39
    },
    {
@@ -45035,6 +45250,11 @@
    {
     "chain": "mck",
     "name": "לבנה אבו גוש גדול שקיל",
+    "price": 55
+   },
+   {
+    "chain": "shukcity",
+    "name": "לאבנה אבו גוש ניצן",
     "price": 55
    },
    {
@@ -45892,7 +46112,7 @@
   "basePrice": 56,
   "aliases": [],
   "icon": "🥛",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "labaneh",
   "conceptFamily": {
    "id": "labaneh",
@@ -46706,7 +46926,7 @@
   "basePrice": 23.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 4,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -46717,8 +46937,34 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "הלניק בריויריס אוף א",
+  "manufacturer": "הלניק",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290117260395",
+  "name": "מאפה פילו יווני מסורתי ממולא תרד וגבינת פטה",
+  "category": "חלב וביצים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117260395",
+  "basePrice": 23.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -46796,7 +47042,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "chocolate-milk-drink",
   "conceptFamily": {
    "id": "chocolate-milk-drink",
@@ -47116,7 +47362,7 @@
   "basePrice": 20.5,
   "aliases": [],
   "icon": "🥛",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "yogurt-natural",
   "conceptFamily": {
    "id": "yogurt",
@@ -47333,7 +47579,7 @@
   "id": "g7290001201671",
   "name": "מארז ביצים בינוני 2*",
   "category": "חלב וביצים",
-  "brand": "לסר",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001201671",
@@ -47350,15 +47596,15 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "לסר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
   "id": "g7290001201688",
   "name": "מארז ביצים גדול 2*30",
   "category": "חלב וביצים",
-  "brand": "לסר",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001201688",
@@ -47379,8 +47625,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "לסר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -47820,7 +48066,7 @@
   "basePrice": 36.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "yogurt-fruit",
   "conceptFamily": {
    "id": "yogurt",
@@ -47831,9 +48077,9 @@
    "name": "יוגורטים ומעדנים"
   },
   "size": {
-   "value": 1200,
+   "value": 150,
    "unit": "g",
-   "count": 1
+   "count": 8
   },
   "sizeSource": "name",
   "privateLabelOf": null,
@@ -48286,6 +48532,38 @@
   "verified": true
  },
  {
+  "id": "g7290102393060",
+  "name": "מולר מיקס יוגורט קרמי עם קרם אגוזים 150ג",
+  "category": "חלב וביצים",
+  "brand": "מולר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290102393060",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 13,
+  "conceptId": "yogurt-natural",
+  "conceptFamily": {
+   "id": "yogurt",
+   "name": "יוגורט"
+  },
+  "conceptGroup": {
+   "id": "yogurt-desserts",
+   "name": "יוגורטים ומעדנים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טרה",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290114314060",
   "name": "מולר סימפלי יוגורט אננס 3% שומן",
   "category": "חלב וביצים",
@@ -48296,7 +48574,7 @@
   "basePrice": 6.2,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "yogurt-fruit",
   "conceptFamily": {
    "id": "yogurt",
@@ -48710,7 +48988,7 @@
   "basePrice": 6.2,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "yogurt-plain",
   "conceptFamily": {
    "id": "yogurt",
@@ -49086,7 +49364,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "mozzarella",
   "conceptFamily": {
    "id": "mozzarella",
@@ -50051,7 +50329,7 @@
  },
  {
   "id": "g7290110573751",
-  "name": "מילקי טופ עדשים 170",
+  "name": "מילקי טופ עדשים 147 גרם",
   "category": "חלב וביצים",
   "brand": "מילקי",
   "unit": "יח'",
@@ -50060,7 +50338,7 @@
   "basePrice": 5.2,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "milky-pudding",
   "conceptFamily": {
    "id": "milky-pudding",
@@ -50324,34 +50602,6 @@
   "manufacturer": "שטראוס גרופ",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290110557447",
-  "name": "מילקי שכבות בטעם שוק",
-  "category": "חלב וביצים",
-  "brand": "שטראוס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290110557447",
-  "basePrice": 3.5,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "milky-pudding",
-  "conceptFamily": {
-   "id": "milky-pudding",
-   "name": "מילקי"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "שטראוס",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g3254550070823",
@@ -51056,6 +51306,38 @@
   "verified": false
  },
  {
+  "id": "g7290000416809",
+  "name": "ממרח חצי חצי קרם מובחר למריחה השחר 350 גרם",
+  "category": "חלב וביצים",
+  "brand": "השחר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000416809",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 6,
+  "conceptId": "milk-jam",
+  "conceptFamily": {
+   "id": "milk",
+   "name": "חלב"
+  },
+  "conceptGroup": {
+   "id": "milk-drinks",
+   "name": "חלב ומשקאות חלב"
+  },
+  "size": {
+   "value": 350,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "השחר העולה תעשייות ממתקים",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g5740900403284",
   "name": "ממרח לורפק ללא מלח 200 גרם",
   "category": "חלב וביצים",
@@ -51207,6 +51489,32 @@
   "privateLabelOf": null,
   "manufacturer": "טרה פוד",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g4820245528574",
+  "name": "ממרח מחמאה לטיקה בטע",
+  "category": "חלב וביצים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4820245528574",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -51990,7 +52298,7 @@
   "basePrice": 26.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "mascarpone-cheese",
   "conceptFamily": {
    "id": "mascarpone-cheese",
@@ -53078,7 +53386,7 @@
   "basePrice": 3,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "pudding-chocolate",
   "conceptFamily": {
    "id": "pudding",
@@ -53575,10 +53883,10 @@
   "gtin": "7290110329136",
   "basePrice": 6.3,
   "aliases": [
-   "מעדן חלב גו בטעם שוקולד 120 גרם"
+   "מעדן חלב גו בטעם שוק"
   ],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "pudding-protein",
   "conceptFamily": {
    "id": "pudding",
@@ -53979,7 +54287,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "לינווי דאשן פוד קו",
+  "manufacturer": "לייני דאשאן",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -54380,7 +54688,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "pudding-soy",
   "conceptFamily": {
    "id": "pudding",
@@ -56005,36 +56313,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מחלבות גד",
+  "manufacturer": "סאסו פטוראגס קומטויס אף",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004480493",
-  "name": "משולש ברי צרפתי שקיל",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004480493",
-  "basePrice": 127,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 2,
-  "conceptId": "brie-cheese",
-  "conceptFamily": {
-   "id": "brie-cheese",
-   "name": "ברי"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -56243,6 +56523,34 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290002385738",
+  "name": "משולש גבינת מנצ'גו",
+  "category": "חלב וביצים",
+  "brand": "גדישון",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002385738",
+  "basePrice": 160,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 3,
+  "conceptId": "manchego-cheese",
+  "conceptFamily": {
+   "id": "manchego-cheese",
+   "name": "מנצ׳גו"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "גדישון",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -57665,7 +57973,7 @@
  },
  {
   "id": "g7290019790167",
-  "name": "משקה חלב לקפה בטעם וניל 3% רמת הגולן 800 מ\"ל",
+  "name": "משקה חלב לקפה 800 מ\"ל רמת הגולן",
   "category": "חלב וביצים",
   "brand": "רמת הגולן",
   "unit": "יח'",
@@ -57674,7 +57982,7 @@
   "basePrice": 9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "milk-drink-flavored",
   "conceptFamily": {
    "id": "milk",
@@ -57691,7 +57999,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מחלבות רמת הגולן",
+  "manufacturer": "מחלבות רמת הגולן בע",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -58107,10 +58415,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290107937542",
-  "basePrice": 6,
+  "basePrice": 5.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "yogurt-drink",
   "conceptFamily": {
    "id": "yogurt",
@@ -58121,7 +58429,7 @@
    "name": "יוגורטים ומעדנים"
   },
   "size": {
-   "value": 250,
+   "value": 265,
    "unit": "ml",
    "count": 1
   },
@@ -60161,7 +60469,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "iced-coffee-drink",
   "conceptFamily": {
    "id": "iced-coffee-drink",
@@ -62609,10 +62917,10 @@
   "gtin": "7290102397204",
   "basePrice": 20.9,
   "aliases": [
-   "גבינה צהובה נעם דק דק 22% 200 גר"
+   "גבינה צהובה דק דק 22% נעם 200 גרם"
   ],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "yellow-cheese-sliced",
   "conceptFamily": {
    "id": "yellow-cheese",
@@ -64011,10 +64319,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019635857",
-  "basePrice": 19.9,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "mozzarella",
   "conceptFamily": {
    "id": "mozzarella",
@@ -64224,7 +64532,7 @@
   "basePrice": 10.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "cream-cheese",
   "conceptFamily": {
    "id": "cream",
@@ -65311,7 +65619,7 @@
  },
  {
   "id": "g7290013771216",
-  "name": "פטאקי 16%שומן 250 גרם",
+  "name": "פטאקי 16% מחלבת רמת הגולן 250 גרם",
   "category": "חלב וביצים",
   "brand": "רמת הגולן",
   "unit": "יח'",
@@ -65320,7 +65628,7 @@
   "basePrice": 18.5,
   "aliases": [],
   "icon": "🥛",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "feta-cheese",
   "conceptFamily": {
    "id": "feta",
@@ -65491,10 +65799,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001258798",
-  "basePrice": 28.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "feta-cheese",
   "conceptFamily": {
    "id": "feta",
@@ -66615,38 +66923,6 @@
   "verified": true
  },
  {
-  "id": "g7290110320591",
-  "name": "פיראוס בולגרית מעודנת 16% 250 גר",
-  "category": "חלב וביצים",
-  "brand": "פיראוס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290110320591",
-  "basePrice": 25.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 10,
-  "conceptId": "bulgarian-cheese-16",
-  "conceptFamily": {
-   "id": "bulgarian-cheese",
-   "name": "בולגרית"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 250,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תנובה",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7290004122676",
   "name": "פיראוס חמד לייט 5% 2",
   "category": "חלב וביצים",
@@ -66949,6 +67225,38 @@
   "verified": false
  },
  {
+  "id": "g7290117263327",
+  "name": "פלפל אדום מתוק פיקנטי ממולא גבינת שמנת 220 גרם",
+  "category": "חלב וביצים",
+  "brand": "קנטריס אס.איי 34010",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290117263327",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 4,
+  "conceptId": "cream-cheese",
+  "conceptFamily": {
+   "id": "cream",
+   "name": "שמנת, רטבי שמנת וגבינת שמנת"
+  },
+  "conceptGroup": {
+   "id": "cream-butter",
+   "name": "שמנת וחמאה"
+  },
+  "size": {
+   "value": 220,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g3256760106408",
   "name": "פלשארד בסגנון פטה 500 גר",
   "category": "חלב וביצים",
@@ -67246,7 +67554,7 @@
   "basePrice": 8,
   "aliases": [],
   "icon": "🥛",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "yogurt-protein",
   "conceptFamily": {
    "id": "yogurt",
@@ -67592,7 +67900,7 @@
   "basePrice": 22.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "yellow-cheese-block",
   "conceptFamily": {
    "id": "yellow-cheese",
@@ -67911,7 +68219,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "651219201162",
-  "basePrice": 19.9,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "🥛",
   "chains": 1,
@@ -68135,7 +68443,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "651219201179",
-  "basePrice": 7.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥛",
   "chains": 1,
@@ -68552,6 +68860,32 @@
   "verified": false
  },
  {
+  "id": "g7290020449092",
+  "name": "פרלינים קרמו חלב טעמ",
+  "category": "חלב וביצים",
+  "brand": "איי וי קאי קונפקטיאו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020449092",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "איי וי קאי קונפקטיאו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290017065380",
   "name": "פרמז'ן גרנה פדנו שבבים 29%",
   "category": "חלב וביצים",
@@ -68928,6 +69262,38 @@
   "verified": false
  },
  {
+  "id": "g7290018720356",
+  "name": "פתיבר וניל מעדני המלך 1.6 ק\"ג",
+  "category": "חלב וביצים",
+  "brand": "פתיבר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018720356",
+  "basePrice": 22.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "pudding-vanilla",
+  "conceptFamily": {
+   "id": "pudding",
+   "name": "מעדן"
+  },
+  "conceptGroup": {
+   "id": "yogurt-desserts",
+   "name": "יוגורטים ומעדנים"
+  },
+  "size": {
+   "value": 1600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290120870802",
   "name": "פתיתי ביצים ילדים 400 גר",
   "category": "חלב וביצים",
@@ -69106,7 +69472,7 @@
   "basePrice": 39.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "yellow-cheese-block",
   "conceptFamily": {
    "id": "yellow-cheese",
@@ -70811,7 +71177,7 @@
   "basePrice": 6.7,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "cottage-12",
   "conceptFamily": {
    "id": "cottage",
@@ -70949,34 +71315,6 @@
   "manufacturer": "תנובה",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290004122850",
-  "name": "קולאז' פרמזן פלח תנובה",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004122850",
-  "basePrice": 116,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "parmesan-cheese",
-  "conceptFamily": {
-   "id": "parmesan-cheese",
-   "name": "פרמזן"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
  },
  {
   "id": "g8850161161742",
@@ -73086,7 +73424,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מחלבות גד",
+  "manufacturer": "עדן קינוחים",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -73448,34 +73786,6 @@
   "verified": false
  },
  {
-  "id": "g835811004417",
-  "name": "ריבת חלב",
-  "category": "חלב וביצים",
-  "brand": "הנמל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "835811004417",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "milk-jam",
-  "conceptFamily": {
-   "id": "milk",
-   "name": "חלב"
-  },
-  "conceptGroup": {
-   "id": "milk-drinks",
-   "name": "חלב ומשקאות חלב"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פוליבה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290001468159",
   "name": "ריבת חלב 330 גרם דלישס",
   "category": "חלב וביצים",
@@ -73696,6 +74006,38 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "מיגה פוד קומרס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g835811004417",
+  "name": "ריבת חלב הנמל 340 גר",
+  "category": "חלב וביצים",
+  "brand": "הנמל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "835811004417",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 2,
+  "conceptId": "milk-jam",
+  "conceptFamily": {
+   "id": "milk",
+   "name": "חלב"
+  },
+  "conceptGroup": {
+   "id": "milk-drinks",
+   "name": "חלב ומשקאות חלב"
+  },
+  "size": {
+   "value": 340,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "פוליבה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -73952,7 +74294,7 @@
    {
     "chain": "ramilevy",
     "name": "ריקוטה 5% שומ",
-    "price": 39
+    "price": 35
    },
    {
     "chain": "yochananof",
@@ -74217,6 +74559,38 @@
   "verified": false
  },
  {
+  "id": "g7290000554822",
+  "name": "ריקוטה קלאסית 5%",
+  "category": "חלב וביצים",
+  "brand": "מחלבות גד",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000554822",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 11,
+  "conceptId": "ricotta-cheese",
+  "conceptFamily": {
+   "id": "ricotta-cheese",
+   "name": "ריקוטה"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מחלבות גד",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290004225285",
   "name": "רכיבי חלב ושומן צמחי בסגנון דנאבלו",
   "category": "חלב וביצים",
@@ -74227,7 +74601,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "blue-cheese",
   "conceptFamily": {
    "id": "blue-cheese",
@@ -74963,6 +75337,38 @@
   "manufacturer": "פרי ניב",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "g7290112341686",
+  "name": "שמינייה יוגורט לבן אקטיביה 3% דנונה 150 גרם.",
+  "category": "חלב וביצים",
+  "brand": "אקטיביה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112341686",
+  "basePrice": 24,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 13,
+  "conceptId": "yogurt-plain",
+  "conceptFamily": {
+   "id": "yogurt",
+   "name": "יוגורט"
+  },
+  "conceptGroup": {
+   "id": "yogurt-desserts",
+   "name": "יוגורטים ומעדנים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 8
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "שטראוס בריאות",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7290014758117",
@@ -75848,10 +76254,10 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000554969",
-  "basePrice": 55,
+  "basePrice": 53,
   "aliases": [],
   "icon": "🥛",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "cream-cheese",
   "conceptFamily": {
    "id": "cream",
@@ -75995,34 +76401,6 @@
   "manufacturer": "תנובה",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290114311595",
-  "name": "שמנת לבישול 15% טרה",
-  "category": "חלב וביצים",
-  "brand": "טרה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114311595",
-  "basePrice": 9.4,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "cooking-cream",
-  "conceptFamily": {
-   "id": "cooking-cream",
-   "name": "שמנת לבישול"
-  },
-  "conceptGroup": {
-   "id": "cream-butter",
-   "name": "שמנת וחמאה"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "טרה",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290019790051",
@@ -76281,38 +76659,6 @@
   "verified": false
  },
  {
-  "id": "g7290000058047",
-  "name": "שמנת להקצפה 38% שומן - בד\"צ מהדרין",
-  "category": "חלב וביצים",
-  "brand": "השף הלבן",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000058047",
-  "basePrice": 15.28,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 12,
-  "conceptId": "whipping-cream",
-  "conceptFamily": {
-   "id": "whipping-cream",
-   "name": "שמנת להקצפה"
-  },
-  "conceptGroup": {
-   "id": "cream-butter",
-   "name": "שמנת וחמאה"
-  },
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "תנובה",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7290019790228",
   "name": "שמנת להקצפה רמת הגולן 42% 500 מ\"ל",
   "category": "חלב וביצים",
@@ -76407,6 +76753,38 @@
   "manufacturer": "טרה",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "g7290000058047",
+  "name": "שמנת עמידה 38% השף הלבן 500 מ\"ל מהדרין",
+  "category": "חלב וביצים",
+  "brand": "השף הלבן",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000058047",
+  "basePrice": 15.28,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 13,
+  "conceptId": "whipping-cream",
+  "conceptFamily": {
+   "id": "whipping-cream",
+   "name": "שמנת להקצפה"
+  },
+  "conceptGroup": {
+   "id": "cream-butter",
+   "name": "שמנת וחמאה"
+  },
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "תנובה",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7290004137021",
@@ -76653,12 +77031,12 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000453019",
-  "basePrice": 4.8,
+  "basePrice": 4.7,
   "aliases": [
    "שמרים טריים שמרית 50"
   ],
   "icon": "🥛",
-  "chains": 14,
+  "chains": 13,
   "conceptId": "yeast",
   "conceptFamily": {
    "id": "yeast",
@@ -76748,6 +77126,28 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290019693857",
+  "name": "שעועית צהובה ערוגות",
+  "category": "חלב וביצים",
+  "brand": "א. אדמה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019693857",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "א. אדמה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -77155,6 +77555,38 @@
   "verified": true
  },
  {
+  "id": "g651219205542",
+  "name": "תערובת גבינות מגורדו",
+  "category": "חלב וביצים",
+  "brand": "אנדרסון אינטנשיונל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "651219205542",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 1,
+  "conceptId": "yellow-cheese-shredded",
+  "conceptFamily": {
+   "id": "yellow-cheese",
+   "name": "גבינה צהובה"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 907,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אנדרסון אינטנשיונל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g6291100600212",
   "name": "BEFIT קרואסון חמאה קיטו 6*40 גרם",
   "category": "חלב וביצים",
@@ -77410,32 +77842,6 @@
   "aliases": [],
   "icon": "🥛",
   "chains": 3,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4820245528574",
-  "name": "LAKTIKA ממרח מחמאה בטעם שוקולד 200 גרם",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4820245528574",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -77713,38 +78119,6 @@
   "icon": "🥛",
   "chains": 12,
   "conceptId": "yogurt-plain",
-  "conceptFamily": {
-   "id": "yogurt",
-   "name": "יוגורט"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": {
-   "value": 150,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טרה",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
-  "id": "g7290102393169",
-  "name": "SIMPLY FRUIT מולר בטעם תות 3% 150 גר",
-  "category": "חלב וביצים",
-  "brand": "מולר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290102393169",
-  "basePrice": 6.2,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 12,
-  "conceptId": "yogurt-fruit",
   "conceptFamily": {
    "id": "yogurt",
    "name": "יוגורט"
