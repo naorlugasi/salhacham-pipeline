@@ -1,17 +1,17 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T20:23:28.132Z",
+ "generatedAt": "2026-12-24T22:41:56.256Z",
  "count": 2115,
  "byRule": {
   "label-vs-rules": 431,
   "concept-category": 169,
   "size-disagreement": 616,
-  "name-disagreement": 622,
+  "name-disagreement": 621,
   "truncated-name": 42,
   "type-word": 31,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 242,
+  "typed-minority-lost": 243,
   "typed-majority-lost": 31,
   "barcode-collision": 6
  },
@@ -6621,25 +6621,6 @@
    ]
   },
   {
-   "id": "g7290112192806",
-   "name": "משחת פרדונטקס אולטרא",
-   "category": "כללי",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "osherad: משחת פרדונטקס אולטרא",
-    "ramilevy: זוג אולטרה קלין"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "osherad קוראת לברקוד \"משחת פרדונטקס אולטרא\", השאר: \"זוג אולטרה קלין\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g7690589856667",
    "name": "נייס שבלולים לשיער",
    "category": "כללי",
@@ -7088,10 +7069,11 @@
    "name": "ארטיזנל לחם חיטה מלאה וסילאן 500 גרם",
    "category": "מאפים ולחם",
    "conceptId": "bread-sourdough",
-   "chains": 10,
+   "chains": 11,
    "names": [
     "ybitan: לחם מחמצת חיטה מלאה",
     "hazihinam: ארטיזנל לחם חיטה מלאה וסילאן 500 גרם",
+    "keshet: לחם חיטה מלאה וסילן",
     "mck: לחם חיטה מלאה וסילאן 500גרם ארטיזנל",
     "ramilevy: לחם ארטיזנל חיטה מלא",
     "tivtaam: לחם ארטיזנל חיטה מלאה וסילאן 500 גרם",
@@ -15346,11 +15328,10 @@
    "name": "פינוקי בטטה סגולה 150 גר",
    "category": "ירקות ופירות",
    "conceptId": "corn-canned",
-   "chains": 4,
+   "chains": 3,
    "names": [
     "hazihinam: תירס ארוז",
     "keshet: תירס צהוב מתוק ארוז",
-    "ramilevy: תירס מתוק ארוז חוות",
     "tivtaam: פינוקי בטטה סגולה 150 גר"
    ],
    "checks": [
@@ -18713,10 +18694,11 @@
    "name": "מאגדת טעמי בייגלה חמישייה 210 גרם",
    "category": "חטיפים וממתקים",
    "conceptId": "chocolate-filled-snack",
-   "chains": 4,
+   "chains": 5,
    "names": [
     "hazihinam: מאגדת טעמי בייגלה חמישייה 210 גרם",
     "osherad: טעמי בייגלה 5*42 גר",
+    "ramilevy: מאגדת טעמי חמישייה 2",
     "shukcity: מאגדת חמישיית טעמי בייגלה 210 גרם",
     "yochananof: מאגדת טעמי בייגלה ח"
    ],
@@ -18724,7 +18706,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 1050g (\"מאגדת חמישיית טעמי בייגלה 210 גרם\") / 210g (\"טעמי בייגלה 5*42 גר\"); נבחר 210g",
+     "detail": "גדלים שונים מהשמות: 1050g (\"מאגדת חמישיית טעמי בייגלה 210 גרם\") / 210g (\"טעמי בייגלה 5*42 גר\") / 5unit (\"מאגדת טעמי חמישייה 2\"); נבחר 210g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -22622,10 +22604,11 @@
    "name": "שמרית קוביית שמרים טריים לאפייה 25 גרם",
    "category": "חלב וביצים",
    "conceptId": "yeast",
-   "chains": 11,
+   "chains": 12,
    "names": [
     "ybitan: כשל\"פ שמרים טריים בק",
     "hazihinam: שמרית קוביית שמרים טריים לאפיה",
+    "keshet: שמרים טריים קוביה 25",
     "mck: שמרית קובית שמרים לאפיה",
     "osherad: שמרים טריים שמרית 25",
     "ramilevy: שמרים קוביה לאפיה שמ",
@@ -22879,12 +22862,11 @@
    "name": "בלונס שלישיית פדים להסרת איפור מועשרים בפרוטאין משי",
    "category": "טיפוח ויופי",
    "conceptId": "makeup-remover-pads",
-   "chains": 8,
+   "chains": 7,
    "names": [
     "hazihinam: בלונס שלישיית פדים להסרת איפור מועשרים בפרוטאין משי",
     "keshet: פדים להסרת איפור בלו",
     "mck: פדים להסרת איפור",
-    "ramilevy: בלונס פדים להסרת איפ",
     "shufersal: פדים להסרת איפור פרוטאין",
     "tivtaam: בלונס פדים להסרת איפור פרוטאין משי 3*80",
     "yochananof_b: פדים להסרת איפור עם"
@@ -44630,6 +44612,50 @@
    ]
   },
   {
+   "id": "g7290110553364",
+   "name": "אנרג'י חטיף דגנים עם שברי אגוזים ושוקולד לבן",
+   "category": "חטיפים וממתקים",
+   "conceptId": "chocolate-bar-white",
+   "chains": 10,
+   "names": [
+    "carrefour: אנרגי מאגדת תחתית שו",
+    "hazihinam: אנרג'י חטיף דגנים עם שברי אגוזים ושוקולד לבן",
+    "keshet: מאגדת אנרגי תחתית שו",
+    "mck: מאגדת אנרג`י מאגדת תחתית שוקולד לבן",
+    "osherad: מאגדת אנרג'י תחתית ל",
+    "quik: אנרגי מאגדת תחתית שו",
+    "ramilevy: אנרגי מאגדת תחתית שו",
+    "shukcity: מאגדת אנרג'י תחתית שוקולד לבן 144 גרם",
+    "tivtaam: אנרגי מאגדת תחתית שוקולד לבן 144 גר",
+    "victory: מאגדת אנרג`תחתית שוקולד לבן"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner chocolate-bar-white (7 chain(s): carrefour, mck, quik, ramilevy, shukcity, tivtaam, victory) rejected by cereal-bar (1 chain(s): hazihinam)",
+     "gtin": "7290110553364",
+     "winner": "chocolate-bar-white",
+     "rejecting": [
+      "cereal-bar"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "mck",
+      "quik",
+      "ramilevy",
+      "shukcity",
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290006229427",
    "name": "שישיית מים מינרלים סאן בנדטו 500 מל",
    "category": "משקאות",
@@ -45537,49 +45563,6 @@
      ],
      "typedChains": [
       "osherad"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290110553364",
-   "name": "אנרג'י חטיף דגנים עם שברי אגוזים ושוקולד לבן",
-   "category": "חטיפים וממתקים",
-   "conceptId": "chocolate-bar-white",
-   "chains": 9,
-   "names": [
-    "carrefour: אנרגי מאגדת תחתית שו",
-    "hazihinam: אנרג'י חטיף דגנים עם שברי אגוזים ושוקולד לבן",
-    "mck: מאגדת אנרג`י מאגדת תחתית שוקולד לבן",
-    "osherad: מאגדת אנרג'י תחתית ל",
-    "quik: אנרגי מאגדת תחתית שו",
-    "ramilevy: אנרגי מאגדת תחתית שו",
-    "shukcity: מאגדת אנרג'י תחתית שוקולד לבן 144 גרם",
-    "tivtaam: אנרגי מאגדת תחתית שוקולד לבן 144 גר",
-    "victory: מאגדת אנרג`תחתית שוקולד לבן"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner chocolate-bar-white (7 chain(s): carrefour, mck, quik, ramilevy, shukcity, tivtaam, victory) rejected by cereal-bar (1 chain(s): hazihinam)",
-     "gtin": "7290110553364",
-     "winner": "chocolate-bar-white",
-     "rejecting": [
-      "cereal-bar"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "mck",
-      "quik",
-      "ramilevy",
-      "shukcity",
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
      ],
      "suggestion": null
     }
@@ -48489,6 +48472,44 @@
       "victory",
       "yochananof",
       "yochananof_b"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290119500567",
+   "name": "טוסו פריכיות פרו 120 גרם",
+   "category": "מאפים ולחם",
+   "conceptId": "crispbread-mixed-grain",
+   "chains": 6,
+   "names": [
+    "hazihinam: טוסו פריכיות פרו 120 גרם",
+    "keshet: פריכיות פרו עדשים אד",
+    "mck: טוסו פריכיות פרו 120גר",
+    "ramilevy: טוסו פריכיות פרו 120",
+    "tivtaam: פריכיות פרו טוסו 120 גר",
+    "yochananof: טוסו פריכיות פרו 120"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner crispbread-mixed-grain (5 chain(s): hazihinam, mck, ramilevy, tivtaam, yochananof) rejected by crackers-legume (1 chain(s): keshet)",
+     "gtin": "7290119500567",
+     "winner": "crispbread-mixed-grain",
+     "rejecting": [
+      "crackers-legume"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck",
+      "ramilevy",
+      "tivtaam",
+      "yochananof"
+     ],
+     "typedChains": [
+      "keshet"
      ],
      "suggestion": null
     }

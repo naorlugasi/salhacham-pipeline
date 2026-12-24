@@ -1745,6 +1745,38 @@
   "verified": false
  },
  {
+  "id": "g7290000000236",
+  "name": "אוכמניות 125 גרם",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000000236",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "blueberry",
+  "conceptFamily": {
+   "id": "blueberry",
+   "name": "אוכמניות"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": {
+   "value": 125,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7750540430005",
   "name": "אוכמניות 125 גרם",
   "category": "ירקות ופירות",
@@ -1784,38 +1816,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "884400187178",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "blueberry",
-  "conceptFamily": {
-   "id": "blueberry",
-   "name": "אוכמניות"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": {
-   "value": 125,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000000236",
-  "name": "אוכמניות 125 גרם",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000000236",
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
@@ -10984,14 +10984,14 @@
     "price": 14.9
    },
    {
-    "chain": "keshet",
-    "name": "זוקיני",
-    "price": 15.9
-   },
-   {
     "chain": "victory",
     "name": "קישוא זוקיני ישראל",
     "price": 16.9
+   },
+   {
+    "chain": "keshet",
+    "name": "זוקיני",
+    "price": 19.9
    }
   ],
   "formerIds": [
@@ -14724,7 +14724,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 7.9,
+  "basePrice": 8.9,
   "aliases": [
    "חציל",
    "חצילים"
@@ -14774,14 +14774,14 @@
     "price": 7.9
    },
    {
-    "chain": "keshet",
-    "name": "חציל",
-    "price": 7.9
-   },
-   {
     "chain": "shukcity",
     "name": "חציל בלאדי",
     "price": 7.9
+   },
+   {
+    "chain": "keshet",
+    "name": "חציל",
+    "price": 8.9
    },
    {
     "chain": "mck",
@@ -25896,7 +25896,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 9.9,
+  "basePrice": 10.9,
   "aliases": [
    "מלפפון",
    "מלפפון בייבי"
@@ -25931,11 +25931,6 @@
     "price": 9.9
    },
    {
-    "chain": "keshet",
-    "name": "מלפפון",
-    "price": 9.9
-   },
-   {
     "chain": "ramilevy",
     "name": "מלפפון",
     "price": 9.9
@@ -25954,6 +25949,11 @@
     "chain": "yochananof_b",
     "name": "מלפפון",
     "price": 9.9
+   },
+   {
+    "chain": "keshet",
+    "name": "מלפפון",
+    "price": 10.9
    },
    {
     "chain": "mck",
@@ -31241,11 +31241,6 @@
     "price": 5.9
    },
    {
-    "chain": "keshet",
-    "name": "סלק",
-    "price": 5.9
-   },
-   {
     "chain": "osherad",
     "name": "סלק",
     "price": 5.9
@@ -31269,6 +31264,11 @@
     "chain": "ybitan",
     "name": "סלק אדום",
     "price": 5.9
+   },
+   {
+    "chain": "keshet",
+    "name": "סלק",
+    "price": 6.9
    },
    {
     "chain": "shufersal",
@@ -34446,7 +34446,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "עגבניות שרי וויטני",
+    "name": "עגבניות שרי לובלו",
     "price": 18.9
    },
    {
@@ -34484,7 +34484,8 @@
    "g7290000013077",
    "g7290000900759",
    "g7290005678882",
-   "g7290009000115"
+   "g7290009000115",
+   "g7290013128867"
   ]
  },
  {
@@ -34903,34 +34904,6 @@
   "privateLabelOf": null,
   "manufacturer": "קטיף.",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290013128867",
-  "name": "עגבניות שרי לובלו",
-  "category": "ירקות ופירות",
-  "brand": "לובלו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290013128867",
-  "basePrice": 18.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "tomato-cherry",
-  "conceptFamily": {
-   "id": "tomato",
-   "name": "עגבניות"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -42809,7 +42782,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "corn-canned",
   "conceptFamily": {
    "id": "corn",
@@ -42817,11 +42790,11 @@
   },
   "conceptGroup": null,
   "size": {
-   "value": 550,
+   "value": 150,
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -45719,7 +45692,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 2,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -45730,7 +45703,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "אלטרה פוד",
+  "manufacturer": "Olivellas sa",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -48644,11 +48617,6 @@
     "price": 10.9
    },
    {
-    "chain": "keshet",
-    "name": "קישואים",
-    "price": 11.9
-   },
-   {
     "chain": "shufersal",
     "name": "קישואים מובחר",
     "price": 11.9
@@ -48671,6 +48639,11 @@
    {
     "chain": "hazihinam",
     "name": "קישואים רגיל",
+    "price": 14.9
+   },
+   {
+    "chain": "keshet",
+    "name": "קישואים",
     "price": 14.9
    },
    {
@@ -50346,13 +50319,13 @@
   "verified": false
  },
  {
-  "id": "g7290118669203",
+  "id": "g649584734994",
   "name": "שום ארוז קלוף 500 גר",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290118669203",
+  "gtin": "649584734994",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🥬",
@@ -50378,13 +50351,13 @@
   "verified": false
  },
  {
-  "id": "g649584734994",
+  "id": "g7290118669203",
   "name": "שום ארוז קלוף 500 גר",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "649584734994",
+  "gtin": "7290118669203",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🥬",
@@ -58274,11 +58247,6 @@
     "price": 12.9
    },
    {
-    "chain": "keshet",
-    "name": "תפוח עץ סמיט גרנד",
-    "price": 12.9
-   },
-   {
     "chain": "yochananof_b",
     "name": "תפוח עץ סמיט",
     "price": 12.9
@@ -58286,6 +58254,11 @@
    {
     "chain": "carrefour",
     "name": "תפוח עץ סמיט",
+    "price": 13.9
+   },
+   {
+    "chain": "keshet",
+    "name": "תפוח עץ סמיט גרנד",
     "price": 13.9
    },
    {
@@ -58432,13 +58405,13 @@
     "price": 12.9
    },
    {
-    "chain": "keshet",
-    "name": "תפוח עץ זהב",
-    "price": 12.9
-   },
-   {
     "chain": "carrefour",
     "name": "תפוח עץ זהוב",
+    "price": 13.9
+   },
+   {
+    "chain": "keshet",
+    "name": "תפוח עץ זהב",
     "price": 13.9
    },
    {
@@ -58539,11 +58512,6 @@
     "price": 12.9
    },
    {
-    "chain": "keshet",
-    "name": "תפוח עץ חרמון/סטרקינ",
-    "price": 12.9
-   },
-   {
     "chain": "mck",
     "name": "תפוח חרמון",
     "price": 12.9
@@ -58551,6 +58519,11 @@
    {
     "chain": "carrefour",
     "name": "תפוח עץ גלה",
+    "price": 13.9
+   },
+   {
+    "chain": "keshet",
+    "name": "תפוח עץ חרמון/סטרקינ",
     "price": 13.9
    },
    {
