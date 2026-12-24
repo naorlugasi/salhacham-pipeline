@@ -42073,36 +42073,6 @@
   }
  },
  {
-  "id": "g7296049226751",
-  "name": "קוברה כסא משרדי גב רשת אפור MH101",
-  "category": "בית וכלים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296049226751",
-  "basePrice": 99,
-  "aliases": [],
-  "icon": "🏠",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "code": [
-    {
-     "kind": "model",
-     "value": "MH101"
-    }
-   ]
-  }
- },
- {
   "id": "g7296049224733",
   "name": "קוברה מחבת טפלון 26/4.8 סמ שחור",
   "category": "בית וכלים",
@@ -55269,7 +55239,7 @@
   "basePrice": 5,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "pet-food-cat",
   "conceptFamily": {
    "id": "pet",
@@ -232329,6 +232299,40 @@
   }
  },
  {
+  "id": "g7622202207273",
+  "name": "סוכריות חמוצות טעם תות SOUR PATCH",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7622202207273",
+  "basePrice": 12.5,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "candy-sour",
+  "conceptFamily": {
+   "id": "candy",
+   "name": "סוכריות"
+  },
+  "conceptGroup": {
+   "id": "candy-sweets",
+   "name": "ממתקים, סוכריות ומסטיקים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "תות"
+   ],
+   "brand": "טעמ"
+  }
+ },
+ {
   "id": "g7290111355172",
   "name": "סוכריות חמוצות ממולאות בטעם תות שדה",
   "category": "חטיפים וממתקים",
@@ -338974,12 +338978,12 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 149,
+  "basePrice": 135,
   "aliases": [
    "גרנה פדנו"
   ],
   "icon": "🥛",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "grana-padano-cheese",
   "conceptFamily": {
    "id": "grana-padano-cheese",
@@ -338997,6 +339001,11 @@
   "kind": "concept",
   "verified": false,
   "sources": [
+   {
+    "chain": "victory",
+    "name": "גרנה פדנו מעדנייה-גד",
+    "price": 110
+   },
    {
     "chain": "ramilevy",
     "name": "גרנה פדנו במשקל",
@@ -354501,7 +354510,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "butter",
   "conceptFamily": {
    "id": "butter",
@@ -354518,7 +354527,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "עמיר ניצן",
+  "manufacturer": "גבינות עמיר ניצן",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -369219,66 +369228,6 @@
     "אשכולית"
    ],
    "brand": "טרה"
-  }
- },
- {
-  "id": "g7290114312431",
-  "name": "מולר פרופ יוגורט עם קציפת מלונענע",
-  "category": "חלב וביצים",
-  "brand": "מולר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114312431",
-  "basePrice": 6.5,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "yogurt-plain",
-  "conceptFamily": {
-   "id": "yogurt",
-   "name": "יוגורט"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "מולר"
-  }
- },
- {
-  "id": "g7290114312424",
-  "name": "מולר פרופ קציפת פסיפלורה קוקוס",
-  "category": "חלב וביצים",
-  "brand": "מולר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114312424",
-  "basePrice": 6.5,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "פסיפלורה",
-    "קוקוס"
-   ],
-   "brand": "מולר"
   }
  },
  {
@@ -534998,7 +534947,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "herb-basil",
   "conceptFamily": {
    "id": "herb",
@@ -537208,34 +537157,6 @@
   "attrs": {
    "brand": "רביבים"
   }
- },
- {
-  "id": "g7290018192603",
-  "name": "בצל ירוק מהדרין",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018192603",
-  "basePrice": 9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "green-onion",
-  "conceptFamily": {
-   "id": "green-onion",
-   "name": "בצל ירוק"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
  },
  {
   "id": "g7290011108120",
@@ -765060,37 +764981,6 @@
   }
  },
  {
-  "id": "g8000630040843",
-  "name": "DOVE ספריי אורגינל ניחוח קלאסי 150 מ\"ל",
-  "category": "כללי",
-  "brand": "Dove",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8000630040843",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 150,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "container": "spray",
-   "scent": "scented",
-   "brand": "Dove"
-  }
- },
- {
   "id": "g736211108968",
   "name": "E.V.A מחליק קרמי יגואר",
   "category": "כללי",
@@ -822582,7 +822472,7 @@
   "basePrice": 30.5,
   "aliases": [],
   "icon": "🍞",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -880341,38 +880231,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019765875",
-  "basePrice": 64.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 1,
-  "conceptId": "sausage-merguez",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 700,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019911821",
-  "name": "נקניקיות מרגז`700 גר`נתח קצבים חלק",
-  "category": "מעדנייה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019911821",
   "basePrice": 64.9,
   "aliases": [],
   "icon": "🧀",
@@ -1018221,7 +1018079,7 @@
   "basePrice": 7.2,
   "aliases": [],
   "icon": "🥤",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "water-flavored",
   "conceptFamily": {
    "id": "water",
@@ -1049738,10 +1049596,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112350275",
-  "basePrice": 18.7,
+  "basePrice": 18.1,
   "aliases": [],
   "icon": "🥤",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "coffee-capsules",
   "conceptFamily": {
    "id": "coffee",
@@ -1154077,7 +1153935,7 @@
  },
  {
   "id": "g7290019481102",
-  "name": "כוסות פלסטיק אמריקאיות 25 יח`16OZ",
+  "name": "כוסות פלסטיק אמריקאיות 25 יח` 16OZ",
   "category": "ניקיון וטואלטיקה",
   "brand": "הוסטס",
   "unit": "יח'",
@@ -1320330,6 +1320188,41 @@
   }
  },
  {
+  "id": "g7290120320888",
+  "name": "צלחות מהודרות ספיר פנינה קטנות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "יבוא ושיווק: הנמל אריזות ושיווק בעמ.",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290120320888",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "plate-disposable-small",
+  "conceptFamily": {
+   "id": "plate",
+   "name": "צלחות חד פעמיות"
+  },
+  "conceptGroup": {
+   "id": "cleaning-disposable",
+   "name": "חד פעמי"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 10
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "יבוא ו : הנמל אריזות ו"
+  }
+ },
+ {
   "id": "g7290108353570",
   "name": "צלחות מעוטרות מקנה סוכר בקוטר 15 ס\"מ",
   "category": "ניקיון וטואלטיקה",
@@ -1322008,38 +1321901,6 @@
   "attrs": {
    "brand": "הנמל"
   }
- },
- {
-  "id": "g7290120320888",
-  "name": "צלחות ספיר קטן פס זהב 10 יח",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120320888",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "plate-disposable-small",
-  "conceptFamily": {
-   "id": "plate",
-   "name": "צלחות חד פעמיות"
-  },
-  "conceptGroup": {
-   "id": "cleaning-disposable",
-   "name": "חד פעמי"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 10
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
  },
  {
   "id": "g7290120320406",
@@ -1399299,6 +1399160,43 @@
   }
  },
  {
+  "id": "g8000630040843",
+  "name": "DOVE ספריי אורגינל ניחוח קלאסי 150 מ\"ל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "Dove",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8000630040843",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "deodorant",
+  "conceptFamily": {
+   "id": "deodorant",
+   "name": "דאודורנט"
+  },
+  "conceptGroup": {
+   "id": "cleaning-body-face",
+   "name": "טיפוח גוף ופנים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "container": "spray",
+   "scent": "scented",
+   "brand": "Dove"
+  }
+ },
+ {
   "id": "g7290015284219",
   "name": "ECOLOVE מרכך לשיער צבוע ויבש מאוד 500 מל",
   "category": "ניקיון וטואלטיקה",
@@ -1424602,7 +1424500,7 @@
  },
  {
   "id": "g7290015395960",
-  "name": "בוטן רבילוי בציפוי מלוח מתוק 200 גר`ששו",
+  "name": "בוטן רבילוי בציפוי מלוח מתוק 200 גר` ששו",
   "category": "פיצוחים ופירות יבשים",
   "brand": "ששון הקולה",
   "unit": "יח'",
