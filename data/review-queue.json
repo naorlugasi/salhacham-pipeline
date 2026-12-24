@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T13:57:17.507Z",
+ "generatedAt": "2026-12-24T15:37:23.642Z",
  "count": 2115,
  "byRule": {
   "label-vs-rules": 431,
@@ -47750,6 +47750,45 @@
    ]
   },
   {
+   "id": "g7290105436382",
+   "name": "חטיף מארז פרי אנרגיה תמרים עם קשיו 125",
+   "category": "חטיפים וממתקים",
+   "conceptId": null,
+   "chains": 7,
+   "names": [
+    "carrefour: פרי חטיפי בריאות תמר",
+    "hazihinam: חטיף תמרים ואגוזי קשיו",
+    "mck: חטיף תמרים וקשיו",
+    "ramilevy: פרי חטיף תמרים וקשיו",
+    "shufersal: חטיף FREE תמרים קשיו25*5",
+    "tivtaam: חטיף מארז פרי אנרגיה תמרים עם קשיו 125",
+    "yochananof: מארז פרי תמרים קשיו"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner date-snack-filled (5 chain(s): carrefour, hazihinam, mck, ramilevy, shufersal) rejected by protein-bar (1 chain(s): tivtaam)",
+     "gtin": "7290105436382",
+     "winner": "date-snack-filled",
+     "rejecting": [
+      "protein-bar"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "mck",
+      "ramilevy",
+      "shufersal"
+     ],
+     "typedChains": [
+      "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290004685027",
    "name": "לחם חיטה מלאה פלוס לחם הארץ 500 גרם",
    "category": "מאפים ולחם",
@@ -47784,45 +47823,6 @@
      "typedChains": [
       "shufersal",
       "victory"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290105436382",
-   "name": "חטיף מארז פרי אנרגיה תמרים עם קשיו 125",
-   "category": "חטיפים וממתקים",
-   "conceptId": null,
-   "chains": 7,
-   "names": [
-    "carrefour: פרי חטיפי בריאות תמר",
-    "hazihinam: חטיף תמרים ואגוזי קשיו",
-    "mck: חטיף תמרים וקשיו",
-    "ramilevy: פרי חטיף תמרים וקשיו",
-    "shufersal: חטיף FREE תמרים קשיו25*5",
-    "tivtaam: חטיף מארז פרי אנרגיה תמרים עם קשיו 125",
-    "yochananof: מארז פרי תמרים קשיו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner date-snack-filled (5 chain(s): carrefour, hazihinam, mck, ramilevy, shufersal) rejected by protein-bar (1 chain(s): tivtaam)",
-     "gtin": "7290105436382",
-     "winner": "date-snack-filled",
-     "rejecting": [
-      "protein-bar"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "mck",
-      "ramilevy",
-      "shufersal"
-     ],
-     "typedChains": [
-      "tivtaam"
      ],
      "suggestion": null
     }
