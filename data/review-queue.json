@@ -1,17 +1,17 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T22:41:56.256Z",
- "count": 2115,
+ "generatedAt": "2026-12-24T23:30:19.595Z",
+ "count": 2109,
  "byRule": {
-  "label-vs-rules": 431,
+  "label-vs-rules": 430,
   "concept-category": 169,
-  "size-disagreement": 616,
-  "name-disagreement": 621,
+  "size-disagreement": 615,
+  "name-disagreement": 618,
   "truncated-name": 42,
   "type-word": 31,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 243,
+  "typed-minority-lost": 242,
   "typed-majority-lost": 31,
   "barcode-collision": 6
  },
@@ -8686,26 +8686,6 @@
    ]
   },
   {
-   "id": "g7290110579869",
-   "name": "מארז קפה טורקי עם מח",
-   "category": "משקאות",
-   "conceptId": "coffee-turkish",
-   "chains": 3,
-   "names": [
-    "carrefour: מארז קפה טורקי עם מח",
-    "mck: מארז קפה טורקי",
-    "yochananof: עלית"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "yochananof קוראת לברקוד \"עלית\", השאר: \"מארז קפה טורקי עם מח\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g8006290803521",
    "name": "מים מינרליים מוגזים",
    "category": "משקאות",
@@ -9815,25 +9795,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "mck קוראת לברקוד \"דאב דאו אוריג`ינל ספריי 150מ\"ל\", השאר: \"DOVE\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g8909106012714",
-   "name": "דאב דאו ספריי Eventone 150מ\"ל",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "deodorant",
-   "chains": 2,
-   "names": [
-    "mck: דאב דאו ספריי Eventone 150מ\"ל",
-    "yochananof: DOVE"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "mck קוראת לברקוד \"דאב דאו ספריי Eventone 150מ\"ל\", השאר: \"DOVE\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -12047,30 +12008,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "hazihinam קוראת לברקוד \"מיקס פיצוחים 210 גרם\", השאר: \"סאליסול אריזת ריטייל 210 גרם\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g7290017477169",
-   "name": "קשיו קלוי 225 גרם ששון הקולה",
-   "category": "פיצוחים ופירות יבשים",
-   "conceptId": "cashews",
-   "chains": 7,
-   "names": [
-    "carrefour: קשיו קלוי ששון הקולה",
-    "keshet: אגוזי קשיו ששון הקול",
-    "mck: קשיו קלוי",
-    "shukcity: קשיו קלוי דין שיווק 225 גרם",
-    "tivtaam: קשיו קלוי 225 גרם ששון הקולה",
-    "victory: אגוז קשיו קלוי 225 גרם",
-    "yochananof: פיצוחים"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "yochananof קוראת לברקוד \"פיצוחים\", השאר: \"קשיו קלוי ששון הקולה\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -17900,21 +17837,20 @@
    "name": "וופל במילוי קרם קקאו ושוקולד לואקר 4 * 25 גרם",
    "category": "חטיפים וממתקים",
    "conceptId": "wafers",
-   "chains": 8,
+   "chains": 7,
    "names": [
     "ybitan: וופל לואקר קרם שוקול",
     "hazihinam: לואקר שוקולד ודגנים רביעיות 100 גרם",
     "keshet: וופל לואקר שוקולד וד",
     "mck: לואקר שוקולד ודגנים",
     "shukcity: וופל במילוי קרם קקאו ושוקולד לואקר 4 * 25 גרם",
-    "tivtaam: חטיפי לואקר חלב ודגנים רביעיות 100 גרם",
     "yochananof: חטיפי וופל לואקר שוק"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 400g (\"חטיפי לואקר חלב ודגנים רביעיות 100 גרם\") / 100g (\"וופל במילוי קרם קקאו ושוקולד לואקר 4 * 25 גרם\"); נבחר 100g",
+     "detail": "גדלים שונים מהשמות: 400g (\"לואקר שוקולד ודגנים רביעיות 100 גרם\") / 100g (\"וופל במילוי קרם קקאו ושוקולד לואקר 4 * 25 גרם\"); נבחר 100g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -22314,23 +22250,22 @@
   },
   {
    "id": "g7290019167136",
-   "name": "קינוח עדן בוואריה פרווה 75 גרם",
+   "name": "קינוח עדן בוואריה פרווה",
    "category": "חלב וביצים",
    "conceptId": "bavarian-cream-dessert",
-   "chains": 8,
+   "chains": 7,
    "names": [
     "carrefour: בוואריה פרווה 75 גרם",
     "hazihinam: קינוח עדן בוואריה פרווה",
     "victory: בוואריה פרווה",
     "shufersal: בוואריה פרווה 90 גרם",
-    "tivtaam: קינוח עדן בוואריה פרווה 75 גרם",
     "yochananof_b: בוואריה פרווה עדן ק"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 75g (\"קינוח עדן בוואריה פרווה 75 גרם\") / 90g (\"בוואריה פרווה 90 גרם\"); נבחר 75g",
+     "detail": "גדלים שונים מהשמות: 75g (\"בוואריה פרווה 75 גרם\") / 90g (\"בוואריה פרווה 90 גרם\"); נבחר ללא",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -24109,27 +24044,6 @@
    ]
   },
   {
-   "id": "g7290013146274",
-   "name": "מארז תחתיות מרנג 8 יחידות 100 גרם",
-   "category": "כללי",
-   "conceptId": null,
-   "chains": 5,
-   "names": [
-    "carrefour: תחתיות מרנג מימונס 8",
-    "yochananof: תחתיות מרנג 120 גרם",
-    "ramilevy: תחתיות מרנג 120 גר",
-    "tivtaam: מארז תחתיות מרנג 8 יחידות 100 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 120g (\"תחתיות מרנג 120 גר\") / 100g (\"מארז תחתיות מרנג 8 יחידות 100 גרם\"); נבחר 120g",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
    "id": "g8710428017000",
    "name": "פדיאשור אבקה להכנת משקה בטעם וניל מגיל 3-13",
    "category": "כללי",
@@ -25892,24 +25806,6 @@
      "rule": "label-vs-rules",
      "priority": "low",
      "detail": "התווית מעדנייה, מילות המפתח אומרות ירקות ופירות",
-     "suggestion": "לאשר או לתקן את התווית"
-    }
-   ]
-  },
-  {
-   "id": "g7290109580890",
-   "name": "בשר מפורק 240 גרם",
-   "category": "מעדנייה",
-   "conceptId": null,
-   "chains": 1,
-   "names": [
-    "yochananof: בשר מפורק 240 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "label-vs-rules",
-     "priority": "low",
-     "detail": "התווית מעדנייה, מילות המפתח אומרות בשר ועוף",
      "suggestion": "לאשר או לתקן את התווית"
     }
    ]
@@ -36175,7 +36071,7 @@
     "shukcity: מלפפונים במלח 18-25 בית השיטה 320 גרם",
     "tivtaam: מלפפון במלח 18-25 320 גרם בית השיטה",
     "victory: מלפפון במלח 18-25 A2 560 גר בית השיטה",
-    "yochananof_b: מלפפון במלח 18-25 56"
+    "yochananof_b: מלפפון במלח בית השיט"
    ],
    "checks": [
     {
@@ -38685,7 +38581,7 @@
     "ramilevy: שוקולד ציפס אמיתי 20",
     "shufersal: נטיפי שוקולד אמיתי 200 ג",
     "shukcity: שוקולד צ'יפס אמיתי 48% 200 גרם",
-    "yochananof_b: שוקולד ציפס"
+    "yochananof_b: שוקולד ציפס אמיתי 2"
    ],
    "checks": [
     {
@@ -39315,9 +39211,10 @@
    "names": [
     "ybitan: תערובת עוגת וניל 425",
     "mck: תערובת עוגת וניל",
-    "yochananof: תערובת עוגת וניל 560",
+    "ramilevy: תערובת עוגת וניל 560",
     "shufersal: תערובת עוגת וניל 560 גרם",
-    "tivtaam: תערובת עוגת וניל 425 גרם"
+    "tivtaam: תערובת עוגת וניל 425 גרם",
+    "yochananof: תערובת עוגת ו"
    ],
    "checks": [
     {
@@ -46493,46 +46390,6 @@
    ]
   },
   {
-   "id": "g8000380202010",
-   "name": "וופל במילוי קרם קקאו ושוקולד לואקר 4 * 25 גרם",
-   "category": "חטיפים וממתקים",
-   "conceptId": "wafers",
-   "chains": 8,
-   "names": [
-    "carrefour: וופל לואקר קרם שוקול",
-    "hazihinam: לואקר שוקולד ודגנים רביעיות 100 גרם",
-    "keshet: וופל לואקר שוקולד וד",
-    "mck: לואקר שוקולד ודגנים",
-    "shukcity: וופל במילוי קרם קקאו ושוקולד לואקר 4 * 25 גרם",
-    "tivtaam: חטיפי לואקר חלב ודגנים רביעיות 100 גרם",
-    "ybitan: וופל לואקר קרם שוקול",
-    "yochananof: חטיפי וופל לואקר שוק"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner wafers (5 chain(s): carrefour, keshet, shukcity, ybitan, yochananof) rejected by cereal-bar (1 chain(s): tivtaam)",
-     "gtin": "8000380202010",
-     "winner": "wafers",
-     "rejecting": [
-      "cereal-bar"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "keshet",
-      "shukcity",
-      "ybitan",
-      "yochananof"
-     ],
-     "typedChains": [
-      "tivtaam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290015282390",
    "name": "סלט תורכי גורמה 200 גרם",
    "category": "מעדנייה",
@@ -47903,8 +47760,8 @@
     "mck: לה קרמריה שוקו וניל פליק פרווה 1.4ליטר",
     "osherad: גלידה לה קרמריה שוקו",
     "shufersal: לה קרמריהשוקו וניל פרווה",
-    "yochananof: לה קרמריה שוקו וניל",
-    "yochananof_b: לה קרמריה שוקו וניל"
+    "yochananof: לה קרמריה שוק",
+    "yochananof_b: לה קרמריה שוק"
    ],
    "checks": [
     {

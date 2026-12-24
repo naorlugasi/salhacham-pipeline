@@ -7663,7 +7663,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "גרון הודו מחפוד",
+    "name": "גרון הודו טרי",
     "price": 33.9
    },
    {
@@ -12667,7 +12667,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "חזה הודו נקבה מחפוד",
+    "name": "חזה חצוי הודו טרי",
     "price": 39.9
    },
    {
@@ -12722,7 +12722,7 @@
    }
   ],
   "formerIds": [
-   "g7290002679721",
+   "g7290002679097",
    "g7290002922797",
    "g7290004329655",
    "g7290008926812",
@@ -12830,13 +12830,13 @@
   "verified": false
  },
  {
-  "id": "g7290002679097",
-  "name": "חזה חצוי הודו טרי",
+  "id": "g7290002679721",
+  "name": "חזה הודו נקבה מחפוד",
   "category": "בשר ועוף",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002679097",
+  "gtin": "7290002679721",
   "basePrice": 39.9,
   "aliases": [],
   "icon": "🍗",
@@ -15920,7 +15920,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "כבד עוף טרי כשר",
+    "name": "כבד עוף טרי",
     "price": 17.9
    },
    {
@@ -15975,7 +15975,6 @@
    "g7290000680451",
    "g7290002069577",
    "g7290002680451",
-   "g7290002684268",
    "g7290003914067",
    "g7290004093082",
    "g7290004194598",
@@ -16130,6 +16129,34 @@
   "isWeighted": true,
   "gtin": "7290009806595",
   "basePrice": 22.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-liver",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290002684268",
+  "name": "כבד עוף טרי כשר",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002684268",
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -19681,11 +19708,6 @@
     "price": 44.9
    },
    {
-    "chain": "yochananof_b",
-    "name": "לשון קפוא חלק",
-    "price": 44.9
-   },
-   {
     "chain": "shufersal",
     "name": "לשון בקר קפוא מוכשר מחיר",
     "price": 49.9
@@ -19694,6 +19716,11 @@
     "chain": "hazihinam",
     "name": "לשון בקר קפוא",
     "price": 50.4
+   },
+   {
+    "chain": "yochananof_b",
+    "name": "לשון בקר מחפוד קפוא",
+    "price": 65.9
    },
    {
     "chain": "osherad",
@@ -19708,8 +19735,10 @@
    "g7290000980881",
    "g7290001206881",
    "g7290002939542",
+   "g7290004969196",
    "g7290005358241",
    "g7290005560569",
+   "g7290008218962",
    "g7290121875530"
   ]
  },
@@ -19765,62 +19794,6 @@
   "privateLabelOf": null,
   "manufacturer": "ולדמן ביח\"ר לנקניק ו",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290008218962",
-  "name": "לשון בקר מחפוד קפוא",
-  "category": "בשר ועוף",
-  "brand": "מחפוד",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008218962",
-  "basePrice": 65.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-tongue-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290004969196",
-  "name": "לשון בקר מחפוד קפוא",
-  "category": "בשר ועוף",
-  "brand": "מחפוד",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004969196",
-  "basePrice": 65.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-tongue-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -32424,6 +32397,34 @@
   "verified": false
  },
  {
+  "id": "g7290001354766",
+  "name": "פילה סלמון COHO אלתי",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001354766",
+  "basePrice": 59.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "salmon",
+  "conceptFamily": {
+   "id": "salmon",
+   "name": "סלמון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290017079998",
   "name": "פילה סרדין פלפל חריף",
   "category": "בשר ועוף",
@@ -34528,7 +34529,7 @@
    },
    {
     "chain": "yochananof_b",
-    "name": "בשר מס 5 חלק פורטה",
+    "name": "בשר מס 5 חלק גראס פד",
     "price": 89.9
    },
    {
@@ -34575,7 +34576,6 @@
    "g7290000902258",
    "g7290000927044",
    "g7290000972480",
-   "g7290002162438",
    "g7290002927044",
    "g7290003571994",
    "g7290008834742",
@@ -41843,34 +41843,6 @@
   "verified": false
  },
  {
-  "id": "g7290003464791",
-  "name": "שוק טלה טרי עם עצם",
-  "category": "בשר ועוף",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003464791",
-  "basePrice": 129.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "lamb-shank",
-  "conceptFamily": {
-   "id": "lamb",
-   "name": "כבש"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290001581131",
   "name": "שוק טלה מפורק",
   "category": "בשר ועוף",
@@ -42182,7 +42154,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "שוקיים עוף ארוז קפוא",
+    "name": "שוקיים עוף קפוא",
     "price": 21.9
    },
    {
