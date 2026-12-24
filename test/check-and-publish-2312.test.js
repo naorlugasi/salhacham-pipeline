@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, existsSync, rmSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { largestStoreFile } from '../scripts/fetch-prices.mjs';
 import { compareFiles, publishedBefore } from '../scripts/check-newer.mjs';
@@ -131,8 +132,9 @@ test('daily-refresh.sh: --newer is retry mode, adds its chains to the failed one
   const parse = src.match(/^NEWER=""\n[\s\S]*?^done$/m)[0];
   const r = spawnSync('bash', ['-c', `LOG_DIR=/x; MODE=daily\n${parse}\necho "$MODE|$NEWER"`, 'x', '--newer=ramilevy,osherad']);
   assert.equal(r.stdout.toString().trim(), 'retry|ramilevy osherad');
-  assert.match(src, /FAILED_TARGETS="\$RETRY_TARGETS"\n[^\n]*\n\s*\[ -n "\$NEWER" \] && RETRY_TARGETS=/, 'newer chains are added after the failed ones are recorded');
-  assert.match(src, /if \[ -n "\$NEWER" \] && \[ -z "\$FAILED_TARGETS" \] && \[ "\$PENDING_AT_START" = 0 \]; then\n\s*GATE=1/, 'the gate only when nothing failed and nothing is pending');
+  const rec = src.indexOf('FAILED_TARGETS="$RETRY_TARGETS"');
+  assert.ok(rec > 0 && rec < src.indexOf('[ -n "$NEWER" ] && RETRY_TARGETS='), 'newer chains are added after the failed ones are recorded');
+  assert.match(src, /if \[ -n "\$NEWER" \] && \[ -z "\$FAILED_TARGETS" \] && \[ "\$PENDING_AT_START" = 0 \] \\\n\s*&& \[ "\$\(node scripts\/check-newer\.mjs --behind --no-list \$NEWER 2>\/dev\/null\)" = "behind:" \]; then\n\s*GATE=1/, 'the gate only when nothing failed, nothing is pending and no newer chain is a day behind');
   const gate = src.match(/if \[ "\$GATE" = 1 \][\s\S]*?\n {2}fi\n/)[0];
   assert.match(gate, /remember "\$SEEN_FILE" \$NEWER/);
   assert.match(gate, /return 2/);
@@ -177,4 +179,47 @@ test('gap: daily-refresh.sh --newer writes the mark only after a data commit was
   assert.match(src, /CHECK_MARK="\$LOG_DIR\/\.check-published-at"/);
   const tickSrc = readFileSync(SCRIPT, 'utf8');
   assert.match(tickSrc, /CHECK_MARK="\$LOG_DIR\/\.check-published-at"/, 'the tick reads the same file');
+});
+
+// 24.12.2026: Shuk City published 24.12 at 06:06, three minutes after the morning fetch had kept 23.12's file (status ok);
+// the retry slots looked only at failed chains, so the chain stayed a day old all day.
+const CHECK = fileURLToPath(new URL('../scripts/check-newer.mjs', import.meta.url));
+const catalogs = (byChain) => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'behind-'));
+  for (const [chain, stamp] of Object.entries(byChain)) {
+    writeFileSync(path.join(dir, `${chain}.json`), JSON.stringify({ source: { price: `PriceFull7290058148776-000-305-${stamp}.gz`, promo: null } }));
+  }
+  return dir;
+};
+// A stamp no clock (test:future shifts it by up to 400 days) reaches: never behind.
+const FUTURE = '29991231';
+
+test('behind: --behind --no-list names the chains whose published file is from an earlier day, without listing a portal', () => {
+  const dir = catalogs({ shukcity: '20201223-050614', ramilevy: `${FUTURE}-011016` });
+  try {
+    const r = spawnSync('node', [CHECK, '--behind', '--no-list', 'shukcity', 'ramilevy'], { env: { ...process.env, CHECK_CATALOG_DIR: dir } });
+    assert.equal(r.status, 0);
+    assert.equal(r.stdout.toString().trim(), 'behind: shukcity');
+    const none = spawnSync('node', [CHECK, '--behind', '--no-list', 'ramilevy'], { env: { ...process.env, CHECK_CATALOG_DIR: dir } });
+    assert.equal(none.stdout.toString().trim(), 'behind:');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('behind: with no chain behind, --behind lists no portal and exits 10', () => {
+  const dir = catalogs({ ramilevy: `${FUTURE}-011016` });
+  try {
+    const r = spawnSync('node', [CHECK, '--behind', 'ramilevy'], { env: { ...process.env, CHECK_CATALOG_DIR: dir } });
+    assert.equal(r.status, 10);
+    assert.match(r.stdout.toString(), /no chain's published file is from before/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('behind: a plain retry slot re-fetches the chains a day behind whose portal lists a newer file', () => {
+  const src = readFileSync(new URL('../scripts/daily-refresh.sh', import.meta.url), 'utf8');
+  const block = src.match(/if \[ -z "\$NEWER" \]; then\n\s*BEHIND_NEWER=[\s\S]*?\n {2}fi\n/)[0];
+  assert.match(block, /node scripts\/check-newer\.mjs --behind /);
+  assert.match(block, /RETRY_TARGETS="\$\(printf '%s\\n' \$RETRY_TARGETS \$BEHIND_NEWER/);
+  const at = src.indexOf(block);
+  assert.ok(at > src.indexOf('FAILED_TARGETS="$RETRY_TARGETS"'), 'after the failed chains are recorded, so a behind chain does not count as failed');
+  assert.ok(at < src.indexOf('if [ -z "$RETRY_TARGETS" ] && [ ! -e "$PENDING_MARK" ]'), 'before the nothing-to-do exit');
 });

@@ -132,6 +132,18 @@ if [ "$MODE" = "retry" ]; then
   # shellcheck disable=SC2046
   RETRY_TARGETS="$({ node scripts/lib/pipelineStatus.mjs bad-chains "$STATUS_FILE" $(all_price_chains) 2>/dev/null | awk '{print $1}'; empty_catalog_chains $(all_price_chains); } | awk '!seen[$0]++' | tr '\n' ' ' | sed 's/ *$//')"
   FAILED_TARGETS="$RETRY_TARGETS"
+  # A chain a day behind (24.12.2026): Shuk City published 24.12 at 06:06, three minutes after the morning fetch had kept
+  # 23.12's file with status ok, and the retry slots looked only at failed chains - the chain stayed a day old all day.
+  # A plain retry slot now lists the portals of the chains whose published file is from an earlier day (none on most
+  # slots, so usually no request at all) and re-fetches the ones that list a newer file.
+  if [ -z "$NEWER" ]; then
+    BEHIND_NEWER="$(CHECK_LIST_TIMEOUT_MS=60000 node scripts/check-newer.mjs --behind 2>/dev/null | awk '/^newer: /{sub(/^newer: /, ""); print}')"
+    if [ -n "$BEHIND_NEWER" ]; then
+      log "--only-failed: published a day behind, and the portal now lists a newer file: $BEHIND_NEWER"
+      # shellcheck disable=SC2086
+      RETRY_TARGETS="$(printf '%s\n' $RETRY_TARGETS $BEHIND_NEWER | awk 'NF && !seen[$0]++' | tr '\n' ' ' | sed 's/ *$//')"
+    fi
+  fi
   # shellcheck disable=SC2086
   [ -n "$NEWER" ] && RETRY_TARGETS="$(printf '%s\n' $RETRY_TARGETS $NEWER | awk 'NF && !seen[$0]++' | tr '\n' ' ' | sed 's/ *$//')"
   # A run that fetched but did not publish (red test, push failure) leaves PENDING_MARK behind; the
@@ -396,7 +408,11 @@ publish_catalog() { # $1 (optional): space-separated chain ids to fetch; empty/u
   local GATE=0 FP_BEFORE=""
   # The content gate of a --newer run: only when the run fetches nothing but the newer chains (no failed chain, nothing
   # pending) - those cases publish whatever they fetched, as before.
-  if [ -n "$NEWER" ] && [ -z "$FAILED_TARGETS" ] && [ "$PENDING_AT_START" = 0 ]; then
+  # A chain a day behind is not gated (24.12.2026): its new day's file is published even with the same prices, so its
+  # sourceDate - what /health and the freshness line read - moves to today.
+  # shellcheck disable=SC2086
+  if [ -n "$NEWER" ] && [ -z "$FAILED_TARGETS" ] && [ "$PENDING_AT_START" = 0 ] \
+     && [ "$(node scripts/check-newer.mjs --behind --no-list $NEWER 2>/dev/null)" = "behind:" ]; then
     GATE=1
     # shellcheck disable=SC2086
     FP_BEFORE="$(node scripts/lib/catalog-fingerprint.mjs hash $NEWER 2>/dev/null)"

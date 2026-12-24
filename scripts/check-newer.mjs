@@ -15,6 +15,13 @@
  * prices as the published catalogue (scripts/lib/catalog-fingerprint.mjs remember). A file is newer only when it is newer
  * than both the published one and the seen one, so an unchanged re-publication is fetched once, not at every tick.
  *
+ * --behind (24.12.2026): only the chains whose published price file is from an earlier Israel day (publishedBefore). Shuk
+ * City's 24.12 file was listed at 06:06, three minutes after the morning fetch had kept 23.12's file with status ok; the retry
+ * slots only looked at failed chains, so nothing looked again that day. A retry slot now runs --behind and re-fetches what
+ * it reports newer. With none behind it lists nothing and exits 10.
+ * --behind --no-list: print "behind: <chain ...>" (empty when none) and touch no portal; exit 0.
+ * CHECK_CATALOG_DIR (default data/catalogs): where the published catalogues are read from (tests).
+ *
  * Output: one line per chain, then "stale: <chain ...>" for the newer chains whose published file is from an earlier day,
  * and "newer: <chain ...>" when there is something to publish.
  * Exit 0 = at least one chain is newer, 10 = nothing newer anywhere, 1 = no portal could be listed.
@@ -59,7 +66,8 @@ const stampOf = (name) => (String(name ?? '').match(/-(\d{8}-?\d{4,6})/) ?? [])[
 
 function published(chainId) {
   try {
-    const c = JSON.parse(readFileSync(path.join(ROOT, 'data', 'catalogs', `${chainId}.json`), 'utf8'));
+    const dir = process.env.CHECK_CATALOG_DIR || path.join(ROOT, 'data', 'catalogs');
+    const c = JSON.parse(readFileSync(path.join(dir, `${chainId}.json`), 'utf8'));
     return { price: c.source?.price ?? null, promo: c.source?.promo ?? null, store: c.source?.store ?? null };
   } catch { return null; }
 }
@@ -68,8 +76,15 @@ const withTimeout = (p, ms, what) => Promise.race([p, new Promise((_, rej) => se
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
+  const flags = process.argv.slice(2).filter((a) => a.startsWith('--'));
   const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  const chains = args.length ? args : Object.keys(SOURCES);
+  let chains = args.length ? args : Object.keys(SOURCES);
+  if (flags.includes('--behind')) {
+    const today = nowIsraelISO().slice(0, 10);
+    chains = chains.filter((c) => publishedBefore(published(c), today));
+    if (flags.includes('--no-list')) { console.log(`behind: ${chains.join(' ')}`.trimEnd()); process.exit(0); }
+    if (!chains.length) { console.log(`no chain's published file is from before ${today}`); process.exit(10); }
+  }
   let seen = {};
   if (process.env.CHECK_SEEN_FILE) { try { seen = JSON.parse(readFileSync(process.env.CHECK_SEEN_FILE, 'utf8')); } catch { /* none yet */ } }
   const t0 = Date.now();
