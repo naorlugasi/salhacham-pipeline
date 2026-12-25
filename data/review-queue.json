@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-24T23:30:19.595Z",
- "count": 2109,
+ "generatedAt": "2026-12-25T00:17:35.139Z",
+ "count": 2108,
  "byRule": {
   "label-vs-rules": 430,
   "concept-category": 169,
   "size-disagreement": 615,
   "name-disagreement": 618,
   "truncated-name": 42,
-  "type-word": 31,
+  "type-word": 30,
   "department-contradiction": 15,
   "attrs-conflict": 36,
   "typed-minority-lost": 242,
@@ -1882,25 +1882,6 @@
    ]
   },
   {
-   "id": "g7290008611350",
-   "name": "פילה אמנון מוקפא בציפוי קרח מכיל 80% דג לפחות",
-   "category": "בשר ועוף",
-   "conceptId": "amnon-fillet-frozen",
-   "chains": 2,
-   "names": [
-    "hazihinam: פילה אמנון מוקפא בציפוי קרח מכיל 80% דג לפחות",
-    "osherad: פילה אמנון 5-7 בסט פ"
-   ],
-   "checks": [
-    {
-     "rule": "type-word",
-     "priority": "high",
-     "detail": "מושג טרי \"פילה אמנון (קפוא)\" על שם שאומר מוצר מעובד: \"פילה אמנון מוקפא בציפוי קרח מכיל 80% דג לפחות\"",
-     "suggestion": "conceptId: null או מושג מעובד"
-    }
-   ]
-  },
-  {
    "id": "g7290008611398",
    "name": "פילה דג לברק קפוא עם עור בציפוי קרח מכיל 80% דג",
    "category": "בשר ועוף",
@@ -2735,9 +2716,8 @@
    "name": "חטיף טוב טית 33 גר",
    "category": "חטיפים וממתקים",
    "conceptId": null,
-   "chains": 5,
+   "chains": 4,
    "names": [
-    "hazihinam: חטיף טובטית",
     "keshet: חטיף טוב טית 33 גר",
     "ramilevy: טוב-טית 33 גר",
     "tivtaam: טובטית 33 גר",
@@ -2747,7 +2727,7 @@
     {
      "rule": "name-disagreement",
      "priority": "high",
-     "detail": "yochananof קוראת לברקוד \"עלית\", השאר: \"חטיף טובטית\"",
+     "detail": "yochananof קוראת לברקוד \"עלית\", השאר: \"חטיף טוב טית 33 גר\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -6559,13 +6539,13 @@
   },
   {
    "id": "g7290019274100",
-   "name": "מרסס לגיהוץ קל TNX 500 מ\"ל",
+   "name": "מרסס לגיהוץ קל 500 מ\"ל TNX",
    "category": "כללי",
    "conceptId": null,
    "chains": 7,
    "names": [
     "yochananof: מרסס לגיהוץ קל 500 מ",
-    "hazihinam: מרסס לגיהוץ קל TNX 500 מ\"ל",
+    "hazihinam: מרסס לגיהוץ קל 500 מ\"ל TNX",
     "mck: גיהוץ קל 500 מל",
     "ramilevy: תרסיס לגיהוץ קל 500",
     "tivtaam: TNX תרסיס לגיהוץ קל 500 מ\"ל"
@@ -35150,13 +35130,13 @@
   },
   {
    "id": "g7290018989272",
-   "name": "יכין שעועית אדומה ברוטבעגבניות צ'ילי חריף 2*200 OZ6",
+   "name": "יכין שעועית אדומה ברוטבעגבניות צ'ילי חריף 2*200 OZ6 2*200 גרם",
    "category": "שימורים",
    "conceptId": "beans-red",
    "chains": 10,
    "names": [
     "ramilevy: שעועית אדומה ברוטב ע",
-    "hazihinam: יכין שעועית אדומה ברוטבעגבניות צ'ילי חריף 2*200 OZ6",
+    "hazihinam: יכין שעועית אדומה ברוטבעגבניות צ'ילי חריף 2*200 OZ6 2*200 גרם",
     "keshet: מארז זוג שעועית צילי",
     "mck: שעועית אדומה ברוטב שלשות",
     "shufersal: שעועית צילי 2 יח*200ג",
@@ -51418,38 +51398,6 @@
    ]
   },
   {
-   "id": "g3600524245771",
-   "name": "אלביב מסכה פול רזיסט 300 מ\"ל",
-   "category": "טיפוח ויופי",
-   "conceptId": "skin-face-mask",
-   "chains": 3,
-   "names": [
-    "hazihinam: אלביב מסכה פול רזיסט 300 מ\"ל",
-    "ramilevy: מסכה פול רזיסט 300 מ",
-    "shufersal: מסכה לשיער פול רזיסט 300"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner skin-face-mask (2 chain(s): hazihinam, ramilevy) rejected by hair-mask (1 chain(s): shufersal)",
-     "gtin": "3600524245771",
-     "winner": "skin-face-mask",
-     "rejecting": [
-      "hair-mask"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "ramilevy"
-     ],
-     "typedChains": [
-      "shufersal"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g3600524245733",
    "name": "אלביב מסכה דרים לונג 300 מ\"ל",
    "category": "טיפוח ויופי",
@@ -51466,6 +51414,38 @@
      "priority": "low",
      "detail": "vote winner skin-face-mask (2 chain(s): hazihinam, ramilevy) rejected by hair-mask (1 chain(s): shufersal)",
      "gtin": "3600524245733",
+     "winner": "skin-face-mask",
+     "rejecting": [
+      "hair-mask"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "ramilevy"
+     ],
+     "typedChains": [
+      "shufersal"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g3600524245771",
+   "name": "אלביב מסכה פול רזיסט 300 מ\"ל",
+   "category": "טיפוח ויופי",
+   "conceptId": "skin-face-mask",
+   "chains": 3,
+   "names": [
+    "hazihinam: אלביב מסכה פול רזיסט 300 מ\"ל",
+    "ramilevy: מסכה פול רזיסט 300 מ",
+    "shufersal: מסכה לשיער פול רזיסט 300"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner skin-face-mask (2 chain(s): hazihinam, ramilevy) rejected by hair-mask (1 chain(s): shufersal)",
+     "gtin": "3600524245771",
      "winner": "skin-face-mask",
      "rejecting": [
       "hair-mask"

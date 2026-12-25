@@ -4186,6 +4186,11 @@
     "price": 6.9
    },
    {
+    "chain": "hazihinam",
+    "name": "אשכולית אדומה",
+    "price": 6.9
+   },
+   {
     "chain": "keshet",
     "name": "אשכולית אדומה",
     "price": 6.9
@@ -4204,11 +4209,6 @@
     "chain": "ybitan",
     "name": "אשכולית אדומה",
     "price": 6.9
-   },
-   {
-    "chain": "hazihinam",
-    "name": "אשכולית אדומה",
-    "price": 7.9
    },
    {
     "chain": "mck",
@@ -5641,7 +5641,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "בטטה סגולה",
+    "name": "בטטה",
     "price": 5.9
    },
    {
@@ -5708,7 +5708,6 @@
   "formerIds": [
    "g7290000000428",
    "g7290000012858",
-   "g7290000020600",
    "g7290009001105"
   ]
  },
@@ -5776,6 +5775,34 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000021270",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "sweet-potato",
+  "conceptFamily": {
+   "id": "sweet-potato",
+   "name": "בטטה"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290000020600",
+  "name": "בטטה סגולה",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000020600",
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥬",
@@ -21620,34 +21647,6 @@
   "verified": false
  },
  {
-  "id": "g7290000021072",
-  "name": "ליצ'י",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000021072",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "lychee",
-  "conceptFamily": {
-   "id": "lychee",
-   "name": "ליצ'י"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290000015262",
   "name": "ליצ'י ארוז",
   "category": "ירקות ופירות",
@@ -30820,7 +30819,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "נקטרינה לבנה",
+    "name": "נקטרינה אדומה",
     "price": 9.9
    },
    {
@@ -30861,17 +30860,17 @@
   ],
   "formerIds": [
    "g7290000000182",
-   "g7290000014371"
+   "g7290000014364"
   ]
  },
  {
-  "id": "g7290000014364",
-  "name": "נקטרינה אדומה",
+  "id": "g7290000014371",
+  "name": "נקטרינה לבנה",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290000014364",
+  "gtin": "7290000014371",
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🥬",
@@ -49195,32 +49194,6 @@
   "verified": false
  },
  {
-  "id": "g7290101110033",
-  "name": "קרח ענבים 80 גרם",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290101110033",
-  "basePrice": 2.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 80,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290101114826",
   "name": "קרח תפוח ללא גלוטן",
   "category": "ירקות ופירות",
@@ -52555,13 +52528,13 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 14.9,
+  "basePrice": 13.9,
   "aliases": [
    "שזיף ירוק",
    "שזיף צהוב"
   ],
   "icon": "🥬",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "plum-green",
   "conceptFamily": {
    "id": "plum",
@@ -52590,11 +52563,6 @@
     "price": 13.9
    },
    {
-    "chain": "hazihinam",
-    "name": "שזיף ירוק",
-    "price": 14.9
-   },
-   {
     "chain": "keshet",
     "name": "שזיף צהוב/ירוק",
     "price": 14.9
@@ -52602,8 +52570,7 @@
   ],
   "formerIds": [
    "g7290000000188",
-   "g7290000000189",
-   "g7290000014272"
+   "g7290000000189"
   ]
  },
  {
@@ -52941,6 +52908,38 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7296073612193",
+  "name": "שיני שום קלוף 0.500 ק\"ג",
+  "category": "ירקות ופירות",
+  "brand": "שופרסל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296073612193",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 3,
+  "conceptId": "garlic-peeled",
+  "conceptFamily": {
+   "id": "garlic",
+   "name": "שום"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": "shufersal",
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
@@ -53461,38 +53460,6 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7296073612193",
-  "name": "שיני שום קלופות 500 גרם",
-  "category": "ירקות ופירות",
-  "brand": "שופרסל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073612193",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": "garlic-peeled",
-  "conceptFamily": {
-   "id": "garlic",
-   "name": "שום"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": "shufersal",
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
