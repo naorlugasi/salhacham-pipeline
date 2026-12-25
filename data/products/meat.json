@@ -1861,7 +1861,7 @@
    },
    {
     "chain": "mck",
-    "name": "אסאדו עם עצם קפוא בעדני",
+    "name": "אסאדו מס 9 קפוא חב\"ד",
     "price": 56.9
    },
    {
@@ -18643,7 +18643,8 @@
   ],
   "formerIds": [
    "g7290000921013",
-   "g7290002162636"
+   "g7290002162636",
+   "g7290012982651"
   ]
  },
  {
@@ -18968,34 +18969,6 @@
    "g7290003409020",
    "g7290006550446"
   ]
- },
- {
-  "id": "g7290012982651",
-  "name": "כתף מס `4חלק צרכני",
-  "category": "בשר ועוף",
-  "brand": "פריגוריפיקו קונספסיון",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290012982651",
-  "basePrice": 44.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 3,
-  "conceptId": "beef-shoulder-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פריגוריפיקו קונספסיון",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7296073454212",
@@ -19596,7 +19569,7 @@
    "לשון בקר טרי"
   ],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "beef-tongue",
   "conceptFamily": {
    "id": "beef",
@@ -19643,11 +19616,17 @@
     "chain": "carrefour",
     "name": "לשון בקר מח. טרי",
     "price": 69.9
+   },
+   {
+    "chain": "osherad",
+    "name": "לשון בקר טרי ישראלי",
+    "price": 89.9
    }
   ],
   "formerIds": [
    "g7290000009485",
    "g7290001664445",
+   "g7290002804895",
    "g7290005571367"
   ]
  },
@@ -20095,13 +20074,13 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 149,
+  "basePrice": 129.9,
   "aliases": [
    "מוח בקר קפוא",
    "מח בקר קפוא"
   ],
   "icon": "🍗",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "beef-brain-frozen",
   "conceptFamily": {
    "id": "beef",
@@ -20119,6 +20098,11 @@
   "kind": "concept",
   "verified": false,
   "sources": [
+   {
+    "chain": "mck",
+    "name": "מח בקר קפוא כשר.ומוכשר",
+    "price": 99.9
+   },
    {
     "chain": "ramilevy",
     "name": "מוח בקר לא מוכשר קפו",
@@ -21077,7 +21061,7 @@
    },
    {
     "chain": "osherad",
-    "name": "מנות פילה סלמון עם ע",
+    "name": "מנות פילה סלמון נורו",
     "price": 79.9
    },
    {
@@ -21132,7 +21116,6 @@
    "g7290002114215",
    "g7290002281382",
    "g7290002345282",
-   "g7290003424863",
    "g7290004645441"
   ]
  },
@@ -21403,6 +21386,34 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "בוראס סי פוד",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003424863",
+  "name": "מנות פילה סלמון עם ע",
+  "category": "בשר ועוף",
+  "brand": "צירינה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003424863",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 3,
+  "conceptId": "salmon-portions-frozen",
+  "conceptFamily": {
+   "id": "salmon",
+   "name": "סלמון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "צירינה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -34468,7 +34479,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 89.9,
+  "basePrice": 94.9,
   "aliases": [
    "צלי כתף",
    "נתח 5",
@@ -34519,14 +34530,14 @@
     "price": 84.9
    },
    {
-    "chain": "mck",
-    "name": "צלי כתף מספר 5 חלק עטרה במשקל.",
-    "price": 89.9
-   },
-   {
     "chain": "yochananof_b",
     "name": "בשר מס 5 חלק גראס פד",
     "price": 89.9
+   },
+   {
+    "chain": "mck",
+    "name": "צלי כתף מספר 5 חלק עטרה במשקל.",
+    "price": 94.9
    },
    {
     "chain": "shufersal",
@@ -38354,6 +38365,32 @@
   "privateLabelOf": null,
   "manufacturer": "בלדי",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290013021861",
+  "name": "קבב על מקל קנמון",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290013021861",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -47302,7 +47339,6 @@
    "g7290002266075",
    "g7290003042500",
    "g7290008469760",
-   "g7290008761758",
    "g7290121361903"
   ]
  },
@@ -47371,34 +47407,6 @@
   "isWeighted": true,
   "gtin": "7290001918906",
   "basePrice": 47.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-shank-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290002859048",
-  "name": "שריר בשר מס `8 קפוא הרב בעדני.",
-  "category": "בשר ועוף",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002859048",
-  "basePrice": 59.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
