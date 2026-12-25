@@ -2203,7 +2203,7 @@
   "basePrice": 49.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -2214,8 +2214,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "דוגלי מוצרים וטרינרים",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -2287,7 +2287,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "dog-dental",
   "conceptFamily": {
    "id": "dog",
@@ -2794,11 +2794,40 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "cat-food-wet",
   "conceptFamily": {
    "id": "cat",
    "name": "לחתולים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 375,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g6927749850137",
+  "name": "וונפי שימורי כלב פטה",
+  "category": "בעלי חיים",
+  "brand": "וונפי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6927749850137",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🐾",
+  "chains": 2,
+  "conceptId": "dog-food-wet",
+  "conceptFamily": {
+   "id": "dog",
+   "name": "לכלבים"
   },
   "conceptGroup": null,
   "size": {
@@ -2853,35 +2882,6 @@
   "aliases": [],
   "icon": "🐾",
   "chains": 2,
-  "conceptId": "dog-food-wet",
-  "conceptFamily": {
-   "id": "dog",
-   "name": "לכלבים"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 375,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g6927749850137",
-  "name": "וונפי שימורי כלב פטה",
-  "category": "בעלי חיים",
-  "brand": "וונפי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "6927749850137",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🐾",
-  "chains": 1,
   "conceptId": "dog-food-wet",
   "conceptFamily": {
    "id": "dog",
@@ -4521,7 +4521,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "dog-treats",
   "conceptFamily": {
    "id": "dog",
@@ -4535,8 +4535,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "PET SHINEYEA QINGDAO",
+  "manufacturerKnown": true,
   "verified": true
  },
  {
@@ -5455,7 +5455,7 @@
  },
  {
   "id": "g8009470013055",
-  "name": "מונג נתחי כבש 100 גר",
+  "name": "מונג נתחי כבש 100 גרם",
   "category": "בעלי חיים",
   "brand": "מונג",
   "unit": "יח'",
@@ -5464,7 +5464,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 5,
+  "chains": 4,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -5474,32 +5474,6 @@
    "count": 1
   },
   "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g8009470013086",
-  "name": "מונג נתחי סלמון 100",
-  "category": "בעלי חיים",
-  "brand": "Monge",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8009470013086",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🐾",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -5604,6 +5578,32 @@
    "count": 1
   },
   "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g8009470013086",
+  "name": "מונג פרש פטה ונתחי סלמון",
+  "category": "בעלי חיים",
+  "brand": "Monge",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8009470013086",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🐾",
+  "chains": 2,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -11142,7 +11142,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "pet-food-cat",
   "conceptFamily": {
    "id": "pet",
@@ -11156,8 +11156,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "נטסלה פורינה פטקר ארצות",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -16205,7 +16205,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "cat-treats",
   "conceptFamily": {
    "id": "cat",

@@ -1,17 +1,17 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T00:17:35.139Z",
+ "generatedAt": "2026-12-25T02:36:29.594Z",
  "count": 2108,
  "byRule": {
   "label-vs-rules": 430,
   "concept-category": 169,
-  "size-disagreement": 615,
+  "size-disagreement": 614,
   "name-disagreement": 618,
   "truncated-name": 42,
   "type-word": 30,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 242,
+  "typed-minority-lost": 243,
   "typed-majority-lost": 31,
   "barcode-collision": 6
  },
@@ -3726,25 +3726,6 @@
    ]
   },
   {
-   "id": "g7290001979204",
-   "name": "סוכ.גומי/קשות במשקל",
-   "category": "חטיפים וממתקים",
-   "conceptId": "candy-licorice",
-   "chains": 2,
-   "names": [
-    "shufersal: סוכ.גומי/קשות במשקל",
-    "yochananof: חמצוצים ליקריץ"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "shufersal קוראת לברקוד \"סוכ.גומי/קשות במשקל\", השאר: \"חמצוצים ליקריץ\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g34000544028",
    "name": "סוכריות ארוכות בטעם תות טוויזלרס Twizzlers",
    "category": "חטיפים וממתקים",
@@ -5626,25 +5607,6 @@
    ]
   },
   {
-   "id": "g7296168001390",
-   "name": "אציטון 100 מ\"ל",
-   "category": "טיפוח ויופי",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "ramilevy: אציטון 100 מ\"ל",
-    "shufersal: אצטון 100 מ\"ל"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "ramilevy קוראת לברקוד \"אציטון 100 מ\"ל\", השאר: \"אצטון 100 מ\"ל\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g7290010300860",
    "name": "אציטון 100 מייל",
    "category": "טיפוח ויופי",
@@ -6127,6 +6089,25 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "shukcity קוראת לברקוד \"פטרוזיליה ארוזה גן ירק\", השאר: \"סלרי\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290000961279",
+   "name": "פלפל צהוב אורגני במשקל",
+   "category": "ירקות ופירות",
+   "conceptId": "pepper-yellow",
+   "chains": 2,
+   "names": [
+    "hazihinam: קצח",
+    "shufersal: פלפל צהוב אורגני במשקל"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "hazihinam קוראת לברקוד \"קצח\", השאר: \"פלפל צהוב אורגני במשקל\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -10844,6 +10825,25 @@
    ]
   },
   {
+   "id": "g8693495409414",
+   "name": "נוזל ניקוי רצפות ניחוח פרחי בר",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "floor-cleaner",
+   "chains": 2,
+   "names": [
+    "mck: נוזל ניקוי רצפות ניחוח פרחי בר",
+    "shufersal: אגקס לרצפה ורד הבוקר1ל"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "mck קוראת לברקוד \"נוזל ניקוי רצפות ניחוח פרחי בר\", השאר: \"אגקס לרצפה ורד הבוקר1ל\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
    "id": "g7290114603768",
    "name": "נוזל ניקוי שירותים אגקס 750 מ\"ל*2 זוג",
    "category": "ניקיון וטואלטיקה",
@@ -14190,8 +14190,9 @@
    "name": "חטיפי בונזו עוף ואור",
    "category": "בעלי חיים",
    "conceptId": "dog-treats",
-   "chains": 3,
+   "chains": 4,
    "names": [
+    "shufersal: חטיפי עוף ואורז לכלב 80",
     "yochananof: חטיפי בונזו עוף ואור",
     "victory: חטיף עוף ואורז קראנצ'ים"
    ],
@@ -14200,7 +14201,7 @@
      "rule": "truncated-name",
      "priority": "medium",
      "detail": "השם שנבחר נגמר במילה קטועה \"ואור\"",
-     "suggestion": "שם מלא יותר ברשת אחרת: \"חטיף עוף ואורז קראנצ'ים\""
+     "suggestion": "שם מלא יותר ברשת אחרת: \"חטיפי עוף ואורז לכלב 80\""
     }
    ]
   },
@@ -18127,7 +18128,7 @@
     "hazihinam: חטיף תמרים ואגוזי קשיו",
     "mck: חטיף תמרים וקשיו",
     "ramilevy: פרי חטיף תמרים וקשיו",
-    "shufersal: חטיף FREE תמרים קשיו25*5",
+    "shufersal: חטיף FREE תמרים קשיו5*25",
     "tivtaam: חטיף מארז פרי אנרגיה תמרים עם קשיו 125",
     "yochananof: מארז פרי תמרים קשיו"
    ],
@@ -24093,34 +24094,16 @@
    ]
   },
   {
-   "id": "g80043645",
-   "name": "קארי טחון אורגני 52 גר קנהמלה",
-   "category": "כללי",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "shufersal: קארי טחון אורגני 32 גרם",
-    "tivtaam: קארי טחון אורגני 52 גר קנהמלה"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 32g (\"קארי טחון אורגני 32 גרם\") / 52g (\"קארי טחון אורגני 52 גר קנהמלה\"); נבחר 32g",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
    "id": "g7290005686436",
    "name": "תפוחי עץ מיובש 200 גרם בקופסא",
    "category": "כללי",
    "conceptId": null,
-   "chains": 5,
+   "chains": 6,
    "names": [
     "carrefour: תפוח עץ מיובש 160 גר",
     "hazihinam: תפוחי עץ מיובש 200 גרם בקופסא",
     "keshet: תפוח עץ מיובש ששון ה",
+    "shufersal: תפוח עץ מיובש 160 גרם",
     "tivtaam: תפוחי עץ מיובש קופסא 160 גרם",
     "victory: תפוח עץ מיובש 200 גרם"
    ],
@@ -42019,58 +42002,6 @@
    ]
   },
   {
-   "id": "g7290003229123",
-   "name": "פסטרמה על גחלים 400 גרםטירת צבי",
-   "category": "מעדנייה",
-   "conceptId": "pastrami-other",
-   "chains": 13,
-   "names": [
-    "carrefour: א.מ. פסטרמה על גחלים",
-    "hazihinam: פסטרמה גחלים",
-    "keshet: פסטרמה על גחלים 400",
-    "osherad: פסטרמה גחלים טירת צב",
-    "quik: א.מ. פסטרמה על גחלים",
-    "ramilevy: פסטרמה הודו גחלים 2%",
-    "shufersal: פסטרמה על גחלים 400 גרם",
-    "shukcity: פסטרמה גחלים טירת צבי 400 גרם",
-    "tivtaam: פסטרמה על גחלים 400 גרםטירת צבי",
-    "victory: פסטרמה גחלים 400 גרם",
-    "ybitan: א.מ. פסטרמה על גחלים",
-    "yochananof: פסטרמה גחלים טירת צב",
-    "yochananof_b: פסטרמה גחלים טירת צב"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner pastrami-other (12 chain(s): carrefour, hazihinam, keshet, osherad, quik, shufersal, shukcity, tivtaam, victory, ybitan, yochananof, yochananof_b) rejected by pastrami-turkey (1 chain(s): ramilevy)",
-     "gtin": "7290003229123",
-     "winner": "pastrami-other",
-     "rejecting": [
-      "pastrami-turkey"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "keshet",
-      "osherad",
-      "quik",
-      "shufersal",
-      "shukcity",
-      "tivtaam",
-      "victory",
-      "ybitan",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "ramilevy"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290110320867",
    "name": "פתיתים גבינה חצי קשה מגורדת 28% שומן",
    "category": "חלב וביצים",
@@ -43071,6 +43002,56 @@
      ],
      "typedChains": [
       "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290003229123",
+   "name": "פסטרמה על גחלים 400 גרםטירת צבי",
+   "category": "מעדנייה",
+   "conceptId": "pastrami-other",
+   "chains": 12,
+   "names": [
+    "carrefour: א.מ. פסטרמה על גחלים",
+    "hazihinam: פסטרמה גחלים",
+    "keshet: פסטרמה על גחלים 400",
+    "osherad: פסטרמה גחלים טירת צב",
+    "quik: א.מ. פסטרמה על גחלים",
+    "ramilevy: פסטרמה הודו גחלים 2%",
+    "shukcity: פסטרמה גחלים טירת צבי 400 גרם",
+    "tivtaam: פסטרמה על גחלים 400 גרםטירת צבי",
+    "victory: פסטרמה גחלים 400 גרם",
+    "ybitan: א.מ. פסטרמה על גחלים",
+    "yochananof: פסטרמה גחלים טירת צב",
+    "yochananof_b: פסטרמה גחלים טירת צב"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner pastrami-other (11 chain(s): carrefour, hazihinam, keshet, osherad, quik, shukcity, tivtaam, victory, ybitan, yochananof, yochananof_b) rejected by pastrami-turkey (1 chain(s): ramilevy)",
+     "gtin": "7290003229123",
+     "winner": "pastrami-other",
+     "rejecting": [
+      "pastrami-turkey"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "keshet",
+      "osherad",
+      "quik",
+      "shukcity",
+      "tivtaam",
+      "victory",
+      "ybitan",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "ramilevy"
      ],
      "suggestion": null
     }
@@ -47580,7 +47561,7 @@
     "hazihinam: חטיף תמרים ואגוזי קשיו",
     "mck: חטיף תמרים וקשיו",
     "ramilevy: פרי חטיף תמרים וקשיו",
-    "shufersal: חטיף FREE תמרים קשיו25*5",
+    "shufersal: חטיף FREE תמרים קשיו5*25",
     "tivtaam: חטיף מארז פרי אנרגיה תמרים עם קשיו 125",
     "yochananof: מארז פרי תמרים קשיו"
    ],
@@ -51014,38 +50995,6 @@
    ]
   },
   {
-   "id": "g7290107979184",
-   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
-    "victory: תבנית + נייר אפייה L"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979184",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979191",
    "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
    "category": "ניקיון וטואלטיקה",
@@ -51062,6 +51011,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979191",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979184",
+   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
+    "victory: תבנית + נייר אפייה L"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979184",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"
@@ -51296,6 +51277,38 @@
      ],
      "typedChains": [
       "victory"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g4005808668847",
+   "name": "קרם ניקוי לפנים לעור יבש/עדין",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "face-wash",
+   "chains": 3,
+   "names": [
+    "hazihinam: ניוואה ג'ל ניקוי לפנים",
+    "mck: קרם ניקוי לפנים לעור יבש/עדין",
+    "shufersal: ק.ניקוי פנים ע.רגיש150מל"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner face-wash (2 chain(s): hazihinam, shufersal) rejected by skin-face-cream (1 chain(s): mck)",
+     "gtin": "4005808668847",
+     "winner": "face-wash",
+     "rejecting": [
+      "skin-face-cream"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "shufersal"
+     ],
+     "typedChains": [
+      "mck"
      ],
      "suggestion": null
     }

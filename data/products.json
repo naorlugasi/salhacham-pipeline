@@ -51995,7 +51995,7 @@
   "basePrice": 49.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -52006,8 +52006,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "דוגלי מוצרים וטרינרים",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "brand": "דוגלי"
@@ -52091,7 +52091,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "dog-dental",
   "conceptFamily": {
    "id": "dog",
@@ -52669,11 +52669,44 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "cat-food-wet",
   "conceptFamily": {
    "id": "cat",
    "name": "לחתולים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 375,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "state": "canned",
+   "brand": "וונפי"
+  }
+ },
+ {
+  "id": "g6927749850137",
+  "name": "וונפי שימורי כלב פטה",
+  "category": "בעלי חיים",
+  "brand": "וונפי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6927749850137",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🐾",
+  "chains": 2,
+  "conceptId": "dog-food-wet",
+  "conceptFamily": {
+   "id": "dog",
+   "name": "לכלבים"
   },
   "conceptGroup": null,
   "size": {
@@ -52736,39 +52769,6 @@
   "aliases": [],
   "icon": "🐾",
   "chains": 2,
-  "conceptId": "dog-food-wet",
-  "conceptFamily": {
-   "id": "dog",
-   "name": "לכלבים"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 375,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "state": "canned",
-   "brand": "וונפי"
-  }
- },
- {
-  "id": "g6927749850137",
-  "name": "וונפי שימורי כלב פטה",
-  "category": "בעלי חיים",
-  "brand": "וונפי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "6927749850137",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🐾",
-  "chains": 1,
   "conceptId": "dog-food-wet",
   "conceptFamily": {
    "id": "dog",
@@ -54627,7 +54627,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "dog-treats",
   "conceptFamily": {
    "id": "dog",
@@ -54641,8 +54641,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "PET SHINEYEA QINGDAO",
+  "manufacturerKnown": true,
   "verified": true,
   "attrs": {
    "flavour": [
@@ -55660,7 +55660,7 @@
  },
  {
   "id": "g8009470013055",
-  "name": "מונג נתחי כבש 100 גר",
+  "name": "מונג נתחי כבש 100 גרם",
   "category": "בעלי חיים",
   "brand": "מונג",
   "unit": "יח'",
@@ -55669,7 +55669,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 5,
+  "chains": 4,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -55685,35 +55685,6 @@
   "verified": false,
   "attrs": {
    "brand": "מונג"
-  }
- },
- {
-  "id": "g8009470013086",
-  "name": "מונג נתחי סלמון 100",
-  "category": "בעלי חיים",
-  "brand": "Monge",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8009470013086",
-  "basePrice": 6.9,
-  "aliases": [],
-  "icon": "🐾",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "Monge"
   }
  },
  {
@@ -55830,6 +55801,35 @@
   "verified": false,
   "attrs": {
    "brand": "מונג"
+  }
+ },
+ {
+  "id": "g8009470013086",
+  "name": "מונג פרש פטה ונתחי סלמון",
+  "category": "בעלי חיים",
+  "brand": "Monge",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8009470013086",
+  "basePrice": 6.9,
+  "aliases": [],
+  "icon": "🐾",
+  "chains": 2,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "Monge"
   }
  },
  {
@@ -62131,7 +62131,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "pet-food-cat",
   "conceptFamily": {
    "id": "pet",
@@ -62145,8 +62145,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "נטסלה פורינה פטקר ארצות",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "brand": "פריסקיז"
@@ -68045,7 +68045,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "cat-treats",
   "conceptFamily": {
    "id": "cat",
@@ -68399,6 +68399,31 @@
    "id": "meat-beef-lamb",
    "name": "בקר וכבש"
   },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "state": "fresh"
+  }
+ },
+ {
+  "id": "g7290000911793",
+  "name": "אונטריב בקר טרי עטרה",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000911793",
+  "basePrice": 99.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
@@ -68962,37 +68987,6 @@
   "attrs": {
    "state": "fresh",
    "brand": "מיט פילד"
-  }
- },
- {
-  "id": "g7290002321729",
-  "name": "אמנון גמבו במשקל",
-  "category": "בשר ועוף",
-  "brand": "מאסטרפוד מענית",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002321729",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "amnon-whole",
-  "conceptFamily": {
-   "id": "amnon",
-   "name": "אמנון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מאסטרפוד מענית",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מאסטרפוד מענית"
   }
  },
  {
@@ -76930,14 +76924,14 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 8.9,
+  "basePrice": 9.9,
   "aliases": [
    "גרון עוף",
    "גרונות עוף",
    "גרון עוף טרי"
   ],
   "icon": "🍗",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "chicken-neck",
   "conceptFamily": {
    "id": "chicken",
@@ -76974,11 +76968,6 @@
     "chain": "ramilevy",
     "name": "גרון עוף טרי ארוז עט",
     "price": 7.9
-   },
-   {
-    "chain": "shufersal",
-    "name": "גרון עוף ארוז קהילות טרי",
-    "price": 8.9
    },
    {
     "chain": "shukcity",
@@ -85827,13 +85816,13 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 29.9,
+  "basePrice": 19.9,
   "aliases": [
    "כבד עוף קפוא",
    "כבדי עוף קפוא"
   ],
   "icon": "🍗",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "chicken-liver-frozen",
   "conceptFamily": {
    "id": "chicken",
@@ -85872,6 +85861,11 @@
     "price": 17.9
    },
    {
+    "chain": "shufersal",
+    "name": "כבד עוף קפוא ארוז",
+    "price": 19.9
+   },
+   {
     "chain": "osherad",
     "name": "כבד עוף קפוא עטרה",
     "price": 29.9
@@ -85895,6 +85889,7 @@
   "formerIds": [
    "g7290000194307",
    "g7290000631035",
+   "g7290001303306",
    "g7290001527061",
    "g7290001896235",
    "g7290002610250",
@@ -96919,6 +96914,38 @@
   }
  },
  {
+  "id": "g7290009394788",
+  "name": "עוף טרי ארוז עטרה קג",
+  "category": "בשר ועוף",
+  "brand": "עטרה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290009394788",
+  "basePrice": 25.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-whole",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "state": "fresh",
+   "brand": "עטרה"
+  }
+ },
+ {
   "id": "g7290002069003",
   "name": "עוף טרי ארוז פרימה",
   "category": "בשר ועוף",
@@ -98442,33 +98469,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290009011098",
-  "name": "פילה אדמונית טרי שופרסל",
-  "category": "בשר ועוף",
-  "brand": "דגת הארץ",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290009011098",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "shufersal",
-  "manufacturer": "דגת הארץ",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "state": "fresh",
-   "form": "fillet",
-   "brand": "דגת הארץ"
-  }
  },
  {
   "id": "g7290001132821",
@@ -116764,6 +116764,41 @@
   }
  },
  {
+  "id": "g7296073754152",
+  "name": "שניצל דק פריך700ג מאמו",
+  "category": "בשר ועוף",
+  "brand": "קורניש",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296073754152",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "schnitzel-chicken",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": {
+   "value": 700,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": "shufersal",
+  "manufacturer": "קורניש",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "קורניש"
+  }
+ },
+ {
   "id": "g7290003409860",
   "name": "שניצל דק קריסיפי ענק 700 גרם",
   "category": "בשר ועוף",
@@ -123898,6 +123933,34 @@
     "אננס"
    ],
    "brand": "ששון הקולה"
+  }
+ },
+ {
+  "id": "g7290000978406",
+  "name": "אננס צבעוני במשקל",
+  "category": "חטיפים וממתקים",
+  "brand": "דין שיווק",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000978406",
+  "basePrice": 40,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": true,
+  "attrs": {
+   "flavour": [
+    "אננס"
+   ],
+   "brand": "דין"
   }
  },
  {
@@ -145616,6 +145679,41 @@
   }
  },
  {
+  "id": "g7290014369962",
+  "name": "גלידה בייגלה20ג חלבון120",
+  "category": "חטיפים וממתקים",
+  "brand": "איתלק בע\"מ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014369962",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "icecream-tub",
+  "conceptFamily": {
+   "id": "icecream",
+   "name": "גלידה"
+  },
+  "conceptGroup": {
+   "id": "icecream",
+   "name": "גלידות"
+  },
+  "size": {
+   "value": 120,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "איתלק",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "איתלק"
+  }
+ },
+ {
   "id": "g7290018652053",
   "name": "גלידה ביסקולידה אקסטרה",
   "category": "חטיפים וממתקים",
@@ -147820,6 +147918,41 @@
   "verified": false
  },
  {
+  "id": "g7290014369948",
+  "name": "גלידה שוק.20ג חלבון120ג",
+  "category": "חטיפים וממתקים",
+  "brand": "איתלק בע\"מ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014369948",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "icecream-tub",
+  "conceptFamily": {
+   "id": "icecream",
+   "name": "גלידה"
+  },
+  "conceptGroup": {
+   "id": "icecream",
+   "name": "גלידות"
+  },
+  "size": {
+   "value": 20,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "איתלק",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "איתלק"
+  }
+ },
+ {
   "id": "g4810168038991",
   "name": "גלידה שוקולד פלומביר בכוס \"75 \"YUKKIג' 75 גרם",
   "category": "חטיפים וממתקים",
@@ -148058,7 +148191,7 @@
   "basePrice": 26.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "icecream-tub",
   "conceptFamily": {
    "id": "icecream",
@@ -148081,6 +148214,7 @@
   "attrs": {
    "flavour": [
     "אגוז",
+    "וניל",
     "מייפל"
    ],
    "brand": "DADU"
@@ -168710,14 +168844,14 @@
   "id": "g850061711083",
   "name": "חטיף אפונה מיובשת זיפר שקדיה 42.5 גרם",
   "category": "חטיפים וממתקים",
-  "brand": "מושטגן",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "850061711083",
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 4,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -168728,12 +168862,12 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "מושטגן",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "state": "dried",
-   "brand": "מושטגן"
+   "brand": "שקדיה"
   }
  },
  {
@@ -169876,35 +170010,6 @@
     "שקד"
    ],
    "brand": "FREE"
-  }
- },
- {
-  "id": "g860009713987",
-  "name": "חטיף בטטה 35 גרם",
-  "category": "חטיפים וממתקים",
-  "brand": "טוטיפאפס בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "860009713987",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 35,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טוטיפאפס",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "טוטיפאפס"
   }
  },
  {
@@ -176851,35 +176956,6 @@
   }
  },
  {
-  "id": "g860009713963",
-  "name": "חטיף סלק 35 גרם",
-  "category": "חטיפים וממתקים",
-  "brand": "טוטיפאפס בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "860009713963",
-  "basePrice": 12.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 35,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טוטיפאפס",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "טוטיפאפס"
-  }
- },
- {
   "id": "g4806524222401",
   "name": "חטיף סנאפי אפונה ירו",
   "category": "חטיפים וממתקים",
@@ -183680,6 +183756,44 @@
   }
  },
  {
+  "id": "g7290018441510",
+  "name": "חטיפי פיסס סולטד קרמל",
+  "category": "חטיפים וממתקים",
+  "brand": "בן גריס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018441510",
+  "basePrice": 28.2,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 2,
+  "conceptId": "icecream-stick",
+  "conceptFamily": {
+   "id": "icecream",
+   "name": "גלידה"
+  },
+  "conceptGroup": {
+   "id": "icecream",
+   "name": "גלידות"
+  },
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "קרמל"
+   ],
+   "brand": "בן גריס"
+  }
+ },
+ {
   "id": "g7290006272072",
   "name": "חטיפי פיצה מעדנות.",
   "category": "חטיפים וממתקים",
@@ -189344,17 +189458,17 @@
   }
  },
  {
-  "id": "g7290020531025",
+  "id": "g7290020531063",
   "name": "טורבו גלידת חלבון בטעם וניל מדגסקר 150 ג",
   "category": "חטיפים וממתקים",
-  "brand": null,
+  "brand": "וניליה",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290020531025",
+  "gtin": "7290020531063",
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "icecream-tub",
   "conceptFamily": {
    "id": "icecream",
@@ -189371,23 +189485,24 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "וניליה",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "flavour": [
     "וניל"
-   ]
+   ],
+   "brand": "וניליה"
   }
  },
  {
-  "id": "g7290020531063",
+  "id": "g7290020531025",
   "name": "טורבו גלידת חלבון בטעם וניל מדגסקר 150 ג",
   "category": "חטיפים וממתקים",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290020531063",
+  "gtin": "7290020531025",
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍫",
@@ -198337,6 +198452,7 @@
   ],
   "formerIds": [
    "g7290001208403",
+   "g7290001979204",
    "g7290003272723",
    "g7290009951417"
   ]
@@ -199984,7 +200100,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290111564239",
-  "basePrice": 32.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍫",
   "chains": 7,
@@ -218842,7 +218958,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "אלקה קו.",
+  "manufacturer": "SC Alka Trading CO SRL",
   "manufacturerKnown": true,
   "verified": true,
   "attrs": {
@@ -226253,37 +226369,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290001979204",
-  "name": "סוכ.גומי/קשות במשקל",
-  "category": "חטיפים וממתקים",
-  "brand": "דין שיווק וקלייה בע\"מ",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001979204",
-  "basePrice": 59,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 2,
-  "conceptId": "candy-licorice",
-  "conceptFamily": {
-   "id": "candy",
-   "name": "סוכריות"
-  },
-  "conceptGroup": {
-   "id": "candy-sweets",
-   "name": "ממתקים, סוכריות ומסטיקים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "דין וקלייה"
-  }
  },
  {
   "id": "g4610274540155",
@@ -245100,13 +245185,13 @@
   }
  },
  {
-  "id": "g7290016083613",
+  "id": "g7290016083637",
   "name": "עוגיות בדלי בטעמים שונים 500 גרם.",
   "category": "חטיפים וממתקים",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290016083613",
+  "gtin": "7290016083637",
   "basePrice": 16.1,
   "aliases": [],
   "icon": "🍫",
@@ -245170,13 +245255,13 @@
   }
  },
  {
-  "id": "g7290016083637",
+  "id": "g7290016083613",
   "name": "עוגיות בדלי בטעמים שונים 500 גרם.",
   "category": "חטיפים וממתקים",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290016083637",
+  "gtin": "7290016083613",
   "basePrice": 16.1,
   "aliases": [],
   "icon": "🍫",
@@ -272865,44 +272950,6 @@
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
-   "brand": "בן גריס"
-  }
- },
- {
-  "id": "g7290018441510",
-  "name": "פיסס סולטד קרמל 150 גרם",
-  "category": "חטיפים וממתקים",
-  "brand": "בן גריס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018441510",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 3,
-  "conceptId": "icecream-stick",
-  "conceptFamily": {
-   "id": "icecream",
-   "name": "גלידה"
-  },
-  "conceptGroup": {
-   "id": "icecream",
-   "name": "גלידות"
-  },
-  "size": {
-   "value": 150,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "גל דאיט",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "קרמל"
-   ],
    "brand": "בן גריס"
   }
  },
@@ -313198,15 +313245,9 @@
   "aliases": [],
   "icon": "🍫",
   "chains": 2,
-  "conceptId": "seaweed-snack",
-  "conceptFamily": {
-   "id": "seaweed-snack",
-   "name": "חטיף אצות ים"
-  },
-  "conceptGroup": {
-   "id": "salty-snacks",
-   "name": "חטיפים מלוחים"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 30,
    "unit": "g",
@@ -330213,7 +330254,7 @@
   "basePrice": 5.87,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "white-cheese-5",
   "conceptFamily": {
    "id": "white-cheese",
@@ -345352,14 +345393,14 @@
   "id": "g7290003781850",
   "name": "גבינת קשקבל פרוסות 200 גרם",
   "category": "חלב וביצים",
-  "brand": null,
+  "brand": "סאסו פטוראגס",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003781850",
   "basePrice": 23.1,
   "aliases": [],
   "icon": "🥛",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "kashkaval-cheese",
   "conceptFamily": {
    "id": "kashkaval-cheese",
@@ -345376,11 +345417,12 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "סאסו פטוראגס",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
-   "form": "sliced"
+   "form": "sliced",
+   "brand": "סאסו פטוראגס"
   }
  },
  {
@@ -375762,41 +375804,6 @@
   }
  },
  {
-  "id": "g7290008349956",
-  "name": "מעדן פרי אוכמנ.כחולות284",
-  "category": "חלב וביצים",
-  "brand": "פרימוורה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290008349956",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 4,
-  "conceptId": "pudding-fruit",
-  "conceptFamily": {
-   "id": "pudding",
-   "name": "מעדן"
-  },
-  "conceptGroup": {
-   "id": "yogurt-desserts",
-   "name": "יוגורטים ומעדנים"
-  },
-  "size": {
-   "value": 284,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "בית אל מזון",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "פרימוורה"
-  }
- },
- {
   "id": "g5014271001234",
   "name": "מעדן פרי דובדבנים שחורים",
   "category": "חלב וביצים",
@@ -391934,6 +391941,41 @@
   }
  },
  {
+  "id": "g7290008349956",
+  "name": "פרימוורה מעדן אוכמני",
+  "category": "חלב וביצים",
+  "brand": "פרימוורה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290008349956",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 3,
+  "conceptId": "pudding-fruit",
+  "conceptFamily": {
+   "id": "pudding",
+   "name": "מעדן"
+  },
+  "conceptGroup": {
+   "id": "yogurt-desserts",
+   "name": "יוגורטים ומעדנים"
+  },
+  "size": {
+   "value": 284,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "פרימוורה"
+  }
+ },
+ {
   "id": "g7290008349949",
   "name": "פרימוורה מעדן פרי תו",
   "category": "חלב וביצים",
@@ -407139,7 +407181,7 @@
   "basePrice": 49.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "schnitzel-corn",
   "conceptFamily": {
    "id": "schnitzel",
@@ -409959,6 +410001,41 @@
   }
  },
  {
+  "id": "g85805378660",
+  "name": "אטרנל אורה אדפ 100 מ\"ל",
+  "category": "טיפוח ויופי",
+  "brand": "אליזבט ארדן",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "85805378660",
+  "basePrice": 399,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "perfume",
+  "conceptFamily": {
+   "id": "perfume",
+   "name": "בושם"
+  },
+  "conceptGroup": {
+   "id": "beauty-fragrance",
+   "name": "בשמים"
+  },
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אליזבט ארדן",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "אליזבט ארדן"
+  }
+ },
+ {
   "id": "g3614274114645",
   "name": "איב סן לורן לגבר אדפ100",
   "category": "טיפוח ויופי",
@@ -410216,41 +410293,6 @@
   "verified": false,
   "attrs": {
    "brand": "GIORGIO ARMANI"
-  }
- },
- {
-  "id": "g3600523364824",
-  "name": "אייג פרפקט קרם עיניים15מ",
-  "category": "טיפוח ויופי",
-  "brand": "לוריאל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3600523364824",
-  "basePrice": 127,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "skin-eye-cream",
-  "conceptFamily": {
-   "id": "skin",
-   "name": "טיפוח עור"
-  },
-  "conceptGroup": {
-   "id": "beauty-face-care",
-   "name": "טיפוח פנים"
-  },
-  "size": {
-   "value": 15,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "לוריאל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "לוריאל"
   }
  },
  {
@@ -413583,6 +413625,41 @@
   }
  },
  {
+  "id": "g5060412110235",
+  "name": "אפרה לה מור מס.4אדפ 100מ",
+  "category": "טיפוח ויופי",
+  "brand": "THOMAS KOSMALA",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5060412110235",
+  "basePrice": 605,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "perfume",
+  "conceptFamily": {
+   "id": "perfume",
+   "name": "בושם"
+  },
+  "conceptGroup": {
+   "id": "beauty-fragrance",
+   "name": "בשמים"
+  },
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "THOMAS KOSMALA",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "THOMAS KOSMALA"
+  }
+ },
+ {
   "id": "g7296168001390",
   "name": "אציטון 100 מ\"ל",
   "category": "טיפוח ויופי",
@@ -413590,10 +413667,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296168001390",
-  "basePrice": 6.2,
+  "basePrice": 4.9,
   "aliases": [],
   "icon": "💄",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -415146,41 +415223,6 @@
   }
  },
  {
-  "id": "g20714999346",
-  "name": "ארומטיק אלקסיר לאשה100מל",
-  "category": "טיפוח ויופי",
-  "brand": "קליניק בישום",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "20714999346",
-  "basePrice": 400,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קליניק בישום",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "קליניק בישום"
-  }
- },
- {
   "id": "g20714001940",
   "name": "ארומטיקס קליניק אדפ 45מל",
   "category": "טיפוח ויופי",
@@ -415705,6 +415747,41 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g8809481760678",
+  "name": "באלם ניקוי מייק אפ 120מל",
+  "category": "טיפוח ויופי",
+  "brand": "HEIMISH",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8809481760678",
+  "basePrice": 99.9,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "makeup-remover",
+  "conceptFamily": {
+   "id": "makeup",
+   "name": "איפור"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": {
+   "value": 120,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "HEIMISH",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "HEIMISH"
+  }
  },
  {
   "id": "g840122902390",
@@ -418437,6 +418514,41 @@
   }
  },
  {
+  "id": "g3616304967122",
+  "name": "ברברי גודס אנטנס אדפ 100",
+  "category": "טיפוח ויופי",
+  "brand": "קוטי HFC",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3616304967122",
+  "basePrice": 749,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "perfume",
+  "conceptFamily": {
+   "id": "perfume",
+   "name": "בושם"
+  },
+  "conceptGroup": {
+   "id": "beauty-fragrance",
+   "name": "בשמים"
+  },
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "קוטי HFC",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "קוטי HFC"
+  }
+ },
+ {
   "id": "g3616302023707",
   "name": "ברברי גודס קרם גוף 200מל",
   "category": "טיפוח ויופי",
@@ -418464,41 +418576,6 @@
   "manufacturer": "קוטי HFC",
   "manufacturerKnown": true,
   "verified": false,
-  "attrs": {
-   "brand": "קוטי HFC"
-  }
- },
- {
-  "id": "g3616305880604",
-  "name": "ברברי הירו אינטנס 100מל",
-  "category": "טיפוח ויופי",
-  "brand": "קוטי HFC",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3616305880604",
-  "basePrice": 799,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קוטי HFC",
-  "manufacturerKnown": true,
-  "verified": true,
   "attrs": {
    "brand": "קוטי HFC"
   }
@@ -418845,37 +418922,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4064941008347",
-  "basePrice": 95,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "bronzer",
-  "conceptFamily": {
-   "id": "bronzer",
-   "name": "ברונזר"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קוטי HFC",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "קוטי HFC"
-  }
- },
- {
-  "id": "g4064941008385",
-  "name": "ברונזר דחוס קאקי",
-  "category": "טיפוח ויופי",
-  "brand": "קוטי HFC",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4064941008385",
   "basePrice": 95,
   "aliases": [],
   "icon": "💄",
@@ -420324,6 +420370,41 @@
   "verified": true,
   "attrs": {
    "brand": "FRAGRANCE WORLD"
+  }
+ },
+ {
+  "id": "g7640372090464",
+  "name": "גודס פנטזי אדט100מ\"ל",
+  "category": "טיפוח ויופי",
+  "brand": "GBB",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7640372090464",
+  "basePrice": 225,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "perfume",
+  "conceptFamily": {
+   "id": "perfume",
+   "name": "בושם"
+  },
+  "conceptGroup": {
+   "id": "beauty-fragrance",
+   "name": "בשמים"
+  },
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "GBB",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "GBB"
   }
  },
  {
@@ -422396,6 +422477,37 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "800897253134",
+  "basePrice": 60,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "lip-gloss",
+  "conceptFamily": {
+   "id": "lip",
+   "name": "שפתיים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "NYX",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "NYX"
+  }
+ },
+ {
+  "id": "g800897267162",
+  "name": "גלוס מנפח DUCK PLUMP 22",
+  "category": "טיפוח ויופי",
+  "brand": "NYX",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "800897267162",
   "basePrice": 60,
   "aliases": [],
   "icon": "💄",
@@ -425770,6 +425882,41 @@
   }
  },
  {
+  "id": "g3474636403929",
+  "name": "דנסיפיק מסכה",
+  "category": "טיפוח ויופי",
+  "brand": "לוריאל פרופסיונל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3474636403929",
+  "basePrice": 240,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "skin-face-mask",
+  "conceptFamily": {
+   "id": "skin",
+   "name": "טיפוח עור"
+  },
+  "conceptGroup": {
+   "id": "beauty-face-care",
+   "name": "טיפוח פנים"
+  },
+  "size": {
+   "value": 200,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לוריאל פרופסיונל",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "לוריאל פרופסיונל"
+  }
+ },
+ {
   "id": "g7290100412701",
   "name": "דר עור ת.גוף קלאסי מאסק 400מ\"ל",
   "category": "טיפוח ויופי",
@@ -427301,41 +427448,6 @@
   "verified": false,
   "attrs": {
    "brand": "PYD"
-  }
- },
- {
-  "id": "g20714052959",
-  "name": "הפי אדפ אשה 50מל",
-  "category": "טיפוח ויופי",
-  "brand": "קליניק בישום",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "20714052959",
-  "basePrice": 225,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 50,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קליניק בישום",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "קליניק בישום"
   }
  },
  {
@@ -430795,6 +430907,41 @@
   }
  },
  {
+  "id": "g3614271430311",
+  "name": "טיינט איידול אולטרה 38",
+  "category": "טיפוח ויופי",
+  "brand": "לנקום",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3614271430311",
+  "basePrice": 194,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "skin-tint",
+  "conceptFamily": {
+   "id": "skin",
+   "name": "טיפוח עור"
+  },
+  "conceptGroup": {
+   "id": "beauty-face-care",
+   "name": "טיפוח פנים"
+  },
+  "size": {
+   "value": 30,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "לנקום",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "לנקום"
+  }
+ },
+ {
   "id": "g3614274110098",
   "name": "טיינט איידול ברונזר 03",
   "category": "טיפוח ויופי",
@@ -431830,41 +431977,6 @@
   "verified": false,
   "attrs": {
    "brand": "BILLIE EILISH"
-  }
- },
- {
-  "id": "g8011003823093",
-  "name": "יילו דיאמונד אינטנס 90מל",
-  "category": "טיפוח ויופי",
-  "brand": "לילית בישום",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8011003823093",
-  "basePrice": 419,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 90,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "לילית בישום",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "לילית בישום"
   }
  },
  {
@@ -435939,6 +436051,34 @@
   "verified": false,
   "attrs": {
    "brand": "לנקום"
+  }
+ },
+ {
+  "id": "g7290106263758",
+  "name": "לסרה מגבונים להסרת איפור",
+  "category": "טיפוח ויופי",
+  "brand": "חורי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290106263758",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "makeup-remover-wipes",
+  "conceptFamily": {
+   "id": "makeup-remover-wipes",
+   "name": "מגבונים להסרת איפור"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "חורי",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "חורי"
   }
  },
  {
@@ -440482,37 +440622,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290104261077",
-  "name": "מברשת שיער אובלית אפרסק",
-  "category": "טיפוח ויופי",
-  "brand": "JK",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290104261077",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "hair-brush",
-  "conceptFamily": {
-   "id": "hair",
-   "name": "טיפוח שיער"
-  },
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "אפרסק"
-   ],
-   "brand": "JK"
-  }
  },
  {
   "id": "g7290104260810",
@@ -445511,6 +445620,41 @@
   }
  },
  {
+  "id": "g887167612303",
+  "name": "מייק-אפ Futurist סרום 1N",
+  "category": "טיפוח ויופי",
+  "brand": "אסתי לאודר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "887167612303",
+  "basePrice": 260,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "foundation",
+  "conceptFamily": {
+   "id": "foundation",
+   "name": "מייקאפ"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": {
+   "value": 30,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "אסתי לאודר",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "אסתי לאודר"
+  }
+ },
+ {
   "id": "g887167612334",
   "name": "מייק-אפ Futurist סרום 2W",
   "category": "טיפוח ויופי",
@@ -448278,6 +448422,40 @@
   }
  },
  {
+  "id": "g4005900562029",
+  "name": "מים מיסלריים ורדים 400מל",
+  "category": "טיפוח ויופי",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4005900562029",
+  "basePrice": 40.9,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "micellar-water",
+  "conceptFamily": {
+   "id": "micellar-water",
+   "name": "מים מיסלריים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 400,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "ורדימ"
+   ]
+  }
+ },
+ {
   "id": "g9005800391502",
   "name": "מים מיסלריים ותמצית סרום ניוואה 400 מ\"ל",
   "category": "טיפוח ויופי",
@@ -448738,6 +448916,41 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "9349830100957",
+  "basePrice": 349,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "perfume",
+  "conceptFamily": {
+   "id": "perfume",
+   "name": "בושם"
+  },
+  "conceptGroup": {
+   "id": "beauty-fragrance",
+   "name": "בשמים"
+  },
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "GOPG",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "GOPG"
+  }
+ },
+ {
+  "id": "g9349830102746",
+  "name": "מסי פלטינום א.ד.פ 100מ\"ל",
+  "category": "טיפוח ויופי",
+  "brand": "GOPG",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "9349830102746",
   "basePrice": 349,
   "aliases": [],
   "icon": "💄",
@@ -453815,6 +454028,41 @@
   }
  },
  {
+  "id": "g7290123060927",
+  "name": "מסכת מאצ'ה לתלתלים 500מל",
+  "category": "טיפוח ויופי",
+  "brand": "SPA OF SEA",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290123060927",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "hair-mask",
+  "conceptFamily": {
+   "id": "hair",
+   "name": "טיפוח שיער"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "SPA OF SEA",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "מאצה"
+   ],
+   "brand": "SPA OF SEA"
+  }
+ },
+ {
   "id": "g7296073732952",
   "name": "מסכת מלפפון ותה ירוק400מ",
   "category": "טיפוח ויופי",
@@ -454452,38 +454700,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290104366543",
-  "name": "מסכת קרטין לשיער 500מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": "פאר פארם.",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290104366543",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "hair-mask",
-  "conceptFamily": {
-   "id": "hair",
-   "name": "טיפוח שיער"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פאר פארם.",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "פאר פארם"
-  }
  },
  {
   "id": "g718603380701",
@@ -458427,14 +458643,14 @@
   "id": "g4005808812899",
   "name": "ניוואה קרם Q10לטיפול בלילה 50 מ\"ל",
   "category": "טיפוח ויופי",
-  "brand": null,
+  "brand": "BEIERSDORF",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4005808812899",
-  "basePrice": 89.9,
+  "basePrice": 112.9,
   "aliases": [],
   "icon": "💄",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "skin-face-cream",
   "conceptFamily": {
    "id": "skin",
@@ -458451,8 +458667,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "BEIERSDORF",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "code": [
@@ -458461,7 +458677,7 @@
      "value": "Q10"
     }
    ],
-   "brand": "ניוואה"
+   "brand": "BEIERSDORF"
   }
  },
  {
@@ -459652,37 +459868,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g5901905025035",
-  "name": "סומק נוזלי - 91",
-  "category": "טיפוח ויופי",
-  "brand": "INGLOT פולין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5901905025035",
-  "basePrice": 99,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "blush-liquid",
-  "conceptFamily": {
-   "id": "blush-liquid",
-   "name": "סומק נוזלי"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "INGLOT פולין",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "INGLOT פולין"
-  }
  },
  {
   "id": "g5901905025042",
@@ -461458,41 +461643,6 @@
   }
  },
  {
-  "id": "g3614273734875",
-  "name": "סי א.ד.פ לאשה 100 מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3614273734875",
-  "basePrice": 509,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "סי"
-  }
- },
- {
   "id": "g8011889500194",
   "name": "סיגנטור לאישה 100 מל",
   "category": "טיפוח ויופי",
@@ -461905,6 +462055,38 @@
   "attrs": {
    "brand": "ג ילט"
   }
+ },
+ {
+  "id": "g4005900786975",
+  "name": "סלולר לומינוס 630 סרום 3",
+  "category": "טיפוח ויופי",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4005900786975",
+  "basePrice": 143,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "skin-face-serum",
+  "conceptFamily": {
+   "id": "skin",
+   "name": "טיפוח עור"
+  },
+  "conceptGroup": {
+   "id": "beauty-face-care",
+   "name": "טיפוח פנים"
+  },
+  "size": {
+   "value": 30,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
  },
  {
   "id": "g4005900864680",
@@ -463910,41 +464092,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015883467",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "skin-face-serum",
-  "conceptFamily": {
-   "id": "skin",
-   "name": "טיפוח עור"
-  },
-  "conceptGroup": {
-   "id": "beauty-face-care",
-   "name": "טיפוח פנים"
-  },
-  "size": {
-   "value": 120,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מעבדות קשמיר",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מעבדות קשמיר"
-  }
- },
- {
-  "id": "g7290110210304",
-  "name": "סרום 120 מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": "מעבדות קשמיר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290110210304",
   "basePrice": 79.9,
   "aliases": [],
   "icon": "💄",
@@ -467464,6 +467611,31 @@
   }
  },
  {
+  "id": "g691057011400",
+  "name": "עדשות BARE BROWN -0.75",
+  "category": "טיפוח ויופי",
+  "brand": "BIG APPLE CORP SANG YEON",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "691057011400",
+  "basePrice": 199,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "BIG APPLE CORP SANG YEON",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "BIG APPLE CORP SANG YEON"
+  }
+ },
+ {
   "id": "g691057010557",
   "name": "עדשות BARE BROWN -1.50",
   "category": "טיפוח ויופי",
@@ -469894,37 +470066,6 @@
   }
  },
  {
-  "id": "g5901905024045",
-  "name": "עפרון גבות דו צדדי - 03",
-  "category": "טיפוח ויופי",
-  "brand": "INGLOT פולין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5901905024045",
-  "basePrice": 99,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "brow-pencil",
-  "conceptFamily": {
-   "id": "brow-pencil",
-   "name": "עפרון גבות"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "INGLOT פולין",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "INGLOT פולין"
-  }
- },
- {
   "id": "g800897257422",
   "name": "עפרון גבות דו צדדי 01",
   "category": "טיפוח ויופי",
@@ -470639,37 +470780,6 @@
   }
  },
  {
-  "id": "g800897836870",
-  "name": "עפרון גבות MICRO BROW 05",
-  "category": "טיפוח ויופי",
-  "brand": "NYX",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "800897836870",
-  "basePrice": 55,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "brow-pencil",
-  "conceptFamily": {
-   "id": "brow-pencil",
-   "name": "עפרון גבות"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "NYX",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "NYX"
-  }
- },
- {
   "id": "g800897836887",
   "name": "עפרון גבות MICRO BROW 06",
   "category": "טיפוח ויופי",
@@ -470795,6 +470905,37 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "309970215156",
+  "basePrice": 79,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "eye-pencil",
+  "conceptFamily": {
+   "id": "eye",
+   "name": "עיניים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "רבלון",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "רבלון"
+  }
+ },
+ {
+  "id": "g309970215132",
+  "name": "עפרון לעיניים כחול",
+  "category": "טיפוח ויופי",
+  "brand": "רבלון",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "309970215132",
   "basePrice": 79,
   "aliases": [],
   "icon": "💄",
@@ -472570,41 +472711,6 @@
   "verified": false,
   "attrs": {
    "brand": "לנקום"
-  }
- },
- {
-  "id": "g7290106266803",
-  "name": "עפרון עינים גל 224 יח",
-  "category": "טיפוח ויופי",
-  "brand": "א.פ.חורי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290106266803",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "eye-pencil",
-  "conceptFamily": {
-   "id": "eye",
-   "name": "עיניים"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 224
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "א.פ.חורי",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "א פ חורי"
   }
  },
  {
@@ -476842,6 +476948,37 @@
   }
  },
  {
+  "id": "g3600531666651",
+  "name": "פודרה סופרסטיי 24שעות 30",
+  "category": "טיפוח ויופי",
+  "brand": "סייפו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3600531666651",
+  "basePrice": 61.5,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "face-powder",
+  "conceptFamily": {
+   "id": "face-powder",
+   "name": "פודרה"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "סייפו",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "סייפו"
+  }
+ },
+ {
   "id": "g7290106292444",
   "name": "פודרה עם מראה אידיליק20",
   "category": "טיפוח ויופי",
@@ -478705,34 +478842,6 @@
   "attrs": {
    "brand": "NATASHA DENONA"
   }
- },
- {
-  "id": "g3600531592974",
-  "name": "פלטת צלליות ניו יורק יח",
-  "category": "טיפוח ויופי",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3600531592974",
-  "basePrice": 55,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "eye-shadow",
-  "conceptFamily": {
-   "id": "eye",
-   "name": "עיניים"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
  },
  {
   "id": "g7290113705814",
@@ -488526,6 +488635,37 @@
   }
  },
  {
+  "id": "g5907587146143",
+  "name": "צללית פיגמנט בתפזורת 14",
+  "category": "טיפוח ויופי",
+  "brand": "INGLOT פולין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5907587146143",
+  "basePrice": 99,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "eye-shadow",
+  "conceptFamily": {
+   "id": "eye",
+   "name": "עיניים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "INGLOT פולין",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "INGLOT פולין"
+  }
+ },
+ {
   "id": "g309977641040",
   "name": "צללית קולורסטיי קרם705",
   "category": "טיפוח ויופי",
@@ -493829,76 +493969,6 @@
   }
  },
  {
-  "id": "g3386460149877",
-  "name": "קרל אייקוניק גבר 100מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": "קרל לגרפלד",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3386460149877",
-  "basePrice": 367,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קרל לגרפלד",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "קרל לגרפלד"
-  }
- },
- {
-  "id": "g3474636968817",
-  "name": "קרל מניפסטו מסכה",
-  "category": "טיפוח ויופי",
-  "brand": "לוריאל פרופסיונל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3474636968817",
-  "basePrice": 240,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "skin-face-mask",
-  "conceptFamily": {
-   "id": "skin",
-   "name": "טיפוח עור"
-  },
-  "conceptGroup": {
-   "id": "beauty-face-care",
-   "name": "טיפוח פנים"
-  },
-  "size": {
-   "value": 200,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "לוריאל פרופסיונל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "לוריאל פרופסיונל"
-  }
- },
- {
   "id": "g3474636968749",
   "name": "קרל מניפסטו קרם לשיער",
   "category": "טיפוח ויופי",
@@ -495843,38 +495913,6 @@
   }
  },
  {
-  "id": "g4005900512178",
-  "name": "קרם גוף ממצק מועשר400מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": "BEIERSDORF",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4005900512178",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "body-lotion",
-  "conceptFamily": {
-   "id": "body",
-   "name": "טיפוח גוף"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 400,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "BEIERSDORF",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "BEIERSDORF"
-  }
- },
- {
   "id": "g7290003258284",
   "name": "קרם גוף מס' 3 פנינה",
   "category": "טיפוח ויופי",
@@ -496903,6 +496941,35 @@
   "verified": false,
   "attrs": {
    "brand": "GV COSMETIC"
+  }
+ },
+ {
+  "id": "g7290012491122",
+  "name": "קרם הגנה לפנים 60 מל",
+  "category": "טיפוח ויופי",
+  "brand": "מאמי קר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290012491122",
+  "basePrice": 72.9,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 60,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מאמי קר",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "מאמי קר"
   }
  },
  {
@@ -500821,7 +500888,7 @@
   "basePrice": 54.9,
   "aliases": [],
   "icon": "💄",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "skin-face-cream",
   "conceptFamily": {
    "id": "skin",
@@ -503425,7 +503492,7 @@
   "basePrice": 119,
   "aliases": [],
   "icon": "💄",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "skin-face-cream",
   "conceptFamily": {
    "id": "skin",
@@ -503523,44 +503590,6 @@
   "verified": false,
   "attrs": {
    "brand": "WHITMAN LABORATORIES"
-  }
- },
- {
-  "id": "g7290014233263",
-  "name": "קרם לילה רימונים 50 מל",
-  "category": "טיפוח ויופי",
-  "brand": "SENSI TEVA",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290014233263",
-  "basePrice": 112,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "skin-face-cream",
-  "conceptFamily": {
-   "id": "skin",
-   "name": "טיפוח עור"
-  },
-  "conceptGroup": {
-   "id": "beauty-face-care",
-   "name": "טיפוח פנים"
-  },
-  "size": {
-   "value": 50,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "SENSI TEVA",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "רימונ"
-   ],
-   "brand": "SENSI TEVA"
   }
  },
  {
@@ -503868,37 +503897,6 @@
     "רש"
    ],
    "brand": "ניוואה"
-  }
- },
- {
-  "id": "g4005808668847",
-  "name": "קרם ניקוי לפנים לעור יבש/עדין",
-  "category": "טיפוח ויופי",
-  "brand": "Nivea",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4005808668847",
-  "basePrice": 30.9,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 2,
-  "conceptId": "skin-face-cream",
-  "conceptFamily": {
-   "id": "skin",
-   "name": "טיפוח עור"
-  },
-  "conceptGroup": {
-   "id": "beauty-face-care",
-   "name": "טיפוח פנים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "BEIERSDORF HELLAS",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "Nivea"
   }
  },
  {
@@ -508824,6 +508822,35 @@
   }
  },
  {
+  "id": "g773602682683",
+  "name": "שמן ניקוי להסרת איפור",
+  "category": "טיפוח ויופי",
+  "brand": "MAC",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "773602682683",
+  "basePrice": 230,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "MAC",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "MAC"
+  }
+ },
+ {
   "id": "g4001638099226",
   "name": "שמן עיסוי עם ארניקה100מל",
   "category": "טיפוח ויופי",
@@ -509835,6 +509862,37 @@
   "verified": false,
   "attrs": {
    "brand": "דניה קוסמטיקס"
+  }
+ },
+ {
+  "id": "g7290110456290",
+  "name": "שפתון גלוס עמיד 90",
+  "category": "טיפוח ויופי",
+  "brand": "INTERCOS",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290110456290",
+  "basePrice": 105,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "lip-stick",
+  "conceptFamily": {
+   "id": "lip",
+   "name": "שפתיים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "INTERCOS",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "INTERCOS"
   }
  },
  {
@@ -513100,37 +513158,6 @@
   }
  },
  {
-  "id": "g309970175108",
-  "name": "שפתון מאט לייט קראיון004",
-  "category": "טיפוח ויופי",
-  "brand": "רבלון",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "309970175108",
-  "basePrice": 59,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "lip-stick",
-  "conceptFamily": {
-   "id": "lip",
-   "name": "שפתיים"
-  },
-  "conceptGroup": {
-   "id": "beauty-makeup",
-   "name": "איפור"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "רבלון",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "רבלון"
-  }
- },
- {
   "id": "g887167615182",
   "name": "שפתון מאט פיור קולור אדו",
   "category": "טיפוח ויופי",
@@ -514514,6 +514541,41 @@
   }
  },
  {
+  "id": "g7290110455361",
+  "name": "שפתון סלפי 865 יח",
+  "category": "טיפוח ויופי",
+  "brand": "דניה קוסמטיקס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290110455361",
+  "basePrice": 99,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "lip-stick",
+  "conceptFamily": {
+   "id": "lip",
+   "name": "שפתיים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 865
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "דניה קוסמטיקס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "דניה קוסמטיקס"
+  }
+ },
+ {
   "id": "g7290110454432",
   "name": "שפתון סלפי856 יח",
   "category": "טיפוח ויופי",
@@ -515145,6 +515207,37 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "309979380268",
+  "basePrice": 82,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "lip-stick",
+  "conceptFamily": {
+   "id": "lip",
+   "name": "שפתיים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "רבלון",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "רבלון"
+  }
+ },
+ {
+  "id": "g309979380329",
+  "name": "שפתון ק.סטיי אוברטיים032",
+  "category": "טיפוח ויופי",
+  "brand": "רבלון",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "309979380329",
   "basePrice": 82,
   "aliases": [],
   "icon": "💄",
@@ -518106,6 +518199,41 @@
   }
  },
  {
+  "id": "g5025970023342",
+  "name": "תחליב לחות לגבר 75 מ\"ל",
+  "category": "טיפוח ויופי",
+  "brand": "HELLAS BEIERSDORF",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5025970023342",
+  "basePrice": 58.5,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "skin-face-cream",
+  "conceptFamily": {
+   "id": "skin",
+   "name": "טיפוח עור"
+  },
+  "conceptGroup": {
+   "id": "beauty-face-care",
+   "name": "טיפוח פנים"
+  },
+  "size": {
+   "value": 75,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "HELLAS BEIERSDORF",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "HELLAS BEIERSDORF"
+  }
+ },
+ {
   "id": "g3337875597210",
   "name": "תחליב לחות לעור יבש 236מ",
   "category": "טיפוח ויופי",
@@ -520275,6 +520403,41 @@
   }
  },
  {
+  "id": "g4005900134271",
+  "name": "CELLULAR קרם לילה 50 מ\"ל",
+  "category": "טיפוח ויופי",
+  "brand": "ניוואה ויסאז",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4005900134271",
+  "basePrice": 128,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "skin-face-cream",
+  "conceptFamily": {
+   "id": "skin",
+   "name": "טיפוח עור"
+  },
+  "conceptGroup": {
+   "id": "beauty-face-care",
+   "name": "טיפוח פנים"
+  },
+  "size": {
+   "value": 50,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ניוואה ויסאז",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "ניוואה ויסאז"
+  }
+ },
+ {
   "id": "g8809576261141",
   "name": "Centella מי פנים 210 מ\"ל",
   "category": "טיפוח ויופי",
@@ -522013,6 +522176,37 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290113700475",
+  "basePrice": 155,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "concealer",
+  "conceptFamily": {
+   "id": "concealer",
+   "name": "קונסילר"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "NATASHA DENONA",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "NATASHA DENONA"
+  }
+ },
+ {
+  "id": "g7290113704633",
+  "name": "HY-GLAM-קונסילר",
+  "category": "טיפוח ויופי",
+  "brand": "NATASHA DENONA",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290113704633",
   "basePrice": 155,
   "aliases": [],
   "icon": "💄",
@@ -524903,6 +525097,37 @@
   }
  },
  {
+  "id": "g7290113704565",
+  "name": "Nude עפרון שפתיים",
+  "category": "טיפוח ויופי",
+  "brand": "NATASHA DENONA",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290113704565",
+  "basePrice": 100,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "lip-pencil",
+  "conceptFamily": {
+   "id": "lip",
+   "name": "שפתיים"
+  },
+  "conceptGroup": {
+   "id": "beauty-makeup",
+   "name": "איפור"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "NATASHA DENONA",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "NATASHA DENONA"
+  }
+ },
+ {
   "id": "g7290113704572",
   "name": "Nude עפרון שפתיים",
   "category": "טיפוח ויופי",
@@ -525283,73 +525508,6 @@
   "isWeighted": false,
   "gtin": "3274872495586",
   "basePrice": 349,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g27131043294",
-  "name": "Pleasures לאישה אדפ 50מל",
-  "category": "טיפוח ויופי",
-  "brand": "אסתי לאודר בישום",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "27131043294",
-  "basePrice": 300,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 50,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "אסתי לאודר בישום",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "אסתי לאודר בישום"
-  }
- },
- {
-  "id": "g8435137759781",
-  "name": "PLR CARBON א.ד.ט100 מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8435137759781",
-  "basePrice": 449,
   "aliases": [],
   "icon": "💄",
   "chains": 1,
@@ -526041,6 +526199,46 @@
     }
    ],
    "brand": "ניוואה"
+  }
+ },
+ {
+  "id": "g4005900545688",
+  "name": "Q10 קרם יום 50 מ\"ל",
+  "category": "טיפוח ויופי",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4005900545688",
+  "basePrice": 112.9,
+  "aliases": [],
+  "icon": "💄",
+  "chains": 1,
+  "conceptId": "skin-face-cream",
+  "conceptFamily": {
+   "id": "skin",
+   "name": "טיפוח עור"
+  },
+  "conceptGroup": {
+   "id": "beauty-face-care",
+   "name": "טיפוח פנים"
+  },
+  "size": {
+   "value": 50,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "code": [
+    {
+     "kind": "model",
+     "value": "Q10"
+    }
+   ]
   }
  },
  {
@@ -528433,38 +528631,6 @@
   }
  },
  {
-  "id": "g3614273073899",
-  "name": "Voce Viva אדפ אשה 100מ\"ל",
-  "category": "טיפוח ויופי",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3614273073899",
-  "basePrice": 572,
-  "aliases": [],
-  "icon": "💄",
-  "chains": 1,
-  "conceptId": "perfume",
-  "conceptFamily": {
-   "id": "perfume",
-   "name": "בושם"
-  },
-  "conceptGroup": {
-   "id": "beauty-fragrance",
-   "name": "בשמים"
-  },
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g3600522066798",
   "name": "VOLUME MEGA מסקרה",
   "category": "טיפוח ויופי",
@@ -530002,40 +530168,6 @@
    "flavour": [
     "אגס"
    ]
-  }
- },
- {
-  "id": "g7290000992204",
-  "name": "אגס סנטה מריה יוון*",
-  "category": "ירקות ופירות",
-  "brand": "קטיף.",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000992204",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "pear",
-  "conceptFamily": {
-   "id": "pear",
-   "name": "אגסים"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קטיף.",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "אגס"
-   ],
-   "brand": "קטיף"
   }
  },
  {
@@ -535351,7 +535483,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "בטטה",
+    "name": "בטטה סגולה",
     "price": 5.9
    },
    {
@@ -535418,6 +535550,7 @@
   "formerIds": [
    "g7290000000428",
    "g7290000012858",
+   "g7290000020600",
    "g7290009001105"
   ]
  },
@@ -535488,34 +535621,6 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000021270",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "sweet-potato",
-  "conceptFamily": {
-   "id": "sweet-potato",
-   "name": "בטטה"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000020600",
-  "name": "בטטה סגולה",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000020600",
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥬",
@@ -543206,7 +543311,7 @@
  },
  {
   "id": "g7296073592884",
-  "name": "חסה לאליק צבעונית (ק)",
+  "name": "חסה לאליק צבעונית )ק(",
   "category": "ירקות ופירות",
   "brand": "משק יגור",
   "unit": "יח'",
@@ -545288,7 +545393,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "חציל",
+    "name": "חציל בלדי",
     "price": 7.9
    },
    {
@@ -545340,71 +545445,11 @@
   "formerIds": [
    "g7290000000106",
    "g7290000012971",
+   "g7290000013053",
+   "g7290000962474",
    "g7290009001419",
    "g7290009001433"
   ]
- },
- {
-  "id": "g7290000013053",
-  "name": "חציל בלדי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000013053",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "eggplant-fresh",
-  "conceptFamily": {
-   "id": "eggplant-fresh",
-   "name": "חציל"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "בלדי"
-  }
- },
- {
-  "id": "g7290000962474",
-  "name": "חציל בלדי",
-  "category": "ירקות ופירות",
-  "brand": "קטיף.",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000962474",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "eggplant-fresh",
-  "conceptFamily": {
-   "id": "eggplant-fresh",
-   "name": "חציל"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קטיף.",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "קטיף"
-  }
  },
  {
   "id": "g7290000961408",
@@ -578154,6 +578199,39 @@
   ]
  },
  {
+  "id": "g7290000961279",
+  "name": "פלפל צהוב אורגני במשקל",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000961279",
+  "basePrice": 36,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 2,
+  "conceptId": "pepper-yellow",
+  "conceptFamily": {
+   "id": "pepper",
+   "name": "פלפלים"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "פלפל"
+   ]
+  }
+ },
+ {
   "id": "g7290005946493",
   "name": "פלפל צילי",
   "category": "ירקות ופירות",
@@ -596050,7 +596128,7 @@
   "basePrice": 69.9,
   "aliases": [],
   "icon": "🛒",
-  "chains": 3,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -596683,6 +596761,35 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g3614274801323",
+  "name": "אבסולו לונגביטי 15 מ\"ל",
+  "category": "כללי",
+  "brand": "לנקום",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3614274801323",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 15,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "לנקום",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "לנקום"
+  }
  },
  {
   "id": "g3614273747417",
@@ -600047,37 +600154,6 @@
   }
  },
  {
-  "id": "g7290015793476",
-  "name": "אורה קרם שפורפרת 200 גר",
-  "category": "כללי",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290015793476",
-  "basePrice": 31.9,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "שפורפרת"
-   ]
-  }
- },
- {
   "id": "g7290015793469",
   "name": "אורה קרם שפורפרת 90 גר",
   "category": "כללי",
@@ -600561,6 +600637,35 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g3614273521307",
+  "name": "אזארו וואנטד 100 מ\"ל",
+  "category": "כללי",
+  "brand": "LASSIGNY, FRANCE",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3614273521307",
+  "basePrice": 397,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "LASSIGNY, FRANCE",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "LASSIGNY FRANCE"
+  }
  },
  {
   "id": "g6112016100194",
@@ -617564,35 +617669,6 @@
   }
  },
  {
-  "id": "g6290360371511",
-  "name": "גון גוסטב הום סקנדנט יו",
-  "category": "כללי",
-  "brand": "FRAGRANCE WORLD",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "6290360371511",
-  "basePrice": 68.9,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "FRAGRANCE WORLD",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "FRAGRANCE WORLD"
-  }
- },
- {
   "id": "g5000267114279",
   "name": "גוני ווקר בלו לייבל",
   "category": "כללי",
@@ -621331,31 +621407,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8054754401165",
-  "basePrice": 170,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דולצה&גב.שסטוב",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "דולצה&גב שסטוב"
-  }
- },
- {
-  "id": "g8054754401202",
-  "name": "דולצה ליפלקוויד 205 אפקש",
-  "category": "כללי",
-  "brand": "דולצה&גב.שסטוב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8054754401202",
   "basePrice": 170,
   "aliases": [],
   "icon": "🛒",
@@ -629792,31 +629843,6 @@
   }
  },
  {
-  "id": "g7290006748591",
-  "name": "זר נפלאות הטבע יחידה",
-  "category": "כללי",
-  "brand": "פרחי ליידי דיאן",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290006748591",
-  "basePrice": 33,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פרחי ליידי דיאן",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "פרחי ליידי דיאן"
-  }
- },
- {
   "id": "g7290006748119",
   "name": "זר פראי בלב יחידה",
   "category": "כללי",
@@ -631918,6 +631944,35 @@
   "attrs": {
    "state": "frozen",
    "brand": "מעדנות"
+  }
+ },
+ {
+  "id": "g7290014054042",
+  "name": "חיזוק ציפורניים לנשים",
+  "category": "כללי",
+  "brand": "‎WOMEN‎Z‎ ‎",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014054042",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 16,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "‎WOMEN‎Z‎ ‎",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "‎WOMEN‎Z‎ ‎"
   }
  },
  {
@@ -653356,6 +653411,35 @@
   "verified": false,
   "attrs": {
    "brand": "מאסטר שף"
+  }
+ },
+ {
+  "id": "g724049697235",
+  "name": "מאסק ניוד נרסיסו 100 מ\"ל",
+  "category": "כללי",
+  "brand": "נרסיסו רדריגז",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "724049697235",
+  "basePrice": 319,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "נרסיסו רדריגז",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "נרסיסו רדריגז"
   }
  },
  {
@@ -704499,39 +704583,6 @@
   }
  },
  {
-  "id": "g3378872188438",
-  "name": "ספורה ספריי גוף קוקוס",
-  "category": "כללי",
-  "brand": "ספורה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3378872188438",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 100,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "ספורה",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "container": "spray",
-   "flavour": [
-    "קוקוס"
-   ],
-   "brand": "ספורה"
-  }
- },
- {
   "id": "g3378872189015",
   "name": "ספורה רולר פנים אמטיסט",
   "category": "כללי",
@@ -725298,35 +725349,6 @@
   "verified": false
  },
  {
-  "id": "g8693495051118",
-  "name": "פלמוליב מוצק הדרים 4*90ג",
-  "category": "כללי",
-  "brand": "קולגייט-פלמוליב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8693495051118",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 90,
-   "unit": "g",
-   "count": 4
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קולגייט-פלמוליב",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "קולגייט-פלמוליב"
-  }
- },
- {
   "id": "g8693495051132",
   "name": "פלמוליב מוצק הרבל 4*90ג",
   "category": "כללי",
@@ -732837,19 +732859,19 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🛒",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
   "size": {
-   "value": 32,
+   "value": 52,
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קנהמלה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
    "form": "ground",
@@ -734766,31 +734788,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g8232521301232",
-  "name": "קונוס 40 לבן *",
-  "category": "כללי",
-  "brand": "מירה פרואין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8232521301232",
-  "basePrice": 25.5,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מירה פרואין",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מירה פרואין"
-  }
  },
  {
   "id": "g716165177111",
@@ -740214,6 +740211,31 @@
   "verified": false
  },
  {
+  "id": "g7290020312419",
+  "name": "קליפס אלגנטי",
+  "category": "כללי",
+  "brand": "E.LSA",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020312419",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "E.LSA",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "E LSA"
+  }
+ },
+ {
   "id": "g7290020312310",
   "name": "קליפס בז גדול",
   "category": "כללי",
@@ -740922,31 +740944,6 @@
   "verified": false,
   "attrs": {
    "brand": "BAT"
-  }
- },
- {
-  "id": "g8697530911313",
-  "name": "קנט קצר פאקט",
-  "category": "כללי",
-  "brand": "bat",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8697530911313",
-  "basePrice": 490,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "bat",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "bat"
   }
  },
  {
@@ -744575,28 +744572,6 @@
   "verified": false
  },
  {
-  "id": "g7290000961279",
-  "name": "קצח",
-  "category": "כללי",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000961279",
-  "basePrice": 36,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290006214553",
   "name": "קצח",
   "category": "כללי",
@@ -746168,35 +746143,6 @@
   }
  },
  {
-  "id": "g714324901386",
-  "name": "קרם תשוקה חמה 150 מל",
-  "category": "כללי",
-  "brand": "גיוואגו",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "714324901386",
-  "basePrice": 121,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 150,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "גיוואגו",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "גיוואגו"
-  }
- },
- {
   "id": "g7290108357622",
   "name": "קרמה חמאת גוף רב שימושית",
   "category": "כללי",
@@ -746301,31 +746247,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g3474637215590",
-  "name": "קרסטס נוטריטיב מארז",
-  "category": "כללי",
-  "brand": "לוריאל פרופסיונל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3474637215590",
-  "basePrice": 305,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "לוריאל פרופסיונל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "לוריאל פרופסיונל"
-  }
  },
  {
   "id": "g7290000000193",
@@ -750083,7 +750004,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🛒",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -750092,13 +750013,12 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "name",
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": "מנו אינדסטריה",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
-   "container": "jar",
    "brand": "MENU"
   }
  },
@@ -762137,7 +762057,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🛒",
-  "chains": 5,
+  "chains": 6,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -762146,7 +762066,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -762737,7 +762657,7 @@
   "id": "g5901887049258",
   "name": "תרסיס טיפוח עור/שיער60מל",
   "category": "כללי",
-  "brand": "ZIAJA LTD ZAKLAD PRODUKC",
+  "brand": "PRODUKC ZAKLAD LTD ZIAJA",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5901887049258",
@@ -762760,7 +762680,7 @@
   "verified": false,
   "attrs": {
    "container": "spray",
-   "brand": "ZIAJA ZAKLAD PRODUKC"
+   "brand": "PRODUKC ZAKLAD ZIAJA"
   }
  },
  {
@@ -787923,37 +787843,6 @@
   }
  },
  {
-  "id": "g7296073496885",
-  "name": "לחם ג'בטה א",
-  "category": "מאפים ולחם",
-  "brand": "גידרון תעשיות בע\"מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073496885",
-  "basePrice": 9.3,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "bread-other",
-  "conceptFamily": {
-   "id": "bread",
-   "name": "לחם"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "shufersal",
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "גידרון"
-  }
- },
- {
   "id": "g7290000093031",
   "name": "לחם גבטה",
   "category": "מאפים ולחם",
@@ -800571,6 +800460,41 @@
   }
  },
  {
+  "id": "g7290016102192",
+  "name": "מאפינס אישי גדול 20 יח",
+  "category": "מאפים ולחם",
+  "brand": "ר.שמאי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290016102192",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "cake-muffin",
+  "conceptFamily": {
+   "id": "cake",
+   "name": "עוגה"
+  },
+  "conceptGroup": {
+   "id": "bakery-cakes-pastries",
+   "name": "עוגות ומאפים מתוקים"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 20
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ר.שמאי",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "ר שמאי"
+  }
+ },
+ {
   "id": "g4607001416289",
   "name": "מאפינס במילוי שוקולד",
   "category": "מאפים ולחם",
@@ -801517,38 +801441,6 @@
   "attrs": {
    "brand": "פילסברי"
   }
- },
- {
-  "id": "g7290009401943",
-  "name": "מארז 5 לחמניות קלות",
-  "category": "מאפים ולחם",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290009401943",
-  "basePrice": 16.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 1,
-  "conceptId": "bread-rolls",
-  "conceptFamily": {
-   "id": "bread",
-   "name": "לחם"
-  },
-  "conceptGroup": {
-   "id": "bakery-bread-rolls-pita",
-   "name": "לחם, לחמניות ופיתות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 5
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
  },
  {
   "id": "g7290003222780",
@@ -826350,6 +826242,41 @@
   }
  },
  {
+  "id": "g860009713987",
+  "name": "פריכיות בטטה 35 גרם",
+  "category": "מאפים ולחם",
+  "brand": "טוטיפאפס בע\"מ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "860009713987",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crispbread-mixed-grain",
+  "conceptFamily": {
+   "id": "crispbread",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 35,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טוטיפאפס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "טוטיפאפס"
+  }
+ },
+ {
   "id": "g7296058120019",
   "name": "פריכיות דגנים 120גרם",
   "category": "מאפים ולחם",
@@ -828449,6 +828376,41 @@
   "verified": true,
   "attrs": {
    "brand": "אנרג י"
+  }
+ },
+ {
+  "id": "g860009713963",
+  "name": "פריכיות סלק 35 גרם",
+  "category": "מאפים ולחם",
+  "brand": "טוטיפאפס בע\"מ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "860009713963",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crispbread-mixed-grain",
+  "conceptFamily": {
+   "id": "crispbread",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 35,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טוטיפאפס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "טוטיפאפס"
   }
  },
  {
@@ -835877,6 +835839,41 @@
   "verified": false,
   "attrs": {
    "brand": "קרקראנץ"
+  }
+ },
+ {
+  "id": "g7290013740823",
+  "name": "קרקר כוסמין טבעי 250 גרם",
+  "category": "מאפים ולחם",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290013740823",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 1,
+  "conceptId": "crackers",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 250,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "טבעי"
   }
  },
  {
@@ -856966,7 +856963,7 @@
  },
  {
   "id": "g7290106573598",
-  "name": "חומוס לבנוני 400 גרם",
+  "name": "חומוס לבנוני 400 גרם צבר",
   "category": "מעדנייה",
   "brand": "צבר",
   "unit": "יח'",
@@ -856975,7 +856972,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "hummus-prepared",
   "conceptFamily": {
    "id": "hummus-prepared",
@@ -856992,7 +856989,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "סלטי צבר",
+  "manufacturer": "צבר",
   "manufacturerKnown": true,
   "verified": true,
   "attrs": {
@@ -859624,7 +859621,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013906489",
-  "basePrice": 10.9,
+  "basePrice": 11.9,
   "aliases": [],
   "icon": "🧀",
   "chains": 9,
@@ -876374,11 +876371,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "hazihinam",
-    "name": "נקניק סלמי תה",
-    "price": 37.9
-   },
-   {
     "chain": "yochananof",
     "name": "סלמי תה ענק",
     "price": 39
@@ -876402,6 +876394,11 @@
     "chain": "victory",
     "name": "סלמי תה מעושן רחב",
     "price": 55
+   },
+   {
+    "chain": "hazihinam",
+    "name": "נקניק סלמי תה",
+    "price": 56
    },
    {
     "chain": "quik",
@@ -907421,7 +907418,7 @@
   "basePrice": 34.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 13,
+  "chains": 12,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -1080864,7 +1080861,7 @@
  },
  {
   "id": "g7296073020400",
-  "name": "25קעריות קסרול BASIC 7",
+  "name": "25קעריות קסרול 7\" BASIC",
   "category": "ניקיון וטואלטיקה",
   "brand": "פאלאס",
   "unit": "יח'",
@@ -1126996,6 +1126993,42 @@
   }
  },
  {
+  "id": "g4005900377814",
+  "name": "דאודורנט ספריי לגבר150מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "ניוואה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4005900377814",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "deodorant",
+  "conceptFamily": {
+   "id": "deodorant",
+   "name": "דאודורנט"
+  },
+  "conceptGroup": {
+   "id": "cleaning-body-face",
+   "name": "טיפוח גוף ופנים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ניוואה",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "container": "spray",
+   "brand": "ניוואה"
+  }
+ },
+ {
   "id": "g8718951471061",
   "name": "דאודורנט ספריי ליידי ספיד סטיק זירו וקוקוס",
   "category": "ניקיון וטואלטיקה",
@@ -1171779,31 +1171812,6 @@
   "verified": false
  },
  {
-  "id": "g7290104966156",
-  "name": "מאיה K שמן לטיפוח שפתיים",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "פארפארם",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290104966156",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פארפארם",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "פארפארם"
-  }
- },
- {
   "id": "g7290014952584",
   "name": "מאמי קר ג'ל הרגעת עור70מ",
   "category": "ניקיון וטואלטיקה",
@@ -1178900,6 +1178908,41 @@
   }
  },
  {
+  "id": "g7296073658467",
+  "name": "מברשת לאסלה יחידה",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "KARACETIN",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296073658467",
+  "basePrice": 25.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "toilet-brush",
+  "conceptFamily": {
+   "id": "toilet-brush",
+   "name": "מברשת אסלה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-tools",
+   "name": "אביזרי ניקיון"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": "shufersal",
+  "manufacturer": "KARACETIN",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "KARACETIN"
+  }
+ },
+ {
   "id": "g7290010632343",
   "name": "מברשת לבקבוק ופיטמה",
   "category": "ניקיון וטואלטיקה",
@@ -1179505,37 +1179548,6 @@
   }
  },
  {
-  "id": "g760851603033",
-  "name": "מברשת מס. 10",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "HCT",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "760851603033",
-  "basePrice": 99,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "cleaning-brush",
-  "conceptFamily": {
-   "id": "cleaning",
-   "name": "מברשת ניקוי"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "HCT",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "HCT"
-  }
- },
- {
   "id": "g760851603057",
   "name": "מברשת מס. 11",
   "category": "ניקיון וטואלטיקה",
@@ -1179575,37 +1179587,6 @@
   "isWeighted": false,
   "gtin": "783495539650",
   "basePrice": 250,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "cleaning-brush",
-  "conceptFamily": {
-   "id": "cleaning",
-   "name": "מברשת ניקוי"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "HCT",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "HCT"
-  }
- },
- {
-  "id": "g760851603040",
-  "name": "מברשת מס. 7",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "HCT",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "760851603040",
-  "basePrice": 149,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1186572,37 +1186553,6 @@
   "verified": false
  },
  {
-  "id": "g7296073658320",
-  "name": "מגב דגם 6 יחידה",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "YIWA KAI",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073658320",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "squeegee",
-  "conceptFamily": {
-   "id": "squeegee",
-   "name": "מגב לרצפה/חלונות"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "shufersal",
-  "manufacturer": "YIWA KAI",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "YIWA KAI"
-  }
- },
- {
   "id": "g7290121500302",
   "name": "מגב המילניום 40 ס\"מ",
   "category": "ניקיון וטואלטיקה",
@@ -1188033,35 +1187983,6 @@
   "verified": false,
   "attrs": {
    "brand": "ווטנפס"
-  }
- },
- {
-  "id": "g3574661317021",
-  "name": "מגבונ.פנים הידרובוסט25יח",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "JOHNSON&JOHNSON",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3574661317021",
-  "basePrice": 32.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 25
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "JOHNSON&JOHNSON",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "JOHNSON&JOHNSON"
   }
  },
  {
@@ -1208128,41 +1208049,6 @@
   }
  },
  {
-  "id": "g3574660571783",
-  "name": "מי פה ליסטרין ילדים 500מ",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "ליסטרין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3574660571783",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 3,
-  "conceptId": "mouthwash",
-  "conceptFamily": {
-   "id": "mouthwash",
-   "name": "מי פה"
-  },
-  "conceptGroup": {
-   "id": "cleaning-oral-care",
-   "name": "היגיינת הפה"
-  },
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "JOHNSON & JOHNSON CO",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "ליסטרין"
-  }
- },
- {
   "id": "g3574661643359",
   "name": "מי פה ליסטרין נטורלס 96% רכיבים 500 מ\"ל",
   "category": "ניקיון וטואלטיקה",
@@ -1208270,6 +1208156,41 @@
    "flavour": [
     "מנטה"
    ],
+   "brand": "ליסטרין"
+  }
+ },
+ {
+  "id": "g3574660571783",
+  "name": "מי פה ליסטרין קידס 5",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "ליסטרין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3574660571783",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "mouthwash",
+  "conceptFamily": {
+   "id": "mouthwash",
+   "name": "מי פה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-oral-care",
+   "name": "היגיינת הפה"
+  },
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "JOHNSON & JOHNSON CO",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
    "brand": "ליסטרין"
   }
  },
@@ -1210503,6 +1210424,31 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g693493154529",
+  "name": "מכונת גילוח ססוניק",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "SASSONIC",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "693493154529",
+  "basePrice": 299,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "SASSONIC",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "SASSONIC"
+  }
  },
  {
   "id": "g693493154710",
@@ -1225808,7 +1225754,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108354485",
-  "basePrice": 14.5,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
@@ -1226437,7 +1226383,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290104965777",
-  "basePrice": 14.5,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 7,
@@ -1232395,7 +1232341,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108356571",
-  "basePrice": 15.1,
+  "basePrice": 14.5,
   "aliases": [],
   "icon": "🧴",
   "chains": 4,
@@ -1232739,7 +1232685,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108356595",
-  "basePrice": 15.1,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
@@ -1250521,14 +1250467,14 @@
   "id": "g8693495409414",
   "name": "נוזל ניקוי רצפות ניחוח פרחי בר",
   "category": "ניקיון וטואלטיקה",
-  "brand": "COLGATE-PALMOLIVE SAS-VAT FR8147899",
+  "brand": "COLGATE-PALMOLIVE SAS-VA",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8693495409414",
-  "basePrice": 11.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "floor-cleaner",
   "conceptFamily": {
    "id": "floor-cleaner",
@@ -1250543,14 +1250489,17 @@
    "unit": "ml",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "COLGATE-PALMOLIVE SAS-VA",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "scent": "scented",
-   "brand": "COLGATE-PALMOLIVE SAS-VAT FR8147899"
+   "flavour": [
+    "ורדימ"
+   ],
+   "brand": "COLGATE-PALMOLIVE SAS-VA"
   }
  },
  {
@@ -1253469,42 +1253418,6 @@
   "attrs": {
    "container": "spray",
    "brand": "בייסדורף"
-  }
- },
- {
-  "id": "g4005900377814",
-  "name": "ניוואה דאו ספריי לגב",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4005900377814",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "deodorant",
-  "conceptFamily": {
-   "id": "deodorant",
-   "name": "דאודורנט"
-  },
-  "conceptGroup": {
-   "id": "cleaning-body-face",
-   "name": "טיפוח גוף ופנים"
-  },
-  "size": {
-   "value": 150,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "container": "spray",
-   "brand": "Unknown"
   }
  },
  {
@@ -1276788,7 +1276701,7 @@
  },
  {
   "id": "g8693495051057",
-  "name": "סבון מוצק-קמומיל 90*4 גר",
+  "name": "סבון מוצק-קמומיל 4*90 גר",
   "category": "ניקיון וטואלטיקה",
   "brand": "קולגייט-פלמוליב",
   "unit": "יח'",
@@ -1282562,6 +1282475,34 @@
   "verified": false,
   "attrs": {
    "brand": "פולסוס"
+  }
+ },
+ {
+  "id": "g5901905022058",
+  "name": "סט לתיחום ומילוי הגבות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "INGLOT פולין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5901905022058",
+  "basePrice": 139,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "INGLOT פולין",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "ממולא"
+   ],
+   "brand": "INGLOT פולין"
   }
  },
  {
@@ -1305593,28 +1305534,32 @@
   "verified": false
  },
  {
-  "id": "g7296073658504",
-  "name": "פומפה יחידה",
+  "id": "g7296179030723",
+  "name": "פוריפיי מוס ניקוי 200מל",
   "category": "ניקיון וטואלטיקה",
-  "brand": "YIWA KAI",
+  "brand": "תעשיות שיק",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7296073658504",
-  "basePrice": 14.9,
+  "gtin": "7296179030723",
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "shufersal",
-  "manufacturer": "YIWA KAI",
-  "manufacturerKnown": true,
+  "size": {
+   "value": 200,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false,
   "attrs": {
-   "brand": "YIWA KAI"
+   "brand": "שיק"
   }
  },
  {
@@ -1335016,7 +1334961,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "toothpaste",
   "conceptFamily": {
    "id": "toothpaste",
@@ -1346744,7 +1346689,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108356533",
-  "basePrice": 14.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 4,
@@ -1346779,7 +1346724,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108356526",
-  "basePrice": 14.9,
+  "basePrice": 14.5,
   "aliases": [],
   "icon": "🧴",
   "chains": 6,
@@ -1347754,6 +1347699,41 @@
     }
    ],
    "brand": "אסתי לאודר"
+  }
+ },
+ {
+  "id": "g4005808668847",
+  "name": "קרם ניקוי לפנים לעור יבש/עדין",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "Nivea",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4005808668847",
+  "basePrice": 30.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 3,
+  "conceptId": "face-wash",
+  "conceptFamily": {
+   "id": "face-wash",
+   "name": "תרחיץ פנים"
+  },
+  "conceptGroup": {
+   "id": "cleaning-body-face",
+   "name": "טיפוח גוף ופנים"
+  },
+  "size": {
+   "value": 150,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "BEIERSDORF HELLAS",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "Nivea"
   }
  },
  {
@@ -1359319,38 +1359299,6 @@
   "verified": false
  },
  {
-  "id": "g7297464386082",
-  "name": "שלישיית ספוגי רחצה",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7297464386082",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "sponge",
-  "conceptFamily": {
-   "id": "sponge",
-   "name": "ספוג רחצה"
-  },
-  "conceptGroup": {
-   "id": "cleaning-body-face",
-   "name": "טיפוח גוף ופנים"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 3
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g3270190194705",
   "name": "שלישיית ספוגים טבעיי",
   "category": "ניקיון וטואלטיקה",
@@ -1361415,7 +1361363,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108354492",
-  "basePrice": 14.5,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 10,
@@ -1363081,7 +1363029,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290104965760",
-  "basePrice": 14.5,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 7,
@@ -1365551,7 +1365499,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108356557",
-  "basePrice": 15.1,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 2,
@@ -1367629,7 +1367577,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108356519",
-  "basePrice": 14.5,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
   "chains": 9,
@@ -1369716,6 +1369664,38 @@
   "attrs": {
    "brand": "ד ר פישר"
   }
+ },
+ {
+  "id": "g718603380350",
+  "name": "שמפו סילבר לשיער מובהר",
+  "category": "ניקיון וטואלטיקה",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "718603380350",
+  "basePrice": 99,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "shampoo-silver",
+  "conceptFamily": {
+   "id": "shampoo",
+   "name": "שמפו"
+  },
+  "conceptGroup": {
+   "id": "cleaning-hair-care",
+   "name": "טיפוח שיער"
+  },
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
  },
  {
   "id": "g718603380725",
@@ -1401201,6 +1401181,47 @@
   }
  },
  {
+  "id": "g7290120301252",
+  "name": "P+20 שמפו דטוקס 250מל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "קשמיר מעבדות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290120301252",
+  "basePrice": 132,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "shampoo",
+  "conceptFamily": {
+   "id": "shampoo",
+   "name": "שמפו"
+  },
+  "conceptGroup": {
+   "id": "cleaning-hair-care",
+   "name": "טיפוח שיער"
+  },
+  "size": {
+   "value": 250,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "קשמיר מעבדות",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "code": [
+    {
+     "kind": "model",
+     "value": "P20"
+    }
+   ],
+   "brand": "קשמיר מעבדות"
+  }
+ },
+ {
   "id": "g7610458010617",
   "name": "PARO 1061 קיסם שיניים",
   "category": "ניקיון וטואלטיקה",
@@ -1418531,10 +1418552,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017088877",
-  "basePrice": 65.9,
+  "basePrice": 70.5,
   "aliases": [],
   "icon": "💊",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "incontinence-underwear",
   "conceptFamily": {
    "id": "incontinence-underwear",
@@ -1440884,40 +1440905,6 @@
   }
  },
  {
-  "id": "g7290001106341",
-  "name": "שקד טבעי",
-  "category": "פיצוחים ופירות יבשים",
-  "brand": "קטיף.",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001106341",
-  "basePrice": 80,
-  "aliases": [],
-  "icon": "🥜",
-  "chains": 1,
-  "conceptId": "almonds-snack",
-  "conceptFamily": {
-   "id": "almonds-snack",
-   "name": "שקדים קלויים"
-  },
-  "conceptGroup": {
-   "id": "nuts-roasted-raw",
-   "name": "פיצוחים ואגוזים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קטיף.",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "שקד"
-   ],
-   "brand": "קטיף"
-  }
- },
- {
   "id": "g7290001775516",
   "name": "שקד טבעי",
   "category": "פיצוחים ופירות יבשים",
@@ -1453662,7 +1453649,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290120347304",
-  "basePrice": 9.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 1,
@@ -1455814,41 +1455801,6 @@
   "verified": false,
   "attrs": {
    "brand": "מיה"
-  }
- },
- {
-  "id": "g7290013200389",
-  "name": "אורז פרסי 1 ק\"ג",
-  "category": "שימורים",
-  "brand": "זה ברור",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013200389",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "rice-white",
-  "conceptFamily": {
-   "id": "rice",
-   "name": "אורז"
-  },
-  "conceptGroup": {
-   "id": "pantry-rice-legumes-grains",
-   "name": "אורז, קטניות ודגנים"
-  },
-  "size": {
-   "value": 1000,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מוצרים זה ברור",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "זה ברור"
   }
  },
  {
@@ -1465207,10 +1465159,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014321472",
-  "basePrice": 37.9,
+  "basePrice": 35.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "sweetener",
   "conceptFamily": {
    "id": "sweetener",
@@ -1466657,14 +1466609,14 @@
   "id": "g7290122784022",
   "name": "אסם רוטב מרינדה גריל, סדרת AIR FRYER",
   "category": "שימורים",
-  "brand": "אסם השקעות בע\"מ",
+  "brand": "אסם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122784022",
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -1466682,7 +1466634,7 @@
    "flavour": [
     "גריל"
    ],
-   "brand": "אסם השקעות"
+   "brand": "אסם"
   }
  },
  {
@@ -1526846,6 +1526798,44 @@
   }
  },
  {
+  "id": "g7296073214120",
+  "name": "חתיכות אננס בסירופ850ג",
+  "category": "שימורים",
+  "brand": "KUIBURI FRUITCANNING",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296073214120",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "canned-pineapple",
+  "conceptFamily": {
+   "id": "canned",
+   "name": "מנגו בסירופ"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 850,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": "shufersal",
+  "manufacturer": "KUIBURI FRUITCANNING",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "אננס"
+   ],
+   "brand": "KUIBURI FRUITCANNING"
+  }
+ },
+ {
   "id": "g7290018195048",
   "name": "חתיכות אננס מקולף בסירופ קל",
   "category": "שימורים",
@@ -1544556,6 +1544546,44 @@
   }
  },
  {
+  "id": "g7290019816423",
+  "name": "לה פרוטה בננה סילאן65גרם",
+  "category": "שימורים",
+  "brand": "נגה גלידות שותפות מוגבלת",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019816423",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "silan",
+  "conceptFamily": {
+   "id": "silan",
+   "name": "סילאן"
+  },
+  "conceptGroup": {
+   "id": "pantry-sweet-spreads",
+   "name": "ריבה, דבש וממרחים מתוקים"
+  },
+  "size": {
+   "value": 65,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "נגה גלידות שותפות מוגבלת",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "בננה"
+   ],
+   "brand": "נגה גלידות שותפות מוגבלת"
+  }
+ },
+ {
   "id": "g8000380208371",
   "name": "לואקר ממרח אגוזי לוז",
   "category": "שימורים",
@@ -1545071,7 +1545099,7 @@
   "basePrice": 9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "pasta-fusilli",
   "conceptFamily": {
    "id": "pasta",
@@ -1583511,6 +1583539,41 @@
   }
  },
  {
+  "id": "g7296073706779",
+  "name": "מקרוני 500 גרם PUMINO",
+  "category": "שימורים",
+  "brand": "F.LLI PASTIFICIO",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296073706779",
+  "basePrice": 7.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-macaroni",
+  "conceptFamily": {
+   "id": "pasta",
+   "name": "פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": "shufersal",
+  "manufacturer": "F.LLI PASTIFICIO",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "F LLI PASTIFICIO"
+  }
+ },
+ {
   "id": "g4018722303459",
   "name": "מקרוני כוסמין אורגני 250 גרם",
   "category": "שימורים",
@@ -1600352,7 +1600415,7 @@
   "id": "g7290014017504",
   "name": "סולת מתירס לבן \"לל\"ג350ג",
   "category": "שימורים",
-  "brand": "נטורל קייקס בע\"\\מ",
+  "brand": "נטורל קייקס בע\\\"מ",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014017504",
@@ -1600376,14 +1600439,14 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "נטורל קייקס בע\"\\מ",
+  "manufacturer": "נטורל קייקס בע\\\"מ",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "diet": [
     "gluten-free"
    ],
-   "brand": "נטורל קייקס בע \\מ"
+   "brand": "נטורל קייקס בע\\ מ"
   }
  },
  {
@@ -1600943,37 +1601006,6 @@
   "verified": false,
   "attrs": {
    "brand": "דפנה א מ"
-  }
- },
- {
-  "id": "g7290117533178",
-  "name": "סומק בלאש כתום גוון 03",
-  "category": "שימורים",
-  "brand": "א. עטר ושות תמרוקים בע״מ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290117533178",
-  "basePrice": 95,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "א. עטר ושות תמרוקים בע״מ",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "code": [
-    {
-     "kind": "shade",
-     "value": "03"
-    }
-   ],
-   "brand": "א עטר ושות תמרוקים בע מ"
   }
  },
  {
@@ -1601692,31 +1601724,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011116545",
-  "basePrice": 56.5,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קרליין",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "קרליין"
-  }
- },
- {
-  "id": "g7290011116552",
-  "name": "סומק עמיד 15",
-  "category": "שימורים",
-  "brand": "קרליין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290011116552",
   "basePrice": 56.5,
   "aliases": [],
   "icon": "🥫",
@@ -1614495,7 +1614502,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119382132",
-  "basePrice": 18.5,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 8,
@@ -1684613,7 +1684620,7 @@
   "id": "g7296073459231",
   "name": "קמח רב תכליתי ללג500גרין",
   "category": "שימורים",
-  "brand": "MLYN NIEDZWIADY",
+  "brand": "NIEDZWIADY MLYN",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7296073459231",
@@ -1684637,14 +1684644,14 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": "shufersal",
-  "manufacturer": "MLYN NIEDZWIADY",
+  "manufacturer": "NIEDZWIADY MLYN",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "diet": [
     "gluten-free"
    ],
-   "brand": "MLYN NIEDZWIADY"
+   "brand": "NIEDZWIADY MLYN"
   }
  },
  {
@@ -1725776,14 +1725783,14 @@
   "id": "g7290015009485",
   "name": "שימורי שעועית אפויה ברוטב עגבניות 400 גר",
   "category": "שימורים",
-  "brand": null,
+  "brand": "דלה פרוטה",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015009485",
-  "basePrice": 9.3,
+  "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -1725794,11 +1725801,12 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "דלה פרוטה",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
-   "state": "canned"
+   "state": "canned",
+   "brand": "דלה פרוטה"
   }
  },
  {
@@ -1774784,38 +1774792,6 @@
   }
  },
  {
-  "id": "g5713795110162",
-  "name": "זוג מוצצים שחור לבן מארז",
-  "category": "תינוקות",
-  "brand": "BIBS DENMARK",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5713795110162",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 1,
-  "conceptId": "pacifier",
-  "conceptFamily": {
-   "id": "pacifier",
-   "name": "מוצץ"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 2
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "BIBS DENMARK",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "BIBS DENMARK"
-  }
- },
- {
   "id": "g5713795250875",
   "name": "זוג מוצצים שנהב בלוסום מ",
   "category": "תינוקות",
@@ -1778786,35 +1778762,6 @@
   "verified": false,
   "attrs": {
    "brand": "גרין"
-  }
- },
- {
-  "id": "g7296073375623",
-  "name": "מברשת לבקבוק נצמדת",
-  "category": "תינוקות",
-  "brand": "LUV.N`CARE",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296073375623",
-  "basePrice": 25.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 1,
-  "conceptId": "cleaning-brush",
-  "conceptFamily": {
-   "id": "cleaning",
-   "name": "מברשת ניקוי"
-  },
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "shufersal",
-  "manufacturer": "LUV.N`CARE",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "container": "bottle",
-   "brand": "LUV N CARE"
   }
  },
  {
@@ -1784523,6 +1784470,34 @@
   }
  },
  {
+  "id": "g5713795214839",
+  "name": "מוצצים לטקס ערפל/ורוד",
+  "category": "תינוקות",
+  "brand": "BIBS DENMARK",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5713795214839",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 1,
+  "conceptId": "pacifier",
+  "conceptFamily": {
+   "id": "pacifier",
+   "name": "מוצץ"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "BIBS DENMARK",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "BIBS DENMARK"
+  }
+ },
+ {
   "id": "g5713795230167",
   "name": "מוצצים לטקס פאפיה/לילך",
   "category": "תינוקות",
@@ -1786191,7 +1786166,7 @@
   "basePrice": 16.5,
   "aliases": [],
   "icon": "🍼",
-  "chains": 5,
+  "chains": 6,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
