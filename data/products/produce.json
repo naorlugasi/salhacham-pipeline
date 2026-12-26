@@ -8633,7 +8633,7 @@
    "זנגוויל (ג'ינג'ר)ארוז מגשית"
   ],
   "icon": "🥬",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "fresh-ginger",
   "conceptFamily": {
    "id": "fresh-ginger",
@@ -16548,6 +16548,38 @@
   "verified": false
  },
  {
+  "id": "g7290006878014",
+  "name": "כוסברה מהדרין",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290006878014",
+  "basePrice": 8.5,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "herb-cilantro",
+  "conceptFamily": {
+   "id": "herb",
+   "name": "עשבי תיבול"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290012032011",
   "name": "כוסברה מהדרין א. אדמה",
   "category": "ירקות ופירות",
@@ -16713,38 +16745,6 @@
   "privateLabelOf": null,
   "manufacturer": "ערוגות המשק",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290006878014",
-  "name": "כוסברה פרי האדמה מהד",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290006878014",
-  "basePrice": 8.5,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": "herb-cilantro",
-  "conceptFamily": {
-   "id": "herb",
-   "name": "עשבי תיבול"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 1
-  },
-  "sizeSource": "web",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -19570,13 +19570,14 @@
    },
    {
     "chain": "ramilevy",
-    "name": "כרובית קטיף טרי מהדר",
+    "name": "כרובית יבולי הכפר מה",
     "price": 24.9
    }
   ],
   "formerIds": [
    "g7290000013237",
    "g7290003996131",
+   "g7290011148805",
    "g7296073495840"
   ]
  },
@@ -19784,34 +19785,6 @@
   "privateLabelOf": "ramilevy",
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290011148805",
-  "name": "כרובית יבולי הכפר מה",
-  "category": "ירקות ופירות",
-  "brand": "ביכורי השקמה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290011148805",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "cauliflower",
-  "conceptFamily": {
-   "id": "cauliflower",
-   "name": "כרובית"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "ביכורי השקמה",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -34273,7 +34246,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "עגבניות שרי לובלו",
+    "name": "עגבניות שרי וויטני",
     "price": 18.9
    },
    {
@@ -34311,8 +34284,7 @@
    "g7290000013077",
    "g7290000900759",
    "g7290005678882",
-   "g7290009000115",
-   "g7290013128867"
+   "g7290009000115"
   ]
  },
  {
@@ -34731,6 +34703,34 @@
   "privateLabelOf": null,
   "manufacturer": "קטיף.",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290013128867",
+  "name": "עגבניות שרי לובלו",
+  "category": "ירקות ופירות",
+  "brand": "לובלו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290013128867",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "tomato-cherry",
+  "conceptFamily": {
+   "id": "tomato",
+   "name": "עגבניות"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -38021,7 +38021,7 @@
    },
    {
     "chain": "keshet",
-    "name": "פומלה אדומה",
+    "name": "פומלה לבנה",
     "price": 7.9
    },
    {
@@ -38069,10 +38069,64 @@
    "g7290000000137",
    "g7290000014425",
    "g7290000964362",
-   "g7290000964423",
-   "g7290009005226",
-   "g7290009005233"
+   "g7290009005226"
   ]
+ },
+ {
+  "id": "g7290009005233",
+  "name": "פומלה אדומה",
+  "category": "ירקות ופירות",
+  "brand": "אראל תוצרת חקלאית בע",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290009005233",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "pomelo",
+  "conceptFamily": {
+   "id": "pomelo",
+   "name": "פומלה"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אראל תוצרת חקלאית בע",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290000964423",
+  "name": "פומלה אדומה",
+  "category": "ירקות ופירות",
+  "brand": "קטיף.",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000964423",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "pomelo",
+  "conceptFamily": {
+   "id": "pomelo",
+   "name": "פומלה"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "קטיף.",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290009137040",
@@ -48877,28 +48931,6 @@
   ]
  },
  {
-  "id": "g7290120122857",
-  "name": "קרוסלה ענבים נפתחת 4",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120122857",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290101110088",
   "name": "קרח אננס 80 גרם",
   "category": "ירקות ופירות",
@@ -56941,7 +56973,7 @@
    },
    {
     "chain": "keshet",
-    "name": "תפוז דם",
+    "name": "תפוזים",
     "price": 7.9
    },
    {
@@ -58449,28 +58481,6 @@
   "isWeighted": true,
   "gtin": "7290002204169",
   "basePrice": 13.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290120122901",
-  "name": "תפוח נפתח 30 ס\"מ - א",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290120122901",
-  "basePrice": 5.9,
   "aliases": [],
   "icon": "🥬",
   "chains": 1,
