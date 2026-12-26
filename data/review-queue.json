@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T12:50:56.015Z",
+ "generatedAt": "2026-12-26T14:36:25.529Z",
  "count": 2111,
  "byRule": {
   "label-vs-rules": 430,
@@ -49618,42 +49618,6 @@
    ]
   },
   {
-   "id": "g8008660210014",
-   "name": "מעדן ריבה מנץ אנד גאססר משמש 300 גר",
-   "category": "חלב וביצים",
-   "conceptId": "pudding-fruit",
-   "chains": 5,
-   "names": [
-    "hazihinam: מעדן פרי משמש 100% רכיבי פרי",
-    "keshet: מעדן ריבת משמש 300 ג",
-    "mck: מעדן משמש מנז אנד גאסר",
-    "ramilevy: מעדן משמש 300 גר",
-    "tivtaam: מעדן ריבה מנץ אנד גאססר משמש 300 גר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner pudding-fruit (3 chain(s): hazihinam, mck, ramilevy) rejected by jam (2 chain(s): keshet, tivtaam)",
-     "gtin": "8008660210014",
-     "winner": "pudding-fruit",
-     "rejecting": [
-      "jam"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "mck",
-      "ramilevy"
-     ],
-     "typedChains": [
-      "keshet",
-      "tivtaam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g8008660210052",
    "name": "מעדן ריבה מנץ אנד גאססר תפוז 320 גר",
    "category": "חלב וביצים",
@@ -49683,6 +49647,42 @@
       "ramilevy"
      ],
      "typedChains": [
+      "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g8008660210014",
+   "name": "מעדן ריבה מנץ אנד גאססר משמש 300 גר",
+   "category": "חלב וביצים",
+   "conceptId": "pudding-fruit",
+   "chains": 5,
+   "names": [
+    "hazihinam: מעדן פרי משמש 100% רכיבי פרי",
+    "keshet: מעדן ריבת משמש 300 ג",
+    "mck: מעדן משמש מנז אנד גאסר",
+    "ramilevy: מעדן משמש 300 גר",
+    "tivtaam: מעדן ריבה מנץ אנד גאססר משמש 300 גר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner pudding-fruit (3 chain(s): hazihinam, mck, ramilevy) rejected by jam (2 chain(s): keshet, tivtaam)",
+     "gtin": "8008660210014",
+     "winner": "pudding-fruit",
+     "rejecting": [
+      "jam"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck",
+      "ramilevy"
+     ],
+     "typedChains": [
+      "keshet",
       "tivtaam"
      ],
      "suggestion": null
