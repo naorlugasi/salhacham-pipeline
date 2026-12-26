@@ -1,18 +1,18 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T03:35:30.621Z",
- "count": 2113,
+ "generatedAt": "2026-12-26T04:20:03.581Z",
+ "count": 2110,
  "byRule": {
   "label-vs-rules": 430,
-  "concept-category": 169,
+  "concept-category": 170,
   "size-disagreement": 622,
-  "name-disagreement": 615,
+  "name-disagreement": 612,
   "truncated-name": 42,
   "type-word": 31,
   "department-contradiction": 15,
   "attrs-conflict": 36,
   "typed-minority-lost": 242,
-  "typed-majority-lost": 31,
+  "typed-majority-lost": 30,
   "barcode-collision": 6
  },
  "items": [
@@ -2285,6 +2285,24 @@
      "priority": "high",
      "detail": "keshet קוראת לברקוד \"שמונה שמונה 400 גר\", השאר: \"ביגלה 8 8 400 גרם\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290020435248",
+   "name": "בילטונג חטיפי בשר בר",
+   "category": "חטיפים וממתקים",
+   "conceptId": "beef-jerky",
+   "chains": 1,
+   "names": [
+    "tivtaam: בילטונג חטיפי בשר בר"
+   ],
+   "checks": [
+    {
+     "rule": "concept-category",
+     "priority": "high",
+     "detail": "המושג \"בשר מיובש (ג'רקי/בילטונג)\" שייך לבשר ועוף, המוצר בחטיפים וממתקים",
+     "suggestion": "לבדוק אם המושג נכון; אם לא - conceptId: null ברשומה"
     }
    ]
   },
@@ -5185,8 +5203,9 @@
    "name": "מיימונס מלבי 100 גרם",
    "category": "חלב וביצים",
    "conceptId": "malabi",
-   "chains": 5,
+   "chains": 6,
    "names": [
+    "carrefour: מלבי 100גר",
     "mck: מלאבי",
     "ramilevy: מיימונס מלבי 100 גרם",
     "tivtaam: תערובת מלבי 100 גר",
@@ -5196,7 +5215,7 @@
     {
      "rule": "name-disagreement",
      "priority": "high",
-     "detail": "mck קוראת לברקוד \"מלאבי\", השאר: \"מיימונס מלבי 100 גרם\"",
+     "detail": "mck קוראת לברקוד \"מלאבי\", השאר: \"מלבי 100גר\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -6664,25 +6683,6 @@
    ]
   },
   {
-   "id": "g7860001952783",
-   "name": "סט 2 מסננות כיור פרפר נירוסטה פורטונה",
-   "category": "כללי",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "hazihinam: סט 2 מסננות כיור פרפר נירוסטה פורטונה",
-    "tivtaam: מסנן לכיור פטנט סט 2"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "hazihinam קוראת לברקוד \"סט 2 מסננות כיור פרפר נירוסטה פורטונה\", השאר: \"מסנן לכיור פטנט סט 2\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g6985425120844",
    "name": "סט ששת",
    "category": "כללי",
@@ -7690,27 +7690,6 @@
    ]
   },
   {
-   "id": "g7290000530109",
-   "name": "זוג קבנוס בוואקום 36",
-   "category": "מעדנייה",
-   "conceptId": "kabanos",
-   "chains": 4,
-   "names": [
-    "carrefour: זוג קבנוס בוואקום 36",
-    "keshet: קבנוס מארז זוג 360 ג",
-    "osherad: זוג קבנוס זוגלובק 2*",
-    "yochananof: זוג קבאנוס וואקום"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "yochananof קוראת לברקוד \"זוג קבאנוס וואקום\", השאר: \"זוג קבנוס בוואקום 36\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g7290000106526",
    "name": "חגיגה ירוקה להקפצה 800 גרם",
    "category": "מעדנייה",
@@ -8155,6 +8134,26 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "yochananof קוראת לברקוד \"צברקי מטוגנים 6 יחי\", השאר: \"צ'בורקי כיסוני בקר מטוגן 300 גרם\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290000530109",
+   "name": "קבנוס מארז זוג 360 ג",
+   "category": "מעדנייה",
+   "conceptId": "kabanos",
+   "chains": 3,
+   "names": [
+    "keshet: קבנוס מארז זוג 360 ג",
+    "osherad: זוג קבנוס זוגלובק 2*",
+    "yochananof: זוג קבאנוס וואקום"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "yochananof קוראת לברקוד \"זוג קבאנוס וואקום\", השאר: \"קבנוס מארז זוג 360 ג\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -9616,25 +9615,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "mck קוראת לברקוד \"לגוף, לפנים ולשיער\", השאר: \"ג'ל רחצה MEN אפקטיב\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g5000204240726",
-   "name": "ארוסול פריז קוטל זוח",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "carrefour: ארוסול פריז קוטל זוח",
-    "ramilevy: רייד ספריי מקפיא חרק"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "carrefour קוראת לברקוד \"ארוסול פריז קוטל זוח\", השאר: \"רייד ספריי מקפיא חרק\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -12214,25 +12194,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "mck קוראת לברקוד \"טורטיליוני 500 גר\", השאר: \"בילאג'ו פסטה ריגטוני\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g8076809523707",
-   "name": "ברילה ספגטי קסטלונה",
-   "category": "שימורים",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "hazihinam: ברילה ספגטי קסטלונה",
-    "mck: פסטה קסטלנה 500 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "hazihinam קוראת לברקוד \"ברילה ספגטי קסטלונה\", השאר: \"פסטה קסטלנה 500 גרם\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -17696,12 +17657,11 @@
    "name": "גרעיני תירס להכנת פופקורן במיקרוגל בטעם טבעי, בתוספת מלח",
    "category": "חטיפים וממתקים",
    "conceptId": "popcorn-microwave",
-   "chains": 9,
+   "chains": 8,
    "names": [
     "quik: הוט פופ קידס פופקורן",
     "hazihinam: גרעיני תירס להכנת פופקורן במיקרוגל בטעם טבעי, בתוספת מלח",
     "keshet: הוטפופ קידס פופקורן",
-    "mck: פופקורן למיקרוגל בתוספת מלח",
     "ramilevy: הוטפופ קידס",
     "shukcity: הוטפופ קידס פלוס גביעים 100 גרם 5 יחידות",
     "tivtaam: חמישיה הוטפופ קידס 500 גרם",
@@ -19471,7 +19431,7 @@
    "name": "עד חצות כוכבים שוקולד ביסקוויט 168 גרם",
    "category": "חטיפים וממתקים",
    "conceptId": null,
-   "chains": 8,
+   "chains": 9,
    "names": [
     "carrefour: עוגיות עד חצות כוכבי",
     "hazihinam: עד חצות כוכבים שוקולד ביסקוויט 168 גרם",
@@ -44953,6 +44913,51 @@
    ]
   },
   {
+   "id": "g7290012245336",
+   "name": "גולד סטייק צ'יפס 1.5 ק\"ג קפוא זן.",
+   "category": "מעדנייה",
+   "conceptId": "fries-frozen",
+   "chains": 10,
+   "names": [
+    "carrefour: גולד סטייק צ'יפס קפ",
+    "hazihinam: צ'יפס סטייק בחיתוך עבה",
+    "keshet: סטייק ציפס גולד 1.5",
+    "mck: ציפס סטייק בחיתוך עבה",
+    "ramilevy: גולד סטייק ציפס 1.5",
+    "shukcity: גולד סטייק צ'יפס 1.5 ק\"ג קפוא זן.",
+    "tivtaam: גולד סטייק ציפס 1.5 ק\"ג",
+    "victory: גולד סטייק צפיס 1.5 קג קפואזן",
+    "yochananof: סטייק ציפס קפוא 1.5",
+    "yochananof_b: סטייק ציפס קפוא 1.5"
+   ],
+   "checks": [
+    {
+     "rule": "typed-majority-lost",
+     "priority": "high",
+     "detail": "vote winner potato-chip-seasoned (4 chain(s): carrefour, hazihinam, keshet, mck) rejected by fries-frozen (5 chain(s): ramilevy, shukcity, tivtaam, yochananof, yochananof_b)",
+     "gtin": "7290012245336",
+     "winner": "potato-chip-seasoned",
+     "rejecting": [
+      "fries-frozen"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "keshet",
+      "mck"
+     ],
+     "typedChains": [
+      "ramilevy",
+      "shukcity",
+      "tivtaam",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290110321604",
    "name": "קוביות גבינה בולגרית מעודנת 5% פיראוס 200 גרם",
    "category": "חלב וביצים",
@@ -46023,49 +46028,6 @@
      ],
      "typedChains": [
       "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290012245336",
-   "name": "גולד סטייק צ'יפס 1.5 ק\"ג קפוא זן.",
-   "category": "מעדנייה",
-   "conceptId": "fries-frozen",
-   "chains": 9,
-   "names": [
-    "carrefour: גולד סטייק צ'יפס קפ",
-    "hazihinam: צ'יפס סטייק בחיתוך עבה",
-    "keshet: סטייק ציפס גולד 1.5",
-    "mck: ציפס סטייק בחיתוך עבה",
-    "shukcity: גולד סטייק צ'יפס 1.5 ק\"ג קפוא זן.",
-    "tivtaam: גולד סטייק ציפס 1.5 ק\"ג",
-    "victory: גולד סטייק צפיס 1.5 קג קפואזן",
-    "yochananof: סטייק ציפס קפוא 1.5",
-    "yochananof_b: סטייק ציפס קפוא 1.5"
-   ],
-   "checks": [
-    {
-     "rule": "typed-majority-lost",
-     "priority": "high",
-     "detail": "vote winner potato-chip-seasoned (4 chain(s): carrefour, hazihinam, keshet, mck) rejected by fries-frozen (4 chain(s): shukcity, tivtaam, yochananof, yochananof_b)",
-     "gtin": "7290012245336",
-     "winner": "potato-chip-seasoned",
-     "rejecting": [
-      "fries-frozen"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "keshet",
-      "mck"
-     ],
-     "typedChains": [
-      "shukcity",
-      "tivtaam",
-      "yochananof",
-      "yochananof_b"
      ],
      "suggestion": null
     }
@@ -51877,36 +51839,6 @@
      "priority": "high",
      "detail": "vote winner icecream-stick (1 chain(s): ramilevy) rejected by icecream-multipack (1 chain(s): osherad)",
      "gtin": "7290002552345",
-     "winner": "icecream-stick",
-     "rejecting": [
-      "icecream-multipack"
-     ],
-     "winnerChains": [
-      "ramilevy"
-     ],
-     "typedChains": [
-      "osherad"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290004575502",
-   "name": "גליגל שלגונים בטעם ו",
-   "category": "חטיפים וממתקים",
-   "conceptId": "icecream-stick",
-   "chains": 2,
-   "names": [
-    "osherad: שלגוני גלי גל 8 יח",
-    "ramilevy: גליגל שלגונים בטעם ו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-majority-lost",
-     "priority": "high",
-     "detail": "vote winner icecream-stick (1 chain(s): ramilevy) rejected by icecream-multipack (1 chain(s): osherad)",
-     "gtin": "7290004575502",
      "winner": "icecream-stick",
      "rejecting": [
       "icecream-multipack"
