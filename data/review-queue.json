@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-25T23:21:46.403Z",
+ "generatedAt": "2026-12-26T00:09:47.633Z",
  "count": 2113,
  "byRule": {
   "label-vs-rules": 430,
@@ -14429,12 +14429,11 @@
    "name": "פיצה מרגריטה עם זיתי",
    "category": "מאפים ולחם",
    "conceptId": "frozen-pizza-ready",
-   "chains": 5,
+   "chains": 4,
    "names": [
     "hazihinam: פיצה עם זיתים",
     "mck: פיצה עם זיתים 125 גרם",
-    "yochananof: פיצה מרגריטה עם זיתי",
-    "tivtaam: פיצה זיתים 125 גרם"
+    "yochananof: פיצה מרגריטה עם זיתי"
    ],
    "checks": [
     {
@@ -18380,18 +18379,17 @@
    "name": "חמצוצים 4 טעמים טבעי 50 גרם",
    "category": "חטיפים וממתקים",
    "conceptId": "candy-sour-sticks",
-   "chains": 4,
+   "chains": 3,
    "names": [
     "hazihinam: חמצוצים 4 טעמים טבעי 50 גרם",
     "mck: חמצוצים 4 טעמים טבעי 40גר`",
-    "ramilevy: סוכריות גומי חמצוצים",
-    "tivtaam: חמצוצים 4 טעמים טבעי 40 גרם"
+    "ramilevy: סוכריות גומי חמצוצים"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 50g (\"חמצוצים 4 טעמים טבעי 50 גרם\") / 40g (\"חמצוצים 4 טעמים טבעי 40 גרם\"); נבחר 40g",
+     "detail": "גדלים שונים מהשמות: 50g (\"חמצוצים 4 טעמים טבעי 50 גרם\") / 40g (\"חמצוצים 4 טעמים טבעי 40גר`\"); נבחר 40g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -23994,10 +23992,11 @@
    "name": "אריזת זיקוקים 3X10יח",
    "category": "כללי",
    "conceptId": null,
-   "chains": 4,
+   "chains": 5,
    "names": [
     "carrefour: אריזת זיקוקים 3X10יח",
     "shufersal: זיקוק דק 3 יחי",
+    "tivtaam: זיקוק דק *3 בשקי",
     "yochananof_b: אריזת זיקוקים 10*3 י"
    ],
    "checks": [
@@ -34415,7 +34414,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 560g (\"זיתים ירוקים שלמים בינוניים 560 גר בית ה\") / 340g (\"זית ירוק A2 בית השיטה 340 גרם\"); נבחר ללא",
+     "detail": "גדלים שונים מהשמות: 560g (\"זיתים ירוקים שלמים בינוניים 560 גר בית ה\") / 340g (\"זית ירוק A2 בית השיטה 340 גרם\"); נבחר 340g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -50130,40 +50129,6 @@
    ]
   },
   {
-   "id": "g25675301092",
-   "name": "חמצוצים 4 טעמים טבעי 50 גרם",
-   "category": "חטיפים וממתקים",
-   "conceptId": "candy-sour-sticks",
-   "chains": 4,
-   "names": [
-    "hazihinam: חמצוצים 4 טעמים טבעי 50 גרם",
-    "mck: חמצוצים 4 טעמים טבעי 40גר`",
-    "ramilevy: סוכריות גומי חמצוצים",
-    "tivtaam: חמצוצים 4 טעמים טבעי 40 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner candy-sour-sticks (3 chain(s): hazihinam, mck, tivtaam) rejected by candy-gummy (1 chain(s): ramilevy)",
-     "gtin": "25675301092",
-     "winner": "candy-sour-sticks",
-     "rejecting": [
-      "candy-gummy"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "mck",
-      "tivtaam"
-     ],
-     "typedChains": [
-      "ramilevy"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g4820180816552",
    "name": "עוגיות עם פתיתי שיבולת שועל ושבבי קוקוס",
    "category": "חטיפים וממתקים",
@@ -50935,6 +50900,38 @@
      ],
      "typedChains": [
       "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g25675301092",
+   "name": "חמצוצים 4 טעמים טבעי 50 גרם",
+   "category": "חטיפים וממתקים",
+   "conceptId": "candy-sour-sticks",
+   "chains": 3,
+   "names": [
+    "hazihinam: חמצוצים 4 טעמים טבעי 50 גרם",
+    "mck: חמצוצים 4 טעמים טבעי 40גר`",
+    "ramilevy: סוכריות גומי חמצוצים"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner candy-sour-sticks (2 chain(s): hazihinam, mck) rejected by candy-gummy (1 chain(s): ramilevy)",
+     "gtin": "25675301092",
+     "winner": "candy-sour-sticks",
+     "rejecting": [
+      "candy-gummy"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck"
+     ],
+     "typedChains": [
+      "ramilevy"
      ],
      "suggestion": null
     }
