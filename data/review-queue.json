@@ -1,18 +1,18 @@
 {
  "version": 1,
- "generatedAt": "2026-12-26T04:20:03.581Z",
- "count": 2110,
+ "generatedAt": "2026-12-26T04:47:06.913Z",
+ "count": 2111,
  "byRule": {
   "label-vs-rules": 430,
   "concept-category": 170,
-  "size-disagreement": 622,
+  "size-disagreement": 623,
   "name-disagreement": 612,
   "truncated-name": 42,
   "type-word": 31,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 242,
-  "typed-majority-lost": 30,
+  "typed-minority-lost": 241,
+  "typed-majority-lost": 31,
   "barcode-collision": 6
  },
  "items": [
@@ -3674,11 +3674,12 @@
    "name": "סאוור סטיקס Sour Sticks בטעם אוכמניות",
    "category": "חטיפים וממתקים",
    "conceptId": "candy-sour-sticks",
-   "chains": 4,
+   "chains": 5,
    "names": [
     "hazihinam: סאוור סטיקס Sour Sticks בטעם אוכמניות",
     "mck: מקלות חמוצות 50 ג פטל",
     "ramilevy: סוכריות חמצוצים בטעם",
+    "shukcity: מקלות חמצוצים פטל פשקז 50 גרם",
     "tivtaam: מקלות חמצוצים פטל 50 גרם"
    ],
    "checks": [
@@ -35466,6 +35467,31 @@
    ]
   },
   {
+   "id": "g7290018989937",
+   "name": "מארז זוג עדשים חומות יכין 2*200 גרם",
+   "category": "שימורים",
+   "conceptId": "lentils",
+   "chains": 8,
+   "names": [
+    "hazihinam: עדשים חומות יכין 200*2 2*200 גרם",
+    "keshet: זוג עדשים חומות יכין",
+    "mck: עדשים חומוס זוגות",
+    "ramilevy: עדשים חומות זוג 115ג",
+    "shufersal: עדשים חומות יכין 2 200*ג",
+    "shukcity: מארז זוג עדשים חומות יכין 2*200 גרם",
+    "tivtaam: עדשים חומות יכין 200 גר*2 יח",
+    "yochananof: עדשים חומות יכין זוג"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 400g (\"עדשים חומות יכין 200 גר*2 יח\") / 2unit (\"עדשים חומות יכין זוג\") / 230g (\"עדשים חומות זוג 115ג\"); נבחר 400g",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
    "id": "g6934731200078",
    "name": "מזרח ומערב אטריות טריות דקות 200 גרם",
    "category": "שימורים",
@@ -37048,30 +37074,6 @@
    ]
   },
   {
-   "id": "g7290018989937",
-   "name": "עדשים חומות יכין 200*2 2*200 גרם",
-   "category": "שימורים",
-   "conceptId": "lentils",
-   "chains": 7,
-   "names": [
-    "hazihinam: עדשים חומות יכין 200*2 2*200 גרם",
-    "keshet: זוג עדשים חומות יכין",
-    "mck: עדשים חומוס זוגות",
-    "ramilevy: עדשים חומות זוג 115ג",
-    "shufersal: עדשים חומות יכין 2 200*ג",
-    "tivtaam: עדשים חומות יכין 200 גר*2 יח",
-    "yochananof: עדשים חומות יכין זוג"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 400g (\"עדשים חומות יכין 200 גר*2 יח\") / 2unit (\"עדשים חומות יכין זוג\") / 230g (\"עדשים חומות זוג 115ג\"); נבחר 400g",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
    "id": "g7290017871998",
    "name": "פודינג אינסטנט בטעם וניל טוסו 30 גרם",
    "category": "שימורים",
@@ -37801,12 +37803,13 @@
    "name": "קנור נמס בכוס אקסטרה מרק ירקות עם המון אטריות 32 גרם",
    "category": "שימורים",
    "conceptId": null,
-   "chains": 10,
+   "chains": 11,
    "names": [
     "quik: מרק נמס בכוס אקסטרה",
     "yochananof_b: נמס בכוס אקסטרה ירקו",
     "mck: נמס בכוס אקסטרה ירקות",
     "shufersal: נמס בכוס אקסטרה ירקות32ג",
+    "shukcity: קנור נמס בכוס אקסטרה ירקות 32 גרם",
     "tivtaam: מרק נמס בכוס אקסטרה ירקות ואיטריות קנור",
     "victory: נמס בכוס אקסטרה ירקות 32 גר ADR2 קנור"
    ],
@@ -40090,6 +40093,25 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 4unit (\"LA BELLE מגבונים לחים פרימיום בבישום עדין מארז רביעייה\") / 256unit (\"מגבונים לחים לה בל 4*64 יחידות\"); נבחר 256unit",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
+   "id": "g7290019612124",
+   "name": "LA BELLE מגבונים לחים פרימיום ללא בבישום עדין מארז רביעייה",
+   "category": "תינוקות",
+   "conceptId": "baby-wipes",
+   "chains": 2,
+   "names": [
+    "shukcity: LA BELLE מגבונים לחים פרימיום ללא בבישום עדין מארז רביעייה",
+    "tivtaam: מגבונים לחים פרימיום לה בל 4*64 יחידות"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 4unit (\"LA BELLE מגבונים לחים פרימיום ללא בבישום עדין מארז רביעייה\") / 256unit (\"מגבונים לחים פרימיום לה בל 4*64 יחידות\"); נבחר 256unit",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -44155,6 +44177,54 @@
    ]
   },
   {
+   "id": "g7290000318042",
+   "name": "פסטרמה רוסטביף יחיעם 150",
+   "category": "מעדנייה",
+   "conceptId": "roast-beef",
+   "chains": 11,
+   "names": [
+    "carrefour: יחיעם רוסטביף 150 גר",
+    "hazihinam: יחיעם רוסטביף 150 גרם",
+    "keshet: רוסטביף 150 גר",
+    "osherad: רוסטביף יחיעם רבנות",
+    "quik: יחיעם רוסטביף 150 גר",
+    "ramilevy: רוסטביף פרימיום יחיע",
+    "shufersal: פסטרמה רוסטביף יחיעם 150",
+    "shukcity: רוסטביף 150 גרם יחיעם",
+    "victory: רוסטביף 150 גר יחיעם",
+    "yochananof: רוסטביף 150 גרם",
+    "yochananof_b: רוסטביף 150 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner roast-beef (10 chain(s): carrefour, hazihinam, keshet, osherad, quik, ramilevy, shukcity, victory, yochananof, yochananof_b) rejected by pastrami-other (1 chain(s): shufersal)",
+     "gtin": "7290000318042",
+     "winner": "roast-beef",
+     "rejecting": [
+      "pastrami-other"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "keshet",
+      "osherad",
+      "quik",
+      "ramilevy",
+      "shukcity",
+      "victory",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "shufersal"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290003229192",
    "name": "כתף בקר מעושנת 400 גרם",
    "category": "מעדנייה",
@@ -45088,52 +45158,6 @@
      ],
      "typedChains": [
       "osherad"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290000318042",
-   "name": "פסטרמה רוסטביף יחיעם 150",
-   "category": "מעדנייה",
-   "conceptId": "roast-beef",
-   "chains": 10,
-   "names": [
-    "carrefour: יחיעם רוסטביף 150 גר",
-    "hazihinam: יחיעם רוסטביף 150 גרם",
-    "keshet: רוסטביף 150 גר",
-    "osherad: רוסטביף יחיעם רבנות",
-    "quik: יחיעם רוסטביף 150 גר",
-    "ramilevy: רוסטביף פרימיום יחיע",
-    "shufersal: פסטרמה רוסטביף יחיעם 150",
-    "victory: רוסטביף 150 גר יחיעם",
-    "yochananof: רוסטביף 150 גרם",
-    "yochananof_b: רוסטביף 150 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner roast-beef (9 chain(s): carrefour, hazihinam, keshet, osherad, quik, ramilevy, victory, yochananof, yochananof_b) rejected by pastrami-other (1 chain(s): shufersal)",
-     "gtin": "7290000318042",
-     "winner": "roast-beef",
-     "rejecting": [
-      "pastrami-other"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "keshet",
-      "osherad",
-      "quik",
-      "ramilevy",
-      "victory",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "shufersal"
      ],
      "suggestion": null
     }
@@ -50125,6 +50149,40 @@
    ]
   },
   {
+   "id": "g7290002538325",
+   "name": "קרמבו ארטיק מוקה 8 יחידות",
+   "category": "חטיפים וממתקים",
+   "conceptId": "krembo",
+   "chains": 4,
+   "names": [
+    "ramilevy: קרמבו 8יח ארטיק מוקה",
+    "shukcity: קרמבו ארטיק מוקה 8 יחידות",
+    "yochananof: קרמבו בטעם מוקה \"ארט",
+    "yochananof_b: קרמבו בטעם מוקה \"ארט"
+   ],
+   "checks": [
+    {
+     "rule": "typed-majority-lost",
+     "priority": "high",
+     "detail": "vote winner krembo (2 chain(s): yochananof, yochananof_b) rejected by icecream-multipack (2 chain(s): ramilevy, shukcity)",
+     "gtin": "7290002538325",
+     "winner": "krembo",
+     "rejecting": [
+      "icecream-multipack"
+     ],
+     "winnerChains": [
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "ramilevy",
+      "shukcity"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g46214372250",
    "name": "עוגיות שטרודל עם מילוי תפוחי עץ",
    "category": "חטיפים וממתקים",
@@ -50957,38 +51015,6 @@
      ],
      "typedChains": [
       "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290002538325",
-   "name": "קרמבו 8יח ארטיק מוקה",
-   "category": "חטיפים וממתקים",
-   "conceptId": "krembo",
-   "chains": 3,
-   "names": [
-    "ramilevy: קרמבו 8יח ארטיק מוקה",
-    "yochananof: קרמבו בטעם מוקה \"ארט",
-    "yochananof_b: קרמבו בטעם מוקה \"ארט"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner krembo (2 chain(s): yochananof, yochananof_b) rejected by icecream-multipack (1 chain(s): ramilevy)",
-     "gtin": "7290002538325",
-     "winner": "krembo",
-     "rejecting": [
-      "icecream-multipack"
-     ],
-     "winnerChains": [
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "ramilevy"
      ],
      "suggestion": null
     }

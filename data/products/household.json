@@ -7448,7 +7448,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "bleach",
   "conceptFamily": {
    "id": "bleach",
@@ -12959,10 +12959,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012962165",
-  "basePrice": 4,
+  "basePrice": 3.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "gloves-household",
   "conceptFamily": {
    "id": "gloves",
@@ -12972,8 +12972,12 @@
    "id": "cleaning-tools",
    "name": "אביזרי ניקיון"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 2
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "B.H.R. & P.P",
   "manufacturerKnown": true,
@@ -24129,7 +24133,7 @@
   "basePrice": 9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "toothpaste",
   "conceptFamily": {
    "id": "toothpaste",
@@ -24144,7 +24148,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אורביטול",
   "manufacturerKnown": true,
@@ -25958,7 +25962,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "all-purpose-cleaner",
   "conceptFamily": {
    "id": "all-purpose-cleaner",
@@ -36835,7 +36839,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "deodorant",
   "conceptFamily": {
    "id": "deodorant",
@@ -49723,38 +49727,6 @@
   "verified": false
  },
  {
-  "id": "g7290116531779",
-  "name": "דפי מרכך למייבש כחול 40 יח בדין",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "בדין",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290116531779",
-  "basePrice": 21.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 10,
-  "conceptId": "dryer-sheets",
-  "conceptFamily": {
-   "id": "dryer",
-   "name": "דפי מייבש"
-  },
-  "conceptGroup": {
-   "id": "cleaning-laundry",
-   "name": "כביסה"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 40
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קלין טסט פרודקטס",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g96619316861",
   "name": "דפי רדיד אלומיניום ק",
   "category": "ניקיון וטואלטיקה",
@@ -49781,6 +49753,38 @@
   "manufacturer": "קוסקו הולסייל",
   "manufacturerKnown": true,
   "verified": false
+ },
+ {
+  "id": "g7290116531779",
+  "name": "דפים ריחניים למייבש כביסה בדין כחול 40 יחידות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "בדין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290116531779",
+  "basePrice": 20.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 11,
+  "conceptId": "dryer-sheets",
+  "conceptFamily": {
+   "id": "dryer",
+   "name": "דפי מייבש"
+  },
+  "conceptGroup": {
+   "id": "cleaning-laundry",
+   "name": "כביסה"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 40
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "קלין טסט פרודקטס",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g3337871330262",
@@ -133110,12 +133114,12 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000293073",
-  "basePrice": 21.9,
+  "basePrice": 22.9,
   "aliases": [
-   "סנו מקסימה מרכך כביסה ביו 4 ליטר"
+   "מרכך כביסה ביו סנו מקסימה 4 ליטר"
   ],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "fabric-softener",
   "conceptFamily": {
    "id": "fabric-softener",
@@ -136090,10 +136094,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108358407",
-  "basePrice": 21.9,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "fabric-softener",
   "conceptFamily": {
    "id": "fabric-softener",
@@ -141461,7 +141465,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "fabric-softener",
   "conceptFamily": {
    "id": "fabric-softener",
@@ -145390,7 +145394,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "toothpaste",
   "conceptFamily": {
    "id": "toothpaste",
@@ -195344,10 +195348,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108354249",
-  "basePrice": 10.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 8,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -209961,7 +209965,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -212566,7 +212570,7 @@
  },
  {
   "id": "g7290115480337",
-  "name": "פרוול נוזל כביסה לבגדים צבעוניים אדום 2.",
+  "name": "פרוול נוזל כביסה לבגדים צבעוניים אדום 2.5 ליטר",
   "category": "ניקיון וטואלטיקה",
   "brand": "Perwoll",
   "unit": "יח'",
@@ -212575,7 +212579,7 @@
   "basePrice": 39.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "laundry-detergent-liquid",
   "conceptFamily": {
    "id": "laundry",
@@ -212607,7 +212611,7 @@
   "basePrice": 39.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "laundry-detergent-liquid",
   "conceptFamily": {
    "id": "laundry",
@@ -212624,7 +212628,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "הנקל סוד",
+  "manufacturer": "גורי הנקל סוד",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -214373,7 +214377,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "floor-cleaner",
   "conceptFamily": {
    "id": "floor-cleaner",
@@ -233098,10 +233102,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290108201864",
-  "basePrice": 34.5,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "laundry-detergent-pods",
   "conceptFamily": {
    "id": "laundry",
@@ -250270,10 +250274,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012823398",
-  "basePrice": 12.5,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "cleaning-wipes",
   "conceptFamily": {
    "id": "cleaning",
@@ -250283,12 +250287,8 @@
    "id": "cleaning-tools",
    "name": "אביזרי ניקיון"
   },
-  "size": {
-   "value": 10,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "סנו מפעלי ברונו",
   "manufacturerKnown": true,
@@ -286436,7 +286436,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
