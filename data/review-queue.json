@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T10:44:51.138Z",
- "count": 2094,
+ "generatedAt": "2026-12-27T12:00:26.103Z",
+ "count": 2095,
  "byRule": {
   "label-vs-rules": 429,
   "concept-category": 169,
@@ -11,7 +11,7 @@
   "type-word": 31,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 238,
+  "typed-minority-lost": 239,
   "typed-majority-lost": 31,
   "barcode-collision": 6
  },
@@ -30698,6 +30698,27 @@
    ]
   },
   {
+   "id": "g7290111341496",
+   "name": "דיפנד תחבושות עם כנפיים לייט לבריחת שתן לנשים",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "sanitary-pads",
+   "chains": 4,
+   "names": [
+    "hazihinam: דיפנד תחבושות עם כנפיים לייט לבריחת שתן לנשים",
+    "ramilevy: דיפנד תחבושות מיני א",
+    "shufersal: דיפנד תח אקטיב פיט 12יח",
+    "tivtaam: תחבושות דיפנד מיני אקטיב לנשים 14 יח"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 12unit (\"דיפנד תח אקטיב פיט 12יח\") / 14unit (\"תחבושות דיפנד מיני אקטיב לנשים 14 יח\"); נבחר 14unit",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
    "id": "g7290111348242",
    "name": "האגיס 3 נייר טואלט לח לילדים בניחוח פירות",
    "category": "ניקיון וטואלטיקה",
@@ -32508,27 +32529,6 @@
      "priority": "low",
      "detail": "התווית ניקיון וטואלטיקה, מילות המפתח אומרות חלב וביצים",
      "suggestion": "לאשר או לתקן את התווית"
-    }
-   ]
-  },
-  {
-   "id": "g7290111341496",
-   "name": "תחבושות דיפנד מיני אקטיב לנשים 14 יח",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "sanitary-pads",
-   "chains": 4,
-   "names": [
-    "hazihinam: תחבושות לבריחת שתן מיני אקטיב פיט",
-    "ramilevy: דיפנד תחבושות מיני א",
-    "shufersal: דיפנד תח אקטיב פיט 12יח",
-    "tivtaam: תחבושות דיפנד מיני אקטיב לנשים 14 יח"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 12unit (\"דיפנד תח אקטיב פיט 12יח\") / 14unit (\"תחבושות דיפנד מיני אקטיב לנשים 14 יח\"); נבחר 14unit",
-     "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
   },
@@ -43122,6 +43122,51 @@
      "winnerChains": [
       "mck",
       "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290112340276",
+   "name": "פינוקיות עוגיות במילוי קרם קפה נמס ושבבי צימקאו",
+   "category": "חטיפים וממתקים",
+   "conceptId": "cookies",
+   "chains": 11,
+   "names": [
+    "carrefour: פינוקיות עוגיית קרם",
+    "hazihinam: פינוקיות עוגיות במילוי קרם קפה נמס ושבבי צימקאו",
+    "keshet: עוגיות עלית קרם קפה",
+    "mck: פינוקיות קפה נמס",
+    "osherad: עוגיות פינוקיות קפה",
+    "quik: פינוקיות עוגיית קרם",
+    "ramilevy: עוגיית קרם קפה נמס 2",
+    "shufersal: פינוקיות קרם קפה נמס200ג",
+    "tivtaam: עוגית קרם קפה נמס 200 גרם",
+    "yochananof: עוגיות קרם קפה נמס 2",
+    "yochananof_b: עוגיות קרם קפה נמס 2"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner cookies (7 chain(s): carrefour, keshet, osherad, quik, ramilevy, yochananof, yochananof_b) rejected by cookies-sandwich-filled (1 chain(s): hazihinam)",
+     "gtin": "7290112340276",
+     "winner": "cookies",
+     "rejecting": [
+      "cookies-sandwich-filled"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "keshet",
+      "osherad",
+      "quik",
+      "ramilevy",
+      "yochananof",
+      "yochananof_b"
      ],
      "typedChains": [
       "hazihinam"
