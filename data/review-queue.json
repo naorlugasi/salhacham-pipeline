@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T13:15:42.218Z",
+ "generatedAt": "2026-12-27T15:01:08.865Z",
  "count": 2095,
  "byRule": {
   "label-vs-rules": 429,
@@ -5491,7 +5491,7 @@
    "chains": 9,
    "names": [
     "quik: גד משקה צזיקי 2% 500",
-    "hazihinam: צזיקי לשתיה",
+    "hazihinam: גד צזיקי לשתיה",
     "keshet: ציזיקי 500 מל",
     "ramilevy: משקה ציזיקי גד 500 מ",
     "yochananof_b: ציזיקי לשתיה 500 מ\"ל",
@@ -45055,13 +45055,13 @@
   },
   {
    "id": "g7290004068035",
-   "name": "אירן משקה יוגורט 500 מ\"ל",
+   "name": "גד איירן לשתייה מחלב בקר בסגנון בלקני 3% שומן",
    "category": "חלב וביצים",
    "conceptId": "yogurt-plain",
    "chains": 9,
    "names": [
     "carrefour: גד משקה איירן בסגנון",
-    "hazihinam: איירן לשתיה",
+    "hazihinam: גד איירן לשתייה מחלב בקר בסגנון בלקני 3% שומן",
     "keshet: איירן 500 מל",
     "ramilevy: יוגורט איירן 500מל",
     "shufersal: אירן משקה יוגורט 500 מ\"ל",
@@ -49210,42 +49210,6 @@
    ]
   },
   {
-   "id": "g8008660210052",
-   "name": "מעדן ריבה מנץ אנד גאססר תפוז 320 גר",
-   "category": "חלב וביצים",
-   "conceptId": "pudding-fruit",
-   "chains": 5,
-   "names": [
-    "hazihinam: מעדן פרי תפוז 100% רכיבי פרי",
-    "keshet: מעדן פרי תפוז 320 גר",
-    "mck: מעדן תפוז מנז אנד גאסר",
-    "ramilevy: מעדן פרי תפוז 320 גר",
-    "tivtaam: מעדן ריבה מנץ אנד גאססר תפוז 320 גר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner pudding-fruit (4 chain(s): hazihinam, keshet, mck, ramilevy) rejected by jam (1 chain(s): tivtaam)",
-     "gtin": "8008660210052",
-     "winner": "pudding-fruit",
-     "rejecting": [
-      "jam"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "keshet",
-      "mck",
-      "ramilevy"
-     ],
-     "typedChains": [
-      "tivtaam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g8008660210014",
    "name": "מעדן ריבה מנץ אנד גאססר משמש 300 גר",
    "category": "חלב וביצים",
@@ -49275,6 +49239,42 @@
      ],
      "typedChains": [
       "keshet",
+      "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g8008660210052",
+   "name": "מעדן ריבה מנץ אנד גאססר תפוז 320 גר",
+   "category": "חלב וביצים",
+   "conceptId": "pudding-fruit",
+   "chains": 5,
+   "names": [
+    "hazihinam: מעדן פרי תפוז 100% רכיבי פרי",
+    "keshet: מעדן פרי תפוז 320 גר",
+    "mck: מעדן תפוז מנז אנד גאסר",
+    "ramilevy: מעדן פרי תפוז 320 גר",
+    "tivtaam: מעדן ריבה מנץ אנד גאססר תפוז 320 גר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner pudding-fruit (4 chain(s): hazihinam, keshet, mck, ramilevy) rejected by jam (1 chain(s): tivtaam)",
+     "gtin": "8008660210052",
+     "winner": "pudding-fruit",
+     "rejecting": [
+      "jam"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "keshet",
+      "mck",
+      "ramilevy"
+     ],
+     "typedChains": [
       "tivtaam"
      ],
      "suggestion": null
