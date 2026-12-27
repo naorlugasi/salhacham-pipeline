@@ -2701,7 +2701,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "שום גבישי משקל",
+    "name": "אבקת שום",
     "price": 59
    },
    {
@@ -34944,38 +34944,6 @@
   "verified": false
  },
  {
-  "id": "g7290119673261",
-  "name": "גרעיני תירס מתוק 285",
-  "category": "שימורים",
-  "brand": "זאנגזהו טיאנבולונג פ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290119673261",
-  "basePrice": 4.8,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "corn-canned",
-  "conceptFamily": {
-   "id": "corn",
-   "name": "תירס"
-  },
-  "conceptGroup": {
-   "id": "pantry-canned",
-   "name": "שימורים, חמוצים וזיתים"
-  },
-  "size": {
-   "value": 285,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "זאנגזהו טיאנבולונג פ",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290119670918",
   "name": "גרעיני תירס מתוק 285",
   "category": "שימורים",
@@ -35004,6 +34972,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "זאנגזהו טיאנבאולונג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290119673261",
+  "name": "גרעיני תירס מתוק 285",
+  "category": "שימורים",
+  "brand": "זאנגזהו טיאנבולונג פ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290119673261",
+  "basePrice": 4.8,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "corn-canned",
+  "conceptFamily": {
+   "id": "corn",
+   "name": "תירס"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 285,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "זאנגזהו טיאנבולונג פ",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -162694,6 +162694,34 @@
   "verified": false
  },
  {
+  "id": "g7290017406626",
+  "name": "פירורי לחם מוזהבים 1",
+  "category": "שימורים",
+  "brand": "רוז חקלאות",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290017406626",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "breadcrumbs",
+  "conceptFamily": {
+   "id": "breadcrumbs",
+   "name": "פירורי לחם"
+  },
+  "conceptGroup": {
+   "id": "pantry-flour-sugar",
+   "name": "קמח, סוכר ופירורי לחם"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "רוז חקלאות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290018711675",
   "name": "פירורי לחם מוזהבים 1",
   "category": "שימורים",
@@ -162723,34 +162751,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290017406626",
-  "name": "פירורי לחם מוזהבים 1",
-  "category": "שימורים",
-  "brand": "רוז חקלאות",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290017406626",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "breadcrumbs",
-  "conceptFamily": {
-   "id": "breadcrumbs",
-   "name": "פירורי לחם"
-  },
-  "conceptGroup": {
-   "id": "pantry-flour-sugar",
-   "name": "קמח, סוכר ופירורי לחם"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "רוז חקלאות",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -195596,6 +195596,59 @@
   "verified": false
  },
  {
+  "id": "c-couscous",
+  "name": "קוסקוס",
+  "category": "שימורים",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": null,
+  "basePrice": 50,
+  "aliases": [
+   "קוסקוס",
+   "קוסקוס ישראלי"
+  ],
+  "icon": "🥫",
+  "chains": 3,
+  "conceptId": "couscous",
+  "conceptFamily": {
+   "id": "couscous",
+   "name": "קוסקוס"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "kind": "concept",
+  "verified": false,
+  "sources": [
+   {
+    "chain": "yochananof",
+    "name": "קוסקוס",
+    "price": 35
+   },
+   {
+    "chain": "hazihinam",
+    "name": "תבלין לקוסקוס",
+    "price": 50
+   },
+   {
+    "chain": "ramilevy",
+    "name": "תבלין לקוסקוס",
+    "price": 90
+   }
+  ],
+  "formerIds": [
+   "g7290000980249",
+   "g7290002083863"
+  ]
+ },
+ {
   "id": "g8003740658762",
   "name": "קוסקוס 1881 500 גר",
   "category": "שימורים",
@@ -219749,13 +219802,13 @@
   "verified": false
  },
  {
-  "id": "g7290119673308",
+  "id": "g7290119670482",
   "name": "רביעיית נתחי טונה בה",
   "category": "שימורים",
   "brand": "אר.מונקרן פרוזן פוד",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290119673308",
+  "gtin": "7290119670482",
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
@@ -219781,13 +219834,13 @@
   "verified": false
  },
  {
-  "id": "g7290119670482",
+  "id": "g7290119673308",
   "name": "רביעיית נתחי טונה בה",
   "category": "שימורים",
   "brand": "אר.מונקרן פרוזן פוד",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290119670482",
+  "gtin": "7290119673308",
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🥫",
@@ -246691,7 +246744,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4750010003428",
-  "basePrice": 12.9,
+  "basePrice": 10.9,
   "aliases": [],
   "icon": "🥫",
   "chains": 2,
@@ -266740,34 +266793,6 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000980249",
-  "name": "תבלין לקוסקוס",
-  "category": "שימורים",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000980249",
-  "basePrice": 50,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 1,
-  "conceptId": "couscous",
-  "conceptFamily": {
-   "id": "couscous",
-   "name": "קוסקוס"
-  },
-  "conceptGroup": {
-   "id": "pantry-pasta",
-   "name": "פסטה, אטריות ופתיתים"
-  },
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
