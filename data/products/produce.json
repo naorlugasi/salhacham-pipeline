@@ -5544,7 +5544,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "בטטה",
+    "name": "בטטה סגולה",
     "price": 5.9
    },
    {
@@ -5611,6 +5611,7 @@
   "formerIds": [
    "g7290000000428",
    "g7290000012858",
+   "g7290000020600",
    "g7290009001105"
   ]
  },
@@ -5678,34 +5679,6 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000021270",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "sweet-potato",
-  "conceptFamily": {
-   "id": "sweet-potato",
-   "name": "בטטה"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000020600",
-  "name": "בטטה סגולה",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000020600",
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥬",
@@ -23631,6 +23604,38 @@
   "verified": false
  },
  {
+  "id": "g4014071687165",
+  "name": "מארז ענבים לבנים",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4014071687165",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "grapes-green",
+  "conceptFamily": {
+   "id": "grapes",
+   "name": "ענבים"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290009147711",
   "name": "מארז פומלית אורגנית משקל",
   "category": "ירקות ופירות",
@@ -26668,7 +26673,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "מנגו",
+    "name": "מנגו שלי",
     "price": 19.9
    },
    {
@@ -26719,6 +26724,7 @@
   ],
   "formerIds": [
    "g7290000000118",
+   "g7290000014579",
    "g7290009006551"
   ]
  },
@@ -26854,34 +26860,6 @@
   "privateLabelOf": null,
   "manufacturer": "נקהאון פטהאום",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000014579",
-  "name": "מנגו שלי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000014579",
-  "basePrice": 19.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "mango-fresh",
-  "conceptFamily": {
-   "id": "mango-fresh",
-   "name": "מנגו"
-  },
-  "conceptGroup": {
-   "id": "produce-fruits",
-   "name": "פירות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -37354,32 +37332,6 @@
   "verified": false
  },
  {
-  "id": "g4014071687165",
-  "name": "ענב לבן",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4014071687165",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290005678417",
   "name": "ענב לבן ווינטר קינג",
   "category": "ירקות ופירות",
@@ -37813,14 +37765,14 @@
   "verified": false,
   "sources": [
    {
-    "chain": "hazihinam",
-    "name": "ענבים שחורים במארז",
-    "price": 19.9
-   },
-   {
     "chain": "osherad",
     "name": "ענבים שחורים ענבי טל",
     "price": 19.9
+   },
+   {
+    "chain": "hazihinam",
+    "name": "ענבים שחורים במארז",
+    "price": 24.9
    },
    {
     "chain": "shufersal",
