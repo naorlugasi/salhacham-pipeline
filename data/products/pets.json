@@ -4099,15 +4099,19 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🐾",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "dog-treats",
   "conceptFamily": {
    "id": "dog",
    "name": "לכלבים"
   },
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 80,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,

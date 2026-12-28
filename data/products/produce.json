@@ -397,7 +397,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 6.9,
+  "basePrice": 7.9,
   "aliases": [
    "אבטיח"
   ],
@@ -423,16 +423,6 @@
    {
     "chain": "osherad",
     "name": "אבטיח אישי",
-    "price": 5.9
-   },
-   {
-    "chain": "yochananof",
-    "name": "אבטיח שלם",
-    "price": 5.9
-   },
-   {
-    "chain": "yochananof_b",
-    "name": "אבטיח שלם",
     "price": 5.9
    },
    {
@@ -469,6 +459,16 @@
     "chain": "ramilevy",
     "name": "אבטיח",
     "price": 7.9
+   },
+   {
+    "chain": "yochananof",
+    "name": "אבטיח שלם",
+    "price": 7.9
+   },
+   {
+    "chain": "yochananof_b",
+    "name": "אבטיח שלם",
+    "price": 8.9
    },
    {
     "chain": "tivtaam",
@@ -10863,7 +10863,7 @@
    {
     "chain": "yochananof_b",
     "name": "קישוא זוקיני",
-    "price": 10.9
+    "price": 11.9
    },
    {
     "chain": "shufersal",
@@ -18667,13 +18667,13 @@
   "verified": false
  },
  {
-  "id": "g7290000180916",
+  "id": "g7290122180916",
   "name": "כרוב לבן רמי לוי מהד",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290000180916",
+  "gtin": "7290122180916",
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥬",
@@ -18695,13 +18695,13 @@
   "verified": false
  },
  {
-  "id": "g7290122180916",
+  "id": "g7290000180916",
   "name": "כרוב לבן רמי לוי מהד",
   "category": "ירקות ופירות",
   "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290122180916",
+  "gtin": "7290000180916",
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥬",
@@ -19511,13 +19511,14 @@
    },
    {
     "chain": "ramilevy",
-    "name": "כרובית קטיף טרי מהדר",
+    "name": "כרובית יבולי הכפר מה",
     "price": 24.9
    }
   ],
   "formerIds": [
    "g7290000013237",
    "g7290003996131",
+   "g7290011148805",
    "g7296073495840"
   ]
  },
@@ -19725,34 +19726,6 @@
   "privateLabelOf": "ramilevy",
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290011148805",
-  "name": "כרובית יבולי הכפר מה",
-  "category": "ירקות ופירות",
-  "brand": "ביכורי השקמה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290011148805",
-  "basePrice": 24.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "cauliflower",
-  "conceptFamily": {
-   "id": "cauliflower",
-   "name": "כרובית"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "ביכורי השקמה",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -25778,6 +25751,11 @@
     "price": 8.9
    },
    {
+    "chain": "yochananof",
+    "name": "מלפפון",
+    "price": 8.9
+   },
+   {
     "chain": "hazihinam",
     "name": "מלפפון",
     "price": 9.9
@@ -25800,11 +25778,6 @@
    {
     "chain": "victory",
     "name": "מלפפון ישראל אינטרנט",
-    "price": 9.9
-   },
-   {
-    "chain": "yochananof",
-    "name": "מלפפון",
     "price": 9.9
    },
    {
@@ -34304,7 +34277,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "עגבניות שרי לובלו",
+    "name": "עגבניות שרי וויטני",
     "price": 18.9
    },
    {
@@ -34347,8 +34320,7 @@
    "g7290000013077",
    "g7290000900759",
    "g7290005678882",
-   "g7290009000115",
-   "g7290013128867"
+   "g7290009000115"
   ]
  },
  {
@@ -34767,6 +34739,34 @@
   "privateLabelOf": null,
   "manufacturer": "קטיף.",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290013128867",
+  "name": "עגבניות שרי לובלו",
+  "category": "ירקות ופירות",
+  "brand": "לובלו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290013128867",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "tomato-cherry",
+  "conceptFamily": {
+   "id": "tomato",
+   "name": "עגבניות"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -42761,12 +42761,12 @@
     "price": 7.9
    },
    {
-    "chain": "shufersal",
+    "chain": "yochananof",
     "name": "פלפל אדום",
-    "price": 8.9
+    "price": 7.9
    },
    {
-    "chain": "yochananof",
+    "chain": "shufersal",
     "name": "פלפל אדום",
     "price": 8.9
    },
@@ -43743,17 +43743,17 @@
     "price": 7.9
    },
    {
+    "chain": "yochananof",
+    "name": "פלפל כתום",
+    "price": 7.9
+   },
+   {
     "chain": "keshet",
     "name": "פלפל כתום",
     "price": 8.9
    },
    {
     "chain": "mck",
-    "name": "פלפל כתום",
-    "price": 8.9
-   },
-   {
-    "chain": "yochananof",
     "name": "פלפל כתום",
     "price": 8.9
    },
@@ -44519,12 +44519,12 @@
     "price": 7.9
    },
    {
-    "chain": "keshet",
+    "chain": "yochananof",
     "name": "פלפל צהוב",
-    "price": 8.9
+    "price": 7.9
    },
    {
-    "chain": "yochananof",
+    "chain": "keshet",
     "name": "פלפל צהוב",
     "price": 8.9
    },
@@ -47820,12 +47820,12 @@
     "price": 15.9
    },
    {
-    "chain": "yochananof",
+    "chain": "yochananof_b",
     "name": "קיווי",
-    "price": 16.9
+    "price": 15.9
    },
    {
-    "chain": "yochananof_b",
+    "chain": "yochananof",
     "name": "קיווי",
     "price": 16.9
    },
@@ -48759,7 +48759,7 @@
    },
    {
     "chain": "yochananof",
-    "name": "קלמנטינה מיכל",
+    "name": "קלמנטינה",
     "price": 5.9
    },
    {
@@ -48769,7 +48769,7 @@
    },
    {
     "chain": "yochananof_b",
-    "name": "קלמנטינה מיכל",
+    "name": "קלמנטינה",
     "price": 6.9
    },
    {
@@ -48821,12 +48821,39 @@
   "formerIds": [
    "g7290000000121",
    "g7290000000287",
-   "g7290000014388",
    "g7290000014456",
    "g7290000964560",
    "g7290009005172",
    "g7296073440758"
   ]
+ },
+ {
+  "id": "g7290000014388",
+  "name": "קלמנטינה מיכל",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000014388",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "clementine",
+  "conceptFamily": {
+   "id": "clementine",
+   "name": "קלמנטינה"
+  },
+  "conceptGroup": {
+   "id": "produce-fruits",
+   "name": "פירות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
  },
  {
   "id": "g7290120870536",
@@ -49641,19 +49668,19 @@
     "price": 9.9
    },
    {
-    "chain": "yochananof",
+    "chain": "keshet",
     "name": "רימון",
-    "price": 9.9
+    "price": 10.9
    },
    {
     "chain": "yochananof_b",
     "name": "רימון",
-    "price": 9.9
+    "price": 10.9
    },
    {
-    "chain": "keshet",
+    "chain": "yochananof",
     "name": "רימון",
-    "price": 10.9
+    "price": 11.9
    },
    {
     "chain": "mck",
