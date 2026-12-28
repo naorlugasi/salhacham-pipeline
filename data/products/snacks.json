@@ -2380,16 +2380,12 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "שקדיה גבע",
   "manufacturerKnown": true,
@@ -6442,7 +6438,7 @@
   "basePrice": 50.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "chocolate-gift-box",
   "conceptFamily": {
    "id": "chocolate",
@@ -23341,8 +23337,12 @@
    "id": "icecream",
    "name": "גלידות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1800,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "ריאו",
   "manufacturerKnown": true,
@@ -29378,6 +29378,35 @@
   "verified": false
  },
  {
+  "id": "g4009176018372",
+  "name": "דובשניות בציפוי שוקו",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4009176018372",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "honey-cakes-small",
+  "conceptFamily": {
+   "id": "honey-cakes-small",
+   "name": "דובשניות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290020838001",
   "name": "דובשניות בריידמן 400",
   "category": "חטיפים וממתקים",
@@ -32598,7 +32627,7 @@
   "basePrice": 6.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "cookies-sandwich-filled",
   "conceptFamily": {
    "id": "cookies",
@@ -33270,6 +33299,38 @@
    "count": 1
   },
   "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g9002975378956",
+  "name": "הריבו אבטיח 160 גר",
+  "category": "חטיפים וממתקים",
+  "brand": "הריבו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "9002975378956",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "candy-gummy",
+  "conceptFamily": {
+   "id": "candy",
+   "name": "סוכריות"
+  },
+  "conceptGroup": {
+   "id": "candy-sweets",
+   "name": "ממתקים, סוכריות ומסטיקים"
+  },
+  "size": {
+   "value": 160,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -44559,6 +44620,32 @@
   "verified": false
  },
  {
+  "id": "g7290003514731",
+  "name": "חטיף חיטה בטעם שוואר",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003514731",
+  "basePrice": 3.5,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 70,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290003514748",
   "name": "חטיף חיטה בטעם שוואר",
   "category": "חטיפים וממתקים",
@@ -44592,32 +44679,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003514779",
-  "basePrice": 3.5,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 70,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290003514731",
-  "name": "חטיף חיטה בטעם שוואר",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003514731",
   "basePrice": 3.5,
   "aliases": [],
   "icon": "🍫",
@@ -48357,38 +48418,6 @@
   "manufacturer": "אוגוסט שטורק",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g4820007050411",
-  "name": "חטיף פופקורן מקורמל",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4820007050411",
-  "basePrice": 4.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "popcorn",
-  "conceptFamily": {
-   "id": "popcorn",
-   "name": "פופקורן"
-  },
-  "conceptGroup": {
-   "id": "salty-snacks",
-   "name": "חטיפים מלוחים"
-  },
-  "size": {
-   "value": 62,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
  },
  {
   "id": "g7290000694108",
@@ -59139,10 +59168,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8000380192151",
-  "basePrice": 20.9,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "wafers-tortina",
   "conceptFamily": {
    "id": "wafers",
@@ -59159,8 +59188,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "לואקר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -59936,8 +59965,12 @@
    "id": "icecream",
    "name": "גלידות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1800,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "ריאו",
   "manufacturerKnown": true,
@@ -72629,6 +72662,32 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4850004381157",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 210,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g4850004381720",
+  "name": "מבחר ממתקי שוקולד ממ",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4850004381720",
   "basePrice": 34.9,
   "aliases": [],
   "icon": "🍫",
@@ -90512,7 +90571,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "candy-filled",
   "conceptFamily": {
    "id": "candy",
@@ -90529,7 +90588,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קייב קרמנציק",
+  "manufacturer": "רושן",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -99005,6 +99064,38 @@
   "verified": false
  },
  {
+  "id": "g6908109500350",
+  "name": "סוכריות על מקל 400גר",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6908109500350",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "candy-lollipop",
+  "conceptFamily": {
+   "id": "candy",
+   "name": "סוכריות"
+  },
+  "conceptGroup": {
+   "id": "candy-sweets",
+   "name": "ממתקים, סוכריות ומסטיקים"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7702174085465",
   "name": "סוכריות על מקל בטעם אבטיח תות שדה במילוי גומי לעיסה",
   "category": "חטיפים וממתקים",
@@ -104041,38 +104132,6 @@
   "verified": false
  },
  {
-  "id": "g5907471419544",
-  "name": "עוגיה פריכה במילוי ק",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5907471419544",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "cookies-sandwich-filled",
-  "conceptFamily": {
-   "id": "cookies",
-   "name": "עוגיות"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 165,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7296073641322",
   "name": "עוגיו.חיטה ללתס250ג גרין",
   "category": "חטיפים וממתקים",
@@ -105413,38 +105472,6 @@
    "count": 1
   },
   "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g5056357914274",
-  "name": "עוגיות אמ אנד אמס 18",
-  "category": "חטיפים וממתקים",
-  "brand": "אם אנד אמס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5056357914274",
-  "basePrice": 18.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "cookies",
-  "conceptFamily": {
-   "id": "cookies",
-   "name": "עוגיות"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 180,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -119454,10 +119481,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4820154487719",
-  "basePrice": 8.9,
+  "basePrice": 9.5,
   "aliases": [],
   "icon": "🍫",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "cookies",
   "conceptFamily": {
    "id": "cookies",
@@ -125727,70 +125754,6 @@
   "verified": false
  },
  {
-  "id": "g3800065781978",
-  "name": "עוגת וופל במילוי קרם",
-  "category": "חטיפים וממתקים",
-  "brand": "זרחני איזדליה ורנה (",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "3800065781978",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "wafers",
-  "conceptFamily": {
-   "id": "wafers",
-   "name": "וופלים"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 165,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "זרחני איזדליה ורנה (",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g4601347014345",
-  "name": "עוגת וופל במילוי קרם",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4601347014345",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "wafers",
-  "conceptFamily": {
-   "id": "wafers",
-   "name": "וופלים"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 230,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g4605516028164",
   "name": "עוגת וופל מצופה בלוצקה 220 גרם",
   "category": "חטיפים וממתקים",
@@ -127013,8 +126976,12 @@
    "id": "icecream",
    "name": "גלידות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1800,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -130107,8 +130074,12 @@
    "id": "icecream",
    "name": "גלידות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 2000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -149589,38 +149560,6 @@
   "verified": false
  },
  {
-  "id": "g8410109056549",
-  "name": "שוקולד חלב קרם אגוזי",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8410109056549",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "chocolate-bar-milk",
-  "conceptFamily": {
-   "id": "chocolate",
-   "name": "שוקולד"
-  },
-  "conceptGroup": {
-   "id": "chocolate",
-   "name": "שוקולד"
-  },
-  "size": {
-   "value": 100,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g4000417026002",
   "name": "שוקולד חלב קרם פרלין",
   "category": "חטיפים וממתקים",
@@ -158048,8 +157987,12 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 2000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,

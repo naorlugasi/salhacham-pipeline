@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T21:25:51.335Z",
+ "generatedAt": "2026-12-28T22:43:45.009Z",
  "count": 2087,
  "byRule": {
   "label-vs-rules": 429,
@@ -6678,26 +6678,6 @@
    ]
   },
   {
-   "id": "g7290115191332",
-   "name": "סיגריות מרלבורו טאץ",
-   "category": "כללי",
-   "conceptId": "cigarettes-marlboro",
-   "chains": 3,
-   "names": [
-    "keshet: סיגריות מרלבורו טאץ",
-    "tivtaam: XL מלבורו טאצ חפיסה",
-    "yochananof: מרלבורו טאץ XL בודד"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "tivtaam קוראת לברקוד \"XL מלבורו טאצ חפיסה\", השאר: \"סיגריות מרלבורו טאץ\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g4006814000713",
    "name": "סנטה קלנדר 50 גר WAWI",
    "category": "כללי",
@@ -6999,6 +6979,25 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "ramilevy קוראת לברקוד \"ג'בטה ללא גלוטן שר 2\", השאר: \"SCHAR גבטה לל\"ג 200 גרם\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290115191332",
+   "name": "XL מלבורו טאצ חפיסה",
+   "category": "כללי",
+   "conceptId": "cigarettes-marlboro",
+   "chains": 2,
+   "names": [
+    "tivtaam: XL מלבורו טאצ חפיסה",
+    "yochananof: מרלבורו טאץ XL בודד"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "tivtaam קוראת לברקוד \"XL מלבורו טאצ חפיסה\", השאר: \"מרלבורו טאץ XL בודד\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -23537,16 +23536,17 @@
    "name": "פלפלים אדומים שלמים תומר 295 גרם",
    "category": "ירקות ופירות",
    "conceptId": null,
-   "chains": 2,
+   "chains": 3,
    "names": [
     "hazihinam: פלפלים אדומים שלמים תומר 295 גרם",
+    "keshet: פלפלים אדומים שלמים",
     "tivtaam: פלפלים אדומים שלמים תומר 540 גרם"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 295g (\"פלפלים אדומים שלמים תומר 295 גרם\") / 540g (\"פלפלים אדומים שלמים תומר 540 גרם\"); נבחר ללא",
+     "detail": "גדלים שונים מהשמות: 295g (\"פלפלים אדומים שלמים תומר 295 גרם\") / 540g (\"פלפלים אדומים שלמים תומר 540 גרם\"); נבחר 540g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -28891,7 +28891,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 1500ml (\"סודה בטעם אננס 1.5לי\") / 6000ml (\"סודה בנגיעות טעם אננס, 1.5 ליטר, רביעייה\"); נבחר 1500ml",
+     "detail": "גדלים שונים מהשמות: 1500ml (\"סודה בטעם אננס 1.5לי\") / 6000ml (\"סודה בנגיעות טעם אננס, 1.5 ליטר, רביעייה\"); נבחר 6000ml",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -47496,46 +47496,6 @@
    ]
   },
   {
-   "id": "g7290006739544",
-   "name": "כתף בקר מעושנת 300 גרם",
-   "category": "מעדנייה",
-   "conceptId": null,
-   "chains": 7,
-   "names": [
-    "carrefour: כתף בקר זוגלובק 300",
-    "keshet: כתף בקר 300 גר",
-    "ramilevy: כתף בקר 300 גרם",
-    "shufersal: כתף בקר 300 גרם",
-    "victory: כתף בקר מעושנת",
-    "yochananof: כתף בקר 300 גרם",
-    "yochananof_b: כתף בקר 300 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner beef-shoulder (6 chain(s): carrefour, keshet, ramilevy, shufersal, yochananof, yochananof_b) rejected by beef-shoulder-smoked (1 chain(s): victory)",
-     "gtin": "7290006739544",
-     "winner": "beef-shoulder",
-     "rejecting": [
-      "beef-shoulder-smoked"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "keshet",
-      "ramilevy",
-      "shufersal",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "victory"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g3600541928275",
    "name": "מים מיסלריים דו-פאזיים מסיר איפור עמיד במים",
    "category": "טיפוח ויופי",
@@ -48252,6 +48212,44 @@
      ],
      "typedChains": [
       "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290006739544",
+   "name": "כתף בקר מעושנת 300 גרם",
+   "category": "מעדנייה",
+   "conceptId": null,
+   "chains": 6,
+   "names": [
+    "carrefour: כתף בקר זוגלובק 300",
+    "ramilevy: כתף בקר 300 גרם",
+    "shufersal: כתף בקר 300 גרם",
+    "victory: כתף בקר מעושנת",
+    "yochananof: כתף בקר 300 גרם",
+    "yochananof_b: כתף בקר 300 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner beef-shoulder (5 chain(s): carrefour, ramilevy, shufersal, yochananof, yochananof_b) rejected by beef-shoulder-smoked (1 chain(s): victory)",
+     "gtin": "7290006739544",
+     "winner": "beef-shoulder",
+     "rejecting": [
+      "beef-shoulder-smoked"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "ramilevy",
+      "shufersal",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "victory"
      ],
      "suggestion": null
     }
@@ -49155,42 +49153,6 @@
    ]
   },
   {
-   "id": "g8000380192151",
-   "name": "טורטינה טריפל שוקולד מריר 125 גר לואקר",
-   "category": "חטיפים וממתקים",
-   "conceptId": "wafers-tortina",
-   "chains": 5,
-   "names": [
-    "hazihinam: טורטינה טריפל שוקולד מריר",
-    "keshet: עוגיות טורטינה דאבל",
-    "mck: וופל טורטינה שוקולד מריר",
-    "ramilevy: טורטינה טריפל 125 גר",
-    "tivtaam: טורטינה טריפל שוקולד מריר 125 גר לואקר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner wafers-tortina (4 chain(s): hazihinam, mck, ramilevy, tivtaam) rejected by cookies (1 chain(s): keshet)",
-     "gtin": "8000380192151",
-     "winner": "wafers-tortina",
-     "rejecting": [
-      "cookies"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "mck",
-      "ramilevy",
-      "tivtaam"
-     ],
-     "typedChains": [
-      "keshet"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290018677650",
    "name": "אטריות ראמן ללא גלוטן כוסמת (סובה) 280 גרם",
    "category": "שימורים",
@@ -49946,6 +49908,40 @@
      ],
      "typedChains": [
       "osherad"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g8000380192151",
+   "name": "טורטינה טריפל שוקולד מריר 125 גר לואקר",
+   "category": "חטיפים וממתקים",
+   "conceptId": "wafers-tortina",
+   "chains": 4,
+   "names": [
+    "hazihinam: טורטינה טריפל שוקולד מריר",
+    "keshet: עוגיות טורטינה דאבל",
+    "mck: וופל טורטינה שוקולד מריר",
+    "tivtaam: טורטינה טריפל שוקולד מריר 125 גר לואקר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner wafers-tortina (3 chain(s): hazihinam, mck, tivtaam) rejected by cookies (1 chain(s): keshet)",
+     "gtin": "8000380192151",
+     "winner": "wafers-tortina",
+     "rejecting": [
+      "cookies"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck",
+      "tivtaam"
+     ],
+     "typedChains": [
+      "keshet"
      ],
      "suggestion": null
     }
