@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-28T10:08:25.658Z",
+ "generatedAt": "2026-12-28T11:23:45.241Z",
  "count": 2088,
  "byRule": {
   "label-vs-rules": 429,
@@ -41216,6 +41216,58 @@
    ]
   },
   {
+   "id": "g7290106577282",
+   "name": "טחינה צבר 400 גרם",
+   "category": "מעדנייה",
+   "conceptId": "tahini-salad",
+   "chains": 13,
+   "names": [
+    "carrefour: צבר מרובע טחינה 400",
+    "hazihinam: טחינה אמיתית",
+    "keshet: טחינה צבר 400 גר",
+    "mck: טחינה צבר",
+    "osherad: טחינה צבר 400 גרם",
+    "quik: צבר מרובע טחינה 400",
+    "ramilevy: סלט טחינה צבר 400 ג",
+    "shufersal: טחינה אמיתית 400 גרם צבר",
+    "shukcity: טחינה צבר 400 גרם",
+    "tivtaam: טחינה 400 גר",
+    "victory: טחינה צבר",
+    "yochananof: סלט טחינה צבר 400 גר",
+    "yochananof_b: סלט טחינה צבר 400 גר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner tahini-raw (8 chain(s): carrefour, keshet, mck, osherad, quik, shukcity, tivtaam, victory) rejected by tahini-salad (5 chain(s): hazihinam, ramilevy, shufersal, yochananof, yochananof_b)",
+     "gtin": "7290106577282",
+     "winner": "tahini-raw",
+     "rejecting": [
+      "tahini-salad"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "keshet",
+      "mck",
+      "osherad",
+      "quik",
+      "shukcity",
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam",
+      "ramilevy",
+      "shufersal",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g8000500029350",
    "name": "מארז קינדר בואנו Kinder Bueno שלוש יחידות",
    "category": "חטיפים וממתקים",
@@ -41314,58 +41366,6 @@
      ],
      "typedChains": [
       "victory"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290106577282",
-   "name": "טחינה צבר 400 גרם",
-   "category": "מעדנייה",
-   "conceptId": "tahini-salad",
-   "chains": 13,
-   "names": [
-    "carrefour: צבר מרובע טחינה 400",
-    "hazihinam: טחינה אמיתית",
-    "keshet: טחינה צבר 400 גר",
-    "mck: טחינה צבר",
-    "osherad: טחינה צבר 400 גרם",
-    "quik: צבר מרובע טחינה 400",
-    "ramilevy: סלט טחינה צבר 400 ג",
-    "shufersal: טחינה אמיתית 400 גרם צבר",
-    "shukcity: טחינה צבר 400 גרם",
-    "tivtaam: טחינה 400 גר",
-    "victory: טחינה צבר",
-    "yochananof: סלט טחינה צבר 400 גר",
-    "yochananof_b: סלט טחינה צבר 400 גר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner tahini-raw (8 chain(s): carrefour, keshet, mck, osherad, quik, shukcity, tivtaam, victory) rejected by tahini-salad (5 chain(s): hazihinam, ramilevy, shufersal, yochananof, yochananof_b)",
-     "gtin": "7290106577282",
-     "winner": "tahini-raw",
-     "rejecting": [
-      "tahini-salad"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "keshet",
-      "mck",
-      "osherad",
-      "quik",
-      "shukcity",
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam",
-      "ramilevy",
-      "shufersal",
-      "yochananof",
-      "yochananof_b"
      ],
      "suggestion": null
     }
@@ -41719,54 +41719,6 @@
    ]
   },
   {
-   "id": "g80310891",
-   "name": "ביצת הפתעה קינדר גוי20ג",
-   "category": "חטיפים וממתקים",
-   "conceptId": "kinder-joy",
-   "chains": 12,
-   "names": [
-    "carrefour: קינדר ג'וי 20 גרם",
-    "hazihinam: קינדר ג'וי עם הפתעה",
-    "keshet: ביצת שוקולד קינדר גו",
-    "quik: קינדר ג'וי 20 גרם",
-    "ramilevy: ביצת הפתעה עם צעצוע",
-    "shufersal: ביצת הפתעה קינדר גוי20ג",
-    "shukcity: ביצת קינדר גוי 20 גרם",
-    "tivtaam: ביצה קינדר גוי",
-    "victory: קינדר ג'וי",
-    "ybitan: קינדר ג'וי 20 גרם",
-    "yochananof: ביצת קינדר גוי",
-    "yochananof_b: ביצת קינדר גוי"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner kinder-joy (9 chain(s): carrefour, hazihinam, quik, shukcity, tivtaam, victory, ybitan, yochananof, yochananof_b) rejected by kinder-surprise-egg (1 chain(s): shufersal)",
-     "gtin": "80310891",
-     "winner": "kinder-joy",
-     "rejecting": [
-      "kinder-surprise-egg"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "quik",
-      "shukcity",
-      "tivtaam",
-      "victory",
-      "ybitan",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "shufersal"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290019056072",
    "name": "שוופס מוגז עדין אננס 1.5 ליטר",
    "category": "משקאות",
@@ -41811,6 +41763,54 @@
      ],
      "typedChains": [
       "keshet"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g80310891",
+   "name": "ביצת הפתעה קינדר גוי20ג",
+   "category": "חטיפים וממתקים",
+   "conceptId": "kinder-joy",
+   "chains": 12,
+   "names": [
+    "carrefour: קינדר ג'וי 20 גרם",
+    "hazihinam: קינדר ג'וי עם הפתעה",
+    "keshet: ביצת שוקולד קינדר גו",
+    "quik: קינדר ג'וי 20 גרם",
+    "ramilevy: ביצת הפתעה עם צעצוע",
+    "shufersal: ביצת הפתעה קינדר גוי20ג",
+    "shukcity: ביצת קינדר גוי 20 גרם",
+    "tivtaam: ביצה קינדר גוי",
+    "victory: קינדר ג'וי",
+    "ybitan: קינדר ג'וי 20 גרם",
+    "yochananof: ביצת קינדר גוי",
+    "yochananof_b: ביצת קינדר גוי"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner kinder-joy (9 chain(s): carrefour, hazihinam, quik, shukcity, tivtaam, victory, ybitan, yochananof, yochananof_b) rejected by kinder-surprise-egg (1 chain(s): shufersal)",
+     "gtin": "80310891",
+     "winner": "kinder-joy",
+     "rejecting": [
+      "kinder-surprise-egg"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "quik",
+      "shukcity",
+      "tivtaam",
+      "victory",
+      "ybitan",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "shufersal"
      ],
      "suggestion": null
     }
@@ -42014,6 +42014,58 @@
    ]
   },
   {
+   "id": "g7622202268298",
+   "name": "מילקה שוקולד לבן 90 גרם",
+   "category": "חטיפים וממתקים",
+   "conceptId": "chocolate-bar-milk",
+   "chains": 12,
+   "names": [
+    "carrefour: מילקה שוקולד חלב 90",
+    "hazihinam: מילקה שוקולד חלב",
+    "keshet: שוקולד מילקה חלב 90",
+    "mck: מילקה שוקולד לבן 90 גרם",
+    "quik: מילקה שוקולד חלב 90",
+    "ramilevy: שוקולד חלב מילקה 90",
+    "shukcity: מילקה שוקולד חלב 90 גרם",
+    "tivtaam: שוקולד חלב מילקה 90 גר",
+    "victory: מילקה שוקולד לבן 90 גרם",
+    "ybitan: מילקה שוקולד חלב 90",
+    "yochananof: מילקה",
+    "yochananof_b: מילקה"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner chocolate-bar-milk (10 chain(s): carrefour, hazihinam, keshet, quik, ramilevy, shukcity, tivtaam, ybitan, yochananof, yochananof_b) rejected by chocolate-bar-white (4 chain(s): mck, victory, yochananof, yochananof_b)",
+     "gtin": "7622202268298",
+     "winner": "chocolate-bar-milk",
+     "rejecting": [
+      "chocolate-bar-white"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "keshet",
+      "quik",
+      "ramilevy",
+      "shukcity",
+      "tivtaam",
+      "ybitan",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "mck",
+      "victory",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290106527386",
    "name": "פריכיות אורז חום מלא מצופה שוקולד חלב 70 גרם",
    "category": "מאפים ולחם",
@@ -42101,58 +42153,6 @@
      ],
      "typedChains": [
       "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7622202268298",
-   "name": "מילקה שוקולד לבן 90 גרם",
-   "category": "חטיפים וממתקים",
-   "conceptId": "chocolate-bar-milk",
-   "chains": 12,
-   "names": [
-    "carrefour: מילקה שוקולד חלב 90",
-    "hazihinam: מילקה שוקולד חלב",
-    "keshet: שוקולד מילקה חלב 90",
-    "mck: מילקה שוקולד לבן 90 גרם",
-    "quik: מילקה שוקולד חלב 90",
-    "ramilevy: שוקולד חלב מילקה 90",
-    "shukcity: מילקה שוקולד חלב 90 גרם",
-    "tivtaam: שוקולד חלב מילקה 90 גר",
-    "victory: מילקה שוקולד לבן 90 גרם",
-    "ybitan: מילקה שוקולד חלב 90",
-    "yochananof: מילקה",
-    "yochananof_b: מילקה"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner chocolate-bar-milk (10 chain(s): carrefour, hazihinam, keshet, quik, ramilevy, shukcity, tivtaam, ybitan, yochananof, yochananof_b) rejected by chocolate-bar-white (4 chain(s): mck, victory, yochananof, yochananof_b)",
-     "gtin": "7622202268298",
-     "winner": "chocolate-bar-milk",
-     "rejecting": [
-      "chocolate-bar-white"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "keshet",
-      "quik",
-      "ramilevy",
-      "shukcity",
-      "tivtaam",
-      "ybitan",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "mck",
-      "victory",
-      "yochananof",
-      "yochananof_b"
      ],
      "suggestion": null
     }
@@ -42739,49 +42739,6 @@
    ]
   },
   {
-   "id": "g5900951140303",
-   "name": "סוכריות אם אנד אמס M&M שוקולד חלב",
-   "category": "חטיפים וממתקים",
-   "conceptId": "candy-mm",
-   "chains": 11,
-   "names": [
-    "carrefour: עדשי שוקולד 45 גרם M",
-    "hazihinam: סוכריות אם אנד אמס M&M שוקולד חלב",
-    "keshet: סוכריות מ&מס שוקולד",
-    "mck: M&M's שוקולד 45 גרם",
-    "ramilevy: M&M's שוקולד 45 גרם",
-    "shufersal: עדשי מ&מ'ס שוקולד 45 גרם",
-    "shukcity: סוכריות אם אנד אם שוקולד 45 גרם",
-    "tivtaam: שוקולד 45 גרם M&M",
-    "victory: שוקולד 45 גר אמ&אם",
-    "yochananof: אם אנד אמס בטעם שוקו",
-    "yochananof_b: אם אנד אמס בטעם שוקו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner candy-mm (5 chain(s): keshet, shufersal, tivtaam, yochananof, yochananof_b) rejected by chocolate-bar-milk (1 chain(s): hazihinam)",
-     "gtin": "5900951140303",
-     "winner": "candy-mm",
-     "rejecting": [
-      "chocolate-bar-milk"
-     ],
-     "winnerChains": [
-      "keshet",
-      "shufersal",
-      "tivtaam",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290119373345",
    "name": "פריכיות תפוחי אדמה, אורז, אפונה ירוקה בתיבול מלח ים",
    "category": "מאפים ולחם",
@@ -42818,6 +42775,49 @@
       "shukcity",
       "tivtaam",
       "ybitan",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g5900951140303",
+   "name": "סוכריות אם אנד אמס M&M שוקולד חלב",
+   "category": "חטיפים וממתקים",
+   "conceptId": "candy-mm",
+   "chains": 11,
+   "names": [
+    "carrefour: עדשי שוקולד 45 גרם M",
+    "hazihinam: סוכריות אם אנד אמס M&M שוקולד חלב",
+    "keshet: סוכריות מ&מס שוקולד",
+    "mck: M&M's שוקולד 45 גרם",
+    "ramilevy: M&M's שוקולד 45 גרם",
+    "shufersal: עדשי מ&מ'ס שוקולד 45 גרם",
+    "shukcity: סוכריות אם אנד אם שוקולד 45 גרם",
+    "tivtaam: שוקולד 45 גרם M&M",
+    "victory: שוקולד 45 גר אמ&אם",
+    "yochananof: אם אנד אמס בטעם שוקו",
+    "yochananof_b: אם אנד אמס בטעם שוקו"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner candy-mm (5 chain(s): keshet, shufersal, tivtaam, yochananof, yochananof_b) rejected by chocolate-bar-milk (1 chain(s): hazihinam)",
+     "gtin": "5900951140303",
+     "winner": "candy-mm",
+     "rejecting": [
+      "chocolate-bar-milk"
+     ],
+     "winnerChains": [
+      "keshet",
+      "shufersal",
+      "tivtaam",
       "yochananof",
       "yochananof_b"
      ],
@@ -42875,6 +42875,50 @@
    ]
   },
   {
+   "id": "g7290110553036",
+   "name": "פריכיות חלבון בטטה סגולה ובצל 60 גרם",
+   "category": "מאפים ולחם",
+   "conceptId": "crispbread-mixed-grain",
+   "chains": 11,
+   "names": [
+    "carrefour: פרכית חלבון בטטה סגו",
+    "hazihinam: פריכיות עם אפונה ובטטה סגולה בטעם בצל מקורמל",
+    "keshet: פריכיות חלבון בטטה ס",
+    "mck: פריכיות בטטה עם בצל מקורמל",
+    "quik: פרכית חלבון בטטה סגו",
+    "ramilevy: פריכיות חלבון בטטה ס",
+    "shukcity: פריכיות חלבון בטטה סגולה ואפונה אנרג'י 60 גרם",
+    "tivtaam: פריכת חלבון בטטה סגולה ואפונה 60 ג",
+    "ybitan: פרכית חלבון בטטה סגו",
+    "yochananof: פריכיות חלבון בטטה ס",
+    "yochananof_b: פריכיות חלבון בטטה ס"
+   ],
+   "checks": [
+    {
+     "rule": "typed-majority-lost",
+     "priority": "high",
+     "detail": "vote winner crispbread-mixed-grain (2 chain(s): hazihinam, mck) rejected by crispbread-protein (5 chain(s): keshet, ramilevy, shukcity, yochananof, yochananof_b)",
+     "gtin": "7290110553036",
+     "winner": "crispbread-mixed-grain",
+     "rejecting": [
+      "crispbread-protein"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck"
+     ],
+     "typedChains": [
+      "keshet",
+      "ramilevy",
+      "shukcity",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g8710502470028",
    "name": "עוגיות שוקולד צ'יפס ממולאות בקרם נוגט",
    "category": "חטיפים וממתקים",
@@ -42921,44 +42965,40 @@
    ]
   },
   {
-   "id": "g7290110553036",
-   "name": "פריכיות חלבון בטטה סגולה ובצל 60 גרם",
-   "category": "מאפים ולחם",
-   "conceptId": "crispbread-mixed-grain",
+   "id": "g7290102398669",
+   "name": "אייס קפוצינו 1 ליטר",
+   "category": "חלב וביצים",
+   "conceptId": "milk-drink-flavored",
    "chains": 11,
    "names": [
-    "carrefour: פרכית חלבון בטטה סגו",
-    "hazihinam: פריכיות עם אפונה ובטטה סגולה בטעם בצל מקורמל",
-    "keshet: פריכיות חלבון בטטה ס",
-    "mck: פריכיות בטטה עם בצל מקורמל",
-    "quik: פרכית חלבון בטטה סגו",
-    "ramilevy: פריכיות חלבון בטטה ס",
-    "shukcity: פריכיות חלבון בטטה סגולה ואפונה אנרג'י 60 גרם",
-    "tivtaam: פריכת חלבון בטטה סגולה ואפונה 60 ג",
-    "ybitan: פרכית חלבון בטטה סגו",
-    "yochananof: פריכיות חלבון בטטה ס",
-    "yochananof_b: פריכיות חלבון בטטה ס"
+    "carrefour: אייס קפוצ'ינו מווו ט",
+    "hazihinam: משקה חלב עם קפה אייס קפוצ'ינו 1.5%",
+    "keshet: משקה אייס קפוצינו טר",
+    "mck: משקה חלב בטעם קפוצ'ינו",
+    "osherad: משקה אייס קפוצ'ינו ט",
+    "quik: אייס קפוצ'ינו מווו ט",
+    "ramilevy: אייס קפוצינו בבקבוק",
+    "shufersal: אייס קפוצינו 1 ליטר",
+    "tivtaam: אייס קפוצינו 1 ליטר",
+    "victory: משקה חלב בטעם קפוצ'ינו",
+    "yochananof: אייס קפוצינו 1 ליטר"
    ],
    "checks": [
     {
-     "rule": "typed-majority-lost",
-     "priority": "high",
-     "detail": "vote winner crispbread-mixed-grain (2 chain(s): hazihinam, mck) rejected by crispbread-protein (5 chain(s): keshet, ramilevy, shukcity, yochananof, yochananof_b)",
-     "gtin": "7290110553036",
-     "winner": "crispbread-mixed-grain",
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner milk-drink-flavored (2 chain(s): mck, victory) rejected by iced-coffee-drink (1 chain(s): hazihinam)",
+     "gtin": "7290102398669",
+     "winner": "milk-drink-flavored",
      "rejecting": [
-      "crispbread-protein"
+      "iced-coffee-drink"
      ],
      "winnerChains": [
-      "hazihinam",
-      "mck"
+      "mck",
+      "victory"
      ],
      "typedChains": [
-      "keshet",
-      "ramilevy",
-      "shukcity",
-      "yochananof",
-      "yochananof_b"
+      "hazihinam"
      ],
      "suggestion": null
     }
@@ -43001,46 +43041,6 @@
       "ramilevy",
       "yochananof",
       "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290102398669",
-   "name": "אייס קפוצינו 1 ליטר",
-   "category": "חלב וביצים",
-   "conceptId": "milk-drink-flavored",
-   "chains": 11,
-   "names": [
-    "carrefour: אייס קפוצ'ינו מווו ט",
-    "hazihinam: משקה חלב עם קפה אייס קפוצ'ינו 1.5%",
-    "keshet: משקה אייס קפוצינו טר",
-    "mck: משקה חלב בטעם קפוצ'ינו",
-    "osherad: משקה אייס קפוצ'ינו ט",
-    "quik: אייס קפוצ'ינו מווו ט",
-    "ramilevy: אייס קפוצינו בבקבוק",
-    "shufersal: אייס קפוצינו 1 ליטר",
-    "tivtaam: אייס קפוצינו 1 ליטר",
-    "victory: משקה חלב בטעם קפוצ'ינו",
-    "yochananof: אייס קפוצינו 1 ליטר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner milk-drink-flavored (2 chain(s): mck, victory) rejected by iced-coffee-drink (1 chain(s): hazihinam)",
-     "gtin": "7290102398669",
-     "winner": "milk-drink-flavored",
-     "rejecting": [
-      "iced-coffee-drink"
-     ],
-     "winnerChains": [
-      "mck",
-      "victory"
      ],
      "typedChains": [
       "hazihinam"
@@ -43286,49 +43286,6 @@
    ]
   },
   {
-   "id": "g7290000530598",
-   "name": "נקניקיות וינר זוגלובק",
-   "category": "מעדנייה",
-   "conceptId": "sausage-wiener",
-   "chains": 11,
-   "names": [
-    "carrefour: נקניקיות וינר טרי זו",
-    "hazihinam: נקניקיות וינר זוגלובק",
-    "keshet: נקניקיות וינר גוליבר",
-    "mck: נקניקיות וינר",
-    "quik: נקניקיות וינר טרי זו",
-    "ramilevy: נקניקיות עוף וינר זו",
-    "shufersal: נקניקיות וינר 500 גרם",
-    "victory: נקניקיות וינר",
-    "ybitan: נקניקיות וינר טרי זו",
-    "yochananof: וינר גוליבר 500 גרם",
-    "yochananof_b: וינר גוליבר 500 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner sausage-wiener (5 chain(s): hazihinam, keshet, mck, shufersal, victory) rejected by chicken-sausage (1 chain(s): ramilevy)",
-     "gtin": "7290000530598",
-     "winner": "sausage-wiener",
-     "rejecting": [
-      "chicken-sausage"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "keshet",
-      "mck",
-      "shufersal",
-      "victory"
-     ],
-     "typedChains": [
-      "ramilevy"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290011800840",
    "name": "טחינה בלאדי רפי כהן 400 גר צבר",
    "category": "מעדנייה",
@@ -43368,6 +43325,49 @@
       "victory",
       "yochananof",
       "yochananof_b"
+     ],
+     "typedChains": [
+      "ramilevy"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290000530598",
+   "name": "נקניקיות וינר זוגלובק",
+   "category": "מעדנייה",
+   "conceptId": "sausage-wiener",
+   "chains": 11,
+   "names": [
+    "carrefour: נקניקיות וינר טרי זו",
+    "hazihinam: נקניקיות וינר זוגלובק",
+    "keshet: נקניקיות וינר גוליבר",
+    "mck: נקניקיות וינר",
+    "quik: נקניקיות וינר טרי זו",
+    "ramilevy: נקניקיות עוף וינר זו",
+    "shufersal: נקניקיות וינר 500 גרם",
+    "victory: נקניקיות וינר",
+    "ybitan: נקניקיות וינר טרי זו",
+    "yochananof: וינר גוליבר 500 גרם",
+    "yochananof_b: וינר גוליבר 500 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner sausage-wiener (5 chain(s): hazihinam, keshet, mck, shufersal, victory) rejected by chicken-sausage (1 chain(s): ramilevy)",
+     "gtin": "7290000530598",
+     "winner": "sausage-wiener",
+     "rejecting": [
+      "chicken-sausage"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "keshet",
+      "mck",
+      "shufersal",
+      "victory"
      ],
      "typedChains": [
       "ramilevy"
@@ -45099,6 +45099,50 @@
    ]
   },
   {
+   "id": "g7290116536217",
+   "name": "נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+   "category": "מאפים ולחם",
+   "conceptId": null,
+   "chains": 9,
+   "names": [
+    "carrefour: נשנושים פלוס חטיף עם",
+    "mck: נשנושים פלוס עם סלק",
+    "quik: נשנושים פלוס חטיף עם",
+    "ramilevy: נשנושים פלוס שיבולת",
+    "shufersal: חטיף נשנושים+סלק 200ג",
+    "shukcity: נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+    "tivtaam: נשנושים חטיף שיבולת שועל וסלק 200 גרם",
+    "victory: נשנושים פלוס עם סלק",
+    "yochananof: נשנושים פלוס חטיף שי"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner corn-snack-other (5 chain(s): mck, ramilevy, shufersal, victory, yochananof) rejected by cereal-bar (4 chain(s): carrefour, quik, shukcity, tivtaam)",
+     "gtin": "7290116536217",
+     "winner": "corn-snack-other",
+     "rejecting": [
+      "cereal-bar"
+     ],
+     "winnerChains": [
+      "mck",
+      "ramilevy",
+      "shufersal",
+      "victory",
+      "yochananof"
+     ],
+     "typedChains": [
+      "carrefour",
+      "quik",
+      "shukcity",
+      "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g8006837000918",
    "name": "לחם מחמצת בסגנון אמריקאי מוראטו 550 גרם",
    "category": "מאפים ולחם",
@@ -45138,50 +45182,6 @@
       "shukcity",
       "tivtaam",
       "victory"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290116536217",
-   "name": "נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
-   "category": "מאפים ולחם",
-   "conceptId": null,
-   "chains": 9,
-   "names": [
-    "carrefour: נשנושים פלוס חטיף עם",
-    "mck: נשנושים פלוס עם סלק",
-    "quik: נשנושים פלוס חטיף עם",
-    "ramilevy: נשנושים פלוס שיבולת",
-    "shufersal: חטיף נשנושים+סלק 200ג",
-    "shukcity: נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
-    "tivtaam: נשנושים חטיף שיבולת שועל וסלק 200 גרם",
-    "victory: נשנושים פלוס עם סלק",
-    "yochananof: נשנושים פלוס חטיף שי"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner corn-snack-other (5 chain(s): mck, ramilevy, shufersal, victory, yochananof) rejected by cereal-bar (4 chain(s): carrefour, quik, shukcity, tivtaam)",
-     "gtin": "7290116536217",
-     "winner": "corn-snack-other",
-     "rejecting": [
-      "cereal-bar"
-     ],
-     "winnerChains": [
-      "mck",
-      "ramilevy",
-      "shufersal",
-      "victory",
-      "yochananof"
-     ],
-     "typedChains": [
-      "carrefour",
-      "quik",
-      "shukcity",
-      "tivtaam"
      ],
      "suggestion": null
     }
@@ -45357,50 +45357,6 @@
    ]
   },
   {
-   "id": "g7290000136875",
-   "name": "שישיית מים מינרליים מוגזים סן בנדטו 1.5 ליטר",
-   "category": "משקאות",
-   "conceptId": "water-sparkling",
-   "chains": 9,
-   "names": [
-    "carrefour: סאן בנדטו מים מינרלי",
-    "keshet: מים מינרליים מוגזים",
-    "osherad: מים מוגז סאן בנדטו 6",
-    "quik: סאן בנדטו מים מינרלי",
-    "ramilevy: מים סן בנדטו מוגז 1.",
-    "shufersal: מים סאן בנדטו מוגז6*1.5ל",
-    "shukcity: שישיית מים מינרליים מוגזים סן בנדטו 1.5 ליטר",
-    "tivtaam: שישיית סאן בנדטו מוגז 1.5 ליטר",
-    "victory: סן בנדטו מוגז שישייה"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner water-sparkling (7 chain(s): keshet, osherad, ramilevy, shufersal, shukcity, tivtaam, victory) rejected by water-still (2 chain(s): carrefour, quik)",
-     "gtin": "7290000136875",
-     "winner": "water-sparkling",
-     "rejecting": [
-      "water-still"
-     ],
-     "winnerChains": [
-      "keshet",
-      "osherad",
-      "ramilevy",
-      "shufersal",
-      "shukcity",
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "carrefour",
-      "quik"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g8076809523714",
    "name": "פסטה טליאטלה",
    "category": "שימורים",
@@ -45439,6 +45395,50 @@
      ],
      "typedChains": [
       "shufersal"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290000136875",
+   "name": "שישיית מים מינרליים מוגזים סן בנדטו 1.5 ליטר",
+   "category": "משקאות",
+   "conceptId": "water-sparkling",
+   "chains": 9,
+   "names": [
+    "carrefour: סאן בנדטו מים מינרלי",
+    "keshet: מים מינרליים מוגזים",
+    "osherad: מים מוגז סאן בנדטו 6",
+    "quik: סאן בנדטו מים מינרלי",
+    "ramilevy: מים סן בנדטו מוגז 1.",
+    "shufersal: מים סאן בנדטו מוגז6*1.5ל",
+    "shukcity: שישיית מים מינרליים מוגזים סן בנדטו 1.5 ליטר",
+    "tivtaam: שישיית סאן בנדטו מוגז 1.5 ליטר",
+    "victory: סן בנדטו מוגז שישייה"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner water-sparkling (7 chain(s): keshet, osherad, ramilevy, shufersal, shukcity, tivtaam, victory) rejected by water-still (2 chain(s): carrefour, quik)",
+     "gtin": "7290000136875",
+     "winner": "water-sparkling",
+     "rejecting": [
+      "water-still"
+     ],
+     "winnerChains": [
+      "keshet",
+      "osherad",
+      "ramilevy",
+      "shufersal",
+      "shukcity",
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "carrefour",
+      "quik"
      ],
      "suggestion": null
     }
@@ -46024,47 +46024,6 @@
    ]
   },
   {
-   "id": "g7290000497532",
-   "name": "ברמן לעניין לחם פרוס מקמח מלא עם חיטה טרום נבוטה",
-   "category": "מאפים ולחם",
-   "conceptId": "bread-other",
-   "chains": 8,
-   "names": [
-    "carrefour: לחם ברמן לעניין ברמן",
-    "hazihinam: ברמן לעניין לחם פרוס מקמח מלא עם חיטה טרום נבוטה",
-    "keshet: לחם ברמן לעניין 750",
-    "mck: לחם ברמן לעניין 750 גרם",
-    "quik: לחם ברמן לעניין ברמן",
-    "shufersal: לחם ברמן לענין 750 גרם",
-    "victory: לחם ברמן לעניין 750 גרם",
-    "yochananof: ברמן לענין"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner bread-other (6 chain(s): carrefour, keshet, mck, quik, shufersal, victory) rejected by bread-whole-wheat (1 chain(s): hazihinam)",
-     "gtin": "7290000497532",
-     "winner": "bread-other",
-     "rejecting": [
-      "bread-whole-wheat"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "keshet",
-      "mck",
-      "quik",
-      "shufersal",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290121138505",
    "name": "סלט כרוב אדום מהמטבח של אמא 600 גרם",
    "category": "מעדנייה",
@@ -46101,6 +46060,47 @@
       "hazihinam",
       "quik",
       "ybitan"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290000497532",
+   "name": "ברמן לעניין לחם פרוס מקמח מלא עם חיטה טרום נבוטה",
+   "category": "מאפים ולחם",
+   "conceptId": "bread-other",
+   "chains": 8,
+   "names": [
+    "carrefour: לחם ברמן לעניין ברמן",
+    "hazihinam: ברמן לעניין לחם פרוס מקמח מלא עם חיטה טרום נבוטה",
+    "keshet: לחם ברמן לעניין 750",
+    "mck: לחם ברמן לעניין 750 גרם",
+    "quik: לחם ברמן לעניין ברמן",
+    "shufersal: לחם ברמן לענין 750 גרם",
+    "victory: לחם ברמן לעניין 750 גרם",
+    "yochananof: ברמן לענין"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner bread-other (6 chain(s): carrefour, keshet, mck, quik, shufersal, victory) rejected by bread-whole-wheat (1 chain(s): hazihinam)",
+     "gtin": "7290000497532",
+     "winner": "bread-other",
+     "rejecting": [
+      "bread-whole-wheat"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "keshet",
+      "mck",
+      "quik",
+      "shufersal",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
      ],
      "suggestion": null
     }
@@ -46189,45 +46189,6 @@
    ]
   },
   {
-   "id": "g7290002026358",
-   "name": "צ'יפס בטטה זיגזג טוגני בטטה עבים מוקפאים",
-   "category": "מעדנייה",
-   "conceptId": "fries-frozen",
-   "chains": 8,
-   "names": [
-    "carrefour: אריסטו קראנץ-ציפס בט",
-    "hazihinam: צ'יפס בטטה זיגזג טוגני בטטה עבים מוקפאים",
-    "mck: צ&#039;יפס בטטה",
-    "osherad: ציפס בטטה זיגזג קראנ",
-    "quik: אריסטו קראנץ-ציפס בט",
-    "ramilevy: בטטה ציפס זיג זג 500",
-    "shufersal: ציפס בטטה זיג זג 500 גרם",
-    "tivtaam: ציפס בטטה קרינקל 500 גר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner potato-chip-sweet (3 chain(s): ramilevy, shufersal, tivtaam) rejected by fries-frozen (2 chain(s): hazihinam, osherad)",
-     "gtin": "7290002026358",
-     "winner": "potato-chip-sweet",
-     "rejecting": [
-      "fries-frozen"
-     ],
-     "winnerChains": [
-      "ramilevy",
-      "shufersal",
-      "tivtaam"
-     ],
-     "typedChains": [
-      "hazihinam",
-      "osherad"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290018571095",
    "name": "טופי ממולא בטעמי פירות",
    "category": "חטיפים וממתקים",
@@ -46264,6 +46225,45 @@
      ],
      "typedChains": [
       "ramilevy"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290002026358",
+   "name": "צ'יפס בטטה זיגזג טוגני בטטה עבים מוקפאים",
+   "category": "מעדנייה",
+   "conceptId": "fries-frozen",
+   "chains": 8,
+   "names": [
+    "carrefour: אריסטו קראנץ-ציפס בט",
+    "hazihinam: צ'יפס בטטה זיגזג טוגני בטטה עבים מוקפאים",
+    "mck: צ&#039;יפס בטטה",
+    "osherad: ציפס בטטה זיגזג קראנ",
+    "quik: אריסטו קראנץ-ציפס בט",
+    "ramilevy: בטטה ציפס זיג זג 500",
+    "shufersal: ציפס בטטה זיג זג 500 גרם",
+    "tivtaam: ציפס בטטה קרינקל 500 גר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner potato-chip-sweet (3 chain(s): ramilevy, shufersal, tivtaam) rejected by fries-frozen (2 chain(s): hazihinam, osherad)",
+     "gtin": "7290002026358",
+     "winner": "potato-chip-sweet",
+     "rejecting": [
+      "fries-frozen"
+     ],
+     "winnerChains": [
+      "ramilevy",
+      "shufersal",
+      "tivtaam"
+     ],
+     "typedChains": [
+      "hazihinam",
+      "osherad"
      ],
      "suggestion": null
     }
@@ -46354,44 +46354,6 @@
    ]
   },
   {
-   "id": "g5000159023283",
-   "name": "סוכריות אם אנד אמס M&M שוקולד חלב",
-   "category": "חטיפים וממתקים",
-   "conceptId": "candy-mm",
-   "chains": 8,
-   "names": [
-    "carrefour: M&M's שוקולד 250 גר",
-    "hazihinam: סוכריות אם אנד אמס M&M שוקולד חלב",
-    "keshet: סוכריות ממ&ס שוקולד",
-    "mck: M&M שוקולד 250 גרם",
-    "ramilevy: שקית אם אנד אם שוקול",
-    "tivtaam: אם אנד אם שוקולד 250 גר",
-    "yochananof: שוקולד 250 גרם M&M",
-    "yochananof_b: שוקולד 250 גרם M&M"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner candy-mm (3 chain(s): mck, yochananof, yochananof_b) rejected by chocolate-bar-milk (1 chain(s): hazihinam)",
-     "gtin": "5000159023283",
-     "winner": "candy-mm",
-     "rejecting": [
-      "chocolate-bar-milk"
-     ],
-     "winnerChains": [
-      "mck",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290014046580",
    "name": "פסטרמה הודו על האש יחיעם 300 גרם",
    "category": "מעדנייה",
@@ -46426,6 +46388,44 @@
      ],
      "typedChains": [
       "shukcity"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g5000159023283",
+   "name": "סוכריות אם אנד אמס M&M שוקולד חלב",
+   "category": "חטיפים וממתקים",
+   "conceptId": "candy-mm",
+   "chains": 8,
+   "names": [
+    "carrefour: M&M's שוקולד 250 גר",
+    "hazihinam: סוכריות אם אנד אמס M&M שוקולד חלב",
+    "keshet: סוכריות ממ&ס שוקולד",
+    "mck: M&M שוקולד 250 גרם",
+    "ramilevy: שקית אם אנד אם שוקול",
+    "tivtaam: אם אנד אם שוקולד 250 גר",
+    "yochananof: שוקולד 250 גרם M&M",
+    "yochananof_b: שוקולד 250 גרם M&M"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner candy-mm (3 chain(s): mck, yochananof, yochananof_b) rejected by chocolate-bar-milk (1 chain(s): hazihinam)",
+     "gtin": "5000159023283",
+     "winner": "candy-mm",
+     "rejecting": [
+      "chocolate-bar-milk"
+     ],
+     "winnerChains": [
+      "mck",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam"
      ],
      "suggestion": null
     }
@@ -46712,46 +46712,6 @@
    ]
   },
   {
-   "id": "g7290020174109",
-   "name": "פטריות שינוקי-ימרינה",
-   "category": "ירקות ופירות",
-   "conceptId": "mushroom-enoki",
-   "chains": 7,
-   "names": [
-    "carrefour: פטריות שינוקי-ימרינה",
-    "osherad: פטריות שינוקי אקזוטי",
-    "quik: פטריות שינוקי-ימרינה",
-    "ramilevy: פטריות שינוקי יבוא ס",
-    "tivtaam: פטריות שינוקי 100 גר",
-    "victory: פטריות שינוקי מרינה",
-    "yochananof: פטריות שינוקי יח"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner mushroom-enoki (6 chain(s): carrefour, quik, ramilevy, tivtaam, victory, yochananof) rejected by mushroom-mix (1 chain(s): osherad)",
-     "gtin": "7290020174109",
-     "winner": "mushroom-enoki",
-     "rejecting": [
-      "mushroom-mix"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "quik",
-      "ramilevy",
-      "tivtaam",
-      "victory",
-      "yochananof"
-     ],
-     "typedChains": [
-      "osherad"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290006704511",
    "name": "תפוא אדום למיקרוגל מרינה",
    "category": "ירקות ופירות",
@@ -46786,6 +46746,46 @@
      ],
      "typedChains": [
       "victory"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290020174109",
+   "name": "פטריות שינוקי-ימרינה",
+   "category": "ירקות ופירות",
+   "conceptId": "mushroom-enoki",
+   "chains": 7,
+   "names": [
+    "carrefour: פטריות שינוקי-ימרינה",
+    "osherad: פטריות שינוקי אקזוטי",
+    "quik: פטריות שינוקי-ימרינה",
+    "ramilevy: פטריות שינוקי יבוא ס",
+    "tivtaam: פטריות שינוקי 100 גר",
+    "victory: פטריות שינוקי מרינה",
+    "yochananof: פטריות שינוקי יח"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner mushroom-enoki (6 chain(s): carrefour, quik, ramilevy, tivtaam, victory, yochananof) rejected by mushroom-mix (1 chain(s): osherad)",
+     "gtin": "7290020174109",
+     "winner": "mushroom-enoki",
+     "rejecting": [
+      "mushroom-mix"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "quik",
+      "ramilevy",
+      "tivtaam",
+      "victory",
+      "yochananof"
+     ],
+     "typedChains": [
+      "osherad"
      ],
      "suggestion": null
     }
