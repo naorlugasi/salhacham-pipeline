@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-27T23:25:05.205Z",
+ "generatedAt": "2026-12-28T00:44:22.540Z",
  "count": 2093,
  "byRule": {
   "label-vs-rules": 429,
@@ -910,12 +910,12 @@
   },
   {
    "id": "g7290012227592",
-   "name": "מארז זוג חרמון 350+סלמי תה 350 זוגלובק מחפוד",
+   "name": "מארז זוג הודו ועוף 350 +תה מחפוד 2*350 גרם",
    "category": "מעדנייה",
    "conceptId": null,
    "chains": 8,
    "names": [
-    "hazihinam: מארז זוג הודו ועוף 350 +תה 350 גר מחפוד",
+    "hazihinam: מארז זוג הודו ועוף 350 +תה מחפוד 2*350 גרם",
     "mck: מארז מחפוד הודו ועוף +סלמי תה",
     "osherad: מארז תה מעושן וחרמון",
     "ramilevy: זוג ח.הודו ועוף 350+",
@@ -927,13 +927,13 @@
     {
      "rule": "name-disagreement",
      "priority": "high",
-     "detail": "osherad קוראת לברקוד \"מארז תה מעושן וחרמון\", השאר: \"מארז זוג הודו ועוף 350 +תה 350 גר מחפוד\"",
+     "detail": "osherad קוראת לברקוד \"מארז תה מעושן וחרמון\", השאר: \"מארז זוג הודו ועוף 350 +תה מחפוד 2*350 גרם\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     },
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 700g (\"מארז זוג הודו ועוף 350 +תה 350 גר מחפוד\") / 2unit (\"מארז זוג חרמון 350+סלמי תה 350 זוגלובק מחפוד\") / 1400g (\"זוג חרמון כפרית ותה 700 גר` מחפוד\") / 700ml (\"זוג חרמון+תה 350*2 מ\"); נבחר 700g",
+     "detail": "גדלים שונים מהשמות: 700g (\"מארז זוג הודו ועוף 350 +תה מחפוד 2*350 גרם\") / 2unit (\"מארז זוג חרמון 350+סלמי תה 350 זוגלובק מחפוד\") / 1400g (\"זוג חרמון כפרית ותה 700 גר` מחפוד\") / 700ml (\"זוג חרמון+תה 350*2 מ\"); נבחר 700g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -30197,7 +30197,7 @@
    "conceptId": "tea-green",
    "chains": 3,
    "names": [
-    "hazihinam: תה ירוק אורגני",
+    "hazihinam: תה ירוק 40 גרם הייר ליבינג",
     "shufersal: תה ירוק אורגני 40 גרם",
     "tivtaam: תה ירוק אורגני 50 גרם הייר ליבינג"
    ],
@@ -49171,42 +49171,6 @@
    ]
   },
   {
-   "id": "g8008660210052",
-   "name": "מעדן ריבה מנץ אנד גאססר תפוז 320 גר",
-   "category": "חלב וביצים",
-   "conceptId": "pudding-fruit",
-   "chains": 5,
-   "names": [
-    "hazihinam: מעדן פרי תפוז 100% רכיבי פרי",
-    "keshet: מעדן פרי תפוז 320 גר",
-    "mck: מעדן תפוז מנז אנד גאסר",
-    "ramilevy: מעדן פרי תפוז 320 גר",
-    "tivtaam: מעדן ריבה מנץ אנד גאססר תפוז 320 גר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner pudding-fruit (4 chain(s): hazihinam, keshet, mck, ramilevy) rejected by jam (1 chain(s): tivtaam)",
-     "gtin": "8008660210052",
-     "winner": "pudding-fruit",
-     "rejecting": [
-      "jam"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "keshet",
-      "mck",
-      "ramilevy"
-     ],
-     "typedChains": [
-      "tivtaam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g8008660210014",
    "name": "מעדן ריבה מנץ אנד גאססר משמש 300 גר",
    "category": "חלב וביצים",
@@ -49236,6 +49200,42 @@
      ],
      "typedChains": [
       "keshet",
+      "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g8008660210052",
+   "name": "מעדן ריבה מנץ אנד גאססר תפוז 320 גר",
+   "category": "חלב וביצים",
+   "conceptId": "pudding-fruit",
+   "chains": 5,
+   "names": [
+    "hazihinam: מעדן פרי תפוז 100% רכיבי פרי",
+    "keshet: מעדן פרי תפוז 320 גר",
+    "mck: מעדן תפוז מנז אנד גאסר",
+    "ramilevy: מעדן פרי תפוז 320 גר",
+    "tivtaam: מעדן ריבה מנץ אנד גאססר תפוז 320 גר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner pudding-fruit (4 chain(s): hazihinam, keshet, mck, ramilevy) rejected by jam (1 chain(s): tivtaam)",
+     "gtin": "8008660210052",
+     "winner": "pudding-fruit",
+     "rejecting": [
+      "jam"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "keshet",
+      "mck",
+      "ramilevy"
+     ],
+     "typedChains": [
       "tivtaam"
      ],
      "suggestion": null
@@ -50344,40 +50344,6 @@
    ]
   },
   {
-   "id": "g7290016299168",
-   "name": "ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
-   "category": "טיפוח ויופי",
-   "conceptId": "skin-face-serum",
-   "chains": 4,
-   "names": [
-    "hazihinam: סרום קיק לחיזוק שורש השערה",
-    "shufersal: סרום קיק חיזוק שיער100מל",
-    "victory: ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
-    "yochananof: סרום קיק לחיזוק שורש"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner skin-face-serum (3 chain(s): hazihinam, victory, yochananof) rejected by hair-serum (1 chain(s): shufersal)",
-     "gtin": "7290016299168",
-     "winner": "skin-face-serum",
-     "rejecting": [
-      "hair-serum"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "victory",
-      "yochananof"
-     ],
-     "typedChains": [
-      "shufersal"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290016299199",
    "name": "סרום חומצה היאלרונית וקרטין",
    "category": "טיפוח ויופי",
@@ -50407,6 +50373,40 @@
      "typedChains": [
       "hazihinam",
       "yochananof"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290016299168",
+   "name": "ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
+   "category": "טיפוח ויופי",
+   "conceptId": "skin-face-serum",
+   "chains": 4,
+   "names": [
+    "hazihinam: סרום קיק לחיזוק שורש השערה",
+    "shufersal: סרום קיק חיזוק שיער100מל",
+    "victory: ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
+    "yochananof: סרום קיק לחיזוק שורש"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner skin-face-serum (3 chain(s): hazihinam, victory, yochananof) rejected by hair-serum (1 chain(s): shufersal)",
+     "gtin": "7290016299168",
+     "winner": "skin-face-serum",
+     "rejecting": [
+      "hair-serum"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "victory",
+      "yochananof"
+     ],
+     "typedChains": [
+      "shufersal"
      ],
      "suggestion": null
     }
@@ -50704,38 +50704,6 @@
    ]
   },
   {
-   "id": "g7290107979191",
-   "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
-    "tivtaam: תב.אלומיניום עם נייר אפייה ענק קוקי 2 י",
-    "victory: תבנית + נייר אפייה XL"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979191",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979184",
    "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
    "category": "ניקיון וטואלטיקה",
@@ -50752,6 +50720,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979184",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979191",
+   "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
+    "tivtaam: תב.אלומיניום עם נייר אפייה ענק קוקי 2 י",
+    "victory: תבנית + נייר אפייה XL"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979191",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"
