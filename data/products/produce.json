@@ -2550,10 +2550,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290010650767",
-  "basePrice": 19.9,
+  "basePrice": 22.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "endive",
   "conceptFamily": {
    "id": "endive",
@@ -8120,6 +8120,57 @@
   "verified": false
  },
  {
+  "id": "c-broccoli",
+  "name": "ברוקולי",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": null,
+  "basePrice": 19.9,
+  "aliases": [
+   "ברוקולי"
+  ],
+  "icon": "🥬",
+  "chains": 3,
+  "conceptId": "broccoli",
+  "conceptFamily": {
+   "id": "broccoli",
+   "name": "ברוקולי"
+  },
+  "conceptGroup": {
+   "id": "produce-vegetables",
+   "name": "ירקות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "kind": "concept",
+  "verified": false,
+  "sources": [
+   {
+    "chain": "keshet",
+    "name": "ברוקולי ארוז",
+    "price": 18.9
+   },
+   {
+    "chain": "osherad",
+    "name": "ברוקולי חסלט",
+    "price": 19.9
+   },
+   {
+    "chain": "ramilevy",
+    "name": "ברוקולי חסלט",
+    "price": 29.9
+   }
+  ],
+  "formerIds": [
+   "g7290003996902"
+  ]
+ },
+ {
   "id": "g7290019971030",
   "name": "ברוקולי ארוז",
   "category": "ירקות ופירות",
@@ -8485,34 +8536,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290003996902",
-  "name": "ברוקולי חסלט",
-  "category": "ירקות ופירות",
-  "brand": "יעל ירק עלים",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003996902",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": "broccoli",
-  "conceptFamily": {
-   "id": "broccoli",
-   "name": "ברוקולי"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יעל ירק עלים",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -41785,6 +41808,38 @@
   "verified": false
  },
  {
+  "id": "g7290019894346",
+  "name": "פטריות שמפיניון חתוכ",
+  "category": "ירקות ופירות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019894346",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 1,
+  "conceptId": "mushroom-button",
+  "conceptFamily": {
+   "id": "mushroom",
+   "name": "פטריות"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290005437540",
   "name": "פטריות שמפיניון חתוכות",
   "category": "ירקות ופירות",
@@ -45993,35 +46048,6 @@
   "conceptGroup": null,
   "size": null,
   "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290016452532",
-  "name": "פסיפלורה רביעייה",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290016452532",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "passionfruit",
-  "conceptFamily": {
-   "id": "passionfruit",
-   "name": "פסיפלורה"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 4
-  },
-  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,

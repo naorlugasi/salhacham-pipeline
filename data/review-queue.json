@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T21:39:36.212Z",
+ "generatedAt": "2026-12-29T22:25:15.248Z",
  "count": 2080,
  "byRule": {
   "label-vs-rules": 428,
   "concept-category": 170,
-  "size-disagreement": 612,
-  "name-disagreement": 600,
+  "size-disagreement": 611,
+  "name-disagreement": 601,
   "truncated-name": 40,
   "type-word": 31,
   "department-contradiction": 15,
@@ -1529,6 +1529,26 @@
    ]
   },
   {
+   "id": "g7290005651427",
+   "name": "מעדני בשר טעימים לכלבים בשלושה טעמים",
+   "category": "בעלי חיים",
+   "conceptId": "dog-food-wet",
+   "chains": 3,
+   "names": [
+    "hazihinam: מעדני בשר טעימים לכלבים בשלושה טעמים",
+    "keshet: מזון כלבים כבד ברווז",
+    "shufersal: מעדני בשר לכלבים בונזו3י"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "keshet קוראת לברקוד \"מזון כלבים כבד ברווז\", השאר: \"מעדני בשר טעימים לכלבים בשלושה טעמים\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
    "id": "g7290011447908",
    "name": "סופר קט עוף 3 ק\"ג",
    "category": "בעלי חיים",
@@ -2764,27 +2784,6 @@
    ]
   },
   {
-   "id": "g7290119385980",
-   "name": "חטיף טוב טית 33 גר",
-   "category": "חטיפים וממתקים",
-   "conceptId": null,
-   "chains": 4,
-   "names": [
-    "keshet: חטיף טוב טית 33 גר",
-    "ramilevy: טוב-טית 33 גר",
-    "tivtaam: טובטית 33 גר",
-    "yochananof: עלית"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "yochananof קוראת לברקוד \"עלית\", השאר: \"חטיף טוב טית 33 גר\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g7290000694108",
    "name": "חטיף פיקנטי דבאייל 230 גרם",
    "category": "חטיפים וממתקים",
@@ -2992,6 +2991,26 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "ramilevy קוראת לברקוד \"תפוחונים מיובשים 88\", השאר: \"ווי סמארט תפוע טבעי\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290119385980",
+   "name": "טוב-טית 33 גר",
+   "category": "חטיפים וממתקים",
+   "conceptId": null,
+   "chains": 3,
+   "names": [
+    "ramilevy: טוב-טית 33 גר",
+    "tivtaam: טובטית 33 גר",
+    "yochananof: עלית"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "yochananof קוראת לברקוד \"עלית\", השאר: \"טוב-טית 33 גר\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -24303,10 +24322,9 @@
    "name": "נשנושים פלוס חטיף עם עגבניות ופלפלים 200 גרם",
    "category": "מאפים ולחם",
    "conceptId": null,
-   "chains": 10,
+   "chains": 9,
    "names": [
     "quik: נשנושים פלוס חטיף עם",
-    "keshet: נשנושי פלוס עם עגבני",
     "victory: נשנושים פלוס עם עגבניות",
     "yochananof: נשנושים פלוס חטיף עג",
     "shufersal: חטיף נשנושים+עגבניות 200",
@@ -37053,10 +37071,11 @@
    "name": "קוביות עגבניות במיץ יכין 240 ג",
    "category": "שימורים",
    "conceptId": "tomato-diced",
-   "chains": 5,
+   "chains": 6,
    "names": [
     "carrefour: קוביות עגבניות במיץ",
     "hazihinam: קוביות עגבניות במיץ יכין 240 ג",
+    "keshet: עגבניות קוביות 240 ג",
     "mck: עגבניות מקולפות חתוכות לקוביות",
     "ramilevy: עגבניות קוביות 148 ג",
     "shukcity: עגבניות קוביות יכין 240 גרם"
@@ -38322,25 +38341,6 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 380g (\"שעועית לבנה טעם הטבע קופסה 380 גר\") / 230g (\"שעועית לבנה 230גר קו\"); נבחר 380g",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
-   "id": "g4606598007672",
-   "name": "תבלין שום מגיה ווסטוקה 15 גרם",
-   "category": "שימורים",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "keshet: שום מיובש טחון 10 גר",
-    "tivtaam: תבלין שום מגיה ווסטוקה 15 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 10g (\"שום מיובש טחון 10 גר\") / 15g (\"תבלין שום מגיה ווסטוקה 15 גרם\"); נבחר ללא",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -41070,58 +41070,6 @@
    ]
   },
   {
-   "id": "g7290112961372",
-   "name": "פיטנס חטיפי פריכיות דקות קינמון 60 גרם",
-   "category": "מאפים ולחם",
-   "conceptId": "crispbread-mixed-grain",
-   "chains": 13,
-   "names": [
-    "carrefour: חטיפי פריכיות דקות ק",
-    "hazihinam: פיטנס חטיפי פריכיות דגנים עם קינמון",
-    "keshet: חטיפי פריכיות דקות פ",
-    "mck: פיטנס חטיפי פריכיות קינמון",
-    "osherad: חטיפי פריכיות קינמון",
-    "quik: חטיפי פריכיות דקות ק",
-    "ramilevy: חטיפי פריכיות דגנים",
-    "shufersal: פיטנס פריכיות קינמון60גר",
-    "shukcity: פיטנס חטיפי פריכיות דקות קינמון 60 גרם",
-    "tivtaam: פיטנס חטיפי פריכיות דקות קינמון 60 גרם",
-    "victory: חטיפי פריכיות דקות קינמון 60 גר פיטנס",
-    "yochananof: חטיפי פריכיות בטעם ק",
-    "yochananof_b: חטיפי פריכיות בטעם ק"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner crispbread-mixed-grain (11 chain(s): carrefour, keshet, mck, osherad, quik, shufersal, shukcity, tivtaam, victory, yochananof, yochananof_b) rejected by cereal-bar (2 chain(s): hazihinam, ramilevy)",
-     "gtin": "7290112961372",
-     "winner": "crispbread-mixed-grain",
-     "rejecting": [
-      "cereal-bar"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "keshet",
-      "mck",
-      "osherad",
-      "quik",
-      "shufersal",
-      "shukcity",
-      "tivtaam",
-      "victory",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam",
-      "ramilevy"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290002253105",
    "name": "דורות קוביות שום כתוש טרי 80 גרם",
    "category": "מעדנייה",
@@ -42063,6 +42011,56 @@
       "osherad",
       "quik",
       "shufersal",
+      "tivtaam",
+      "victory",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam",
+      "ramilevy"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290112961372",
+   "name": "פיטנס חטיפי פריכיות דקות קינמון 60 גרם",
+   "category": "מאפים ולחם",
+   "conceptId": "crispbread-mixed-grain",
+   "chains": 12,
+   "names": [
+    "carrefour: חטיפי פריכיות דקות ק",
+    "hazihinam: פיטנס חטיפי פריכיות דגנים עם קינמון",
+    "mck: פיטנס חטיפי פריכיות קינמון",
+    "osherad: חטיפי פריכיות קינמון",
+    "quik: חטיפי פריכיות דקות ק",
+    "ramilevy: חטיפי פריכיות דגנים",
+    "shufersal: פיטנס פריכיות קינמון60גר",
+    "shukcity: פיטנס חטיפי פריכיות דקות קינמון 60 גרם",
+    "tivtaam: פיטנס חטיפי פריכיות דקות קינמון 60 גרם",
+    "victory: חטיפי פריכיות דקות קינמון 60 גר פיטנס",
+    "yochananof: חטיפי פריכיות בטעם ק",
+    "yochananof_b: חטיפי פריכיות בטעם ק"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner crispbread-mixed-grain (10 chain(s): carrefour, mck, osherad, quik, shufersal, shukcity, tivtaam, victory, yochananof, yochananof_b) rejected by cereal-bar (2 chain(s): hazihinam, ramilevy)",
+     "gtin": "7290112961372",
+     "winner": "crispbread-mixed-grain",
+     "rejecting": [
+      "cereal-bar"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "mck",
+      "osherad",
+      "quik",
+      "shufersal",
+      "shukcity",
       "tivtaam",
       "victory",
       "yochananof",
