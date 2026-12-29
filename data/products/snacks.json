@@ -3631,7 +3631,7 @@
  },
  {
   "id": "g7290119385799",
-  "name": "אצבעות מרוץ ביסקוויט פריך עם שוקולד במיל",
+  "name": "אצבעות מרוץ - ביסקוויט פריך עם שוקולד חלב במילוי קרם חלב",
   "category": "חטיפים וממתקים",
   "brand": "STRAUSS-ISRAEL",
   "unit": "יח'",
@@ -3641,9 +3641,15 @@
   "aliases": [],
   "icon": "🍫",
   "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
+  "conceptId": "biscuit-sandwich-filled",
+  "conceptFamily": {
+   "id": "biscuit",
+   "name": "ביסקוויטים"
+  },
+  "conceptGroup": {
+   "id": "cookies-biscuits",
+   "name": "עוגיות, ביסקוויטים ווופלים"
+  },
   "size": {
    "value": 125,
    "unit": "g",
@@ -3715,7 +3721,7 @@
  },
  {
   "id": "g7290119385782",
-  "name": "אצבעות קרקס ביסקוויט פריך במילוי שוקולד",
+  "name": "אצבעות קרקס - עוגיות סנדוויץ במילוי קרם בטעם שוקולד",
   "category": "חטיפים וממתקים",
   "brand": null,
   "unit": "יח'",
@@ -3725,15 +3731,9 @@
   "aliases": [],
   "icon": "🍫",
   "chains": 9,
-  "conceptId": "biscuit-sandwich-filled",
-  "conceptFamily": {
-   "id": "biscuit",
-   "name": "ביסקוויטים"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
   "size": {
    "value": 125,
    "unit": "g",
@@ -106079,38 +106079,6 @@
   "verified": false
  },
  {
-  "id": "g7290016083613",
-  "name": "עוגיות בדלי בטעמים שונים 500 גרם.",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290016083613",
-  "basePrice": 16.1,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 1,
-  "conceptId": "cookies",
-  "conceptFamily": {
-   "id": "cookies",
-   "name": "עוגיות"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290016083606",
   "name": "עוגיות בדלי בטעמים שונים 500 גרם.",
   "category": "חטיפים וממתקים",
@@ -106150,6 +106118,38 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016083637",
+  "basePrice": 16.1,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 1,
+  "conceptId": "cookies",
+  "conceptFamily": {
+   "id": "cookies",
+   "name": "עוגיות"
+  },
+  "conceptGroup": {
+   "id": "cookies-biscuits",
+   "name": "עוגיות, ביסקוויטים ווופלים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290016083613",
+  "name": "עוגיות בדלי בטעמים שונים 500 גרם.",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290016083613",
   "basePrice": 16.1,
   "aliases": [],
   "icon": "🍫",
