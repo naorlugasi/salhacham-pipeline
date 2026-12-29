@@ -1,9 +1,9 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T06:04:22.737Z",
- "count": 2081,
+ "generatedAt": "2026-12-29T06:49:42.589Z",
+ "count": 2080,
  "byRule": {
-  "label-vs-rules": 429,
+  "label-vs-rules": 428,
   "concept-category": 170,
   "size-disagreement": 612,
   "name-disagreement": 601,
@@ -18216,25 +18216,6 @@
    ]
   },
   {
-   "id": "g7290018652671",
-   "name": "לה קרמריה שוקו וניל",
-   "category": "חטיפים וממתקים",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "mck: לה קרמריה שוקו וניל",
-    "yochananof_b: לה קרמריה שוק"
-   ],
-   "checks": [
-    {
-     "rule": "label-vs-rules",
-     "priority": "low",
-     "detail": "התווית חטיפים וממתקים, מילות המפתח אומרות חלב וביצים",
-     "suggestion": "לאשר או לתקן את התווית"
-    }
-   ]
-  },
-  {
    "id": "g7290122635683",
    "name": "לוקיטוס סוכריות על מקל בטעם תות שדה - 12 יחידות",
    "category": "חטיפים וממתקים",
@@ -22178,7 +22159,7 @@
    "name": "טבעול שניצל צמחוני דק פרו פייבר 6*500 גרם",
    "category": "טבעוני",
    "conceptId": "schnitzel-veggie",
-   "chains": 4,
+   "chains": 5,
    "names": [
     "hazihinam: טבעול שניצל צמחוני דק פרו פייבר 6*500 גרם",
     "yochananof: שניצל צמחוני דק פרו",
@@ -40168,12 +40149,13 @@
    "name": "רוטב עגבניות מרוכז מאוד 260 גרם פריניר",
    "category": "שימורים",
    "conceptId": "pasta-sauce-tomato",
-   "chains": 12,
+   "chains": 13,
    "names": [
     "quik: רוטב עגבניות 22% פרי",
     "hazihinam: רוטב עגבניות 22 פריניר 260 גרם",
     "keshet: רסק עגבניות פריניר 2",
     "mck: רוטב עגבניות מרוכז",
+    "osherad: רוטב עגבניות פריניר",
     "ramilevy: פריניר רוטב עגבניות",
     "shufersal: רוטב עגבניות פריניר260גר",
     "shukcity: רסק עגבניות 22% פריניר 260 גרם",
@@ -50381,38 +50363,6 @@
    ]
   },
   {
-   "id": "g7290107979184",
-   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
-    "victory: תבנית + נייר אפייה L"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979184",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979191",
    "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
    "category": "ניקיון וטואלטיקה",
@@ -50429,6 +50379,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979191",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979184",
+   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
+    "victory: תבנית + נייר אפייה L"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979184",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"
