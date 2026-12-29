@@ -12532,7 +12532,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "beer",
   "conceptFamily": {
    "id": "beer",
@@ -13899,13 +13899,13 @@
   "verified": false
  },
  {
-  "id": "g7290013584328",
+  "id": "g7290011018849",
   "name": "בקבוק בירה חוזר ריק",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290013584328",
+  "gtin": "7290011018849",
   "basePrice": 1.2,
   "aliases": [],
   "icon": "🥤",
@@ -13921,13 +13921,13 @@
   "verified": false
  },
  {
-  "id": "g7290011018849",
+  "id": "g7290013584328",
   "name": "בקבוק בירה חוזר ריק",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290011018849",
+  "gtin": "7290013584328",
   "basePrice": 1.2,
   "aliases": [],
   "icon": "🥤",
@@ -23236,14 +23236,14 @@
   "id": "g5010314304904",
   "name": "וויסקי נייקד מלאט בלנדד סקוטי 700 מ\"ל",
   "category": "משקאות",
-  "brand": null,
+  "brand": "היילנד פארק דיסטילרי",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5010314304904",
   "basePrice": 185.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "whiskey",
   "conceptFamily": {
    "id": "whiskey",
@@ -23260,8 +23260,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "היילנד פארק דיסטילרי",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -34081,7 +34081,7 @@
   "basePrice": 59.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "wine-red",
   "conceptFamily": {
    "id": "wine",
@@ -36657,18 +36657,22 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014501935",
-  "basePrice": 54.9,
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "wine-white",
   "conceptFamily": {
    "id": "wine",
    "name": "יין"
   },
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -38671,6 +38675,35 @@
   "verified": false
  },
  {
+  "id": "g7290103681227",
+  "name": "יין הר גוורצטרמינר מיתוג תנשמת 750 מ\"ל",
+  "category": "משקאות",
+  "brand": "יקב תבור",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290103681227",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 9,
+  "conceptId": "wine-white",
+  "conceptFamily": {
+   "id": "wine",
+   "name": "יין"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מיוצר על ידי יקב תבור",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290005966088",
   "name": "יין הר חרמון אדום יקב רמת הגולן",
   "category": "משקאות",
@@ -39655,35 +39688,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7790240090192",
-  "basePrice": 74.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 1,
-  "conceptId": "wine-red",
-  "conceptFamily": {
-   "id": "wine",
-   "name": "יין"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7790240092240",
-  "name": "יין טרפיצה ברוקל קברנה פרנק 750 מל",
-  "category": "משקאות",
-  "brand": "טרפיצה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7790240092240",
   "basePrice": 74.9,
   "aliases": [],
   "icon": "🥤",
@@ -45992,7 +45996,7 @@
   "basePrice": 64.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "wine-red",
   "conceptFamily": {
    "id": "wine",
@@ -46006,8 +46010,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "יקב רמת הגולן",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -59315,7 +59319,7 @@
   "basePrice": 27.5,
   "aliases": [],
   "icon": "🥤",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "cola",
   "conceptFamily": {
    "id": "cola",
@@ -61960,7 +61964,7 @@
   "basePrice": 5,
   "aliases": [],
   "icon": "🥤",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "water-still",
   "conceptFamily": {
    "id": "water",
@@ -63417,7 +63421,7 @@
   "basePrice": 3.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "water-still",
   "conceptFamily": {
    "id": "water",
@@ -67964,7 +67968,7 @@
   "basePrice": 6.5,
   "aliases": [],
   "icon": "🥤",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "juice-grape",
   "conceptFamily": {
    "id": "juice",
@@ -75560,34 +75564,6 @@
   "verified": false
  },
  {
-  "id": "g4750108005297",
-  "name": "משקה מוגז סנטה קלאוס",
-  "category": "משקאות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4750108005297",
-  "basePrice": 21.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 1,
-  "conceptId": "soda-fruit-flavored",
-  "conceptFamily": {
-   "id": "soda",
-   "name": "משקאות מוגזים"
-  },
-  "conceptGroup": {
-   "id": "drinks-soft-drinks",
-   "name": "משקאות קלים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g4860019003302",
   "name": "משקה מוגז על בסיס מים מינרלים בורג'ומי",
   "category": "משקאות",
@@ -81393,10 +81369,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8801055709472",
-  "basePrice": 22.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "coffee-instant",
   "conceptFamily": {
    "id": "coffee",
@@ -82738,6 +82714,38 @@
   "verified": false
  },
  {
+  "id": "g4750042884668",
+  "name": "נקטר סידו שזיפים 1 ל",
+  "category": "משקאות",
+  "brand": "Cido",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4750042884668",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "juice-plum",
+  "conceptFamily": {
+   "id": "juice",
+   "name": "מיצים"
+  },
+  "conceptGroup": {
+   "id": "drinks-juices",
+   "name": "מיצים ונקטרים"
+  },
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "Cido",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g4780032051015",
   "name": "נקטר עגבניות 1 ליטר VIKO",
   "category": "משקאות",
@@ -83075,38 +83083,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4750042884668",
-  "name": "נקטר שזיפים 35% 1 ליטר CIDO",
-  "category": "משקאות",
-  "brand": "Cido",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4750042884668",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 2,
-  "conceptId": "juice-plum",
-  "conceptFamily": {
-   "id": "juice",
-   "name": "מיצים"
-  },
-  "conceptGroup": {
-   "id": "drinks-juices",
-   "name": "מיצים ונקטרים"
-  },
-  "size": {
-   "value": 1000,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "Cido",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -85865,7 +85841,7 @@
    "פולי קפה סטארבקס בלונד אספרסו 450 גרם"
   ],
   "icon": "🥤",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "coffee-beans",
   "conceptFamily": {
    "id": "coffee",
@@ -94964,7 +94940,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "soda-lemon-lime",
   "conceptFamily": {
    "id": "soda",
@@ -96467,10 +96443,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000136684",
-  "basePrice": 8.3,
+  "basePrice": 6.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "soda-cola-diet",
   "conceptFamily": {
    "id": "soda",
@@ -98520,7 +98496,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "juice-orange",
   "conceptFamily": {
    "id": "juice",
@@ -98537,7 +98513,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "פריניב",
+  "manufacturer": "פרי ניב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -102586,7 +102562,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "alcoholic-mixed-drink",
   "conceptFamily": {
    "id": "alcoholic-mixed-drink",
@@ -105896,7 +105872,7 @@
  },
  {
   "id": "g7290000176079",
-  "name": "קפה עלית טורקי עם הל 100 גרם",
+  "name": "קפה עם הל עלית 100 גר טורקי",
   "category": "משקאות",
   "brand": "עלית",
   "unit": "יח'",
@@ -105905,7 +105881,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "coffee-turkish",
   "conceptFamily": {
    "id": "coffee",
@@ -110670,14 +110646,14 @@
   "id": "g7290119375653",
   "name": "קפסולות שיבולת שועל למכונות נספרסו 65 גרם",
   "category": "משקאות",
-  "brand": "שטראוס גרופ",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119375653",
-  "basePrice": 16.9,
+  "basePrice": 18.1,
   "aliases": [],
   "icon": "🥤",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "coffee-capsules",
   "conceptFamily": {
    "id": "coffee",
@@ -110694,8 +110670,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "שטראוס גרופ",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -111270,7 +111246,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -119359,6 +119335,31 @@
   "verified": false
  },
  {
+  "id": "g3185370061503",
+  "name": "שמפניה מואט ושנדו רוזה באריזת מתנה 750 מ",
+  "category": "משקאות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "3185370061503",
+  "basePrice": 319.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "wine-rose",
+  "conceptFamily": {
+   "id": "wine",
+   "name": "יין"
+  },
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290011473860",
   "name": "שמרי בירה אבקה טבעית 250 גרם",
   "category": "משקאות",
@@ -119672,35 +119673,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290103681227",
-  "name": "תבור גוורצטרמינר",
-  "category": "משקאות",
-  "brand": "יקב תבור",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290103681227",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 8,
-  "conceptId": "wine-white",
-  "conceptFamily": {
-   "id": "wine",
-   "name": "יין"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מיוצר על ידי יקב תבור",
-  "manufacturerKnown": true,
-  "verified": true
  },
  {
   "id": "g7290103681623",
@@ -120110,6 +120082,38 @@
    "count": 1
   },
   "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g4792252925939",
+  "name": "תה איסלנד גולד 100*2 בסילור",
+  "category": "משקאות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4792252925939",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "tea-black",
+  "conceptFamily": {
+   "id": "tea",
+   "name": "תה"
+  },
+  "conceptGroup": {
+   "id": "drinks-coffee-tea",
+   "name": "קפה, תה ושוקו"
+  },
+  "size": {
+   "value": 100,
+   "unit": "ml",
+   "count": 2
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -124040,6 +124044,38 @@
   "verified": false
  },
  {
+  "id": "g7290020657039",
+  "name": "תה ירוק מאצה 25 יח",
+  "category": "משקאות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020657039",
+  "basePrice": 22.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "tea-green",
+  "conceptFamily": {
+   "id": "tea",
+   "name": "תה"
+  },
+  "conceptGroup": {
+   "id": "drinks-coffee-tea",
+   "name": "קפה, תה ושוקו"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 25
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g5060229012005",
   "name": "תה ירוק מאצה אורגני",
   "category": "משקאות",
@@ -127492,6 +127528,38 @@
   "verified": false
  },
  {
+  "id": "g4792252007123",
+  "name": "תה שחור אביה 2 גר*100 שקיקים",
+  "category": "משקאות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4792252007123",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "tea-black",
+  "conceptFamily": {
+   "id": "tea",
+   "name": "תה"
+  },
+  "conceptGroup": {
+   "id": "drinks-coffee-tea",
+   "name": "קפה, תה ושוקו"
+  },
+  "size": {
+   "value": 2,
+   "unit": "g",
+   "count": 100
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g4660115909061",
   "name": "תה שחור אורנג 25 שק",
   "category": "משקאות",
@@ -130838,8 +130906,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וונלוק ספרינג וואטר",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -131515,6 +131583,38 @@
    "value": 330,
    "unit": "ml",
    "count": 4
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g4750108005297",
+  "name": "SANTA CLAUS משקה מוגז ללא אלכוהול 750 מ\"ל",
+  "category": "משקאות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4750108005297",
+  "basePrice": 23.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 2,
+  "conceptId": "soda-fruit-flavored",
+  "conceptFamily": {
+   "id": "soda",
+   "name": "משקאות מוגזים"
+  },
+  "conceptGroup": {
+   "id": "drinks-soft-drinks",
+   "name": "משקאות קלים"
+  },
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
   },
   "sizeSource": "name",
   "privateLabelOf": null,

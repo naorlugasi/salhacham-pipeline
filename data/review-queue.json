@@ -1,14 +1,14 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T22:25:15.248Z",
+ "generatedAt": "2026-12-29T23:11:00.173Z",
  "count": 2080,
  "byRule": {
-  "label-vs-rules": 428,
+  "label-vs-rules": 427,
   "concept-category": 170,
   "size-disagreement": 611,
   "name-disagreement": 601,
   "truncated-name": 40,
-  "type-word": 31,
+  "type-word": 32,
   "department-contradiction": 15,
   "attrs-conflict": 36,
   "typed-minority-lost": 236,
@@ -5873,10 +5873,11 @@
    "name": "ג'ינג'ר ארוז 250ג חוות תקוע",
    "category": "ירקות ופירות",
    "conceptId": "fresh-ginger",
-   "chains": 7,
+   "chains": 8,
    "names": [
     "ybitan: זנגביל ארוז 250ג (תק",
     "keshet: זנגוויל ארוז חוות תק",
+    "ramilevy: ג'ינג'ר ארוז 250ג חו",
     "shukcity: זנגוויל (ג'ינג'ר)ארוז מגשית",
     "tivtaam: גינגר במגש",
     "yochananof: גינגר יח"
@@ -6141,6 +6142,24 @@
      "priority": "high",
      "detail": "shukcity קוראת לברקוד \"פטרוזיליה ארוזה גן ירק\", השאר: \"סלרי\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g4820012790210",
+   "name": "פטריות לבנות מיובשות וחתוכות 15 גר",
+   "category": "ירקות ופירות",
+   "conceptId": "mushroom-button",
+   "chains": 1,
+   "names": [
+    "tivtaam: פטריות לבנות מיובשות וחתוכות 15 גר"
+   ],
+   "checks": [
+    {
+     "rule": "type-word",
+     "priority": "high",
+     "detail": "מושג טרי \"פטריות שמפיניון\" על שם שאומר מוצר מעובד: \"פטריות לבנות מיובשות וחתוכות 15 גר\"",
+     "suggestion": "conceptId: null או מושג מעובד"
     }
    ]
   },
@@ -17157,7 +17176,7 @@
    "name": "ביסקוויט פיק אפ במילוי שוקולד חלב וקרם חלב",
    "category": "חטיפים וממתקים",
    "conceptId": "biscuit-sandwich-filled",
-   "chains": 8,
+   "chains": 9,
    "names": [
     "hazihinam: ביסקוויט פיק אפ במילוי שוקולד חלב וקרם חלב",
     "keshet: חמישיית פיק אפ במילו",
@@ -17166,7 +17185,7 @@
     "shufersal: פיקאפ במילוי שוק.חלב140ג",
     "tivtaam: פיקאפ חמישיה במילוי שוקולד וחלב 140 גרם",
     "victory: פיק אפ חמישייה במילוי שוקולד חלב 140 גר`",
-    "yochananof: פיקאפ חמישייה במילוי"
+    "yochananof_b: פיקאפ חמישייה במילוי"
    ],
    "checks": [
     {
@@ -25123,24 +25142,6 @@
      "rule": "label-vs-rules",
      "priority": "low",
      "detail": "התווית מעדנייה, מילות המפתח אומרות בשר ועוף",
-     "suggestion": "לאשר או לתקן את התווית"
-    }
-   ]
-  },
-  {
-   "id": "g7290109580562",
-   "name": "ארוחה תאי ציקן נודלס 380 גרם מאדאם פרז",
-   "category": "מעדנייה",
-   "conceptId": null,
-   "chains": 1,
-   "names": [
-    "tivtaam: ארוחה תאי ציקן נודלס 380 גרם מאדאם פרז"
-   ],
-   "checks": [
-    {
-     "rule": "label-vs-rules",
-     "priority": "low",
-     "detail": "התווית מעדנייה, מילות המפתח אומרות שימורים",
      "suggestion": "לאשר או לתקן את התווית"
     }
    ]
@@ -35236,7 +35237,7 @@
     "shukcity: מטחנה מלח ים מהרי ההימלאיה מלח הארץ 100 גרם",
     "tivtaam: מטחנה מלח מהרי ההימלאיה 250 ג מלח הארץ",
     "victory: מטחנה מלח מהרי ההימלאיה 300 גר` סוגת",
-    "yochananof_b: מטחנה מלח מהרי ההימ"
+    "yochananof_b: מטחנה מלח מה"
    ],
    "checks": [
     {
