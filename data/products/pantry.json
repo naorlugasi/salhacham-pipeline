@@ -2733,7 +2733,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "שום גבישי משקל",
+    "name": "אבקת שום",
     "price": 59
    },
    {
@@ -97294,6 +97294,38 @@
   "verified": false
  },
  {
+  "id": "g7290012459078",
+  "name": "מיונז אמיתי לחיץ 650",
+  "category": "שימורים",
+  "brand": "ר.ס חברה ליבוא ויצור",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290012459078",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "mayonnaise",
+  "conceptFamily": {
+   "id": "mayonnaise",
+   "name": "מיונז"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 650,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290020505712",
   "name": "מיונז אמיתי לחיץ יוח",
   "category": "שימורים",
@@ -168505,10 +168537,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290004219505",
-  "basePrice": 14.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "jarred-roasted-peppers",
   "conceptFamily": {
    "id": "jarred-roasted-peppers",
@@ -172278,6 +172310,38 @@
   "icon": "🥫",
   "chains": 1,
   "conceptId": "pasta-ribbon",
+  "conceptFamily": {
+   "id": "pasta",
+   "name": "פסטה"
+  },
+  "conceptGroup": {
+   "id": "pantry-pasta",
+   "name": "פסטה, אטריות ופתיתים"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g8023788048325",
+  "name": "פסטה מסעדות פפרדלה 5",
+  "category": "שימורים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8023788048325",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 1,
+  "conceptId": "pasta-pappardelle",
   "conceptFamily": {
    "id": "pasta",
    "name": "פסטה"
@@ -178157,12 +178221,8 @@
    "id": "pantry-sauces-savory-spreads",
    "name": "רטבים וממרחים מלוחים"
   },
-  "size": {
-   "value": 145,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -191088,7 +191148,7 @@
   "basePrice": 15.1,
   "aliases": [],
   "icon": "🥫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "tomato-diced",
   "conceptFamily": {
    "id": "tomato",
@@ -251788,7 +251848,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "oil-olive",
   "conceptFamily": {
    "id": "oil",
@@ -251798,8 +251858,12 @@
    "id": "pantry-oil-vinegar",
    "name": "שמן, חומץ ומיץ לימון"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "בלה מסה",
   "manufacturerKnown": true,
