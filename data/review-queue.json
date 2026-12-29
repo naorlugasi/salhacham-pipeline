@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T18:23:19.291Z",
+ "generatedAt": "2026-12-29T21:39:36.212Z",
  "count": 2080,
  "byRule": {
   "label-vs-rules": 428,
@@ -45526,6 +45526,47 @@
    ]
   },
   {
+   "id": "g7290108359060",
+   "name": "כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "scouring-pad",
+   "chains": 8,
+   "names": [
+    "hazihinam: כריות ניקוי לשבת ללא ספוג",
+    "mck: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+    "osherad: כריות ניקוי לשבת סנו",
+    "ramilevy: סנו כריות ניקוי לשבת",
+    "shukcity: כריות לניקוי לשבת סנו סושי 4 יחידות",
+    "victory: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+    "yochananof: כריות ניקוי לשבת סנו",
+    "yochananof_b: כריות ניקוי לשבת סנו"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner scouring-pad (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by dish-sponge (1 chain(s): hazihinam)",
+     "gtin": "7290108359060",
+     "winner": "scouring-pad",
+     "rejecting": [
+      "dish-sponge"
+     ],
+     "winnerChains": [
+      "mck",
+      "osherad",
+      "ramilevy",
+      "victory",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290112961464",
    "name": "חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
    "category": "מאפים ולחם",
@@ -45563,47 +45604,6 @@
      "typedChains": [
       "hazihinam",
       "ramilevy"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290108359060",
-   "name": "כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "scouring-pad",
-   "chains": 8,
-   "names": [
-    "hazihinam: כריות ניקוי לשבת ללא ספוג",
-    "mck: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-    "osherad: כריות ניקוי לשבת סנו",
-    "ramilevy: סנו כריות ניקוי לשבת",
-    "shukcity: כריות לניקוי לשבת סנו סושי 4 יחידות",
-    "victory: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-    "yochananof: כריות ניקוי לשבת סנו",
-    "yochananof_b: כריות ניקוי לשבת סנו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner scouring-pad (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by dish-sponge (1 chain(s): hazihinam)",
-     "gtin": "7290108359060",
-     "winner": "scouring-pad",
-     "rejecting": [
-      "dish-sponge"
-     ],
-     "winnerChains": [
-      "mck",
-      "osherad",
-      "ramilevy",
-      "victory",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
      ],
      "suggestion": null
     }
@@ -50363,38 +50363,6 @@
    ]
   },
   {
-   "id": "g7290107979191",
-   "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
-    "tivtaam: תב.אלומיניום עם נייר אפייה ענק קוקי 2 י",
-    "victory: תבנית + נייר אפייה XL"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979191",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979184",
    "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
    "category": "ניקיון וטואלטיקה",
@@ -50411,6 +50379,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979184",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979191",
+   "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
+    "tivtaam: תב.אלומיניום עם נייר אפייה ענק קוקי 2 י",
+    "victory: תבנית + נייר אפייה XL"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979191",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"
