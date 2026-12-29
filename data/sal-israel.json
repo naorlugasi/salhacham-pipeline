@@ -1,9 +1,9 @@
 {
   "version": 1,
   "date": "2026-12-29",
-  "generatedAt": "2026-12-29T02:14:35.637Z",
-  "pricesAsOf": "2026-12-29T03:25:45+02:00",
-  "pricesAsOfEarliest": "2026-12-28T03:40:00+02:00",
+  "generatedAt": "2026-12-29T03:00:14.942Z",
+  "pricesAsOf": "2026-12-29T03:40:00+02:00",
+  "pricesAsOfEarliest": "2026-12-28T05:05:25+02:00",
   "basket": {
     "name": "הסל של ישראל",
     "source": "https://online.fliphtml5.com/flzkw/hoveret_digital/",
@@ -148,6 +148,28 @@
       }
     },
     {
+      "chainId": "shufersal",
+      "name": "שופרסל",
+      "color": "#e30613",
+      "total": 1807.7,
+      "shelfTotal": 1859.5,
+      "foundTotal": 1603.1,
+      "foundShelfTotal": 1654.9,
+      "foundLines": 95,
+      "found": 95,
+      "imputed": 13,
+      "suspectLines": 0,
+      "coverage": 0.86,
+      "vsReference": 335.7,
+      "vsMarket": 107.7,
+      "vsCommitment": 709.7,
+      "priceStatus": {
+        "status": "ok",
+        "sourceDate": "2026-12-29T03:40:00+02:00",
+        "failedSince": null
+      }
+    },
+    {
       "chainId": "mck",
       "name": "מחסני השוק",
       "color": "#f57c00",
@@ -166,28 +188,6 @@
       "priceStatus": {
         "status": "ok",
         "sourceDate": "2026-12-28T05:05:25+02:00",
-        "failedSince": null
-      }
-    },
-    {
-      "chainId": "shufersal",
-      "name": "שופרסל",
-      "color": "#e30613",
-      "total": 1828.7,
-      "shelfTotal": 1858.5,
-      "foundTotal": 1624.1,
-      "foundShelfTotal": 1653.9,
-      "foundLines": 95,
-      "found": 95,
-      "imputed": 13,
-      "suspectLines": 0,
-      "coverage": 0.86,
-      "vsReference": 356.7,
-      "vsMarket": 128.7,
-      "vsCommitment": 730.7,
-      "priceStatus": {
-        "status": "ok",
-        "sourceDate": "2026-12-28T03:40:00+02:00",
         "failedSince": null
       }
     },
@@ -8895,11 +8895,11 @@
           "club": false
         },
         "shufersal": {
-          "price": 8.9,
+          "price": 9.9,
           "promo": null,
           "imputed": false,
           "gtin": "7290008750677",
-          "shelfPrice": 8.9,
+          "shelfPrice": 9.9,
           "itemName": "שוקולד פרה ממולדה100ג",
           "maxQty": null,
           "club": false
@@ -16354,13 +16354,13 @@
           "club": false
         },
         "shufersal": {
-          "price": 41.9,
-          "promo": null,
+          "price": 19.9,
+          "promo": "19.90 חיתולי האגיס פרידום דר-מות-75ישיר",
           "imputed": false,
           "gtin": "7290111346538",
           "shelfPrice": 41.9,
           "itemName": "האגיס פרידום דריי5+ 28יח",
-          "maxQty": null,
+          "maxQty": 3,
           "club": false
         },
         "shukcity": {
@@ -16424,8 +16424,8 @@
           "club": false
         }
       },
-      "cheapest": "osherad",
-      "spread": 2.23,
+      "cheapest": "shufersal",
+      "spread": 2.46,
       "shelfSpread": 1.23,
       "suspect": false
     },
@@ -20808,7 +20808,7 @@
       },
       {
         "date": "2026-12-29",
-        "total": 1828.7
+        "total": 1807.7
       }
     ],
     "shukcity": [
