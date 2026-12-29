@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T00:20:09.687Z",
- "count": 2085,
+ "generatedAt": "2026-12-29T02:14:04.050Z",
+ "count": 2088,
  "byRule": {
   "label-vs-rules": 429,
-  "concept-category": 169,
-  "size-disagreement": 611,
-  "name-disagreement": 606,
+  "concept-category": 170,
+  "size-disagreement": 612,
+  "name-disagreement": 607,
   "truncated-name": 39,
   "type-word": 31,
   "department-contradiction": 14,
@@ -2275,6 +2275,24 @@
    "chains": 1,
    "names": [
     "tivtaam: בילטונג חטיפי בשר בר"
+   ],
+   "checks": [
+    {
+     "rule": "concept-category",
+     "priority": "high",
+     "detail": "המושג \"בשר מיובש (ג'רקי/בילטונג)\" שייך לבשר ועוף, המוצר בחטיפים וממתקים",
+     "suggestion": "לבדוק אם המושג נכון; אם לא - conceptId: null ברשומה"
+    }
+   ]
+  },
+  {
+   "id": "g7290020435095",
+   "name": "בילטונג חטיפי בשר מל",
+   "category": "חטיפים וממתקים",
+   "conceptId": "beef-jerky",
+   "chains": 1,
+   "names": [
+    "tivtaam: בילטונג חטיפי בשר מל"
    ],
    "checks": [
     {
@@ -5617,6 +5635,25 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "shufersal קוראת לברקוד \"מסכה טיפולית לשיקום500מל\", השאר: \"מסיכת ביוטין חומצה היאלרונית סטייל 500 מ\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290016299236",
+   "name": "מסיכת שיער חומצה היאלרונית ושיאה",
+   "category": "טיפוח ויופי",
+   "conceptId": "hair-mask",
+   "chains": 2,
+   "names": [
+    "shufersal: מסיכה לשיער מתולתל 500מל",
+    "tivtaam: מסיכת שיער חומצה היאלרונית ושיאה"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "shufersal קוראת לברקוד \"מסיכה לשיער מתולתל 500מל\", השאר: \"מסיכת שיער חומצה היאלרונית ושיאה\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -34344,6 +34381,29 @@
      "priority": "low",
      "detail": "התווית שימורים, מילות המפתח אומרות חלב וביצים",
      "suggestion": "לאשר או לתקן את התווית"
+    }
+   ]
+  },
+  {
+   "id": "g7290117905500",
+   "name": "חלבה בטעם וניל בתוספת פיסטוק",
+   "category": "שימורים",
+   "conceptId": "halva",
+   "chains": 6,
+   "names": [
+    "carrefour: חלבה עם פיסטוקים 400",
+    "hazihinam: חלבה בטעם וניל בתוספת פיסטוק",
+    "keshet: חלווה בטעם וניל בתוס",
+    "ramilevy: חלבה וניל תוספת פיסט",
+    "shufersal: חלבה פיסטוק 400 גרם",
+    "tivtaam: חלבה עם פיסטוק 500 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 400g (\"חלבה פיסטוק 400 גרם\") / 500g (\"חלבה עם פיסטוק 500 גרם\"); נבחר 400g",
+     "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
   },
