@@ -16421,7 +16421,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016094695",
-  "basePrice": 24.55,
+  "basePrice": 25.2,
   "aliases": [],
   "icon": "🧴",
   "chains": 8,
@@ -21907,7 +21907,7 @@
   "basePrice": 25.5,
   "aliases": [],
   "icon": "🧴",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -23057,7 +23057,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 2,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -49709,7 +49709,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 6,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -51259,10 +51259,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8700216212038",
-  "basePrice": 18.9,
+  "basePrice": 19.2,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "shampoo",
   "conceptFamily": {
    "id": "shampoo",
@@ -57830,34 +57830,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290116058207",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "plate-disposable-small",
-  "conceptFamily": {
-   "id": "plate",
-   "name": "צלחות חד פעמיות"
-  },
-  "conceptGroup": {
-   "id": "cleaning-disposable",
-   "name": "חד פעמי"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290116058160",
-  "name": "טוסקנה צלחת 7' קרם 1",
-  "category": "ניקיון וטואלטיקה",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290116058160",
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🧴",
@@ -66100,7 +66072,7 @@
   "basePrice": 3.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "disposable-cups",
   "conceptFamily": {
    "id": "disposable",
@@ -79008,7 +78980,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "scouring-pad",
   "conceptFamily": {
    "id": "scouring-pad",
@@ -81231,10 +81203,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290012962141",
-  "basePrice": 3.9,
+  "basePrice": 2.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 2,
+  "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -87228,8 +87200,12 @@
    "id": "cleaning-disposable",
    "name": "חד פעמי"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 16
+  },
+  "sizeSource": "promo",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -117647,38 +117623,6 @@
   "verified": true
  },
  {
-  "id": "g7290002768036",
-  "name": "מי פה עם פלואוריד תיאדנט",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "תיאדנט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002768036",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 5,
-  "conceptId": "mouthwash",
-  "conceptFamily": {
-   "id": "mouthwash",
-   "name": "מי פה"
-  },
-  "conceptGroup": {
-   "id": "cleaning-oral-care",
-   "name": "היגיינת הפה"
-  },
-  "size": {
-   "value": 150,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "קוסמופארם",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290113560055",
   "name": "מי פה פרודונטקס ללא אלכוהול בטעם מנטה עדין",
   "category": "ניקיון וטואלטיקה",
@@ -118091,6 +118035,38 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אורביטול",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002768036",
+  "name": "מי פה תיאדנט 150 מ\"ל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "תיאדנט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002768036",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 6,
+  "conceptId": "mouthwash",
+  "conceptFamily": {
+   "id": "mouthwash",
+   "name": "מי פה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-oral-care",
+   "name": "היגיינת הפה"
+  },
+  "size": {
+   "value": 150,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "קוסמופארם",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -131112,7 +131088,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "lighter",
   "conceptFamily": {
    "id": "lighter",
@@ -187879,7 +187855,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 3,
+  "chains": 4,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -189337,10 +189313,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015008679",
-  "basePrice": 8.2,
+  "basePrice": 7,
   "aliases": [],
   "icon": "🧴",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "disposable-cutlery",
   "conceptFamily": {
    "id": "disposable",
@@ -208567,7 +208543,7 @@
   "basePrice": 64.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "dishwasher-tablets",
   "conceptFamily": {
    "id": "dishwasher",
@@ -208819,7 +208795,7 @@
   "basePrice": 64.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "dishwasher-tablets",
   "conceptFamily": {
    "id": "dishwasher",
@@ -210384,10 +210360,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290105430458",
-  "basePrice": 28.9,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -215917,8 +215893,12 @@
    "id": "cleaning-disposable",
    "name": "חד פעמי"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 25
+  },
+  "sizeSource": "promo",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -222689,8 +222669,12 @@
    "id": "cleaning-disposable",
    "name": "חד פעמי"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 10
+  },
+  "sizeSource": "promo",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -222761,8 +222745,12 @@
    "id": "cleaning-disposable",
    "name": "חד פעמי"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 10
+  },
+  "sizeSource": "promo",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -222789,8 +222777,12 @@
    "id": "cleaning-disposable",
    "name": "חד פעמי"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 10
+  },
+  "sizeSource": "promo",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -230691,6 +230683,38 @@
   "verified": false
  },
  {
+  "id": "g7290111097966",
+  "name": "קוויק מטליות לחות לניקוי וחיטוי רצפות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "קוויק",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290111097966",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 6,
+  "conceptId": "cleaning-wipes",
+  "conceptFamily": {
+   "id": "cleaning",
+   "name": "מברשת ניקוי"
+  },
+  "conceptGroup": {
+   "id": "cleaning-tools",
+   "name": "אביזרי ניקיון"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 10
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "DPL",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290111097997",
   "name": "קוויק מטליות לחות לניקוי וחיטוי רצפות",
   "category": "ניקיון וטואלטיקה",
@@ -230721,38 +230745,6 @@
   "manufacturer": "DPL",
   "manufacturerKnown": true,
   "verified": true
- },
- {
-  "id": "g7290111097966",
-  "name": "קוויק מטליות לחות לניקוי וחיטוי רצפות",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "קוויק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290111097966",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 5,
-  "conceptId": "cleaning-wipes",
-  "conceptFamily": {
-   "id": "cleaning",
-   "name": "מברשת ניקוי"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 10
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "DPL",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290111093760",
@@ -239003,10 +238995,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "835811000587",
-  "basePrice": 12.9,
+  "basePrice": 13.1,
   "aliases": [],
   "icon": "🧴",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "disposable-bowls",
   "conceptFamily": {
    "id": "disposable",
@@ -252664,7 +252656,7 @@
   "basePrice": 5.3,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "bamboo-skewers",
   "conceptFamily": {
    "id": "bamboo-skewers",
@@ -284534,7 +284526,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -286359,10 +286351,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4005900747976",
-  "basePrice": 16.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -293652,7 +293644,7 @@
   "basePrice": 15.1,
   "aliases": [],
   "icon": "🧴",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "general-remover-spray",
   "conceptFamily": {
    "id": "general-remover-spray",
