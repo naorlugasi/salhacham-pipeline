@@ -1,11 +1,11 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T10:53:25.024Z",
- "count": 2089,
+ "generatedAt": "2026-12-30T12:38:54.707Z",
+ "count": 2090,
  "byRule": {
   "label-vs-rules": 427,
   "concept-category": 171,
-  "size-disagreement": 616,
+  "size-disagreement": 617,
   "name-disagreement": 598,
   "truncated-name": 40,
   "type-word": 32,
@@ -29438,6 +29438,27 @@
    ]
   },
   {
+   "id": "g7290119382934",
+   "name": "קפסולות קפה עלית עדין וקטיפתי דרגת חוזק 07 - 40 יחידות",
+   "category": "משקאות",
+   "conceptId": "coffee-capsules",
+   "chains": 5,
+   "names": [
+    "hazihinam: קפסולות קפה עלית עדין וקטיפתי דרגת חוזק 07 - 40 יחידות",
+    "victory: מארז רביעייה- קפסולות 07",
+    "osherad: מארז 40 קפסולות עלית",
+    "ramilevy: מארז רביעייה קפסולות"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 40unit (\"מארז 40 קפסולות עלית\") / 4unit (\"מארז רביעייה קפסולות\"); נבחר 4unit",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
    "id": "g7290019056201",
    "name": "רביעייה שוופס סודה 1.5 ליטר פירות יער",
    "category": "משקאות",
@@ -45752,47 +45773,6 @@
    ]
   },
   {
-   "id": "g7290108359060",
-   "name": "כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "scouring-pad",
-   "chains": 8,
-   "names": [
-    "hazihinam: כריות ניקוי לשבת ללא ספוג",
-    "mck: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-    "osherad: כריות ניקוי לשבת סנו",
-    "ramilevy: סנו כריות ניקוי לשבת",
-    "shukcity: כריות לניקוי לשבת סנו סושי 4 יחידות",
-    "victory: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-    "yochananof: כריות ניקוי לשבת סנו",
-    "yochananof_b: כריות ניקוי לשבת סנו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner scouring-pad (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by dish-sponge (1 chain(s): hazihinam)",
-     "gtin": "7290108359060",
-     "winner": "scouring-pad",
-     "rejecting": [
-      "dish-sponge"
-     ],
-     "winnerChains": [
-      "mck",
-      "osherad",
-      "ramilevy",
-      "victory",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290112961464",
    "name": "חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
    "category": "מאפים ולחם",
@@ -45830,6 +45810,47 @@
      "typedChains": [
       "hazihinam",
       "ramilevy"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290108359060",
+   "name": "כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "scouring-pad",
+   "chains": 8,
+   "names": [
+    "hazihinam: כריות ניקוי לשבת ללא ספוג",
+    "mck: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+    "osherad: כריות ניקוי לשבת סנו",
+    "ramilevy: סנו כריות ניקוי לשבת",
+    "shukcity: כריות לניקוי לשבת סנו סושי 4 יחידות",
+    "victory: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+    "yochananof: כריות ניקוי לשבת סנו",
+    "yochananof_b: כריות ניקוי לשבת סנו"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner scouring-pad (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by dish-sponge (1 chain(s): hazihinam)",
+     "gtin": "7290108359060",
+     "winner": "scouring-pad",
+     "rejecting": [
+      "dish-sponge"
+     ],
+     "winnerChains": [
+      "mck",
+      "osherad",
+      "ramilevy",
+      "victory",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam"
      ],
      "suggestion": null
     }
@@ -50674,38 +50695,6 @@
    ]
   },
   {
-   "id": "g7290107979184",
-   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
-    "victory: תבנית + נייר אפייה L"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979184",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979191",
    "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
    "category": "ניקיון וטואלטיקה",
@@ -50722,6 +50711,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979191",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979184",
+   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
+    "victory: תבנית + נייר אפייה L"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979184",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"
