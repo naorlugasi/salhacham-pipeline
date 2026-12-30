@@ -20357,7 +20357,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "משולש ברי צרפתי שקיל",
+    "name": "גבינת ברי צרפתית שקי",
     "price": 110
    },
    {
@@ -20391,9 +20391,9 @@
    "g7290000461047",
    "g7290000480486",
    "g7290002370130",
+   "g7290002370642",
    "g7290002623311",
    "g7290003024001",
-   "g7290004480493",
    "g7290008403238",
    "g7290008438544"
   ]
@@ -20632,34 +20632,6 @@
   "privateLabelOf": null,
   "manufacturer": "סאסו פטוראג'י",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002370642",
-  "name": "גבינת ברי צרפתית שקי",
-  "category": "חלב וביצים",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002370642",
-  "basePrice": 110,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 1,
-  "conceptId": "brie-cheese",
-  "conceptFamily": {
-   "id": "brie-cheese",
-   "name": "ברי"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -41843,7 +41815,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "yogurt-plain",
   "conceptFamily": {
    "id": "yogurt",
@@ -53443,7 +53415,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "pudding-chocolate",
   "conceptFamily": {
    "id": "pudding",
@@ -53460,7 +53432,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "שטראוס",
+  "manufacturer": "שטראוס בריאות",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -54655,7 +54627,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "pudding-soy",
   "conceptFamily": {
    "id": "pudding",
@@ -56221,6 +56193,34 @@
   "verified": false
  },
  {
+  "id": "g7290004480493",
+  "name": "משולש ברי צרפתי שקיל",
+  "category": "חלב וביצים",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004480493",
+  "basePrice": 127,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 2,
+  "conceptId": "brie-cheese",
+  "conceptFamily": {
+   "id": "brie-cheese",
+   "name": "ברי"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290019635697",
   "name": "משולש גאודה בקר 30% שומן",
   "category": "חלב וביצים",
@@ -56973,7 +56973,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "almond-milk",
   "conceptFamily": {
    "id": "almond-milk",
@@ -56983,8 +56983,12 @@
    "id": "milk-drinks",
    "name": "חלב ומשקאות חלב"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1000,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אינטרנשיונל פוד אס א",
   "manufacturerKnown": true,
@@ -58579,7 +58583,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "yogurt-drink",
   "conceptFamily": {
    "id": "yogurt",
@@ -67607,7 +67611,7 @@
   "basePrice": 30.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "gouda-cheese",
   "conceptFamily": {
    "id": "gouda-cheese",
