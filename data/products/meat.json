@@ -140,6 +140,34 @@
   "verified": false
  },
  {
+  "id": "g7290008545198",
+  "name": "אונטריפ צלעות טרי עט",
+  "category": "בשר ועוף",
+  "brand": "נטו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290008545198",
+  "basePrice": 89.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "ribs-fresh",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "נטו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290001004388",
   "name": "אוסבוקו טרי",
   "category": "בשר ועוף",
@@ -707,11 +735,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "אמנון טרי אושר פיש ב",
-    "price": 22.9
-   },
-   {
     "chain": "yochananof",
     "name": "אמנון טרי במשקל",
     "price": 38.9
@@ -719,6 +742,11 @@
    {
     "chain": "hazihinam",
     "name": "דג אמנון טרי",
+    "price": 39.9
+   },
+   {
+    "chain": "osherad",
+    "name": "אמנון טרי אושר פיש ב",
     "price": 39.9
    },
    {
@@ -792,6 +820,38 @@
   },
   "size": null,
   "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290001900215",
+  "name": "אמנון שלם נקי קפוא י",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290001900215",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "amnon-whole-frozen",
+  "conceptFamily": {
+   "id": "amnon",
+   "name": "אמנון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -1170,38 +1230,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "עטרה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004257132",
-  "name": "אנטריקוט דקדק קהילות",
-  "category": "בשר ועוף",
-  "brand": "טיבון ויל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290004257132",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-entrecote",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": {
-   "value": 250,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -1598,34 +1626,6 @@
   "verified": false
  },
  {
-  "id": "g7290003384099",
-  "name": "אנטריקוט פרוס טרי אר",
-  "category": "בשר ועוף",
-  "brand": "דנוור",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003384099",
-  "basePrice": 219.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-entrecote",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דנוור",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290003384273",
   "name": "אנטריקוט פרוס פרימיו",
   "category": "בשר ועוף",
@@ -1633,7 +1633,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290003384273",
-  "basePrice": 199.9,
+  "basePrice": 219.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -1661,7 +1661,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290004758028",
-  "basePrice": 199.9,
+  "basePrice": 219.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -1783,7 +1783,7 @@
    },
    {
     "chain": "osherad",
-    "name": "בשר מס' 9 אסאדו עם ע",
+    "name": "אסאדו בלי עצם טרי עט",
     "price": 79.9
    },
    {
@@ -1816,7 +1816,7 @@
    "g7290000009603",
    "g7290000281601",
    "g7290000385074",
-   "g7290002292470",
+   "g7290000901244",
    "g7290003361328",
    "g7290003458011",
    "g7290004329969",
@@ -1831,7 +1831,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 56.9,
+  "basePrice": 62.9,
   "aliases": [
    "אסאדו קפוא"
   ],
@@ -1854,11 +1854,6 @@
   "kind": "concept",
   "verified": false,
   "sources": [
-   {
-    "chain": "osherad",
-    "name": "אסאדו ע\"ע מעובד מופש",
-    "price": 49.9
-   },
    {
     "chain": "ramilevy",
     "name": "אסאדו בקר קפוא חלק",
@@ -1890,6 +1885,11 @@
     "price": 69.9
    },
    {
+    "chain": "osherad",
+    "name": "אסאדו פרוס קפוא קהיל",
+    "price": 89.9
+   },
+   {
     "chain": "tivtaam",
     "name": "נישנושי אסאדו עגל עם עצם קפוא",
     "price": 129.9
@@ -1897,7 +1897,7 @@
   ],
   "formerIds": [
    "g7290000973098",
-   "g7290002157670",
+   "g7290002336983",
    "g7290004934293",
    "g729001280999"
   ]
@@ -1959,34 +1959,6 @@
   "verified": false
  },
  {
-  "id": "g7290000901244",
-  "name": "אסאדו בלי עצם טרי עט",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000901244",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-asado",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290000000514",
   "name": "אסאדו בקר",
   "category": "בשר ועוף",
@@ -2022,7 +1994,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002804093",
-  "basePrice": 99.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -2302,7 +2274,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000902357",
-  "basePrice": 89.9,
+  "basePrice": 79.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -2347,34 +2319,6 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "שונות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002336983",
-  "name": "אסאדו פרוס קפוא קהיל",
-  "category": "בשר ועוף",
-  "brand": "קופאיאן",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002336983",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-asado-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קופאיאן",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -2662,7 +2606,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019205326",
-  "basePrice": 35.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -2694,10 +2638,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014747715",
-  "basePrice": 39.9,
+  "basePrice": 41.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "chicken-nuggets",
   "conceptFamily": {
    "id": "chicken-nuggets",
@@ -3212,7 +3156,7 @@
   "id": "g7290006550606",
   "name": "בקר טחון 100% גלאט א",
   "category": "בשר ועוף",
-  "brand": "דנוור",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290006550606",
@@ -3229,15 +3173,11 @@
    "id": "meat-beef-lamb",
    "name": "בקר וכבש"
   },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "דנוור",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -3276,7 +3216,7 @@
   "id": "g7290002292487",
   "name": "בקר טחון 500 גרם אחד",
   "category": "בשר ועוף",
-  "brand": "דנוור",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002292487",
@@ -3300,8 +3240,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "דנוור",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -3333,6 +3273,60 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "זהר בשר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751211",
+  "name": "בקר טחון גלאט עוף 50",
+  "category": "בשר ועוף",
+  "brand": "מ ב גלאט עוף למהדרין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003751211",
+  "basePrice": 59.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004436124",
+  "name": "בקר טחון הקר במשקל",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004436124",
+  "basePrice": 99.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-ground",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "א. הקר",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -3625,7 +3619,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002939160",
-  "basePrice": 39.9,
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -3659,34 +3653,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290002292814",
-  "name": "בשר אסאדו פרוס קפוא",
-  "category": "בשר ועוף",
-  "brand": "סירסיל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002292814",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-asado-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סירסיל",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -3794,7 +3760,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 54.9,
+  "basePrice": 49.9,
   "aliases": [
    "בשר טחון קפוא"
   ],
@@ -3818,6 +3784,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "בשר טחון מקפוא עטרה",
+    "price": 39.9
+   },
+   {
     "chain": "shufersal",
     "name": "בשר טחון מבשר קפוא מוכשר",
     "price": 49.9
@@ -3830,11 +3801,6 @@
    {
     "chain": "mck",
     "name": "טחון בקר נקי קפוא מוצפי",
-    "price": 54.9
-   },
-   {
-    "chain": "osherad",
-    "name": "בשר טחון מקפוא עטרה",
     "price": 54.9
    }
   ],
@@ -4149,34 +4115,6 @@
   "privateLabelOf": null,
   "manufacturer": "טיבון ויל אחזקות",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290003409099",
-  "name": "בשר בקר לחמין קפוא",
-  "category": "בשר ועוף",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003409099",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-cholent-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -4744,18 +4682,40 @@
   "verified": false
  },
  {
-  "id": "g7290002695486",
-  "name": "בשר לחמין מעובד מוכ",
+  "id": "g7290003751228",
+  "name": "בשר לחמין גלאט עוף",
   "category": "בשר ועוף",
-  "brand": "כל הבשר",
+  "brand": "מ ב גלאט עוף למהדרין",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002695486",
-  "basePrice": 42.9,
+  "gtin": "7290003751228",
+  "basePrice": 99.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 2,
-  "conceptId": "beef-cholent-frozen",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004436094",
+  "name": "בשר לחמין הקר",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004436094",
+  "basePrice": 117.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-cholent",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -4767,7 +4727,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "כל הבשר",
+  "manufacturer": "א. הקר",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -4830,6 +4790,64 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "c-beef-cholent-frozen",
+  "name": "בשר ללחמין (קפוא)",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": null,
+  "basePrice": 49.9,
+  "aliases": [
+   "בשר לחמין קפוא"
+  ],
+  "icon": "🍗",
+  "chains": 3,
+  "conceptId": "beef-cholent-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "kind": "concept",
+  "verified": false,
+  "sources": [
+   {
+    "chain": "yochananof",
+    "name": "בשר לחמין מעובד מוכ",
+    "price": 42.9
+   },
+   {
+    "chain": "yochananof_b",
+    "name": "בשר לחמין מעובד מוכ",
+    "price": 42.9
+   },
+   {
+    "chain": "hazihinam",
+    "name": "בשר בקר לחמין קפוא",
+    "price": 49.9
+   },
+   {
+    "chain": "osherad",
+    "name": "בשר מיקס לחמין קפוא",
+    "price": 109
+   }
+  ],
+  "formerIds": [
+   "g7290002695486",
+   "g7290003409099",
+   "g7290008432030"
+  ]
  },
  {
   "id": "g7290015850230",
@@ -4920,6 +4938,34 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "פריגוצ'אקו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002739326",
+  "name": "בשר מס 2 אונטריפ קפו",
+  "category": "בשר ועוף",
+  "brand": "נטו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002739326",
+  "basePrice": 99.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "ribs-fresh-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "נטו",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -5228,6 +5274,62 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "עטרה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002386636",
+  "name": "בשר מס 5 צלי כתף קפו",
+  "category": "בשר ועוף",
+  "brand": "קופאיאן",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002386636",
+  "basePrice": 119.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-shoulder-roast-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "קופאיאן",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751945",
+  "name": "בשר מס 5 צלי כתף קפו",
+  "category": "בשר ועוף",
+  "brand": "ביראניצקי",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751945",
+  "basePrice": 169,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-shoulder-roast-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "ביראניצקי",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -5724,6 +5826,62 @@
   "verified": false
  },
  {
+  "id": "g7290004436742",
+  "name": "בשר מס 9 אסאדו עם עצ",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004436742",
+  "basePrice": 107.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-asado",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "א. הקר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003203581",
+  "name": "בשר מס 9 פלאנקען לחמ",
+  "category": "בשר ועוף",
+  "brand": "ביראניצקי",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003203581",
+  "basePrice": 119.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-cut-numbered",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "ביראניצקי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002386674",
   "name": "בשר מס 9 פלאנקען קפו",
   "category": "בשר ועוף",
@@ -5808,34 +5966,6 @@
   "verified": false
  },
  {
-  "id": "g7290002292319",
-  "name": "בשר מס' 3 חזה בקר אח",
-  "category": "בשר ועוף",
-  "brand": "סירסיל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002292319",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-brisket",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סירסיל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290005543418",
   "name": "בשר מס' 5 צלי כתף קפוא פיקו",
   "category": "בשר ועוף",
@@ -5861,34 +5991,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290002292364",
-  "name": "בשר מס' 8 שריר הזרוע",
-  "category": "בשר ועוף",
-  "brand": "סירסיל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002292364",
-  "basePrice": 109.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-shank",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סירסיל",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -5920,18 +6022,18 @@
   "verified": false
  },
  {
-  "id": "g7290002292715",
-  "name": "בשר מס' 9 קשתית קפוא",
+  "id": "g7290002292364",
+  "name": "בשר מס' 8 שריר הזרוע",
   "category": "בשר ועוף",
   "brand": "סירסיל",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002292715",
-  "basePrice": 99.9,
+  "gtin": "7290002292364",
+  "basePrice": 109.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
-  "conceptId": "beef-hanger-frozen",
+  "conceptId": "beef-shank",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -5948,13 +6050,13 @@
   "verified": false
  },
  {
-  "id": "g7290002292371",
+  "id": "g7290002292715",
   "name": "בשר מס' 9 קשתית קפוא",
   "category": "בשר ועוף",
   "brand": "סירסיל",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002292371",
+  "gtin": "7290002292715",
   "basePrice": 99.9,
   "aliases": [],
   "icon": "🍗",
@@ -6847,6 +6949,34 @@
   "verified": false
  },
  {
+  "id": "g7290002386711",
+  "name": "בשר ראש קפוא קהילות",
+  "category": "בשר ועוף",
+  "brand": "קופאיאן",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002386711",
+  "basePrice": 119.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-head-meat-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "קופאיאן",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290005543449",
   "name": "בשר שריר מס.88 קפוא",
   "category": "בשר ועוף",
@@ -7163,7 +7293,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290008545778",
-  "basePrice": 84.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -7184,13 +7314,13 @@
   "verified": false
  },
  {
-  "id": "g7290002391388",
-  "name": "גולש לחמין",
+  "id": "g7290004436056",
+  "name": "גולש לחמין 100% הקר",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "א. הקר",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002391388",
+  "gtin": "7290004436056",
   "basePrice": 99.9,
   "aliases": [],
   "icon": "🍗",
@@ -7207,8 +7337,58 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "א. הקר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002391388",
+  "name": "גולש לחמין מטעם חפץ",
+  "category": "בשר ועוף",
+  "brand": "ש.ב מטעם",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002391388",
+  "basePrice": 99.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 2,
+  "conceptId": "beef-goulash",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "ש.ב מטעם",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751174",
+  "name": "גולש עגל גלאט עוף",
+  "category": "בשר ועוף",
+  "brand": "מ ב גלאט עוף למהדרין",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751174",
+  "basePrice": 109.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -7219,7 +7399,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000904566",
-  "basePrice": 79.9,
+  "basePrice": 84.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -7275,7 +7455,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 64.9,
+  "basePrice": 69.9,
   "aliases": [
    "גידים קפוא",
    "גידי בקר קפוא"
@@ -7305,11 +7485,6 @@
     "price": 49.9
    },
    {
-    "chain": "osherad",
-    "name": "גידים בקר קפוא טאק ט",
-    "price": 64.9
-   },
-   {
     "chain": "yochananof",
     "name": "גידים חלק קפוא",
     "price": 69.9
@@ -7318,72 +7493,21 @@
     "chain": "yochananof_b",
     "name": "גידים חלק קפוא",
     "price": 69.9
+   },
+   {
+    "chain": "osherad",
+    "name": "גידים בקר קפוא עטרה",
+    "price": 79.9
    }
   ],
   "formerIds": [
-   "g7290001131114",
    "g7290001322451",
    "g7290002202509",
    "g7290002202585",
+   "g7290002939528",
    "g7290003415441",
    "g7290013580931"
   ]
- },
- {
-  "id": "g7290002292494",
-  "name": "גידים בקר קפוא אחדות",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002292494",
-  "basePrice": 119.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-tendons-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002939528",
-  "name": "גידים בקר קפוא עטרה",
-  "category": "בשר ועוף",
-  "brand": "פריגוצ'אקו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002939528",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-tendons-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פריגוצ'אקו",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290000202509",
@@ -7548,6 +7672,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "גרונות הודו קפוא כשר",
+    "price": 9.9
+   },
+   {
     "chain": "ramilevy",
     "name": "גרון הודו קפוא",
     "price": 9.9
@@ -7560,11 +7689,6 @@
    {
     "chain": "mck",
     "name": "גרון הודו קפוא ארוז",
-    "price": 19.9
-   },
-   {
-    "chain": "osherad",
-    "name": "גרונות הודו קפוא עוף",
     "price": 19.9
    },
    {
@@ -7653,7 +7777,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 10.9,
+  "basePrice": 9.9,
   "aliases": [
    "גרון עוף",
    "גרונות עוף",
@@ -7679,19 +7803,24 @@
   "verified": false,
   "sources": [
    {
+    "chain": "mck",
+    "name": "גרונות עוף",
+    "price": 5.7
+   },
+   {
     "chain": "hazihinam",
     "name": "גרון עוף טרי",
     "price": 5.9
    },
    {
-    "chain": "ramilevy",
-    "name": "גרון עוף טרי ארוז עט",
+    "chain": "osherad",
+    "name": "גרונות עוף טרי קהילו",
     "price": 7.9
    },
    {
-    "chain": "osherad",
-    "name": "גרונות עוף טרי קהילו",
-    "price": 9.9
+    "chain": "ramilevy",
+    "name": "גרון עוף טרי ארוז עט",
+    "price": 7.9
    },
    {
     "chain": "shukcity",
@@ -7712,11 +7841,6 @@
     "chain": "yochananof_b",
     "name": "גרון עוף טרי",
     "price": 12.9
-   },
-   {
-    "chain": "mck",
-    "name": "גרון עוף טרי **.",
-    "price": 14.9
    },
    {
     "chain": "tivtaam",
@@ -7760,34 +7884,6 @@
   "verified": false
  },
  {
-  "id": "g7290008631600",
-  "name": "גרון עוף קפוא אחדות",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008631600",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-neck-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002505075",
   "name": "גרון עוף קפוא קהילות.",
   "category": "בשר ועוף",
@@ -7816,14 +7912,14 @@
   "verified": false
  },
  {
-  "id": "g7290008631686",
-  "name": "גרונות הודו קפוא אחד",
+  "id": "g7290003751563",
+  "name": "גרונות הודו קפוא גלא",
   "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
+  "brand": "מ ב גלאט עוף למהדרין",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290008631686",
-  "basePrice": 37.9,
+  "gtin": "7290003751563",
+  "basePrice": 35.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -7839,7 +7935,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
+  "manufacturer": "מ ב גלאט עוף למהדרין",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -7872,17 +7968,45 @@
   "verified": false
  },
  {
-  "id": "g7290001209585",
-  "name": "גרונות עוף קפוא עטרה",
+  "id": "g7290002505600",
+  "name": "גרונות הודו קפוא קהי",
   "category": "בשר ועוף",
-  "brand": "יסכה",
+  "brand": "מעוף",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001209585",
-  "basePrice": 6.9,
+  "gtin": "7290002505600",
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 2,
+  "chains": 1,
+  "conceptId": "turkey-neck-frozen",
+  "conceptFamily": {
+   "id": "turkey",
+   "name": "הודו"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מעוף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751143",
+  "name": "גרונות עוף קפוא גלאט",
+  "category": "בשר ועוף",
+  "brand": "גלאט עוף",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751143",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
   "conceptId": "chicken-neck-frozen",
   "conceptFamily": {
    "id": "chicken",
@@ -7895,7 +8019,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "יסכה",
+  "manufacturer": "גלאט עוף",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -8206,38 +8330,6 @@
   "verified": false
  },
  {
-  "id": "g7290001900215",
-  "name": "דג אמנון שלם בסט פיש",
-  "category": "בשר ועוף",
-  "brand": "זנגזיאנג",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290001900215",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 2,
-  "conceptId": "amnon-whole-frozen",
-  "conceptFamily": {
-   "id": "amnon",
-   "name": "אמנון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "זנגזיאנג",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290020085191",
   "name": "דג אמנון שלם ג'מבו ש",
   "category": "בשר ועוף",
@@ -8289,8 +8381,8 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מזון מן הטבע",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -8472,14 +8564,14 @@
     "price": 89.9
    },
    {
+    "chain": "osherad",
+    "name": "פילה ברמונדי טרי",
+    "price": 99.9
+   },
+   {
     "chain": "ramilevy",
     "name": "פילה ברמונדי טרי",
     "price": 119.9
-   },
-   {
-    "chain": "osherad",
-    "name": "פילה ברמונדי טרי אוש",
-    "price": 129.9
    },
    {
     "chain": "shukcity",
@@ -8488,11 +8580,11 @@
    }
   ],
   "formerIds": [
-   "g7290000257150",
    "g7290000937298",
    "g7290001129845",
    "g7290002866701",
    "g7290003361663",
+   "g7290004256647",
    "g7290008255486",
    "g7290009391985"
   ]
@@ -8702,7 +8794,7 @@
    {
     "chain": "osherad",
     "name": "סטייק טונה דלידג",
-    "price": 39.9
+    "price": 29.9
    },
    {
     "chain": "hazihinam",
@@ -8769,7 +8861,7 @@
   "id": "g7290020085160",
   "name": "דג טונה בהירה טחון ש",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "מזון מן הטבע",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020085160",
@@ -8780,11 +8872,15 @@
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מזון מן הטבע",
+  "manufacturerKnown": true,
   "verified": true
  },
  {
@@ -9352,34 +9448,6 @@
   "verified": false
  },
  {
-  "id": "g7290008545204",
-  "name": "דלמוניקו סטייק טרי ע",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008545204",
-  "basePrice": 99.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-entrecote",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290003356874",
   "name": "דלמוניקו פרוס ארוז ט",
   "category": "בשר ועוף",
@@ -9467,8 +9535,8 @@
    },
    {
     "chain": "osherad",
-    "name": "דנוור קאט סטייק טרי",
-    "price": 149.9
+    "name": "דנוור סטייק טרי ארוז",
+    "price": 169.9
    },
    {
     "chain": "tivtaam",
@@ -9483,7 +9551,7 @@
   ],
   "formerIds": [
    "g7290000021027",
-   "g7290008545136",
+   "g7290008761499",
    "g7290123003863",
    "g7296073528364"
   ]
@@ -9514,34 +9582,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290008761499",
-  "name": "דנוור סטייק טרי ארוז",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008761499",
-  "basePrice": 169.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-denver",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -9793,14 +9833,14 @@
   "id": "g7290003751242",
   "name": "הודו טחון גלאט 500 גרם",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "מ ב גלאט עוף למהדרין",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290003751242",
   "basePrice": 26,
   "aliases": [],
   "icon": "🍗",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "turkey-ground",
   "conceptFamily": {
    "id": "turkey",
@@ -9817,8 +9857,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -10576,6 +10616,38 @@
   "verified": true
  },
  {
+  "id": "g7290004939878",
+  "name": "המבורגר בקר ספישלס 6",
+  "category": "בשר ועוף",
+  "brand": "ש.ב מטעם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004939878",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "burger-beef",
+  "conceptFamily": {
+   "id": "burger",
+   "name": "המבורגר בשרי"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "web",
+  "privateLabelOf": null,
+  "manufacturer": "ש.ב מטעם",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290003359837",
   "name": "המבורגר בקר רון יוחנ",
   "category": "בשר ועוף",
@@ -10666,6 +10738,38 @@
   "verified": false
  },
  {
+  "id": "g7290014355699",
+  "name": "המבורגר גלאט עוף 400",
+  "category": "בשר ועוף",
+  "brand": "גלאט עוף",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014355699",
+  "basePrice": 41.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "burger-beef",
+  "conceptFamily": {
+   "id": "burger",
+   "name": "המבורגר בשרי"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "גלאט עוף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290001132913",
   "name": "המבורגר דווסה זוג 2*",
   "category": "בשר ועוף",
@@ -10727,6 +10831,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290004436186",
+  "name": "המבורגר הקר 500 גרם",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004436186",
+  "basePrice": 27.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "burger-beef",
+  "conceptFamily": {
+   "id": "burger",
+   "name": "המבורגר בשרי"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "א. הקר",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -11415,7 +11551,7 @@
   "id": "g7290004220778",
   "name": "המבורגר קהילות 500 ג",
   "category": "בשר ועוף",
-  "brand": "טיבון ויל",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290004220778",
@@ -11439,8 +11575,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -11504,6 +11640,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "טבע דלי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290001021279",
+  "name": "המבורגר קצבים וול דא",
+  "category": "בשר ועוף",
+  "brand": "וול דאן",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290001021279",
+  "basePrice": 54.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "burger-beef",
+  "conceptFamily": {
+   "id": "burger",
+   "name": "המבורגר בשרי"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וול דאן",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -12107,6 +12275,34 @@
   "verified": false
  },
  {
+  "id": "g7290002612179",
+  "name": "חזה אסאדו כבש קפוא ע",
+  "category": "בשר ועוף",
+  "brand": "טיבון ויל",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002612179",
+  "basePrice": 59.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "lamb-breast-frozen",
+  "conceptFamily": {
+   "id": "lamb",
+   "name": "כבש"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "טיבון ויל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "c-beef-brisket",
   "name": "חזה בקר (נתח 3)",
   "category": "בשר ועוף",
@@ -12140,6 +12336,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "בשר מס 3 חזה בקר צרכ",
+    "price": 39.9
+   },
+   {
     "chain": "victory",
     "name": "בשר מס`3 חזה",
     "price": 44.9
@@ -12152,11 +12353,6 @@
    {
     "chain": "keshet",
     "name": "חזה עגל",
-    "price": 49.9
-   },
-   {
-    "chain": "osherad",
-    "name": "בשר מס 3 חזה בקר צרכ",
     "price": 49.9
    },
    {
@@ -12384,7 +12580,7 @@
    {
     "chain": "osherad",
     "name": "חזה הודו טרי עטרה",
-    "price": 34.9
+    "price": 39.9
    },
    {
     "chain": "ramilevy",
@@ -12672,7 +12868,7 @@
    },
    {
     "chain": "osherad",
-    "name": "חזה עוף חצוי טרי קהי",
+    "name": "חזה עוף חצוי ע\"ע טרי",
     "price": 22.9
    },
    {
@@ -12742,7 +12938,7 @@
    "g7290000611860",
    "g7290000680161",
    "g7290001464793",
-   "g7290002505266",
+   "g7290001886625",
    "g7290004329730",
    "g7290009805291",
    "g7290010619054"
@@ -12923,38 +13119,10 @@
   "verified": false
  },
  {
-  "id": "g7290001886625",
-  "name": "חזה עוף חצוי ע\"ע טרי",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001886625",
-  "basePrice": 22.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-breast",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002292616",
   "name": "חזה עוף טחון 100% אח",
   "category": "בשר ועוף",
-  "brand": "מיט פלייס",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002292616",
@@ -12971,15 +13139,11 @@
    "id": "meat-poultry",
    "name": "עוף והודו"
   },
-  "size": {
-   "value": 600,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "מיט פלייס",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -13011,6 +13175,38 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "מיט פלייס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004436650",
+  "name": "חזה עוף טחון הקר 500",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004436650",
+  "basePrice": 25.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-ground",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "א. הקר",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -13152,34 +13348,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290004093020",
-  "name": "חזה עוף טרי עוף הכפר",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004093020",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-breast",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -13463,6 +13631,34 @@
   "verified": false
  },
  {
+  "id": "g7290003751150",
+  "name": "חזה עוף קפוא גלאט עו",
+  "category": "בשר ועוף",
+  "brand": "גלאט עוף",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751150",
+  "basePrice": 59.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-breast-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "גלאט עוף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002804765",
   "name": "חזה עוף קפוא דליקטסו",
   "category": "בשר ועוף",
@@ -13638,7 +13834,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002069362",
-  "basePrice": 79.9,
+  "basePrice": 119.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -14190,34 +14386,6 @@
   ]
  },
  {
-  "id": "g7290002131946",
-  "name": "טחול עוף קפוא עטרה ה",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002131946",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-spleen-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290004257491",
   "name": "טחון 100% בקר 1 ק\"ג קפוא עטרה",
   "category": "בשר ועוף",
@@ -14381,7 +14549,7 @@
   "id": "g7290004193539",
   "name": "טחון בקר 100% מיגל 5",
   "category": "בשר ועוף",
-  "brand": "טיבון ויל",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290004193539",
@@ -14398,15 +14566,11 @@
    "id": "meat-beef-lamb",
    "name": "בקר וכבש"
   },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -15079,8 +15243,8 @@
    },
    {
     "chain": "osherad",
-    "name": "ירכיים עוף קפוא פרימ",
-    "price": 29.9
+    "name": "ירכיים עוף קפוא עוף",
+    "price": 26.9
    },
    {
     "chain": "shukcity",
@@ -15106,8 +15270,8 @@
   "formerIds": [
    "g7290000632599",
    "g7290001303238",
-   "g7290002069232",
    "g7290002610212",
+   "g7290004093150",
    "g7290006707086"
   ]
  },
@@ -15308,14 +15472,14 @@
   "verified": false
  },
  {
-  "id": "g7290002804802",
-  "name": "ירכיים עוף קפוא דליק",
+  "id": "g7290003751846",
+  "name": "ירכיים עוף קפוא גלאט",
   "category": "בשר ועוף",
-  "brand": "יסכה",
+  "brand": "מ ב גלאט עוף למהדרין",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002804802",
-  "basePrice": 34.9,
+  "gtin": "7290003751846",
+  "basePrice": 39.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -15331,7 +15495,35 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "יסכה",
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002069232",
+  "name": "ירכיים עוף קפוא פרימ",
+  "category": "בשר ועוף",
+  "brand": "עוף טוב",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002069232",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-thigh-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עוף טוב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -15394,7 +15586,7 @@
    "כבד בקר טרי"
   ],
   "icon": "🍗",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "beef-liver",
   "conceptFamily": {
    "id": "beef",
@@ -15441,16 +15633,10 @@
     "chain": "carrefour",
     "name": "כבד בקר לצלייה מח",
     "price": 39.9
-   },
-   {
-    "chain": "osherad",
-    "name": "כבד בקר טרי ישראלי ע",
-    "price": 49.9
    }
   ],
   "formerIds": [
    "g7290000009483",
-   "g7290002804130",
    "g7290004456061",
    "g7290005571343"
   ]
@@ -15615,11 +15801,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "כבד עוף טרי עוף הכפר",
-    "price": 8.9
-   },
-   {
     "chain": "hazihinam",
     "name": "כבד עוף טרי",
     "price": 14.9
@@ -15628,6 +15809,11 @@
     "chain": "victory",
     "name": "כבד עוף לצליה טרי ארוז.",
     "price": 15.9
+   },
+   {
+    "chain": "osherad",
+    "name": "כבד עוף טרי עוף הכפר",
+    "price": 17.9
    },
    {
     "chain": "ramilevy",
@@ -15867,7 +16053,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000631226",
-  "basePrice": 14.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -15916,32 +16102,6 @@
   "verified": false
  },
  {
-  "id": "g7290002292548",
-  "name": "כבד עוף צלוי מצונן א",
-  "category": "בשר ועוף",
-  "brand": "מעדני ד.א.י",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002292548",
-  "basePrice": 36.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מעדני ד.א.י",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002292555",
   "name": "כבד עוף צלוי מצונן א",
   "category": "בשר ועוף",
@@ -15971,7 +16131,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002157694",
-  "basePrice": 19.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -16023,7 +16183,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002505433",
-  "basePrice": 24.9,
+  "basePrice": 32.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -16032,32 +16192,6 @@
   "conceptGroup": null,
   "size": {
    "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "מעדני ד.א.י",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002505440",
-  "name": "כבד עוף צלוי קפוא קה",
-  "category": "בשר ועוף",
-  "brand": "מעדני ד.א.י",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002505440",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 250,
    "unit": "g",
    "count": 1
   },
@@ -16538,6 +16672,34 @@
   ]
  },
  {
+  "id": "g7290002505617",
+  "name": "כנפיים הודו קפוא קהי",
+  "category": "בשר ועוף",
+  "brand": "מעוף",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002505617",
+  "basePrice": 17.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "turkey-wings-frozen",
+  "conceptFamily": {
+   "id": "turkey",
+   "name": "הודו"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מעוף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "c-chicken-wings",
   "name": "כנפיים עוף",
   "category": "בשר ועוף",
@@ -16785,34 +16947,6 @@
   "verified": false
  },
  {
-  "id": "g7290008455862",
-  "name": "כנפיים עוף טרי אחדות",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008455862",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-wings",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290004194550",
   "name": "כנפיים עוף טרי ארוז מחפוד**",
   "category": "בשר ועוף",
@@ -17033,6 +17167,34 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "סנטרל גלאט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751136",
+  "name": "כנפיים עוף קפוא גלאט",
+  "category": "בשר ועוף",
+  "brand": "מ ב גלאט עוף למהדרין",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751136",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-wings-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -17433,7 +17595,6 @@
   ],
   "formerIds": [
    "g7290000029696",
-   "g7290000611846",
    "g7290000680147",
    "g7290000859688",
    "g7290001581070",
@@ -17726,6 +17887,34 @@
   "verified": false
  },
  {
+  "id": "g7290000611846",
+  "name": "כרעיים עוף טרי קהילו",
+  "category": "בשר ועוף",
+  "brand": "עוף עוז",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000611846",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 2,
+  "conceptId": "chicken-leg",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עוף עוז",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000632452",
   "name": "כרעיים עוף טרי(קצביה )**.",
   "category": "בשר ועוף",
@@ -17838,6 +18027,34 @@
   "verified": false
  },
  {
+  "id": "g7290003751105",
+  "name": "כרעיים עוף קפוא גלאט",
+  "category": "בשר ועוף",
+  "brand": "מ ב גלאט עוף למהדרין",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751105",
+  "basePrice": 44.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-leg-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002804758",
   "name": "כרעיים עוף קפוא דליק",
   "category": "בשר ועוף",
@@ -17846,6 +18063,34 @@
   "isWeighted": true,
   "gtin": "7290002804758",
   "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-leg-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "יסכה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004093112",
+  "name": "כרעיים עוף קפוא עוף",
+  "category": "בשר ועוף",
+  "brand": "יסכה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004093112",
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -18034,6 +18279,34 @@
   "verified": false
  },
  {
+  "id": "g7290001209547",
+  "name": "כרעיים-עטרה",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001209547",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-leg",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "c-beef-shoulder",
   "name": "כתף בקר (נתח 4)",
   "category": "בשר ועוף",
@@ -18135,7 +18408,6 @@
    "g7290000990101",
    "g7290001131039",
    "g7290002069508",
-   "g7290002292661",
    "g7290003415991",
    "g7290005543746",
    "g7290118758174"
@@ -18232,6 +18504,32 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290019905981",
+  "name": "כתף בקר מפולפל וול ד",
+  "category": "בשר ועוף",
+  "brand": "וול דאן",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019905981",
+  "basePrice": 35.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וול דאן",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -18443,7 +18741,7 @@
    "כתף כבש קפוא"
   ],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "lamb-shoulder-frozen",
   "conceptFamily": {
    "id": "lamb",
@@ -18472,11 +18770,6 @@
     "price": 109
    },
    {
-    "chain": "osherad",
-    "name": "כתף כבש שלם קפוא עטר",
-    "price": 109.9
-   },
-   {
     "chain": "yochananof",
     "name": "כתף כבש עטרה קפוא",
     "price": 109.9
@@ -18500,7 +18793,6 @@
   "formerIds": [
    "g7290002533696",
    "g7290003409020",
-   "g7290004193324",
    "g7290006550446"
   ]
  },
@@ -18534,7 +18826,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000902272",
-  "basePrice": 84.9,
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -19236,14 +19528,14 @@
     "price": 50.4
    },
    {
-    "chain": "osherad",
-    "name": "לשון בקר קפוא טאק טו",
-    "price": 59.9
-   },
-   {
     "chain": "yochananof_b",
     "name": "לשון בקר מחפוד קפוא",
     "price": 65.9
+   },
+   {
+    "chain": "osherad",
+    "name": "לשון בקר קפוא עטרה",
+    "price": 69.9
    }
   ],
   "formerIds": [
@@ -19251,7 +19543,7 @@
    "g7290000551197",
    "g7290000840616",
    "g7290000980881",
-   "g7290001131121",
+   "g7290002939542",
    "g7290004969196",
    "g7290005358241",
    "g7290005560569",
@@ -19340,62 +19632,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290002939542",
-  "name": "לשון בקר קפוא עטרה",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002939542",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 2,
-  "conceptId": "beef-tongue-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002386735",
-  "name": "לשון בקר קפוא קהילות",
-  "category": "בשר ועוף",
-  "brand": "קופאיאן",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002386735",
-  "basePrice": 119.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-tongue-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קופאיאן",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -19546,7 +19782,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001132944",
-  "basePrice": 29.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -19563,34 +19799,6 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "דלידג",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001934821",
-  "name": "מארז פילה אמנון פס ע",
-  "category": "בשר ועוף",
-  "brand": "מזון מן הטבע",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001934821",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "amnon-fillet",
-  "conceptFamily": {
-   "id": "amnon",
-   "name": "אמנון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מזון מן הטבע",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -20474,26 +20682,22 @@
   "id": "g7290019885191",
   "name": "מיניס דג הייק אושן ג",
   "category": "בשר ועוף",
-  "brand": "נורד סי פוד",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019885191",
-  "basePrice": 33.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "נורד סי פוד",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -20567,7 +20771,7 @@
    {
     "chain": "osherad",
     "name": "מנות פילה סלמון עם ע",
-    "price": 69.9
+    "price": 59.9
    },
    {
     "chain": "mck",
@@ -20645,13 +20849,13 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "נתחי סלמון קפוא פרוס",
-    "price": 49.9
-   },
-   {
     "chain": "mck",
     "name": "נתחי פילה סלמון",
+    "price": 79.9
+   },
+   {
+    "chain": "osherad",
+    "name": "מנות פילה סלמון עם ע",
     "price": 79.9
    },
    {
@@ -20697,10 +20901,10 @@
   ],
   "formerIds": [
    "c-salmon-cuts-frozen",
-   "g7290001354599",
    "g7290001900086",
    "g7290002114215",
    "g7290002345282",
+   "g7290003424863",
    "g7290004645441"
   ]
  },
@@ -20911,34 +21115,6 @@
   "verified": false
  },
  {
-  "id": "g7290001934166",
-  "name": "מנות פילה סלמון ללא",
-  "category": "בשר ועוף",
-  "brand": "מזון מן הטבע",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001934166",
-  "basePrice": 109.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "salmon-portions",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מזון מן הטבע",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290001934654",
   "name": "מנות פילה סלמון ללא",
   "category": "בשר ועוף",
@@ -21027,34 +21203,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "בוראס סי פוד",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290003424863",
-  "name": "מנות פילה סלמון עם ע",
-  "category": "בשר ועוף",
-  "brand": "צירינה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003424863",
-  "basePrice": 79.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 3,
-  "conceptId": "salmon-portions-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "צירינה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -21649,6 +21797,34 @@
   "verified": false
  },
  {
+  "id": "g7290002035138",
+  "name": "מקרל שלם אלדג במשקל",
+  "category": "בשר ועוף",
+  "brand": "אלדג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002035138",
+  "basePrice": 139,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "mackerel",
+  "conceptFamily": {
+   "id": "mackerel",
+   "name": "פילה מקרל"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אלדג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290020002037",
   "name": "מרגז בטעם כבש 500 גר",
   "category": "בשר ועוף",
@@ -22210,7 +22386,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001131985",
-  "basePrice": 99.9,
+  "basePrice": 119.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -22582,6 +22758,34 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290001934562",
+  "name": "נתחי נסיכת הנילוס י",
+  "category": "בשר ועוף",
+  "brand": "מזון מן הטבע",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001934562",
+  "basePrice": 24.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "nile-perch",
+  "conceptFamily": {
+   "id": "nile",
+   "name": "פילה נסיכת הנילוס"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מזון מן הטבע",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -23038,6 +23242,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290014355712",
+  "name": "סטייק אנטריקוט גלאט",
+  "category": "בשר ועוף",
+  "brand": "מ ב גלאט עוף למהדרין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014355712",
+  "basePrice": 74.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-entrecote",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -24063,18 +24299,18 @@
   "verified": false
  },
  {
-  "id": "g7290001131824",
-  "name": "סטייק עם עצם פרימיום",
+  "id": "g7290004220488",
+  "name": "סטייק עין מיושן ברשת",
   "category": "בשר ועוף",
-  "brand": "דנוור",
+  "brand": "עטרה",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001131824",
-  "basePrice": 149.9,
+  "gtin": "7290004220488",
+  "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
-  "conceptId": "beef-steak",
+  "conceptId": "beef-entrecote",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -24086,7 +24322,35 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "דנוור",
+  "manufacturer": "עטרה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290001209783",
+  "name": "סטייק עין/אנטריקוט פ",
+  "category": "בשר ועוף",
+  "brand": "נטו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001209783",
+  "basePrice": 109.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-entrecote",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "נטו",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -24203,62 +24467,6 @@
   "verified": false
  },
  {
-  "id": "g7290004093181",
-  "name": "סטייק פרגית עוף קפוא",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004093181",
-  "basePrice": 65.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004257361",
-  "name": "סטייק פרגית עוף קפוא",
-  "category": "בשר ועוף",
-  "brand": "קהילות",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004257361",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קהילות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002739050",
   "name": "סטייק פרגית עטרה קפוא.",
   "category": "בשר ועוף",
@@ -24315,34 +24523,6 @@
   "verified": false
  },
  {
-  "id": "g7290002804833",
-  "name": "סטייק פרגית קפוא דלי",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002804833",
-  "basePrice": 64.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002069447",
   "name": "סטייק קאובוי עם עצם",
   "category": "בשר ועוף",
@@ -24350,7 +24530,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002069447",
-  "basePrice": 149.9,
+  "basePrice": 179.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -24588,7 +24768,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 149.9,
+  "basePrice": 139.9,
   "aliases": [
    "סינטה",
    "סינטה טרי"
@@ -24623,6 +24803,11 @@
     "price": 99.9
    },
    {
+    "chain": "osherad",
+    "name": "סינטה דק דק טרי עטרה",
+    "price": 119.9
+   },
+   {
     "chain": "hazihinam",
     "name": "סינטה טרי",
     "price": 129.9
@@ -24641,11 +24826,6 @@
     "chain": "yochananof_b",
     "name": "סטייק סינטה טרי",
     "price": 139.9
-   },
-   {
-    "chain": "osherad",
-    "name": "סינטה בקר טרי עטרה",
-    "price": 149.9
    },
    {
     "chain": "ramilevy",
@@ -24676,10 +24856,62 @@
   "formerIds": [
    "g7290000009406",
    "g7290000982168",
-   "g7290002157427",
+   "g7290002336716",
    "g7290005571596",
    "g7290008202121",
    "g7296073551478"
+  ]
+ },
+ {
+  "id": "c-beef-sinta-frozen",
+  "name": "סינטה (קפוא)",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": null,
+  "basePrice": 89.9,
+  "aliases": [
+   "סינטה קפוא"
+  ],
+  "icon": "🍗",
+  "chains": 3,
+  "conceptId": "beef-sinta-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "kind": "concept",
+  "verified": false,
+  "sources": [
+   {
+    "chain": "osherad",
+    "name": "סינטה בשר בקר 100% ק",
+    "price": 89.9
+   },
+   {
+    "chain": "shufersal",
+    "name": "סינטה מנוקר קפוא מוכשר",
+    "price": 89.9
+   },
+   {
+    "chain": "yochananof_b",
+    "name": "סינטה עגל מעובד מופש",
+    "price": 149.9
+   }
+  ],
+  "formerIds": [
+   "g7290000973333",
+   "g7290004263300"
   ]
  },
  {
@@ -24827,34 +25059,6 @@
   "verified": false
  },
  {
-  "id": "g7290002336716",
-  "name": "סינטה דק דק טרי עטרה",
-  "category": "בשר ועוף",
-  "brand": "דנוור",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002336716",
-  "basePrice": 149.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-sinta",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דנוור",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290000009597",
   "name": "סינטה מח. טרי אדום א",
   "category": "בשר ועוף",
@@ -24912,34 +25116,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000973333",
-  "name": "סינטה מנוקר קפוא מוכשר",
-  "category": "בשר ועוף",
-  "brand": "פרימורפיקו בלן",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000973333",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-sinta-frozen",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "פרימורפיקו בלן",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -25090,11 +25266,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "פילה סלמון נורווגי ב",
-    "price": 49.9
-   },
-   {
     "chain": "yochananof",
     "name": "פילה סלמון קוהו אלתי",
     "price": 59.9
@@ -25108,6 +25279,11 @@
     "chain": "ramilevy",
     "name": "נתח פילה דג סלמון נו",
     "price": 69.6
+   },
+   {
+    "chain": "osherad",
+    "name": "פילה סלמון נורווגי ב",
+    "price": 69.9
    },
    {
     "chain": "keshet",
@@ -25184,7 +25360,6 @@
    "g7290008255271",
    "g7290008255479",
    "g7290008255813",
-   "g7290008611084",
    "g7290008611770",
    "g7290008618007",
    "g7290009393842"
@@ -25363,6 +25538,32 @@
   "verified": false
  },
  {
+  "id": "g7290121132268",
+  "name": "סלמון פרוס בעישון קר",
+  "category": "בשר ועוף",
+  "brand": "סלטי שמיר 2006 בעמ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290121132268",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "c-salmon-frozen",
   "name": "סלמון קפוא",
   "category": "בשר ועוף",
@@ -25395,13 +25596,13 @@
   "verified": false,
   "sources": [
    {
-    "chain": "hazihinam",
-    "name": "פילה סלמון קפוא עם עור",
-    "price": 59.9
+    "chain": "osherad",
+    "name": "פילה סלמון נורווגי ק",
+    "price": 39.9
    },
    {
-    "chain": "osherad",
-    "name": "פילה סלמון קפוא בסט",
+    "chain": "hazihinam",
+    "name": "פילה סלמון קפוא עם עור",
     "price": 59.9
    },
    {
@@ -25470,14 +25671,18 @@
    "g7290000603740",
    "g7290000718993",
    "g7290000939995",
+   "g7290001354780",
    "g7290001464052",
+   "g7290001690260",
+   "g7290001690277",
    "g7290001900000",
-   "g7290001900024",
+   "g7290001900192",
    "g7290001918951",
    "g7290002857396",
    "g7290003409402",
    "g7290003409570",
-   "g7290003632657"
+   "g7290003632657",
+   "g7290008611060"
   ]
  },
  {
@@ -25654,7 +25859,7 @@
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "chicken-ground",
   "conceptFamily": {
    "id": "chicken",
@@ -25870,14 +26075,14 @@
   "verified": false
  },
  {
-  "id": "g7290008455619",
-  "name": "עוף מס 2 קפוא אחדות",
+  "id": "g7290003751099",
+  "name": "עוף מחולק קפוא גלאט",
   "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
+  "brand": "גלאט עוף",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290008455619",
-  "basePrice": 29.9,
+  "gtin": "7290003751099",
+  "basePrice": 32.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -25893,19 +26098,19 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
+  "manufacturer": "גלאט עוף",
   "manufacturerKnown": true,
   "verified": false
  },
  {
-  "id": "g7290008455626",
-  "name": "עוף מס 3 קפוא אחדות",
+  "id": "g7290003751532",
+  "name": "עוף מס 2 קפוא גלאט ע",
   "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
+  "brand": "מ ב גלאט עוף למהדרין",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290008455626",
-  "basePrice": 29.9,
+  "gtin": "7290003751532",
+  "basePrice": 32.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -25921,7 +26126,63 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751990",
+  "name": "עוף מס 3 קפוא גלאט ע",
+  "category": "בשר ועוף",
+  "brand": "גלאט עוף",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751990",
+  "basePrice": 32.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-whole-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "גלאט עוף",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002505303",
+  "name": "עוף מס 3 קפוא קהילות",
+  "category": "בשר ועוף",
+  "brand": "קהילות",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002505303",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-whole-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "קהילות",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -25985,6 +26246,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "חצי עוף טרי פרימה",
+    "price": 17.9
+   },
+   {
     "chain": "mck",
     "name": "עוף טרי שלם מוכשר(קצביה).",
     "price": 19.8
@@ -26002,11 +26268,6 @@
    {
     "chain": "keshet",
     "name": "עוף שלם טרי",
-    "price": 19.9
-   },
-   {
-    "chain": "osherad",
-    "name": "עוף שלם טרי עוף הכפר",
     "price": 19.9
    },
    {
@@ -26059,7 +26320,6 @@
    "g7290000611082",
    "g7290000859664",
    "g7290002628439",
-   "g7290004093006",
    "g7290004194529",
    "g7290009802191"
   ]
@@ -26158,6 +26418,34 @@
   ]
  },
  {
+  "id": "g7290002292883",
+  "name": "עוף שלם טרי חב\"ד אחד",
+  "category": "בשר ועוף",
+  "brand": "סנטרל גלאט",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002292883",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-whole",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "סנטרל גלאט",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290000021003",
   "name": "עוף שלם טרי כולל פיר",
   "category": "בשר ועוף",
@@ -26183,6 +26471,34 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290004093006",
+  "name": "עוף שלם טרי עוף הכפר",
+  "category": "בשר ועוף",
+  "brand": "יסכה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004093006",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-whole",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "יסכה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -26441,8 +26757,8 @@
    },
    {
     "chain": "osherad",
-    "name": "עצמות מח קפוא קהילות",
-    "price": 49.9
+    "name": "עצמות מח קפוא עטרה",
+    "price": 39.9
    },
    {
     "chain": "victory",
@@ -26467,10 +26783,38 @@
   ],
   "formerIds": [
    "g7290000970165",
-   "g7290002206729",
    "g7290002695974",
-   "g7290003329076"
+   "g7290003329076",
+   "g7290004263782"
   ]
+ },
+ {
+  "id": "g7290003360765",
+  "name": "עצמות בקר טרי עטרה",
+  "category": "בשר ועוף",
+  "brand": "עטרה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003360765",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-bones",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עטרה",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290001472606",
@@ -26613,14 +26957,14 @@
   "verified": false
  },
  {
-  "id": "g7290002292425",
-  "name": "עצמות מח פרוס קפוא א",
+  "id": "g7290004939779",
+  "name": "עצמות מח קפוא חפץ חי",
   "category": "בשר ועוף",
-  "brand": "נטו",
+  "brand": "ש.ב מטעם",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002292425",
-  "basePrice": 54.9,
+  "gtin": "7290004939779",
+  "basePrice": 79.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -26636,7 +26980,35 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "נטו",
+  "manufacturer": "ש.ב מטעם",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002206729",
+  "name": "עצמות מח קפוא קהילות",
+  "category": "בשר ועוף",
+  "brand": "טיבון ויל",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002206729",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-bones-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "טיבון ויל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -26697,13 +27069,13 @@
   "verified": false
  },
  {
-  "id": "g7290008455725",
-  "name": "עצמות עוף קפוא אחדות",
+  "id": "g7290003751839",
+  "name": "עצמות עוף קפוא גלאט",
   "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
+  "brand": "גלאט עוף",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290008455725",
+  "gtin": "7290003751839",
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🍗",
@@ -26720,35 +27092,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002739906",
-  "name": "עצמות עוף קפוא קהילו",
-  "category": "בשר ועוף",
-  "brand": "עוף עוז",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002739906",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-bones-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עוף עוז",
+  "manufacturer": "גלאט עוף",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -27034,7 +27378,7 @@
    {
     "chain": "osherad",
     "name": "פילה אמנון אושר פיש",
-    "price": 19.9
+    "price": 14.9
    },
    {
     "chain": "victory",
@@ -27117,6 +27461,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "פילה אמנון 5-7 בסט פ",
+    "price": 14.9
+   },
+   {
     "chain": "victory",
     "name": "פילה אמנון (מושט) קפוא",
     "price": 16.9
@@ -27139,11 +27488,6 @@
    {
     "chain": "mck",
     "name": "פילה אמנון קפוא",
-    "price": 19.9
-   },
-   {
-    "chain": "osherad",
-    "name": "פילה אמנון 5-7 בסט פ",
     "price": 19.9
    },
    {
@@ -27822,34 +28166,6 @@
   "verified": false
  },
  {
-  "id": "g7290001132968",
-  "name": "פילה אמנון עם פס עור",
-  "category": "בשר ועוף",
-  "brand": "דלידג",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001132968",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "amnon-fillet",
-  "conceptFamily": {
-   "id": "amnon",
-   "name": "אמנון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דלידג",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290008611374",
   "name": "פילה אמנון עם פס עור מכיל 80% דג לפחות (ללא עור)",
   "category": "בשר ועוף",
@@ -28150,7 +28466,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 249,
+  "basePrice": 249.9,
   "aliases": [
    "פילה בקר",
    "מדליוני פילה",
@@ -28176,11 +28492,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "פילה מיניון טרי עטרה",
-    "price": 199.9
-   },
-   {
     "chain": "mck",
     "name": "פילה בקר כשר טרי **",
     "price": 229.9
@@ -28199,6 +28510,11 @@
     "chain": "hazihinam",
     "name": "פילה עגל טרי",
     "price": 249
+   },
+   {
+    "chain": "osherad",
+    "name": "פילה מיניון טרי עטרה",
+    "price": 249.9
    },
    {
     "chain": "tivtaam",
@@ -28402,6 +28718,34 @@
   "verified": false
  },
  {
+  "id": "g7290000257150",
+  "name": "פילה ברמונדי טרי אוש",
+  "category": "בשר ועוף",
+  "brand": "דלידג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290000257150",
+  "basePrice": 129.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "barramundi",
+  "conceptFamily": {
+   "id": "barramundi",
+   "name": "דג ברמונדי"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דלידג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290003409198",
   "name": "פילה דג אמנון קפוא עם עור",
   "category": "בשר ועוף",
@@ -28577,26 +28921,22 @@
   "id": "g7290019885184",
   "name": "פילה דג הייק אושן גו",
   "category": "בשר ועוף",
-  "brand": "נורד סי פוד",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019885184",
-  "basePrice": 33.9,
+  "basePrice": 31.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "נורד סי פוד",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -29045,14 +29385,14 @@
   "verified": false,
   "sources": [
    {
+    "chain": "osherad",
+    "name": "פילה לברק בסט פיש קפ",
+    "price": 34.9
+   },
+   {
     "chain": "victory",
     "name": "פילה לברק קפוא עת רן",
     "price": 37.9
-   },
-   {
-    "chain": "osherad",
-    "name": "פילה לברק בסט פיש קפ",
-    "price": 39.9
    },
    {
     "chain": "yochananof",
@@ -29555,8 +29895,9 @@
    "g7290000916637",
    "g7290000927051",
    "g7290001131053",
-   "g7290002292340",
    "g7290002996309",
+   "g7290003357871",
+   "g7290003751716",
    "g7290004263867",
    "g7290008202060",
    "g7290118758204"
@@ -29839,6 +30180,34 @@
   "verified": false
  },
  {
+  "id": "g7290003384457",
+  "name": "פילה מיניון פרימיום",
+  "category": "בשר ועוף",
+  "brand": "דנוור",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003384457",
+  "basePrice": 249.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-fillet",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דנוור",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290008345156",
   "name": "פילה מקרוסקה מעדניה",
   "category": "בשר ועוף",
@@ -29962,14 +30331,14 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 59.9,
+  "basePrice": 70.5,
   "aliases": [
    "נסיכת הנילוס",
    "פילה נסיכת הנילוס",
    "נסיכת הנילוס טרי"
   ],
   "icon": "🍗",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "nile-perch",
   "conceptFamily": {
    "id": "nile",
@@ -29987,11 +30356,6 @@
   "kind": "concept",
   "verified": false,
   "sources": [
-   {
-    "chain": "osherad",
-    "name": "פילה נסיכת הנילוס פר",
-    "price": 49.9
-   },
    {
     "chain": "shufersal",
     "name": "פילה נסיכת הנילוס",
@@ -30030,7 +30394,6 @@
   ],
   "formerIds": [
    "g7290000016979",
-   "g7290001934074",
    "g7290003361250",
    "g7290004645274",
    "g7290004645823",
@@ -30120,6 +30483,34 @@
   ]
  },
  {
+  "id": "g7290002706915",
+  "name": "פילה נסיכת הנילוס 10",
+  "category": "בשר ועוף",
+  "brand": "דלידג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002706915",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "nile-perch",
+  "conceptFamily": {
+   "id": "nile",
+   "name": "פילה נסיכת הנילוס"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דלידג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002857723",
   "name": "פילה נסיכת הנילוס טר",
   "category": "בשר ועוף",
@@ -30144,6 +30535,34 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "נטו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290001934074",
+  "name": "פילה נסיכת הנילוס פר",
+  "category": "בשר ועוף",
+  "brand": "מזון מן הטבע",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001934074",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "nile-perch",
+  "conceptFamily": {
+   "id": "nile",
+   "name": "פילה נסיכת הנילוס"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "מזון מן הטבע",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -30336,14 +30755,14 @@
   "verified": false
  },
  {
-  "id": "g7290001900017",
-  "name": "פילה סלמון אטלנטי 1.4-1.8 אקווה צ'ילה",
+  "id": "g7290002603757",
+  "name": "פילה סלמון 100% קפוא",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "דלידג",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001900017",
-  "basePrice": 79.9,
+  "gtin": "7290002603757",
+  "basePrice": 69.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -30359,8 +30778,36 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "דלידג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290001900017",
+  "name": "פילה סלמון אטלנטי 1.4-1.8 אקווה צ'ילה",
+  "category": "בשר ועוף",
+  "brand": "אקווה צ'ילה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290001900017",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 2,
+  "conceptId": "salmon-frozen",
+  "conceptFamily": {
+   "id": "salmon",
+   "name": "סלמון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "אקווה צ'ילה",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -30399,7 +30846,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290008545877",
-  "basePrice": 99.9,
+  "basePrice": 79.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -30868,146 +31315,6 @@
   "verified": false
  },
  {
-  "id": "g7290008611060",
-  "name": "פילה סלמון נורווגי ק",
-  "category": "בשר ועוף",
-  "brand": "אינקה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008611060",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 3,
-  "conceptId": "salmon-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "אינקה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001690284",
-  "name": "פילה סלמון נורווגי ק",
-  "category": "בשר ועוף",
-  "brand": "דלידג",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001690284",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "salmon-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דלידג",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001690260",
-  "name": "פילה סלמון נורווגי ק",
-  "category": "בשר ועוף",
-  "brand": "דלידג",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001690260",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "salmon-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דלידג",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001354780",
-  "name": "פילה סלמון נורווגי ק",
-  "category": "בשר ועוף",
-  "brand": "בוראס סי פוד",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001354780",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "salmon-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "בוראס סי פוד",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001900192",
-  "name": "פילה סלמון נורווגי ק",
-  "category": "בשר ועוף",
-  "brand": "טורו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001900192",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "salmon-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "טורו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g693493276160",
   "name": "פילה סלמון עם לימון",
   "category": "בשר ועוף",
@@ -31336,6 +31643,34 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "דלידג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290006672582",
+  "name": "פילה סלמון קפוא עת-ר",
+  "category": "בשר ועוף",
+  "brand": "סיפוד קומרסיאל",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290006672582",
+  "basePrice": 69.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "salmon-frozen",
+  "conceptFamily": {
+   "id": "salmon",
+   "name": "סלמון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "סיפוד קומרסיאל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -31762,8 +32097,8 @@
   "sources": [
    {
     "chain": "osherad",
-    "name": "פילה עוף קפוא דליקטס",
-    "price": 38.9
+    "name": "פילה עוף קפוא פרימה",
+    "price": 39.9
    },
    {
     "chain": "mck",
@@ -31777,7 +32112,7 @@
    }
   ],
   "formerIds": [
-   "g7290004093518",
+   "g7290002069881",
    "g7290006707192"
   ]
  },
@@ -31894,34 +32229,6 @@
   "verified": false
  },
  {
-  "id": "g7290006550033",
-  "name": "פילה עוף טרי \"בוטיק",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290006550033",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-fillet",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002131533",
   "name": "פילה עוף טרי \"בוטיק",
   "category": "בשר ועוף",
@@ -31975,34 +32282,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290008455961",
-  "name": "פילה עוף טרי אחדות",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008455961",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-fillet",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -32090,34 +32369,6 @@
   "verified": false
  },
  {
-  "id": "g7290008631624",
-  "name": "פילה עוף קפוא אחדות",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008631624",
-  "basePrice": 47.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002610847",
   "name": "פילה עוף קפוא חתם סופר",
   "category": "בשר ועוף",
@@ -32143,84 +32394,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290001209547",
-  "name": "פילה עוף קפוא עטרה ה",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001209547",
-  "basePrice": 41.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 2,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002069881",
-  "name": "פילה עוף קפוא פרימה",
-  "category": "בשר ועוף",
-  "brand": "עוף טוב",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002069881",
-  "basePrice": 39.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עוף טוב",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001209653",
-  "name": "פילה עוף קפוא קהילות",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001209653",
-  "basePrice": 44.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -32592,14 +32765,14 @@
   "id": "g7290008455893",
   "name": "פרגיות טרי לנדא לפי משקל",
   "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
+  "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290008455893",
   "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "chicken-thigh-fillet",
   "conceptFamily": {
    "id": "chicken",
@@ -32612,8 +32785,8 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -32869,90 +33042,6 @@
   "verified": false
  },
  {
-  "id": "g7290008631617",
-  "name": "פרגיות עוף קפוא אחדו",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008631617",
-  "basePrice": 86.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004193980",
-  "name": "פרגיות עוף קפוא דליק",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004193980",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290001209295",
-  "name": "פרגיות עוף קפוא עטרה",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290001209295",
-  "basePrice": 74.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet-frozen",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002069317",
   "name": "פרגיות עוף קפוא פרימ",
   "category": "בשר ועוף",
@@ -32988,7 +33077,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 56.9,
+  "basePrice": 59.9,
   "aliases": [
    "פרגית",
    "פרגיות",
@@ -33019,11 +33108,6 @@
     "price": 39.9
    },
    {
-    "chain": "osherad",
-    "name": "פרגית עוף טרי אחדות",
-    "price": 49.9
-   },
-   {
     "chain": "mck",
     "name": "פרגית ארוך למילוי עם עור **.",
     "price": 54.9
@@ -33046,6 +33130,11 @@
    {
     "chain": "keshet",
     "name": "סטייק פרגית טרי ארוז",
+    "price": 59.9
+   },
+   {
+    "chain": "osherad",
+    "name": "פרגית עוף טרי פרימה",
     "price": 59.9
    },
    {
@@ -33137,7 +33226,7 @@
    },
    {
     "chain": "osherad",
-    "name": "שיפודי פרגית קפוא עו",
+    "name": "סטייק פרגית עוף קפוא",
     "price": 59.9
    },
    {
@@ -33168,12 +33257,10 @@
   ],
   "formerIds": [
    "g7290001303269",
-   "g7290002587521",
    "g7290002610229",
    "g7290002610243",
    "g7290003415625",
-   "g7290004482010",
-   "g7290008351768"
+   "g7290004257361"
   ]
  },
  {
@@ -33199,28 +33286,6 @@
   "verified": false
  },
  {
-  "id": "g7290004681739",
-  "name": "פרגית לתנור עם עצם",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004681739",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002731832",
   "name": "פרגית לתנור עם עצם",
   "category": "בשר ועוף",
@@ -33239,6 +33304,28 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "עוף עוז",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004681739",
+  "name": "פרגית לתנור עם עצם",
+  "category": "בשר ועוף",
+  "brand": "עטרה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004681739",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עטרה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -33384,34 +33471,6 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290004226756",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-thigh-fillet",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004226800",
-  "name": "פרגית פרמיום טרי \"בו",
-  "category": "בשר ועוף",
-  "brand": "נטו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004226800",
   "basePrice": 89.9,
   "aliases": [],
   "icon": "🍗",
@@ -33679,7 +33738,9 @@
    "g7290000009592",
    "g7290000998954",
    "g7290001131091",
+   "g7290002804451",
    "g7290002939504",
+   "g7290003352715",
    "g7290003409747",
    "g7290008202091"
   ]
@@ -33718,11 +33779,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "צוואר כבש עטרה",
-    "price": 69.9
-   },
-   {
     "chain": "hazihinam",
     "name": "צוואר כבש טרי",
     "price": 89.9
@@ -33731,23 +33787,27 @@
     "chain": "yochananof",
     "name": "צוואר כבש טרי",
     "price": 89.9
+   },
+   {
+    "chain": "osherad",
+    "name": "צוואר טלה טרי ישראלי",
+    "price": 119.9
    }
   ],
   "formerIds": [
    "g7290001664551",
-   "g7290002069195",
-   "g7290006550439"
+   "g7290002069195"
   ]
  },
  {
-  "id": "g7290002612162",
-  "name": "צוואר כבש קפוא עטרה",
+  "id": "g7290001886649",
+  "name": "צוואר כבש מעובד מופש",
   "category": "בשר ועוף",
-  "brand": "טיבון ויל",
+  "brand": "נטו",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290002612162",
-  "basePrice": 69.9,
+  "gtin": "7290001886649",
+  "basePrice": 79.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -33763,63 +33823,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004193300",
-  "name": "צוואר כבש קפוא עטרה",
-  "category": "בשר ועוף",
-  "brand": "טיבון ויל",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004193300",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "lamb-neck-frozen",
-  "conceptFamily": {
-   "id": "lamb",
-   "name": "כבש"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002559023",
-  "name": "צוואר כבש קפוא עטרה",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002559023",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "lamb-neck-frozen",
-  "conceptFamily": {
-   "id": "lamb",
-   "name": "כבש"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
+  "manufacturer": "נטו",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -33976,14 +33980,14 @@
     "price": 94.9
    },
    {
-    "chain": "osherad",
-    "name": "צלי כתף עגל טרי עטרה",
-    "price": 99.9
-   },
-   {
     "chain": "shufersal",
     "name": "צלי כתף בקר טרי עטרה",
     "price": 99.9
+   },
+   {
+    "chain": "osherad",
+    "name": "צלי כתף עגל טרי עטרה",
+    "price": 109.9
    },
    {
     "chain": "tivtaam",
@@ -34110,8 +34114,8 @@
    "g7290000664361",
    "g7290000927206",
    "g7290001131046",
-   "g7290001131404",
    "g7290002105572",
+   "g7290002292333",
    "g7290002695813",
    "g7290004846237"
   ]
@@ -34894,34 +34898,6 @@
   ]
  },
  {
-  "id": "g7290003384129",
-  "name": "צלעות בקר טרי ארוז מ",
-  "category": "בשר ועוף",
-  "brand": "דנוור",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290003384129",
-  "basePrice": 119.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "ribs-fresh",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דנוור",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290008202022",
   "name": "צלעות בקר טרי חלק",
   "category": "בשר ועוף",
@@ -34947,6 +34923,34 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290003384396",
+  "name": "צלעות בקר טרי מיגל ע",
+  "category": "בשר ועוף",
+  "brand": "דנוור",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003384396",
+  "basePrice": 69.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "ribs-fresh",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דנוור",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -35186,11 +35190,6 @@
     "price": 199.9
    },
    {
-    "chain": "osherad",
-    "name": "צלעות טלה טרי ישראלי",
-    "price": 199.9
-   },
-   {
     "chain": "quik",
     "name": "צלעות טלה מח טרי",
     "price": 199.9
@@ -35204,6 +35203,11 @@
     "chain": "tivtaam",
     "name": "צלעות טלה טרי",
     "price": 224.9
+   },
+   {
+    "chain": "osherad",
+    "name": "צלעות טלה טרי ישראלי",
+    "price": 249.9
    }
   ],
   "formerIds": [
@@ -35248,7 +35252,7 @@
    {
     "chain": "osherad",
     "name": "צלעות כבש עטרה מעובד",
-    "price": 169.9
+    "price": 179.9
    },
    {
     "chain": "yochananof",
@@ -35278,7 +35282,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290000901121",
-  "basePrice": 79.9,
+  "basePrice": 84.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -36167,10 +36171,42 @@
   "verified": false
  },
  {
+  "id": "g7290004436216",
+  "name": "קבב בקר הקר 500 גרם",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004436216",
+  "basePrice": 27.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "kebab-frozen",
+  "conceptFamily": {
+   "id": "kebab-frozen",
+   "name": "קבב קפוא"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "א. הקר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290008761956",
   "name": "קבב בקר קהילות 500 ג",
   "category": "בשר ועוף",
-  "brand": "טיבון ויל",
+  "brand": null,
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290008761956",
@@ -36194,8 +36230,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -38415,6 +38451,28 @@
   "verified": false
  },
  {
+  "id": "g7290002922964",
+  "name": "קוקטייל עוף טרי קהיל",
+  "category": "בשר ועוף",
+  "brand": "עוף עוז",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002922964",
+  "basePrice": 39.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עוף עוז",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290015850599",
   "name": "קוקטייל שרימפס מבושל",
   "category": "בשר ועוף",
@@ -38761,6 +38819,70 @@
   "verified": false
  },
  {
+  "id": "g7290010193967",
+  "name": "קישקע גלאט עוף 600 ג",
+  "category": "בשר ועוף",
+  "brand": "מ ב גלאט עוף למהדרין",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290010193967",
+  "basePrice": 21.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "kishke",
+  "conceptFamily": {
+   "id": "kishke",
+   "name": "קישקע"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 600,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004436261",
+  "name": "קישקע הקר 500 גרם",
+  "category": "בשר ועוף",
+  "brand": "א. הקר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004436261",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "kishke",
+  "conceptFamily": {
+   "id": "kishke",
+   "name": "קישקע"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "א. הקר",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290116275024",
   "name": "קישקע ירושלמי מוצפי קפוא.",
   "category": "בשר ועוף",
@@ -38824,7 +38946,7 @@
   "id": "g7290002391005",
   "name": "קישקע ללא גלוטן ספיש",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "ש.ב מטעם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290002391005",
@@ -38841,11 +38963,15 @@
    "id": "meat-burger-kebab",
    "name": "המבורגר וקבב"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "ש.ב מטעם",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -39460,12 +39586,12 @@
    },
    {
     "chain": "osherad",
-    "name": "קשתית ללא עצם טרי אר",
-    "price": 119.9
+    "name": "רצועות קשתית טרי ארו",
+    "price": 79.9
    }
   ],
   "formerIds": [
-   "g7290003384235"
+   "g7290003384303"
   ]
  },
  {
@@ -39604,7 +39730,7 @@
    "רבע כבש קפוא"
   ],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "lamb-quarter-frozen",
   "conceptFamily": {
    "id": "lamb",
@@ -39626,11 +39752,6 @@
     "chain": "shufersal",
     "name": "רבע טלה קפוא חלק",
     "price": 89.9
-   },
-   {
-    "chain": "osherad",
-    "name": "רבע כבש קפוא עטרה",
-    "price": 99.9
    },
    {
     "chain": "victory",
@@ -39660,8 +39781,6 @@
   ],
   "formerIds": [
    "g7290002533689",
-   "g7290002930808",
-   "g7290004193126",
    "g7290008335485"
   ]
  },
@@ -39716,42 +39835,14 @@
   "verified": false
  },
  {
-  "id": "g7290003354849",
-  "name": "רולדה בקר חלק אחדות",
+  "id": "g7290003751204",
+  "name": "רולדה הודו גלאט עוף",
   "category": "בשר ועוף",
-  "brand": "מיט פלייס",
+  "brand": "מ ב גלאט עוף למהדרין",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290003354849",
-  "basePrice": 89.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "beef-cuts",
-  "conceptFamily": {
-   "id": "beef",
-   "name": "בקר"
-  },
-  "conceptGroup": {
-   "id": "meat-beef-lamb",
-   "name": "בקר וכבש"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "מיט פלייס",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002386841",
-  "name": "רולדה הודו אדום קהיל",
-  "category": "בשר ועוף",
-  "brand": "מיט פלייס",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002386841",
-  "basePrice": 59.9,
+  "gtin": "7290003751204",
+  "basePrice": 62.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -39761,7 +39852,29 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "מיט פלייס",
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290003751235",
+  "name": "רולדה עגל גלאט עוף",
+  "category": "בשר ועוף",
+  "brand": "גלאט עוף",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003751235",
+  "basePrice": 109.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "גלאט עוף",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -40040,6 +40153,34 @@
   "privateLabelOf": "shufersal",
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290002391449",
+  "name": "רצועות אסאדו לחמין ק",
+  "category": "בשר ועוף",
+  "brand": "ש.ב מטעם",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002391449",
+  "basePrice": 119.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-asado-frozen",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "ש.ב מטעם",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -40395,7 +40536,7 @@
   "sources": [
    {
     "chain": "osherad",
-    "name": "שווארמה הודו נקבה טר",
+    "name": "שווארמה הודו זכר טרי",
     "price": 59.9
    },
    {
@@ -40463,6 +40604,7 @@
    "g7290000929422",
    "g7290001808252",
    "g7290002679066",
+   "g7290002939153",
    "g7290003354658",
    "g7290004329679",
    "g7290006214768",
@@ -40526,34 +40668,6 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "עוף הגליל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002939153",
-  "name": "שווארמה הודו זכר טרי",
-  "category": "בשר ועוף",
-  "brand": "עטרה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002939153",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "shawarma-meat",
-  "conceptFamily": {
-   "id": "shawarma",
-   "name": "שווארמה"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עטרה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -40646,34 +40760,6 @@
   "verified": false
  },
  {
-  "id": "g7290004681678",
-  "name": "שווארמה הודו קהילות",
-  "category": "בשר ועוף",
-  "brand": "קהילות",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004681678",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "shawarma-meat",
-  "conceptFamily": {
-   "id": "shawarma",
-   "name": "שווארמה"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קהילות",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290000961866",
   "name": "שווארמה הודו קוביות/ רצועות טרי (לא ניתן לספק טחון)",
   "category": "בשר ועוף",
@@ -40699,34 +40785,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290008631716",
-  "name": "שווארמה הודו קפוא אח",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008631716",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "shawarma-meat-frozen",
-  "conceptFamily": {
-   "id": "shawarma",
-   "name": "שווארמה"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -40889,7 +40947,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002804857",
-  "basePrice": 19.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -41332,34 +41390,6 @@
   ]
  },
  {
-  "id": "g7290008631723",
-  "name": "שוקיים הודו קפוא אחד",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008631723",
-  "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "turkey-drumstick-frozen",
-  "conceptFamily": {
-   "id": "turkey",
-   "name": "הודו"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "c-chicken-drumstick",
   "name": "שוקיים עוף",
   "category": "בשר ועוף",
@@ -41394,11 +41424,6 @@
   "verified": false,
   "sources": [
    {
-    "chain": "osherad",
-    "name": "שוקיים עוף טרי \"בוטי",
-    "price": 19.9
-   },
-   {
     "chain": "hazihinam",
     "name": "שוקיים עוף טרי ארוז",
     "price": 26.6
@@ -41412,6 +41437,11 @@
     "chain": "ramilevy",
     "name": "שוקיים עוף טרי כשר",
     "price": 29.8
+   },
+   {
+    "chain": "osherad",
+    "name": "שוקיים עוף טרי עוף ה",
+    "price": 29.9
    },
    {
     "chain": "yochananof",
@@ -41469,12 +41499,10 @@
    "g7290000611839",
    "g7290000632759",
    "g7290000680130",
-   "g7290002044956",
    "g7290002069034",
    "g7290002684183",
-   "g7290002731818",
+   "g7290004093044",
    "g7290004329754",
-   "g7290004681128",
    "g7290006520500"
   ]
  },
@@ -41655,6 +41683,90 @@
   "verified": false
  },
  {
+  "id": "g7290002731818",
+  "name": "שוקיים עוף טרי \"בוטי",
+  "category": "בשר ועוף",
+  "brand": "נטו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002731818",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-drumstick",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "נטו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004681128",
+  "name": "שוקיים עוף טרי \"בוטי",
+  "category": "בשר ועוף",
+  "brand": "עטרה",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004681128",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-drumstick",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עטרה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002044956",
+  "name": "שוקיים עוף טרי \"בוטי",
+  "category": "בשר ועוף",
+  "brand": "נטו",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002044956",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-drumstick",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "נטו",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290009810967",
   "name": "שוקיים עוף טרי א.דיל עצ",
   "category": "בשר ועוף",
@@ -41680,34 +41792,6 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290008455848",
-  "name": "שוקיים עוף טרי אחדות",
-  "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290008455848",
-  "basePrice": 26.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-drumstick",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
-  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -41746,7 +41830,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002131519",
-  "basePrice": 49.9,
+  "basePrice": 34.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -41763,34 +41847,6 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "נטו",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004093044",
-  "name": "שוקיים עוף טרי עוף ה",
-  "category": "בשר ועוף",
-  "brand": "יסכה",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004093044",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "chicken-drumstick",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "יסכה",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -41904,6 +41960,34 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290003203369",
+  "name": "שוקיים עוף קפוא גלאט",
+  "category": "בשר ועוף",
+  "brand": "גלאט עוף",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003203369",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "chicken-drumstick-frozen",
+  "conceptFamily": {
+   "id": "chicken",
+   "name": "עוף"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "גלאט עוף",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -42396,6 +42480,35 @@
   "verified": false
  },
  {
+  "id": "g7290019494065",
+  "name": "שיפודי אנטריקוט קפוא",
+  "category": "בשר ועוף",
+  "brand": "וול דאן",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019494065",
+  "basePrice": 69.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "meat-skewers-frozen",
+  "conceptFamily": {
+   "id": "meat-skewers",
+   "name": "שיפודי בשר"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "וול דאן",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "c-meat-skewers",
   "name": "שיפודי בשר",
   "category": "בשר ועוף",
@@ -42871,10 +42984,10 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "web",
+  "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מ ב גלאט עוף למהדרין",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -43045,7 +43158,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019205272",
-  "basePrice": 35.9,
+  "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -44244,34 +44357,6 @@
   "verified": false
  },
  {
-  "id": "g7290002131595",
-  "name": "שניצל עוף טרי \"בוטיק",
-  "category": "בשר ועוף",
-  "brand": "עוף עוז",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002131595",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "schnitzel-chicken",
-  "conceptFamily": {
-   "id": "schnitzel",
-   "name": "שניצל"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "עוף עוז",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290002131526",
   "name": "שניצל עוף טרי \"בוטיק",
   "category": "בשר ועוף",
@@ -44300,14 +44385,14 @@
   "verified": false
  },
  {
-  "id": "g7290008455886",
-  "name": "שניצל עוף טרי אחדות",
+  "id": "g7290002131595",
+  "name": "שניצל עוף טרי \"בוטיק",
   "category": "בשר ועוף",
-  "brand": "סנטרל גלאט",
+  "brand": "עוף עוז",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290008455886",
-  "basePrice": 54.9,
+  "gtin": "7290002131595",
+  "basePrice": 59.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -44323,7 +44408,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "סנטרל גלאט",
+  "manufacturer": "עוף עוז",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -44503,7 +44588,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290002285816",
-  "basePrice": 41.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -44520,6 +44605,62 @@
   "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "יסכה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002206682",
+  "name": "שניצל עוף פרימיום טר",
+  "category": "בשר ועוף",
+  "brand": "עוף עוז",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002206682",
+  "basePrice": 54.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "schnitzel-chicken",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עוף עוז",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290002069843",
+  "name": "שניצל עוף פרמיום טרי",
+  "category": "בשר ועוף",
+  "brand": "עוף טוב",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002069843",
+  "basePrice": 49.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "schnitzel-chicken",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "עוף טוב",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -44648,14 +44789,14 @@
   "verified": false
  },
  {
-  "id": "g7290004093167",
-  "name": "שניצל עוף קפוא עוף ה",
+  "id": "g7290003751600",
+  "name": "שניצל עוף קפוא גלאט",
   "category": "בשר ועוף",
-  "brand": "יסכה",
+  "brand": "גלאט עוף",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290004093167",
-  "basePrice": 38.9,
+  "gtin": "7290003751600",
+  "basePrice": 64.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
@@ -44671,7 +44812,7 @@
   "size": null,
   "sizeSource": null,
   "privateLabelOf": null,
-  "manufacturer": "יסכה",
+  "manufacturer": "גלאט עוף",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -46514,7 +46655,6 @@
    "g7290002266075",
    "g7290003042500",
    "g7290008469760",
-   "g7290008761758",
    "g7290121361903"
   ]
  },
@@ -46946,7 +47086,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290001209912",
-  "basePrice": 59.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🍗",
   "chains": 1,
