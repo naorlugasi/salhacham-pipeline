@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T17:10:07.043Z",
+ "generatedAt": "2026-12-30T18:56:19.366Z",
  "count": 2160,
  "byRule": {
   "label-vs-rules": 428,
@@ -52930,46 +52930,6 @@
    ]
   },
   {
-   "id": "g7290004122607",
-   "name": "גבינה חצי קשה מופחת",
-   "category": "חלב וביצים",
-   "conceptId": null,
-   "chains": 3,
-   "names": [
-    "hazihinam: גבינת עמק לייט 9%",
-    "yochananof: גבינה חצי קשה מופחת"
-   ],
-   "checks": [
-    {
-     "rule": "barcode-collision",
-     "priority": "low",
-     "detail": "concepts differ: hazihinam \"גבינת עמק לייט 9%\" kg 84 yellow-cheese-block | yochananof \"גבינה חצי קשה מופחת\" kg 79 semi-hard-cheese",
-     "gtin": "7290004122607",
-     "clusters": [
-      [
-       {
-        "chain": "hazihinam",
-        "name": "גבינת עמק לייט 9%",
-        "price": 84,
-        "weighed": true,
-        "conceptId": "yellow-cheese-block"
-       }
-      ],
-      [
-       {
-        "chain": "yochananof",
-        "name": "גבינה חצי קשה מופחת",
-        "price": 79,
-        "weighed": true,
-        "conceptId": "semi-hard-cheese"
-       }
-      ]
-     ],
-     "suggestion": "config/products/foreign-barcode-rows.json"
-    }
-   ]
-  },
-  {
    "id": "g7290002385196",
    "name": "רוקפור גבינה כחולה מעדנייה גד",
    "category": "חלב וביצים",
@@ -53010,6 +52970,46 @@
         "price": 129,
         "weighed": true,
         "conceptId": "blue-cheese"
+       }
+      ]
+     ],
+     "suggestion": "config/products/foreign-barcode-rows.json"
+    }
+   ]
+  },
+  {
+   "id": "g7290004122607",
+   "name": "גבינה חצי קשה מופחת",
+   "category": "חלב וביצים",
+   "conceptId": null,
+   "chains": 3,
+   "names": [
+    "hazihinam: גבינת עמק לייט 9%",
+    "yochananof: גבינה חצי קשה מופחת"
+   ],
+   "checks": [
+    {
+     "rule": "barcode-collision",
+     "priority": "low",
+     "detail": "concepts differ: hazihinam \"גבינת עמק לייט 9%\" kg 84 yellow-cheese-block | yochananof \"גבינה חצי קשה מופחת\" kg 79 semi-hard-cheese",
+     "gtin": "7290004122607",
+     "clusters": [
+      [
+       {
+        "chain": "hazihinam",
+        "name": "גבינת עמק לייט 9%",
+        "price": 84,
+        "weighed": true,
+        "conceptId": "yellow-cheese-block"
+       }
+      ],
+      [
+       {
+        "chain": "yochananof",
+        "name": "גבינה חצי קשה מופחת",
+        "price": 79,
+        "weighed": true,
+        "conceptId": "semi-hard-cheese"
        }
       ]
      ],
