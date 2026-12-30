@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generatedAt": "2026-12-29T23:11:00.173Z",
- "count": 2080,
+ "generatedAt": "2026-12-30T00:27:49.412Z",
+ "count": 2081,
  "byRule": {
   "label-vs-rules": 427,
   "concept-category": 170,
@@ -11,7 +11,7 @@
   "type-word": 32,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 236,
+  "typed-minority-lost": 237,
   "typed-majority-lost": 30,
   "barcode-collision": 6
  },
@@ -45525,47 +45525,6 @@
    ]
   },
   {
-   "id": "g7290108359060",
-   "name": "כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "scouring-pad",
-   "chains": 8,
-   "names": [
-    "hazihinam: כריות ניקוי לשבת ללא ספוג",
-    "mck: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-    "osherad: כריות ניקוי לשבת סנו",
-    "ramilevy: סנו כריות ניקוי לשבת",
-    "shukcity: כריות לניקוי לשבת סנו סושי 4 יחידות",
-    "victory: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
-    "yochananof: כריות ניקוי לשבת סנו",
-    "yochananof_b: כריות ניקוי לשבת סנו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner scouring-pad (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by dish-sponge (1 chain(s): hazihinam)",
-     "gtin": "7290108359060",
-     "winner": "scouring-pad",
-     "rejecting": [
-      "dish-sponge"
-     ],
-     "winnerChains": [
-      "mck",
-      "osherad",
-      "ramilevy",
-      "victory",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290112961464",
    "name": "חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
    "category": "מאפים ולחם",
@@ -45603,6 +45562,47 @@
      "typedChains": [
       "hazihinam",
       "ramilevy"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290108359060",
+   "name": "כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "scouring-pad",
+   "chains": 8,
+   "names": [
+    "hazihinam: כריות ניקוי לשבת ללא ספוג",
+    "mck: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+    "osherad: כריות ניקוי לשבת סנו",
+    "ramilevy: סנו כריות ניקוי לשבת",
+    "shukcity: כריות לניקוי לשבת סנו סושי 4 יחידות",
+    "victory: כריות ניקוי לשבת 4 יחידות, ללא חשש סחיטה",
+    "yochananof: כריות ניקוי לשבת סנו",
+    "yochananof_b: כריות ניקוי לשבת סנו"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner scouring-pad (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by dish-sponge (1 chain(s): hazihinam)",
+     "gtin": "7290108359060",
+     "winner": "scouring-pad",
+     "rejecting": [
+      "dish-sponge"
+     ],
+     "winnerChains": [
+      "mck",
+      "osherad",
+      "ramilevy",
+      "victory",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam"
      ],
      "suggestion": null
     }
@@ -47008,6 +47008,46 @@
    ]
   },
   {
+   "id": "g7290002900344",
+   "name": "נקניקיות מוגזמות 480 גר",
+   "category": "מעדנייה",
+   "conceptId": "sausage-other",
+   "chains": 7,
+   "names": [
+    "carrefour: נקניקיות עוף מוגזמות",
+    "hazihinam: נקניקיות מוגזמת 480 גרם",
+    "keshet: נקניקיות עוף ארוכה מ",
+    "mck: נקניקיות מוגזמות 480 גר",
+    "shukcity: נקניקייה מוגזמת 480 גרם טירת צבי",
+    "victory: נקניקיות מוגזמות 480 גר",
+    "yochananof: נקניקייה מוגזמת."
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner sausage-other (5 chain(s): hazihinam, mck, shukcity, victory, yochananof) rejected by chicken-sausage (2 chain(s): carrefour, keshet)",
+     "gtin": "7290002900344",
+     "winner": "sausage-other",
+     "rejecting": [
+      "chicken-sausage"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck",
+      "shukcity",
+      "victory",
+      "yochananof"
+     ],
+     "typedChains": [
+      "carrefour",
+      "keshet"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290106576957",
    "name": "גלידה ל'קרמריה שוקו וניל פליק 1.4 ליטר",
    "category": "חטיפים וממתקים",
@@ -47933,7 +47973,7 @@
    "chains": 6,
    "names": [
     "carrefour: פסטרמה ברביקיו עוף ט",
-    "hazihinam: עוף טוב פסטרמה ברביקיו",
+    "hazihinam: פסטרמה עוף טוב ברביקיו 350 גרם",
     "mck: פסטרמה עוף טוב ברביקיו צרובה על הגריל 350 גרם",
     "ramilevy: פסטרמה בקביקיו 350 ג",
     "shufersal: פסטרמה ברביקיו 350 גרם",
@@ -50362,38 +50402,6 @@
    ]
   },
   {
-   "id": "g7290107979184",
-   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
-    "victory: תבנית + נייר אפייה L"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979184",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979191",
    "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
    "category": "ניקיון וטואלטיקה",
@@ -50410,6 +50418,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979191",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979184",
+   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
+    "victory: תבנית + נייר אפייה L"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979184",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"
