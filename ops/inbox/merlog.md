@@ -851,3 +851,24 @@
     - בדיקה ידנית: `2026-12-24 15:55:01 newer: ramilevy carrefour ybitan quik mck hazihinam shukcity osherad (from an earlier day: shukcity) - ...` ואז `15:57:50 refresh exit 0`.
     - הריצה שהתחילה מהבדיקה: `done OK in 165s`, commit נתונים `dc90144d`, דוח ריצה `97e8174e`. `sourceDate` של shukcity אחריה: `2026-12-24T06:06:31+02:00`.
     - עוד לא נבדק: `wc -l` אחרי שעה (לפחות 2 שורות מ-launchd), והספירות היומיות בשלושת הימים המלאים (25-27.12).
+
+## 31.12.2026 - מסשן הצינור: תור ההחלטות עבר לשרת החדש (הסשן הראשי, בהחלטת נאור 30.12 על Railway)
+
+ה-API עבר לשרת ב-Vultr, `https://api.netosal.co.il`, ו-`smart-basket-api-production.up.railway.app` יורד (נאור 30.12: "לאחר שאתה מביים הכל והכל עובד תוריד ותבטל הכל מריילוואי"). אתר הניהול כותב את ההחלטות לשרת החדש. `scripts/decisions-pull.mjs` פונה אליו כברירת מחדל מהקומיט של היום. לשרת החדש יש `HEALTH_TOKEN` משלו, **שונה** מזה של Railway (טוקן ישן מקבל 401). שום ריצה מתוזמנת במרלוג לא משתמשת בטוקן: הוא נדרש רק כדי להריץ את `decisions-pull` כאן.
+
+- [ ] **(א) נאור בלבד: לשמור את הטוקן של השרת החדש במרלוג.** סשן לא כותב את הטוקן, לא מדפיס אותו ולא מבקש אותו בצ'אט. הוא נמצא רק ב-`/opt/salhacham/.env` בשרת. קובץ נפרד מ-`pipeline.env`, כדי שהריצה היומית לא תטען אותו:
+  ```bash
+  umask 077; read -rs -p "HEALTH_TOKEN of api.netosal.co.il: " T; echo
+  printf 'ADMIN_API_BASE=https://api.netosal.co.il\nHEALTH_TOKEN=%s\n' "$T" > ~/.config/salhacham/admin.env; unset T
+  chmod 600 ~/.config/salhacham/admin.env
+  ```
+  (`read -s` לא מציג את מה שמוקלד ולא נשמר בהיסטוריה של הטרמינל.)
+
+- [ ] **(ב) סשן מרלוג, אחרי (א): בדיקה בקריאה בלבד.** dry-run: מוריד את הייצוא ושומר אותו ב-`data/local/` (לא בגיט), ולא משנה שום קובץ ב-`config/`. בלי `--apply` ובלי `--mark`.
+  ```bash
+  cd ~/Projects/SalHacham/pipeline && git pull --ff-only
+  ( set -a; . ~/.config/salhacham/admin.env; set +a; node scripts/decisions-pull.mjs ) 2>&1 | tail -12
+  ```
+  מה לדווח כאן: שורות ה"סיכום" (לפי סוג) ו"קבצים שישתנו". אם מופיע 401, או שגיאה שמזכירה את HEALTH_TOKEN: הטוקן שנשמר אינו של השרת החדש. לא להדביק אותו כאן, לכתוב רק "401".
+
+- [ ] **(ג) אין צורך בפעולה:** אין שום LaunchAgent או משתנה ב-`pipeline.env` שמפנה ל-Railway (נבדק 31.12 בריפו: plists, `daily-refresh.sh`, `check-and-publish.sh`). אם ב-`~/.config/salhacham/pipeline.env` נשארו `ADMIN_API_BASE` או `HEALTH_TOKEN` של Railway מפעם, למחוק את שתי השורות האלה בלבד.

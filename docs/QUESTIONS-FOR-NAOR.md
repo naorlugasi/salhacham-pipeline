@@ -122,7 +122,7 @@
 
 **11 ה"לא בטוח" מוכנים כפריטי same-product לתור ההחלטות באתר הניהול** (קובץ: same-product-queue-items-2026-11-03.json בתיקיית ההערות המשותפת; 32 KB). הדחיפה דורשת את HEALTH_TOKEN שרק אתה מחזיק:
 ```
-curl -sS -X POST https://smart-basket-api-production.up.railway.app/admin/decisions -H "Content-Type: application/json" -H "X-Health-Token: $HEALTH_TOKEN" --data-binary @"$HOME/Library/Application Support/Claude/side-session-notes/local_765e44cc-443f-4b58-91c5-98ed2a6911c8/same-product-queue-items-2026-11-03.json"
+curl -sS -X POST https://api.netosal.co.il/admin/decisions -H "Content-Type: application/json" -H "X-Health-Token: $HEALTH_TOKEN" --data-binary @"$HOME/Library/Application Support/Claude/side-session-notes/local_765e44cc-443f-4b58-91c5-98ed2a6911c8/same-product-queue-items-2026-11-03.json"
 ```
 הקובץ כבר בצורת `{items: [...]}`. שניים מהם נוטים ל"אותו מוצר" ומומלץ לענות עליהם ראשונים: תירוש 750 מ"ל (7290017812380 / 7296073527282, שמות זהים ב-chp, אף רשת לא מוכרת את שניהם) ואולוויז פלטינום קוואטרו 28 (7290106509825 / 7290114829991, אותו שם ואותו מחיר בחצי חינם ובאושר עד).
 

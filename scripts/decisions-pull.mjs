@@ -8,7 +8,7 @@
  *   node scripts/decisions-pull.mjs --mark           # after the commit: POST imported {answerIds, commit: HEAD}
  *   node scripts/decisions-pull.mjs --published 2026-11-04 [--commits a,b]   # after a publish: POST published {commits, run}
  *   flags: --kinds a,b   --base URL   --file saved-export.json (offline: no GET)
- *   env:   ADMIN_API_BASE, HEALTH_TOKEN (sent as X-Health-Token, never printed)
+ *   env:   HEALTH_TOKEN (sent as X-Health-Token, never printed); ADMIN_API_BASE (default DEFAULT_API_BASE, the API box)
  *
  * Nothing under data/ is written except data/local/ (the saved export + the .applied.json sidecar). The one
  * exception to "config only" is data/chains.json, which is config by owner decision (PLAN §7.5).
@@ -40,6 +40,10 @@ export const DEFAULT_PATHS = {
 /** Indent each file already uses (checked 3.11: every file round-trips byte for byte with these). */
 const INDENT = { verified: 1, brands: 1, sizes: 1, aliases: 2, notAliases: 2, chains: 1 };
 const REL = { verified: 'config/products/verified.json', brands: 'config/products/brands.json', sizes: 'config/products/sizes.json', aliases: 'config/products/aliases.json', notAliases: 'config/products/not-aliases.json', chains: 'data/chains.json' };
+
+/** The API since 30.12.2026 (the Vultr box; Railway's smart-basket-api is being retired, Naor 30.12.2026). The box has
+ *  its own HEALTH_TOKEN - Railway's is a different value and gets 401 here. */
+export const DEFAULT_API_BASE = 'https://api.netosal.co.il';
 
 export const KINDS = ['review', 'same-product', 'brand', 'size', 'taxonomy', 'product-truth', 'chain-terms', 'price-report', 'free-text'];
 const BY_HAND = new Set(['taxonomy', 'free-text', 'price-report']);
@@ -443,10 +447,10 @@ export async function main(argv, { env = process.env, log = console.log, paths =
   try { o = parseArgs(argv); } catch (err) { log(err.message); return { code: 1 }; }
   const doFetch = fetchFn ?? globalThis.fetch;
   const token = env.HEALTH_TOKEN;
-  const base = (o.base ?? env.ADMIN_API_BASE ?? '').replace(/\/+$/, '');
+  const base = (o.base ?? (env.ADMIN_API_BASE || DEFAULT_API_BASE)).replace(/\/+$/, '');
   const needApi = o.mark || o.published !== null || !o.file;
   if (needApi && !base) { log('חסר ADMIN_API_BASE (או --base URL). דוגמה: ADMIN_API_BASE=https://... node scripts/decisions-pull.mjs'); return { code: 1 }; }
-  if (needApi && !token) { log('חסר HEALTH_TOKEN בסביבה (נשלח ככותרת X-Health-Token; לא מודפס).'); return { code: 1 }; }
+  if (needApi && !token) { log(`חסר HEALTH_TOKEN בסביבה (נשלח ככותרת X-Health-Token ל-${base}; לא מודפס). הטוקן של השרת ${DEFAULT_API_BASE} שונה מזה של Railway.`); return { code: 1 }; }
 
   if (o.published !== null) {
     // commits recorded by --mark in the sidecars that no earlier --published covered (or passed with --commits)

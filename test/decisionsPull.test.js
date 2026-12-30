@@ -4,7 +4,7 @@ import { mkdtempSync, copyFileSync, readFileSync, writeFileSync, existsSync, rea
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { planAnswers, applyPlan, loadState, main } from '../scripts/decisions-pull.mjs';
+import { planAnswers, applyPlan, loadState, main, DEFAULT_API_BASE } from '../scripts/decisions-pull.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOKEN = 'secret-token-xyz';
@@ -155,9 +155,19 @@ test('GET and POST paths: header sent, token never printed', async () => {
   }
 });
 
-test('missing env gives a clear error', async () => {
+test('missing token gives a clear error, naming the host it would have called', async () => {
   const out = [];
   const r = await main([], { env: {}, log: (s) => out.push(s), paths: tmpPaths() });
   assert.equal(r.code, 1);
-  assert.match(out[0], /ADMIN_API_BASE/);
+  assert.match(out[0], /HEALTH_TOKEN/);
+  assert.match(out[0], /https:\/\/api\.netosal\.co\.il/);
+});
+
+test('with no ADMIN_API_BASE the pull goes to the API box, not Railway (30.12.2026)', async () => {
+  assert.equal(DEFAULT_API_BASE, 'https://api.netosal.co.il');
+  const urls = [];
+  const fetchFn = async (url) => { urls.push(String(url)); return new Response(JSON.stringify({ generatedAt: '2026-12-31T00:00:00Z', answers: [] }), { status: 200, headers: { 'content-type': 'application/json' } }); };
+  await main([], { env: { HEALTH_TOKEN: TOKEN }, log: () => {}, paths: tmpPaths(), fetchFn });
+  assert.ok(urls.length && urls.every((u) => u.startsWith('https://api.netosal.co.il/admin/decisions/export')), urls.join(' '));
+  assert.ok(!urls.some((u) => u.includes('railway')));
 });
