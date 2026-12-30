@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T07:08:33.032Z",
+ "generatedAt": "2026-12-30T07:53:11.685Z",
  "count": 2095,
  "byRule": {
   "label-vs-rules": 428,
@@ -46132,6 +46132,44 @@
    ]
   },
   {
+   "id": "g7290015129749",
+   "name": "סקיני פסטה- ג'ל קונג'אק בתוספת שיבולת שועל",
+   "category": "שימורים",
+   "conceptId": "pasta-other",
+   "chains": 8,
+   "names": [
+    "carrefour: סקיני - פסטה שיבולת",
+    "hazihinam: סקיני פסטה- ג'ל קונג'אק בתוספת שיבולת שועל",
+    "keshet: פסטה שיבולת שועל נוד",
+    "ramilevy: סקיני פסטה שיבולת שו",
+    "shufersal: פסטה שיב.שועל נודלס270 ג",
+    "tivtaam: סקיני פסטה שיבולת שועל נודלס 270 גרם",
+    "ybitan: סקיני - פסטה שיבולת",
+    "yochananof: סקיני פסטה שיבולת שו"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner pasta-other (3 chain(s): carrefour, keshet, ybitan) rejected by noodles (1 chain(s): shufersal)",
+     "gtin": "7290015129749",
+     "winner": "pasta-other",
+     "rejecting": [
+      "noodles"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "keshet",
+      "ybitan"
+     ],
+     "typedChains": [
+      "shufersal"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290019308867",
    "name": "פרחי ברוקולי מוקפאים",
    "category": "מעדנייה",
@@ -47133,42 +47171,6 @@
      "typedChains": [
       "mck",
       "victory"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290015129749",
-   "name": "סקיני פסטה- ג'ל קונג'אק בתוספת שיבולת שועל",
-   "category": "שימורים",
-   "conceptId": "pasta-other",
-   "chains": 7,
-   "names": [
-    "carrefour: סקיני - פסטה שיבולת",
-    "hazihinam: סקיני פסטה- ג'ל קונג'אק בתוספת שיבולת שועל",
-    "keshet: פסטה שיבולת שועל נוד",
-    "ramilevy: סקיני פסטה שיבולת שו",
-    "shufersal: פסטה שיב.שועל נודלס270 ג",
-    "tivtaam: סקיני פסטה שיבולת שועל נודלס 270 גרם",
-    "yochananof: סקיני פסטה שיבולת שו"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner pasta-other (2 chain(s): carrefour, keshet) rejected by noodles (1 chain(s): shufersal)",
-     "gtin": "7290015129749",
-     "winner": "pasta-other",
-     "rejecting": [
-      "noodles"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "keshet"
-     ],
-     "typedChains": [
-      "shufersal"
      ],
      "suggestion": null
     }
