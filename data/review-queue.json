@@ -1,17 +1,17 @@
 {
  "version": 1,
- "generatedAt": "2026-12-30T23:13:38.589Z",
+ "generatedAt": "2026-12-31T01:00:56.047Z",
  "count": 2092,
  "byRule": {
   "label-vs-rules": 427,
   "concept-category": 167,
   "size-disagreement": 615,
-  "name-disagreement": 608,
+  "name-disagreement": 607,
   "truncated-name": 36,
   "type-word": 33,
   "department-contradiction": 15,
   "attrs-conflict": 36,
-  "typed-minority-lost": 242,
+  "typed-minority-lost": 243,
   "typed-majority-lost": 28,
   "barcode-collision": 8
  },
@@ -11703,28 +11703,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "mck קוראת לברקוד \"תבניות+מכסים\", השאר: \"תבנית אלומיניום שווה\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g7290000189499",
-   "name": "תבנית אפייה מקרטון עגולה 2 יחידות",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-tray-paper",
-   "chains": 6,
-   "names": [
-    "quik: ניקול תבנית אפייה מק",
-    "ramilevy: תבניות נייר עגולות 2",
-    "tivtaam: תבנית אפייה מקרטון עגולה 2 יחידות",
-    "victory: תבנית אפייה עגולה מעוצבת",
-    "yochananof: תבנית קרטון עגולה 2"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "ramilevy קוראת לברקוד \"תבניות נייר עגולות 2\", השאר: \"ניקול תבנית אפייה מק\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -29540,9 +29518,10 @@
    "name": "שוופס למון ליים זירו 1.5 ל' (4)",
    "category": "משקאות",
    "conceptId": "soda-lemon-lime",
-   "chains": 9,
+   "chains": 10,
    "names": [
     "yochananof: שוופס למון ליים זירו",
+    "hazihinam: שוופס למון ליים זירו 1.5 ל' רביעייה",
     "keshet: רביעיית שוופס ליים ז",
     "victory: שוופס למון ליים זירו 1.5 ל' (4)",
     "osherad: מארז משקה מוגז שוופס",
@@ -29553,7 +29532,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 4unit (\"רביעיית שוופס ליים ז\") / 1500ml (\"שוופס למון ליים זירו 1.5 ל' (4)\") / 6000ml (\"רביעיית שוופס למון ליים זירו 1.5 ל\"); נבחר 6000ml",
+     "detail": "גדלים שונים מהשמות: 6000ml (\"רביעיית שוופס למון ליים זירו 1.5 ל\") / 4unit (\"רביעיית שוופס ליים ז\") / 1500ml (\"שוופס למון ליים זירו 1.5 ל' (4)\"); נבחר 6000ml",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -41579,6 +41558,49 @@
    ]
   },
   {
+   "id": "g7290114313926",
+   "name": "מאגדת 8 מעדן מולר סימפלי יוגורט אפרסק וקיווי 3% שומן",
+   "category": "חלב וביצים",
+   "conceptId": "yogurt-fruit",
+   "chains": 13,
+   "names": [
+    "carrefour: מארז מולר סימפלי יוג",
+    "hazihinam: מאגדת 8 מעדן מולר סימפלי יוגורט אפרסק וקיווי 3% שומן",
+    "keshet: יוגורט מולר סימפלי א",
+    "mck: סימפלי אפרסק קיווי",
+    "osherad: מארז מולר סימפלי אפר",
+    "quik: מארז מולר סימפלי יוג",
+    "ramilevy: מולר סימפליי שמינייה",
+    "shufersal: מולר קיווי+אפרסק3% 8*150",
+    "shukcity: מארז שמינייה מולר סימפלי יוגורט אפרסק וקיווי 3% שומן 150 גרם",
+    "tivtaam: מארז שמינייה מולר סימפלי יוגורט אפרסק וק",
+    "victory: סימפלי אפרסק קיווי",
+    "yochananof: MULLER",
+    "yochananof_b: MULLER"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner yogurt-fruit (3 chain(s): shufersal, shukcity, tivtaam) rejected by pudding-fruit (1 chain(s): hazihinam)",
+     "gtin": "7290114313926",
+     "winner": "yogurt-fruit",
+     "rejecting": [
+      "pudding-fruit"
+     ],
+     "winnerChains": [
+      "shufersal",
+      "shukcity",
+      "tivtaam"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290110320867",
    "name": "פתיתים גבינה חצי קשה מגורדת 28% שומן",
    "category": "חלב וביצים",
@@ -50708,38 +50730,6 @@
    ]
   },
   {
-   "id": "g7290107979191",
-   "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
-    "tivtaam: תב.אלומיניום עם נייר אפייה ענק קוקי 2 י",
-    "victory: תבנית + נייר אפייה XL"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979191",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979184",
    "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
    "category": "ניקיון וטואלטיקה",
@@ -50756,6 +50746,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979184",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979191",
+   "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
+    "tivtaam: תב.אלומיניום עם נייר אפייה ענק קוקי 2 י",
+    "victory: תבנית + נייר אפייה XL"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979191",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"

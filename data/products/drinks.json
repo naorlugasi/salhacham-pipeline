@@ -10451,13 +10451,13 @@
   "verified": false
  },
  {
-  "id": "g54079038",
+  "id": "g54079021",
   "name": "בירה סן ברנרדוס 330 מ\"ל",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "54079038",
+  "gtin": "54079021",
   "basePrice": 16.1,
   "aliases": [],
   "icon": "🥤",
@@ -10483,13 +10483,13 @@
   "verified": false
  },
  {
-  "id": "g54079021",
+  "id": "g54079038",
   "name": "בירה סן ברנרדוס 330 מ\"ל",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "54079021",
+  "gtin": "54079038",
   "basePrice": 16.1,
   "aliases": [],
   "icon": "🥤",
@@ -10639,13 +10639,13 @@
   "verified": false
  },
  {
-  "id": "g4101120004711",
+  "id": "g4101120096853",
   "name": "בירה פאדרבורנר",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "4101120004711",
+  "gtin": "4101120096853",
   "basePrice": 6.3,
   "aliases": [],
   "icon": "🥤",
@@ -10671,13 +10671,13 @@
   "verified": false
  },
  {
-  "id": "g4101120096853",
+  "id": "g4101120004711",
   "name": "בירה פאדרבורנר",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "4101120096853",
+  "gtin": "4101120004711",
   "basePrice": 6.3,
   "aliases": [],
   "icon": "🥤",
@@ -51750,15 +51750,19 @@
   "basePrice": 69.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "wine-rose",
   "conceptFamily": {
    "id": "wine",
    "name": "יין"
   },
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -75599,35 +75603,6 @@
   "verified": false
  },
  {
-  "id": "g4860019003364",
-  "name": "משקה מוגז על בסיס מים מינרלים בורג'ומי",
-  "category": "משקאות",
-  "brand": "בורג'ומי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4860019003364",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 3,
-  "conceptId": "water-flavored",
-  "conceptFamily": {
-   "id": "water",
-   "name": "מים"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g4860019003326",
   "name": "משקה מוגז על בסיס מים מינרלים בורג'ומי",
   "category": "משקאות",
@@ -75690,6 +75665,35 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4860019003302",
+  "basePrice": 8.9,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 3,
+  "conceptId": "water-flavored",
+  "conceptFamily": {
+   "id": "water",
+   "name": "מים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g4860019003364",
+  "name": "משקה מוגז על בסיס מים מינרלים בורג'ומי",
+  "category": "משקאות",
+  "brand": "בורג'ומי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4860019003364",
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥤",
@@ -103198,7 +103202,7 @@
  },
  {
   "id": "g7290123412450",
-  "name": "קנקן תה מזכוכית צילינדר ניירוסטה OSAKA 1.1 ליטר",
+  "name": "קנקן תה מזכוכית צילינדר נירוסטה OSAKA 1.1 ליטר",
   "category": "משקאות",
   "brand": null,
   "unit": "יח'",
@@ -114744,7 +114748,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "soda-lemon-lime",
   "conceptFamily": {
    "id": "soda",
@@ -114805,10 +114809,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119770731",
-  "basePrice": 8.9,
+  "basePrice": 8.5,
   "aliases": [],
   "icon": "🥤",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "soda-lemon-lime",
   "conceptFamily": {
    "id": "soda",
@@ -114840,7 +114844,7 @@
   "basePrice": 32.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "soda-lemon-lime",
   "conceptFamily": {
    "id": "soda",
@@ -114851,11 +114855,11 @@
    "name": "משקאות קלים"
   },
   "size": {
-   "value": 6000,
+   "value": 1500,
    "unit": "ml",
-   "count": 1
+   "count": 4
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "יפאורה תבורי",
   "manufacturerKnown": true,
@@ -127129,6 +127133,38 @@
   "verified": false
  },
  {
+  "id": "g4620015854519",
+  "name": "תה שחור",
+  "category": "משקאות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4620015854519",
+  "basePrice": 13.1,
+  "aliases": [],
+  "icon": "🥤",
+  "chains": 1,
+  "conceptId": "tea-black",
+  "conceptFamily": {
+   "id": "tea",
+   "name": "תה"
+  },
+  "conceptGroup": {
+   "id": "drinks-coffee-tea",
+   "name": "קפה, תה ושוקו"
+  },
+  "size": {
+   "value": 25,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g4607051159938",
   "name": "תה שחור",
   "category": "משקאות",
@@ -127232,38 +127268,6 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "4620015854502",
-  "basePrice": 13.1,
-  "aliases": [],
-  "icon": "🥤",
-  "chains": 1,
-  "conceptId": "tea-black",
-  "conceptFamily": {
-   "id": "tea",
-   "name": "תה"
-  },
-  "conceptGroup": {
-   "id": "drinks-coffee-tea",
-   "name": "קפה, תה ושוקו"
-  },
-  "size": {
-   "value": 25,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g4620015854519",
-  "name": "תה שחור",
-  "category": "משקאות",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4620015854519",
   "basePrice": 13.1,
   "aliases": [],
   "icon": "🥤",
