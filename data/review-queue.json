@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T19:09:17.530Z",
- "count": 2170,
+ "generatedAt": "2026-12-31T22:25:35.092Z",
+ "count": 2171,
  "byRule": {
   "label-vs-rules": 428,
   "concept-category": 162,
@@ -9,7 +9,7 @@
   "name-disagreement": 550,
   "truncated-name": 16,
   "type-word": 32,
-  "department-contradiction": 15,
+  "department-contradiction": 16,
   "attrs-conflict": 39,
   "typed-minority-lost": 233,
   "typed-majority-lost": 25,
@@ -7614,6 +7614,25 @@
    "names": [
     "keshet: סלט אצות ים 220 גר",
     "tivtaam: שימורי סלט אצות ים 220 גר"
+   ],
+   "checks": [
+    {
+     "rule": "department-contradiction",
+     "priority": "high",
+     "detail": "השם אומר \"שימורי\" והמוצר במחלקת מעדנייה",
+     "suggestion": "להעביר למחלקה הנכונה ברשומה (category)"
+    }
+   ]
+  },
+  {
+   "id": "g3083681181616",
+   "name": "שימורי שעועית ירוקה עדינה בונדואל 400 גר",
+   "category": "מעדנייה",
+   "conceptId": "frozen-vegetables",
+   "chains": 2,
+   "names": [
+    "keshet: שעועית ירוקה עדינה מ",
+    "tivtaam: שימורי שעועית ירוקה עדינה בונדואל 400 גר"
    ],
    "checks": [
     {
