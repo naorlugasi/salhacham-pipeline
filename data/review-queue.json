@@ -1,12 +1,12 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T04:47:04.780Z",
- "count": 2093,
+ "generatedAt": "2026-12-31T05:22:18.195Z",
+ "count": 2094,
  "byRule": {
   "label-vs-rules": 428,
   "concept-category": 167,
   "size-disagreement": 616,
-  "name-disagreement": 607,
+  "name-disagreement": 608,
   "truncated-name": 35,
   "type-word": 33,
   "department-contradiction": 15,
@@ -2091,6 +2091,25 @@
      "priority": "high",
      "detail": "מושג טרי \"שרימפס מצופה (טמפורה / פנקו)\" על שם שאומר מוצר מעובד: \"שרימפס מצופה בפנקו 3\"",
      "suggestion": "conceptId: null או מושג מעובד"
+    }
+   ]
+  },
+  {
+   "id": "g7290005358883",
+   "name": "שריר הזרוע 8 צרכני",
+   "category": "בשר ועוף",
+   "conceptId": "beef-shank-frozen",
+   "chains": 2,
+   "names": [
+    "ramilevy: שריר הזרוע 8 צרכני",
+    "yochananof: בשר מס 8 חלק קפוא"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "ramilevy קוראת לברקוד \"שריר הזרוע 8 צרכני\", השאר: \"בשר מס 8 חלק קפוא\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
   },
