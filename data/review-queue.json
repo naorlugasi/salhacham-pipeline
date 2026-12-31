@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T11:53:33.047Z",
+ "generatedAt": "2026-12-31T13:08:32.261Z",
  "count": 2170,
  "byRule": {
   "label-vs-rules": 428,
@@ -42683,12 +42683,13 @@
    "id": "g80042556",
    "name": "POLPA עגבניות חתוכות דק 400 גרם MUTTI",
    "category": "שימורים",
-   "conceptId": null,
-   "chains": 6,
+   "conceptId": "tomato-diced",
+   "chains": 7,
    "names": [
     "ybitan: עגבניות MUTTI מרוסקו",
     "hazihinam: עגבניות מרוסקות POLPA MUTTI",
     "mck: עגבניות חתוכות 400ג MUTTI",
+    "osherad: עגבניות חתוכות דק מו",
     "tivtaam: POLPA עגבניות חתוכות דק 400 גרם MUTTI"
    ],
    "checks": [
@@ -53166,6 +53167,46 @@
    ]
   },
   {
+   "id": "g7290000551067",
+   "name": "בשר מס 5",
+   "category": null,
+   "conceptId": null,
+   "chains": null,
+   "names": [
+    "hazihinam: בשר מס 5",
+    "shukcity: צלי כתף 5 כשר קפוא טיבון ויל"
+   ],
+   "checks": [
+    {
+     "rule": "barcode-collision",
+     "priority": "low",
+     "detail": "concepts differ: hazihinam \"בשר מס 5\" kg 99 beef-shoulder-roast | shukcity \"צלי כתף 5 כשר קפוא טיבון ויל\" kg 99.9 beef-shoulder-roast-frozen",
+     "gtin": "7290000551067",
+     "clusters": [
+      [
+       {
+        "chain": "hazihinam",
+        "name": "בשר מס 5",
+        "price": 99,
+        "weighed": true,
+        "conceptId": "beef-shoulder-roast"
+       }
+      ],
+      [
+       {
+        "chain": "shukcity",
+        "name": "צלי כתף 5 כשר קפוא טיבון ויל",
+        "price": 99.9,
+        "weighed": true,
+        "conceptId": "beef-shoulder-roast-frozen"
+       }
+      ]
+     ],
+     "suggestion": "config/products/foreign-barcode-rows.json"
+    }
+   ]
+  },
+  {
    "id": "g7290002385196",
    "name": "רוקפור גבינה כחולה מעדנייה גד",
    "category": "חלב וביצים",
@@ -53206,46 +53247,6 @@
         "price": 129,
         "weighed": true,
         "conceptId": "blue-cheese"
-       }
-      ]
-     ],
-     "suggestion": "config/products/foreign-barcode-rows.json"
-    }
-   ]
-  },
-  {
-   "id": "g7290000551067",
-   "name": "בשר מס 5",
-   "category": null,
-   "conceptId": null,
-   "chains": null,
-   "names": [
-    "hazihinam: בשר מס 5",
-    "shukcity: צלי כתף 5 כשר קפוא טיבון ויל"
-   ],
-   "checks": [
-    {
-     "rule": "barcode-collision",
-     "priority": "low",
-     "detail": "concepts differ: hazihinam \"בשר מס 5\" kg 99 beef-shoulder-roast | shukcity \"צלי כתף 5 כשר קפוא טיבון ויל\" kg 99.9 beef-shoulder-roast-frozen",
-     "gtin": "7290000551067",
-     "clusters": [
-      [
-       {
-        "chain": "hazihinam",
-        "name": "בשר מס 5",
-        "price": 99,
-        "weighed": true,
-        "conceptId": "beef-shoulder-roast"
-       }
-      ],
-      [
-       {
-        "chain": "shukcity",
-        "name": "צלי כתף 5 כשר קפוא טיבון ויל",
-        "price": 99.9,
-        "weighed": true,
-        "conceptId": "beef-shoulder-roast-frozen"
        }
       ]
      ],
