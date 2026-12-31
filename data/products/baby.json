@@ -2613,12 +2613,12 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017440279",
-  "basePrice": 16.9,
+  "basePrice": 17.1,
   "aliases": [
    "אל-סבון ויטמינים לילדים"
   ],
   "icon": "🍼",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "liquid-hand-soap-general",
   "conceptFamily": {
    "id": "liquid-hand-soap-general",
@@ -2821,7 +2821,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "baby-cereal",
   "conceptFamily": {
    "id": "baby",
@@ -2879,7 +2879,7 @@
   "basePrice": 49.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "diapers",
   "conceptFamily": {
    "id": "diapers",
@@ -3253,7 +3253,7 @@
   "basePrice": 41.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "diapers",
   "conceptFamily": {
    "id": "diapers",
@@ -3267,7 +3267,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "קימברלי קלארק ישראל",
+  "manufacturer": "חוגלה קימברלי",
   "manufacturerKnown": true,
   "verified": true
  },
@@ -3791,13 +3791,13 @@
   "verified": false
  },
  {
-  "id": "g4008600314226",
+  "id": "g4008600284871",
   "name": "זוג מוצצי סיליקון 6-18",
   "category": "תינוקות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "4008600314226",
+  "gtin": "4008600284871",
   "basePrice": 30.2,
   "aliases": [],
   "icon": "🍼",
@@ -3820,13 +3820,13 @@
   "verified": false
  },
  {
-  "id": "g4008600284871",
+  "id": "g4008600314226",
   "name": "זוג מוצצי סיליקון 6-18",
   "category": "תינוקות",
   "brand": null,
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "4008600284871",
+  "gtin": "4008600314226",
   "basePrice": 30.2,
   "aliases": [],
   "icon": "🍼",
@@ -5829,16 +5829,19 @@
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
+  "chains": 7,
+  "conceptId": "baby-food-puree",
+  "conceptFamily": {
+   "id": "baby",
+   "name": "מזון תינוקות"
+  },
   "conceptGroup": null,
   "size": {
    "value": 120,
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "name",
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "פרוטה פודיווין איי.א",
   "manufacturerKnown": true,
@@ -6078,10 +6081,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017872872",
-  "basePrice": 16.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 2,
+  "chains": 3,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -6310,7 +6313,7 @@
   "basePrice": 33.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "diapers",
   "conceptFamily": {
    "id": "diapers",
@@ -6320,7 +6323,7 @@
   "size": {
    "value": 1,
    "unit": "unit",
-   "count": 40
+   "count": 42
   },
   "sizeSource": "name",
   "privateLabelOf": null,
@@ -6999,10 +7002,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "8006530264570",
-  "basePrice": 37.9,
+  "basePrice": 38.5,
   "aliases": [],
   "icon": "🍼",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "diapers",
   "conceptFamily": {
    "id": "diapers",
@@ -7075,6 +7078,35 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "פרוקטר & גמבל",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g8700216891134",
+  "name": "חיתולי פמפרס פרימיום מידה 2 39 יח",
+  "category": "תינוקות",
+  "brand": "פמפרס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8700216891134",
+  "basePrice": 37.9,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 11,
+  "conceptId": "diapers",
+  "conceptFamily": {
+   "id": "diapers",
+   "name": "חיתולים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 39
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "פרוקטר אנד גמבל",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -7224,35 +7256,6 @@
   "verified": true
  },
  {
-  "id": "g8700216891134",
-  "name": "חיתולי פמפרס פרימיום קר מידה 2",
-  "category": "תינוקות",
-  "brand": "פמפרס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8700216891134",
-  "basePrice": 37.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 10,
-  "conceptId": "diapers",
-  "conceptFamily": {
-   "id": "diapers",
-   "name": "חיתולים"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 39
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פרוקטר אנד גמבל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290111348617",
   "name": "חיתולי פרידום דריי שלב 6+ 20 יח`האגיס",
   "category": "תינוקות",
@@ -7292,7 +7295,7 @@
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "diapers",
   "conceptFamily": {
    "id": "diapers",
@@ -9980,6 +9983,36 @@
   "manufacturer": "עלבד משואות יצחק",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290019612063",
+  "name": "מגבונים לחים לה בל 4*64 יחידות",
+  "category": "תינוקות",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019612063",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 1,
+  "conceptId": "baby-wipes",
+  "conceptFamily": {
+   "id": "baby-wipes",
+   "name": "מגבוני תינוקות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 4,
+   "perPack": 64
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
  },
  {
   "id": "g7290017197449",
@@ -14139,35 +14172,6 @@
   "verified": false
  },
  {
-  "id": "g8445291050396",
-  "name": "מחית סלט פירות פאוץ מטרנה 90 גר",
-  "category": "תינוקות",
-  "brand": "מטרנה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8445291050396",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 9,
-  "conceptId": "baby-food-puree",
-  "conceptFamily": {
-   "id": "baby",
-   "name": "מזון תינוקות"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 90,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "נסטלה ספרד ס.א",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290018677339",
   "name": "מחית סמוזי אורגני תפוח עץ בננה וחמאת שקדים 100 גרם",
   "category": "תינוקות",
@@ -14654,35 +14658,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "פרוטה פודיווין איי.אס.",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g8445291081345",
-  "name": "מחית תפוח פאוץ מטרנה 90 גרם",
-  "category": "תינוקות",
-  "brand": "מטרנה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8445291081345",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 9,
-  "conceptId": "baby-food-puree",
-  "conceptFamily": {
-   "id": "baby",
-   "name": "מזון תינוקות"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 90,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "ES PL Sebares",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -15265,7 +15240,7 @@
  },
  {
   "id": "g8445291081390",
-  "name": "מטרנה מחית אגס פאוץ90'ג",
+  "name": "מטרנה מחית אגס פאוץ' 90 גרם",
   "category": "תינוקות",
   "brand": "מטרנה",
   "unit": "יח'",
@@ -15274,7 +15249,7 @@
   "basePrice": 6,
   "aliases": [],
   "icon": "🍼",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "baby-food-puree",
   "conceptFamily": {
    "id": "baby",
@@ -15294,7 +15269,7 @@
  },
  {
   "id": "g8445291028647",
-  "name": "מטרנה מחית מרק ירקות מעורבים 190 גר",
+  "name": "מטרנה מחית מרק ירקות מעורבים 190 גרם",
   "category": "תינוקות",
   "brand": "מטרנה",
   "unit": "יח'",
@@ -15303,7 +15278,7 @@
   "basePrice": 6.8,
   "aliases": [],
   "icon": "🍼",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "baby-food-puree",
   "conceptFamily": {
    "id": "baby",
@@ -15347,6 +15322,35 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "נסטלה פולסקה אס.איי",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g8445291050396",
+  "name": "מטרנה מחית סלט פירות פאוץ' 90 גרם",
+  "category": "תינוקות",
+  "brand": "מטרנה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8445291050396",
+  "basePrice": 6,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 10,
+  "conceptId": "baby-food-puree",
+  "conceptFamily": {
+   "id": "baby",
+   "name": "מזון תינוקות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 90,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "נסטלה ספרד ס.א",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -15434,6 +15438,35 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "נסטלה ספרד ס.א, מפעל סברס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g8445291081345",
+  "name": "מטרנה מחית תפוח פאוץ' 90 גרם",
+  "category": "תינוקות",
+  "brand": "מטרנה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8445291081345",
+  "basePrice": 6,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 10,
+  "conceptId": "baby-food-puree",
+  "conceptFamily": {
+   "id": "baby",
+   "name": "מזון תינוקות"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 90,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ES PL Sebares",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -16296,7 +16329,7 @@
   "basePrice": 17.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "changing-pad",
   "conceptFamily": {
    "id": "babycare",
@@ -17165,12 +17198,12 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290104963223",
-  "basePrice": 19.1,
+  "basePrice": 17.9,
   "aliases": [
-   "סופטקר אל סבון עדין לתינוק קלאסי"
+   "אלסבון קלאסי לתינוק סופט קר 1 ליטר"
   ],
   "icon": "🍼",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "liquid-hand-soap-general",
   "conceptFamily": {
    "id": "liquid-hand-soap-general",
@@ -17662,10 +17695,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5099864006377",
-  "basePrice": 70.5,
+  "basePrice": 74.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "baby-formula-stage-1",
   "conceptFamily": {
    "id": "baby-formula",
@@ -18061,7 +18094,7 @@
   "basePrice": 27.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 10,
+  "chains": 9,
   "conceptId": "hair-detangler",
   "conceptFamily": {
    "id": "hair-detangler",
@@ -18118,10 +18151,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019501404",
-  "basePrice": 30.5,
+  "basePrice": 30.2,
   "aliases": [],
   "icon": "🍼",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "shampoo-conditioner-2in1-kids",
   "conceptFamily": {
    "id": "shampoo",
@@ -21489,7 +21522,7 @@
   "basePrice": 54.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "baby-formula-stage-2",
   "conceptFamily": {
    "id": "baby-formula",
@@ -21659,7 +21692,7 @@
   "basePrice": 64.9,
   "aliases": [],
   "icon": "🍼",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "baby-formula-stage-1",
   "conceptFamily": {
    "id": "baby-formula",
@@ -22220,36 +22253,6 @@
    "count": 2
   },
   "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290019612063",
-  "name": "LA BELLE מגבונים לחים פרימיום בבישום עדין מארז רביעייה",
-  "category": "תינוקות",
-  "brand": "LA BELLE",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019612063",
-  "basePrice": 16.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 2,
-  "conceptId": "baby-wipes",
-  "conceptFamily": {
-   "id": "baby-wipes",
-   "name": "מגבוני תינוקות"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 4,
-   "perPack": 64
-  },
-  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-31",
-  "generatedAt": "2026-12-31T03:34:04.303Z",
+  "generatedAt": "2026-12-31T04:21:44.638Z",
   "pricesAsOf": "2026-12-31T05:10:17+02:00",
   "pricesAsOfEarliest": "2026-12-30T05:19:36+02:00",
   "basket": {
@@ -107,8 +107,8 @@
       "chainId": "yochananof",
       "name": "יוחננוף פיקאפ",
       "color": "#8cc63f",
-      "total": 1722.4,
-      "shelfTotal": 1749.4,
+      "total": 1722.9,
+      "shelfTotal": 1749.9,
       "foundTotal": 1642.1,
       "foundShelfTotal": 1669.1,
       "foundLines": 102,
@@ -116,9 +116,9 @@
       "imputed": 6,
       "suspectLines": 0,
       "coverage": 0.93,
-      "vsReference": 250.4,
-      "vsMarket": 22.4,
-      "vsCommitment": 624.4,
+      "vsReference": 250.9,
+      "vsMarket": 22.9,
+      "vsCommitment": 624.9,
       "priceStatus": {
         "status": "ok",
         "sourceDate": "2026-12-31T00:41:01+02:00",
@@ -187,7 +187,7 @@
       "vsCommitment": 711.4,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-31T04:19:38+02:00",
+        "sourceDate": "2026-12-31T05:05:07+02:00",
         "failedSince": null
       }
     },
@@ -195,8 +195,8 @@
       "chainId": "yochananof_b",
       "name": "יוחננוף פיקאפ בת ים / נס ציונה",
       "color": "#8cc63f",
-      "total": 1832.8,
-      "shelfTotal": 1865.2,
+      "total": 1833.3,
+      "shelfTotal": 1865.7,
       "foundTotal": 1752.5,
       "foundShelfTotal": 1784.9,
       "foundLines": 102,
@@ -204,9 +204,9 @@
       "imputed": 6,
       "suspectLines": 0,
       "coverage": 0.93,
-      "vsReference": 360.8,
-      "vsMarket": 132.8,
-      "vsCommitment": 734.8,
+      "vsReference": 361.3,
+      "vsMarket": 133.3,
+      "vsCommitment": 735.3,
       "priceStatus": {
         "status": "ok",
         "sourceDate": "2026-12-31T00:41:01+02:00",
@@ -252,9 +252,9 @@
       "vsMarket": 179.5,
       "vsCommitment": 781.5,
       "priceStatus": {
-        "status": "ok",
+        "status": "failed",
         "sourceDate": "2026-12-30T05:19:36+02:00",
-        "failedSince": null
+        "failedSince": "2026-12-31T05:57:53+02:00"
       }
     },
     {
@@ -280,33 +280,11 @@
       }
     },
     {
-      "chainId": "shukcity",
-      "name": "שוק העיר",
-      "color": "#c62828",
-      "total": 1945.5,
-      "shelfTotal": 1977.9,
-      "foundTotal": 1732.4,
-      "foundShelfTotal": 1764.8,
-      "foundLines": 96,
-      "found": 96,
-      "imputed": 12,
-      "suspectLines": 0,
-      "coverage": 0.87,
-      "vsReference": 473.5,
-      "vsMarket": 245.5,
-      "vsCommitment": 847.5,
-      "priceStatus": {
-        "status": "ok",
-        "sourceDate": "2026-12-30T06:55:16+02:00",
-        "failedSince": null
-      }
-    },
-    {
       "chainId": "ybitan",
       "name": "יינות ביתן",
       "color": "#7b1fa2",
-      "total": 2015.85,
-      "shelfTotal": 2047.95,
+      "total": 2016.35,
+      "shelfTotal": 2048.45,
       "foundTotal": 1697.6,
       "foundShelfTotal": 1729.7,
       "foundLines": 94,
@@ -314,9 +292,9 @@
       "imputed": 14,
       "suspectLines": 0,
       "coverage": 0.85,
-      "vsReference": 543.85,
-      "vsMarket": 315.85,
-      "vsCommitment": 917.85,
+      "vsReference": 544.35,
+      "vsMarket": 316.35,
+      "vsCommitment": 918.35,
       "priceStatus": {
         "status": "ok",
         "sourceDate": "2026-12-31T05:10:17+02:00",
@@ -327,8 +305,8 @@
       "chainId": "quik",
       "name": "קוויק",
       "color": "#00897b",
-      "total": 2040.2,
-      "shelfTotal": 2078.3,
+      "total": 2040.7,
+      "shelfTotal": 2078.8,
       "foundTotal": 1889.5,
       "foundShelfTotal": 1927.6,
       "foundLines": 103,
@@ -336,12 +314,12 @@
       "imputed": 5,
       "suspectLines": 0,
       "coverage": 0.94,
-      "vsReference": 568.2,
-      "vsMarket": 340.2,
-      "vsCommitment": 942.2,
+      "vsReference": 568.7,
+      "vsMarket": 340.7,
+      "vsCommitment": 942.7,
       "priceStatus": {
         "status": "ok",
-        "sourceDate": "2026-12-30T12:10:10+02:00",
+        "sourceDate": "2026-12-31T05:10:05+02:00",
         "failedSince": null
       }
     }
@@ -359,6 +337,13 @@
       "name": "אושר עד",
       "color": "#c2185b",
       "coverage": 0.68,
+      "reason": "low-coverage"
+    },
+    {
+      "chainId": "shukcity",
+      "name": "שוק העיר",
+      "color": "#c62828",
+      "coverage": 0.83,
       "reason": "low-coverage"
     }
   ],
@@ -1939,12 +1924,12 @@
           "club": false
         },
         "shukcity": {
-          "price": 10,
+          "price": 9.9,
           "promo": null,
-          "imputed": false,
-          "gtin": "7290003643714",
-          "shelfPrice": 10,
-          "itemName": "חומוס סוגת 500 גרם",
+          "imputed": true,
+          "gtin": null,
+          "shelfPrice": 9.9,
+          "itemName": null,
           "maxQty": null,
           "club": false
         },
@@ -3559,11 +3544,11 @@
           "club": false
         },
         "shukcity": {
-          "price": 2.9,
+          "price": 2.4,
           "promo": null,
           "imputed": false,
           "gtin": "7290002019794",
-          "shelfPrice": 2.9,
+          "shelfPrice": 2.4,
           "itemName": "רסק עגבניות 22% פריניר 100 גרם.",
           "maxQty": null,
           "club": false
@@ -4005,21 +3990,21 @@
           "club": false
         },
         "osherad": {
-          "price": 15.9,
+          "price": 16.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 15.9,
+          "shelfPrice": 16.4,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "quik": {
-          "price": 15.9,
+          "price": 16.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 15.9,
+          "shelfPrice": 16.4,
           "itemName": null,
           "maxQty": null,
           "club": false
@@ -4045,12 +4030,12 @@
           "club": false
         },
         "shukcity": {
-          "price": 14.9,
+          "price": 16.4,
           "promo": null,
-          "imputed": false,
-          "gtin": "8076809529419",
-          "shelfPrice": 14.9,
-          "itemName": "ספגטי חיטה מלאה ברילה 500 גרם",
+          "imputed": true,
+          "gtin": null,
+          "shelfPrice": 16.4,
+          "itemName": null,
           "maxQty": null,
           "club": false
         },
@@ -4075,39 +4060,39 @@
           "club": false
         },
         "ybitan": {
-          "price": 15.9,
+          "price": 16.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 15.9,
+          "shelfPrice": 16.4,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "yochananof": {
-          "price": 15.9,
+          "price": 16.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 15.9,
+          "shelfPrice": 16.4,
           "itemName": null,
           "maxQty": null,
           "club": false
         },
         "yochananof_b": {
-          "price": 15.9,
+          "price": 16.4,
           "promo": null,
           "imputed": true,
           "gtin": null,
-          "shelfPrice": 15.9,
+          "shelfPrice": 16.4,
           "itemName": null,
           "maxQty": null,
           "club": false
         }
       },
-      "cheapest": "shukcity",
-      "spread": 1.2,
-      "shelfSpread": 1.2,
+      "cheapest": "carrefour",
+      "spread": 1.13,
+      "shelfSpread": 1.13,
       "suspect": false
     },
     {
@@ -6060,7 +6045,7 @@
         "7290018359495"
       ],
       "name": "יכין גרעיני תירס מהשדה",
-      "productName": "תירס מהשדה בלי תוספת סוכר יכין 550 גרם",
+      "productName": "תירס מהשדה ללא תוספת סוכר יכין 550 גר",
       "brand": "יכין",
       "size": "550 גרם",
       "category": "שימורים",
@@ -6153,10 +6138,10 @@
         "shukcity": {
           "price": 10.9,
           "promo": null,
-          "imputed": false,
-          "gtin": "7290018359495",
+          "imputed": true,
+          "gtin": null,
           "shelfPrice": 10.9,
-          "itemName": "תירס מהשדה בלי תוספת סוכר יכין 550 גרם",
+          "itemName": null,
           "maxQty": null,
           "club": false
         },
@@ -15225,10 +15210,10 @@
         "shukcity": {
           "price": 11.9,
           "promo": null,
-          "imputed": false,
-          "gtin": "7290110324926",
+          "imputed": true,
+          "gtin": null,
           "shelfPrice": 11.9,
-          "itemName": "משקה סויה ללא סוכר תנובה 1 ליטר",
+          "itemName": null,
           "maxQty": null,
           "club": false
         },
@@ -15310,9 +15295,9 @@
           "price": 54.9,
           "promo": null,
           "imputed": false,
-          "gtin": "7290011447304",
+          "gtin": "7290011447281",
           "shelfPrice": 54.9,
-          "itemName": "מטרנה חלבי שלב 3 12*",
+          "itemName": "מטרנה חלבי שלב 2 70",
           "maxQty": null,
           "club": false
         },
@@ -15387,12 +15372,12 @@
           "club": false
         },
         "shukcity": {
-          "price": 60.9,
+          "price": 54.9,
           "promo": null,
-          "imputed": false,
-          "gtin": "7290011447281",
-          "shelfPrice": 60.9,
-          "itemName": "תחליף חלב מטרנה חלבי שלב 2 700 גרם",
+          "imputed": true,
+          "gtin": null,
+          "shelfPrice": 54.9,
+          "itemName": null,
           "maxQty": null,
           "club": false
         },
@@ -19722,7 +19707,7 @@
       },
       {
         "date": "2026-12-31",
-        "total": 1729.1
+        "total": 1729.6
       }
     ],
     "quik": [
@@ -20084,7 +20069,7 @@
       },
       {
         "date": "2026-12-31",
-        "total": 2040.2
+        "total": 2040.7
       }
     ],
     "ramilevy": [
@@ -21170,7 +21155,7 @@
       },
       {
         "date": "2026-12-31",
-        "total": 1945.5
+        "total": 1940.4
       }
     ],
     "tivtaam": [
@@ -22256,7 +22241,7 @@
       },
       {
         "date": "2026-12-31",
-        "total": 2015.85
+        "total": 2016.35
       }
     ],
     "yochananof": [
@@ -22618,7 +22603,7 @@
       },
       {
         "date": "2026-12-31",
-        "total": 1722.4
+        "total": 1722.9
       }
     ],
     "yochananof_b": [
@@ -22980,7 +22965,7 @@
       },
       {
         "date": "2026-12-31",
-        "total": 1832.8
+        "total": 1833.3
       }
     ]
   }
