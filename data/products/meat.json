@@ -3388,13 +3388,13 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 145,
+  "basePrice": 124.9,
   "aliases": [
    "בר ים",
    "דג בר ים"
   ],
   "icon": "🍗",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "bar-yam",
   "conceptFamily": {
    "id": "bar-yam",
@@ -3416,6 +3416,11 @@
     "chain": "hazihinam",
     "name": "דג בר-ים טרי",
     "price": 99
+   },
+   {
+    "chain": "mck",
+    "name": "דג בר ים טרי",
+    "price": 104.9
    },
    {
     "chain": "yochananof",
@@ -7323,13 +7328,13 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 69.9,
+  "basePrice": 79.9,
   "aliases": [
    "גידים קפוא",
    "גידי בקר קפוא"
   ],
   "icon": "🍗",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "beef-tendons-frozen",
   "conceptFamily": {
    "id": "beef",
@@ -7361,6 +7366,11 @@
     "chain": "yochananof_b",
     "name": "גידים חלק קפוא",
     "price": 69.9
+   },
+   {
+    "chain": "mck",
+    "name": "גידים עטרה}קפוא{.",
+    "price": 79.9
    },
    {
     "chain": "osherad",
@@ -12693,7 +12703,7 @@
    },
    {
     "chain": "carrefour",
-    "name": "חזה עוף טרי.",
+    "name": "חזה עוף טרי מחפוד אר",
     "price": 44.9
    },
    {
@@ -12720,6 +12730,7 @@
   "formerIds": [
    "g7290000019482",
    "g7290000029702",
+   "g7290000194536",
    "g7290000611860",
    "g7290000680161",
    "g7290001886625",
@@ -13105,34 +13116,6 @@
   "privateLabelOf": null,
   "manufacturer": "עוף טוב",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290000194536",
-  "name": "חזה עוף טרי מחפוד אר",
-  "category": "בשר ועוף",
-  "brand": "מחפוד",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000194536",
-  "basePrice": 44.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 2,
-  "conceptId": "chicken-breast",
-  "conceptFamily": {
-   "id": "chicken",
-   "name": "עוף"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -14477,38 +14460,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "עוף ירושלים",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290004323882",
-  "name": "טחון הודו אדום 500 ג",
-  "category": "בשר ועוף",
-  "brand": "טיבון ויל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290004323882",
-  "basePrice": 15.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 4,
-  "conceptId": "turkey-ground",
-  "conceptFamily": {
-   "id": "turkey",
-   "name": "הודו"
-  },
-  "conceptGroup": {
-   "id": "meat-poultry",
-   "name": "עוף והודו"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טיבון ויל אחזקות בע",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -17302,7 +17253,7 @@
    },
    {
     "chain": "carrefour",
-    "name": "כרעיים עוף טרי",
+    "name": "כרעיים עוף טרי ארוז",
     "price": 34.9
    },
    {
@@ -19822,6 +19773,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290004323882",
+  "name": "מוצר בשר הודו אדום מתובל טחון",
+  "category": "בשר ועוף",
+  "brand": "טיבון ויל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290004323882",
+  "basePrice": 15.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 5,
+  "conceptId": "turkey-ground",
+  "conceptFamily": {
+   "id": "turkey",
+   "name": "הודו"
+  },
+  "conceptGroup": {
+   "id": "meat-poultry",
+   "name": "עוף והודו"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טיבון ויל אחזקות בע",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -27272,7 +27255,7 @@
    },
    {
     "chain": "carrefour",
-    "name": "פילה אמנון מושט קפוא",
+    "name": "פילה אמנון 5-7 בוואק",
     "price": 33.9
    },
    {
@@ -27282,7 +27265,7 @@
    },
    {
     "chain": "ybitan",
-    "name": "פילה אמנון 7-9 בוואק",
+    "name": "פילה אמנון 5-7 קפוא",
     "price": 33.9
    }
   ],
@@ -31742,7 +31725,7 @@
    },
    {
     "chain": "carrefour",
-    "name": "פילה עוף טרי",
+    "name": "פילה עוף טרי ארוז",
     "price": 44.9
    },
    {
@@ -39891,13 +39874,13 @@
   "verified": false
  },
  {
-  "id": "g7290000663128",
+  "id": "g7290000663111",
   "name": "רצועות אנטריקוט בתיב",
   "category": "בשר ועוף",
   "brand": "TNUVA CHEF",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290000663128",
+  "gtin": "7290000663111",
   "basePrice": 37.9,
   "aliases": [],
   "icon": "🍗",
@@ -39923,13 +39906,13 @@
   "verified": false
  },
  {
-  "id": "g7290000663111",
+  "id": "g7290000663128",
   "name": "רצועות אנטריקוט בתיב",
   "category": "בשר ועוף",
   "brand": "TNUVA CHEF",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290000663111",
+  "gtin": "7290000663128",
   "basePrice": 37.9,
   "aliases": [],
   "icon": "🍗",
@@ -41330,7 +41313,7 @@
    },
    {
     "chain": "carrefour",
-    "name": "שוקיים פטם טרי",
+    "name": "שוקיים עוף טרי ארוז",
     "price": 37.9
    },
    {
