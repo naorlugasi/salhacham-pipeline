@@ -14202,7 +14202,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "lettuce",
   "conceptFamily": {
    "id": "lettuce",
@@ -15029,7 +15029,7 @@
    },
    {
     "chain": "hazihinam",
-    "name": "חציל",
+    "name": "חציל בלדי",
     "price": 7.9
    },
    {
@@ -15081,65 +15081,11 @@
   "formerIds": [
    "g7290000000106",
    "g7290000012971",
+   "g7290000013053",
+   "g7290000962474",
    "g7290009001419",
    "g7290009001433"
   ]
- },
- {
-  "id": "g7290000013053",
-  "name": "חציל בלדי",
-  "category": "ירקות ופירות",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000013053",
-  "basePrice": 7.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "eggplant-fresh",
-  "conceptFamily": {
-   "id": "eggplant-fresh",
-   "name": "חציל"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
-  "id": "g7290000962474",
-  "name": "חציל בלדי",
-  "category": "ירקות ופירות",
-  "brand": "קטיף.",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290000962474",
-  "basePrice": 8.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "eggplant-fresh",
-  "conceptFamily": {
-   "id": "eggplant-fresh",
-   "name": "חציל"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "קטיף.",
-  "manufacturerKnown": true,
-  "verified": false
  },
  {
   "id": "g7290000961408",
@@ -25321,7 +25267,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "arugula",
   "conceptFamily": {
    "id": "arugula",
@@ -25338,7 +25284,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "שטראוס מזון טרי",
+  "manufacturer": "שטראוס בריאות ירקות",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -29642,8 +29588,12 @@
    "id": "produce-greens-mushrooms",
    "name": "ירוקים ופטריות"
   },
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "בוסתן עשבי תיבול",
   "manufacturerKnown": true,
@@ -34695,7 +34645,7 @@
    },
    {
     "chain": "ramilevy",
-    "name": "עגבניות שרי וויטני",
+    "name": "עגבניות שרי לובלו",
     "price": 18.9
    },
    {
@@ -34738,7 +34688,8 @@
    "g7290000013077",
    "g7290000900759",
    "g7290005678882",
-   "g7290009000115"
+   "g7290009000115",
+   "g7290013128867"
   ]
  },
  {
@@ -35157,34 +35108,6 @@
   "privateLabelOf": null,
   "manufacturer": "קטיף.",
   "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290013128867",
-  "name": "עגבניות שרי לובלו",
-  "category": "ירקות ופירות",
-  "brand": "לובלו",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290013128867",
-  "basePrice": 18.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 1,
-  "conceptId": "tomato-cherry",
-  "conceptFamily": {
-   "id": "tomato",
-   "name": "עגבניות"
-  },
-  "conceptGroup": {
-   "id": "produce-vegetables",
-   "name": "ירקות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -39435,7 +39358,7 @@
   "id": "g7290005576928",
   "name": "פטרוזיליה בד\"ץ",
   "category": "ירקות ופירות",
-  "brand": null,
+  "brand": "גלאט עלים (רביבים)",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290005576928",
@@ -39459,8 +39382,8 @@
   },
   "sizeSource": "chain",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "גלאט עלים (רביבים)",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -55106,10 +55029,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290018443569",
-  "basePrice": 17.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "beans-green",
   "conceptFamily": {
    "id": "beans-green",
@@ -55119,12 +55042,8 @@
    "id": "produce-vegetables",
    "name": "ירקות"
   },
-  "size": {
-   "value": 450,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": "א.מ.תקומה עשבי תיבול",
   "manufacturerKnown": true,
@@ -58727,7 +58646,7 @@
    },
    {
     "chain": "carrefour",
-    "name": "תפוח עץ חרמון",
+    "name": "תפוח עץ גלה",
     "price": 13.9
    },
    {
