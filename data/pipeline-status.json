@@ -1,10 +1,10 @@
 {
-  "runAt": "2027-01-01T05:20:15+02:00",
+  "runAt": "2027-01-01T06:02:18+02:00",
   "chains": {
     "shufersal": {
       "status": "ok",
       "sourceDate": "2027-01-01T03:40:00+02:00",
-      "fetchedAt": "2027-01-01T04:34:24+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -17,7 +17,7 @@
     "ramilevy": {
       "status": "ok",
       "sourceDate": "2027-01-01T00:10:06+02:00",
-      "fetchedAt": "2027-01-01T00:59:47+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -30,7 +30,7 @@
     "yochananof": {
       "status": "ok",
       "sourceDate": "2027-01-01T00:40:31+02:00",
-      "fetchedAt": "2027-01-01T00:59:47+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -43,7 +43,7 @@
     "yochananof_b": {
       "status": "ok",
       "sourceDate": "2027-01-01T00:40:31+02:00",
-      "fetchedAt": "2027-01-01T00:59:47+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null
@@ -51,7 +51,7 @@
     "tivtaam": {
       "status": "ok",
       "sourceDate": "2027-01-01T00:40:04+02:00",
-      "fetchedAt": "2027-01-01T00:59:47+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -64,7 +64,7 @@
     "keshet": {
       "status": "ok",
       "sourceDate": "2027-01-01T00:10:13+02:00",
-      "fetchedAt": "2027-01-01T00:14:25+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -77,7 +77,7 @@
     "carrefour": {
       "status": "ok",
       "sourceDate": "2027-01-01T05:10:14+02:00",
-      "fetchedAt": "2027-01-01T05:20:15+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -90,26 +90,26 @@
     "ybitan": {
       "status": "ok",
       "sourceDate": "2027-01-01T05:10:05+02:00",
-      "fetchedAt": "2027-01-01T05:20:15+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null
     },
     "quik": {
       "status": "ok",
-      "sourceDate": "2026-12-31T12:10:01+02:00",
-      "fetchedAt": "2026-12-31T13:42:22+02:00",
+      "sourceDate": "2027-01-01T05:10:03+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null
     },
     "victory": {
-      "status": "ok",
+      "status": "failed",
       "sourceDate": "2026-12-31T05:19:55+02:00",
       "fetchedAt": "2026-12-31T06:30:20+02:00",
-      "failedSince": null,
-      "attempts": 0,
-      "error": null,
+      "failedSince": "2027-01-01T05:57:07+02:00",
+      "attempts": 4,
+      "error": "victory: no PriceFull published yet for store 097 (portal listed 22 files, newest PriceFull7290696200003-001-010-20270101-050601.gz)",
       "everyStore": {
         "runDate": "2026-12-31",
         "stores": 70,
@@ -118,8 +118,8 @@
     },
     "mck": {
       "status": "ok",
-      "sourceDate": "2027-01-01T04:19:41+02:00",
-      "fetchedAt": "2027-01-01T05:20:15+02:00",
+      "sourceDate": "2027-01-01T05:05:28+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -131,8 +131,8 @@
     },
     "hazihinam": {
       "status": "ok",
-      "sourceDate": "2027-01-01T02:45:23+02:00",
-      "fetchedAt": "2027-01-01T03:17:55+02:00",
+      "sourceDate": "2027-01-01T05:49:26+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -145,7 +145,7 @@
     "shukcity": {
       "status": "ok",
       "sourceDate": "2026-12-31T05:55:04+02:00",
-      "fetchedAt": "2026-12-31T07:06:56+02:00",
+      "fetchedAt": "2027-01-01T05:57:07+02:00",
       "failedSince": null,
       "attempts": 0,
       "error": null,
@@ -156,12 +156,12 @@
       }
     },
     "osherad": {
-      "status": "ok",
+      "status": "failed",
       "sourceDate": "2026-12-31T14:05:02+02:00",
       "fetchedAt": "2026-12-31T14:57:27+02:00",
-      "failedSince": null,
-      "attempts": 0,
-      "error": null,
+      "failedSince": "2027-01-01T05:57:07+02:00",
+      "attempts": 4,
+      "error": "osherad: no PriceFull published yet for any store (portal listed 0 files, newest none)",
       "everyStore": {
         "runDate": "2026-12-31",
         "stores": 2,
