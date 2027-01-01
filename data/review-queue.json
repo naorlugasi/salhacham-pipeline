@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2027-01-01T19:19:54.769Z",
+ "generatedAt": "2027-01-01T22:35:52.515Z",
  "count": 2167,
  "byRule": {
   "label-vs-rules": 428,
@@ -47640,48 +47640,6 @@
    ]
   },
   {
-   "id": "g7290112961464",
-   "name": "חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
-   "category": "מאפים ולחם",
-   "conceptId": "crispbread-mixed-grain",
-   "chains": 8,
-   "names": [
-    "hazihinam: פיטנס חטיפי פריכיות דגנים בתיבול עדין",
-    "keshet: חטיפי פריכיות דקות פ",
-    "mck: פיטנס חטיפי פריכיות מתובלות",
-    "osherad: חטיפי פריכיות מתובלו",
-    "ramilevy: פיטנס חטיפי פריכיות דקות 60 גר",
-    "victory: חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
-    "yochananof: חטיפי פריכיות בתיבול",
-    "yochananof_b: חטיפי פריכיות בתיבול"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner crispbread-mixed-grain (7 chain(s): keshet, mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by cereal-bar (1 chain(s): hazihinam)",
-     "gtin": "7290112961464",
-     "winner": "crispbread-mixed-grain",
-     "rejecting": [
-      "cereal-bar"
-     ],
-     "winnerChains": [
-      "keshet",
-      "mck",
-      "osherad",
-      "ramilevy",
-      "victory",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290119384143",
    "name": "מילקי אצבעות שוקולד חלב במילוי וופל קקאו וקרם בטעם וניל",
    "category": "חטיפים וממתקים",
@@ -48719,6 +48677,46 @@
       "mck",
       "ramilevy",
       "tivtaam",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290112961464",
+   "name": "חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
+   "category": "מאפים ולחם",
+   "conceptId": "crispbread-mixed-grain",
+   "chains": 7,
+   "names": [
+    "hazihinam: פיטנס חטיפי פריכיות דגנים בתיבול עדין",
+    "mck: פיטנס חטיפי פריכיות מתובלות",
+    "osherad: חטיפי פריכיות מתובלו",
+    "ramilevy: פיטנס חטיפי פריכיות דקות 60 גר",
+    "victory: חטיפי פריכיות דקות מתובלות 60 גר פיטנס",
+    "yochananof: חטיפי פריכיות בתיבול",
+    "yochananof_b: חטיפי פריכיות בתיבול"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner crispbread-mixed-grain (6 chain(s): mck, osherad, ramilevy, victory, yochananof, yochananof_b) rejected by cereal-bar (1 chain(s): hazihinam)",
+     "gtin": "7290112961464",
+     "winner": "crispbread-mixed-grain",
+     "rejecting": [
+      "cereal-bar"
+     ],
+     "winnerChains": [
+      "mck",
+      "osherad",
+      "ramilevy",
+      "victory",
       "yochananof",
       "yochananof_b"
      ],
