@@ -4054,7 +4054,7 @@
   "basePrice": 45.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "beef-ground-frozen",
   "conceptFamily": {
    "id": "beef",
@@ -7721,8 +7721,8 @@
   "basePrice": 56.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 4,
-  "conceptId": "beef-goulash",
+  "chains": 5,
+  "conceptId": "beef-goulash-frozen",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -9033,7 +9033,7 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": null,
-  "basePrice": 89.9,
+  "basePrice": 69.9,
   "aliases": [
    "ברמונדי",
    "פילה ברמונדי",
@@ -9074,6 +9074,11 @@
     "price": 69.9
    },
    {
+    "chain": "shukcity",
+    "name": "ברמונדי טרי",
+    "price": 69.9
+   },
+   {
     "chain": "victory",
     "name": "דג ברמונדי שלם טרי",
     "price": 69.9
@@ -9092,11 +9097,6 @@
     "chain": "osherad",
     "name": "פילה ברמונדי טרי",
     "price": 99.9
-   },
-   {
-    "chain": "shukcity",
-    "name": "פילה ברמונדי טרי",
-    "price": 149.9
    }
   ],
   "formerIds": [
@@ -9352,6 +9352,16 @@
     "price": 51.9
    },
    {
+    "chain": "shukcity",
+    "name": "סטייק דג טונה 100% קפוא דגי תנובה",
+    "price": 54.9
+   },
+   {
+    "chain": "victory",
+    "name": "סטייק טונה 100% דג- תנובה",
+    "price": 54.9
+   },
+   {
     "chain": "yochananof_b",
     "name": "טונה פרוס כהה קפוא ר",
     "price": 54.9
@@ -9362,16 +9372,6 @@
     "price": 59.9
    },
    {
-    "chain": "shukcity",
-    "name": "טונה חומה פרוס ע\"ע קפוא רוזנרס",
-    "price": 59.9
-   },
-   {
-    "chain": "victory",
-    "name": "סטייק טונה בהירה 100% דג- תנובה",
-    "price": 59.9
-   },
-   {
     "chain": "tivtaam",
     "name": "סטייק טונה בהירה ללא עור 100% דג תנובה",
     "price": 67.9
@@ -9379,8 +9379,7 @@
   ],
   "formerIds": [
    "g7290000652894",
-   "g7290002587644",
-   "g7290004645175"
+   "g7290002587644"
   ]
  },
  {
@@ -11792,7 +11791,7 @@
  },
  {
   "id": "g7290002291046",
-  "name": "המבורגר מסעדות 480 גרם",
+  "name": "המבורגר מסעדות 480 גרם הקצביה בלדי",
   "category": "בשר ועוף",
   "brand": "בלדי",
   "unit": "יח'",
@@ -11801,7 +11800,7 @@
   "basePrice": 36.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "burger-beef-frozen",
   "conceptFamily": {
    "id": "burger",
@@ -14911,6 +14910,34 @@
   "verified": false
  },
  {
+  "id": "g7290004645175",
+  "name": "טונה חומה פרוס ע\"ע קפוא רוזנרס",
+  "category": "בשר ועוף",
+  "brand": "רוזנרס",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004645175",
+  "basePrice": 54.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 4,
+  "conceptId": "tuna-fish-frozen",
+  "conceptFamily": {
+   "id": "tuna",
+   "name": "דג טונה (סטייק / פילה)"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "רוזנרס",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290013579522",
   "name": "טונה פילה ללא עור קפוא",
   "category": "בשר ועוף",
@@ -14953,7 +14980,7 @@
    "טחול עוף טרי"
   ],
   "icon": "🍗",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "chicken-spleen",
   "conceptFamily": {
    "id": "chicken",
@@ -14995,11 +15022,6 @@
     "chain": "victory",
     "name": "טחול עוף טרי נתח קצבים",
     "price": 74.9
-   },
-   {
-    "chain": "shukcity",
-    "name": "טחול עוף טרי",
-    "price": 89.9
    }
   ],
   "formerIds": [
@@ -33000,17 +33022,17 @@
   "verified": false
  },
  {
-  "id": "g7290004645359",
+  "id": "g7290001934661",
   "name": "פילה סלמון ללא עור ו",
   "category": "בשר ועוף",
-  "brand": "רוזנרס",
+  "brand": null,
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290004645359",
+  "gtin": "7290001934661",
   "basePrice": 99.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "salmon",
   "conceptFamily": {
    "id": "salmon",
@@ -33028,18 +33050,18 @@
   "verified": false
  },
  {
-  "id": "g7290001934661",
-  "name": "פילה סלמון ללא עור ו",
+  "id": "g7290004645359",
+  "name": "פילה סלמון ללא עור וללא זנב קפוא רוזנרס",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "רוזנרס",
   "unit": "ק\"ג",
   "isWeighted": true,
-  "gtin": "7290001934661",
+  "gtin": "7290004645359",
   "basePrice": 99.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 1,
-  "conceptId": "salmon",
+  "chains": 3,
+  "conceptId": "salmon-frozen",
   "conceptFamily": {
    "id": "salmon",
    "name": "סלמון"
@@ -33388,6 +33410,34 @@
   "verified": false
  },
  {
+  "id": "g7290002603740",
+  "name": "פילה סלמון צ'יליאני קפוא נטו",
+  "category": "בשר ועוף",
+  "brand": "דלידג",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290002603740",
+  "basePrice": 74.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 3,
+  "conceptId": "salmon-frozen",
+  "conceptFamily": {
+   "id": "salmon",
+   "name": "סלמון"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": "דלידג",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290002321040",
   "name": "פילה סלמון צילה טרי",
   "category": "בשר ועוף",
@@ -33539,34 +33589,6 @@
   "aliases": [],
   "icon": "🍗",
   "chains": 3,
-  "conceptId": "salmon-frozen",
-  "conceptFamily": {
-   "id": "salmon",
-   "name": "סלמון"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "דלידג",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290002603740",
-  "name": "פילה סלמון קפוא עם ע",
-  "category": "בשר ועוף",
-  "brand": "דלידג",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290002603740",
-  "basePrice": 69.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
   "conceptId": "salmon-frozen",
   "conceptFamily": {
    "id": "salmon",
@@ -38016,6 +38038,38 @@
   "verified": false
  },
  {
+  "id": "g7290003353903",
+  "name": "קבב בטעם רומני תומר תומס 500 גרם",
+  "category": "בשר ועוף",
+  "brand": "תומר תומס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003353903",
+  "basePrice": 30.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 6,
+  "conceptId": "kebab-frozen",
+  "conceptFamily": {
+   "id": "kebab-frozen",
+   "name": "קבב קפוא"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טיבון ויל אחזקות",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290005041198",
   "name": "קבב ביתי 1 ק\"ג מעדני",
   "category": "בשר ועוף",
@@ -38154,7 +38208,7 @@
   "basePrice": 34.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "kebab-frozen",
   "conceptFamily": {
    "id": "kebab-frozen",
@@ -38775,16 +38829,16 @@
  },
  {
   "id": "g7290001715772",
-  "name": "קבב הבית 400 גר` נתח אדום",
+  "name": "קבב הבית אור החיים 400 גרם",
   "category": "בשר ועוף",
-  "brand": null,
+  "brand": "מוצרי קפוא זן",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290001715772",
   "basePrice": 29.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "kebab-frozen",
   "conceptFamily": {
    "id": "kebab-frozen",
@@ -38801,8 +38855,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
+  "manufacturer": "מוצרי קפוא זן",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -39824,38 +39878,6 @@
   "verified": false
  },
  {
-  "id": "g7290001715789",
-  "name": "קבב עירקי 400 גר` נתח אדום",
-  "category": "בשר ועוף",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290001715789",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "kebab-frozen",
-  "conceptFamily": {
-   "id": "kebab-frozen",
-   "name": "קבב קפוא"
-  },
-  "conceptGroup": {
-   "id": "meat-burger-kebab",
-   "name": "המבורגר וקבב"
-  },
-  "size": {
-   "value": 400,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290019765097",
   "name": "קבב עירקי 700 גר`נתח קצבים",
   "category": "בשר ועוף",
@@ -39917,6 +39939,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290001715789",
+  "name": "קבב עירקי אור החיים 400 גרם",
+  "category": "בשר ועוף",
+  "brand": "מוצרי קפוא זן",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290001715789",
+  "basePrice": 29.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 2,
+  "conceptId": "kebab-frozen",
+  "conceptFamily": {
+   "id": "kebab-frozen",
+   "name": "קבב קפוא"
+  },
+  "conceptGroup": {
+   "id": "meat-burger-kebab",
+   "name": "המבורגר וקבב"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מוצרי קפוא זן",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -42940,11 +42994,6 @@
     "price": 69.9
    },
    {
-    "chain": "shukcity",
-    "name": "שווארמה הודו טרי",
-    "price": 69.9
-   },
-   {
     "chain": "yochananof",
     "name": "שווארמה (צהוב)",
     "price": 70
@@ -42968,6 +43017,11 @@
     "chain": "hazihinam",
     "name": "שווארמה הודו טרי (לא ניתן לספק טחון)",
     "price": 79.9
+   },
+   {
+    "chain": "shukcity",
+    "name": "שווארמה פרגית טרי",
+    "price": 84.9
    }
   ],
   "formerIds": [
@@ -44066,7 +44120,7 @@
   "basePrice": 38.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "chicken-drumstick-frozen",
   "conceptFamily": {
    "id": "chicken",
@@ -50019,38 +50073,6 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "טיבון ויל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290003353903",
-  "name": "תומר תומס קבב בטעם ר",
-  "category": "בשר ועוף",
-  "brand": "תומר תומס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003353903",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 5,
-  "conceptId": "kebab-frozen",
-  "conceptFamily": {
-   "id": "kebab-frozen",
-   "name": "קבב קפוא"
-  },
-  "conceptGroup": {
-   "id": "meat-burger-kebab",
-   "name": "המבורגר וקבב"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "טיבון ויל אחזקות",
   "manufacturerKnown": true,
   "verified": false
  },
