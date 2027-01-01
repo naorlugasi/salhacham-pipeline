@@ -1,11 +1,11 @@
 {
  "version": 1,
- "generatedAt": "2026-12-31T23:11:20.076Z",
- "count": 2094,
+ "generatedAt": "2027-01-01T01:29:41.090Z",
+ "count": 2095,
  "byRule": {
   "label-vs-rules": 427,
   "concept-category": 170,
-  "size-disagreement": 618,
+  "size-disagreement": 619,
   "name-disagreement": 604,
   "truncated-name": 36,
   "type-word": 32,
@@ -1563,12 +1563,12 @@
   },
   {
    "id": "g7290113300194",
-   "name": "פאוצ' נתחוני לה קט עם עוף ברוטב",
+   "name": "פאוצ' נתחוני לה קט עם עוף ברוטב 85 גרם",
    "category": "בעלי חיים",
    "conceptId": "cat-food-wet",
    "chains": 3,
    "names": [
-    "hazihinam: פאוצ' נתחוני לה קט עם עוף ברוטב",
+    "hazihinam: פאוצ' נתחוני לה קט עם עוף ברוטב 85 גרם",
     "keshet: שימורים לחתולים לה ק",
     "shufersal: פאוץ' לה קט עוף85גרם"
    ],
@@ -1576,7 +1576,7 @@
     {
      "rule": "name-disagreement",
      "priority": "high",
-     "detail": "keshet קוראת לברקוד \"שימורים לחתולים לה ק\", השאר: \"פאוצ' נתחוני לה קט עם עוף ברוטב\"",
+     "detail": "keshet קוראת לברקוד \"שימורים לחתולים לה ק\", השאר: \"פאוצ' נתחוני לה קט עם עוף ברוטב 85 גרם\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -29552,8 +29552,9 @@
    "name": "שוופס למון ליים 1.5 ל' (4)",
    "category": "משקאות",
    "conceptId": "soda-lemon-lime",
-   "chains": 9,
+   "chains": 10,
    "names": [
+    "hazihinam: שוופס למון ליים 1.5 ל' רביעייה",
     "keshet: רביעיית שוופס ליים 1",
     "victory: שוופס למון ליים 1.5 ל' (4)",
     "osherad: מארז משקה מוגז שוופס",
@@ -29567,7 +29568,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 4unit (\"שוופס ליים רביעייה\") / 1500ml (\"שוופס למון ליים 1.5 ל' (4)\") / 6000ml (\"רביעיית שוופס למון ליים 1.5 ליטר\"); נבחר 6000ml",
+     "detail": "גדלים שונים מהשמות: 6000ml (\"רביעיית שוופס למון ליים 1.5 ליטר\") / 4unit (\"שוופס ליים רביעייה\") / 1500ml (\"שוופס למון ליים 1.5 ל' (4)\"); נבחר 6000ml",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -30161,7 +30162,7 @@
    "conceptId": "tea-green",
    "chains": 3,
    "names": [
-    "hazihinam: תה ירוק 40 גרם הייר ליבינג",
+    "hazihinam: הייר ליבינג תה ירוק אורגני",
     "shufersal: תה ירוק אורגני 40 גרם",
     "tivtaam: תה ירוק אורגני 50 גרם הייר ליבינג"
    ],
@@ -33157,6 +33158,26 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 1340g (\"ב.השיטה זיתים שלמים שחורים קלמטה 1340 ג\") / 560g (\"זיתים שלמים שחורים קלמטה 560 גר`בית השי\"); נבחר 340g",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
+   "id": "g7290018708132",
+   "name": "בארכה חלבה מסולסלת שוקו וניל 12*250 גרם",
+   "category": "שימורים",
+   "conceptId": "halva",
+   "chains": 3,
+   "names": [
+    "hazihinam: בארכה חלבה מסולסלת שוקו וניל 12*250 גרם",
+    "ramilevy: בארכה חלבה מסולסלת ש",
+    "tivtaam: בארכה חלבה מסולסלת שוקו וניל 250 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 3000g (\"בארכה חלבה מסולסלת שוקו וניל 12*250 גרם\") / 250g (\"בארכה חלבה מסולסלת שוקו וניל 250 גרם\"); נבחר 250g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -50364,6 +50385,40 @@
    ]
   },
   {
+   "id": "g7290016299168",
+   "name": "ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
+   "category": "טיפוח ויופי",
+   "conceptId": "skin-face-serum",
+   "chains": 4,
+   "names": [
+    "hazihinam: סרום קיק לחיזוק שורש השערה",
+    "shufersal: סרום קיק חיזוק שיער100מל",
+    "victory: ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
+    "yochananof: סרום קיק לחיזוק שורש"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner skin-face-serum (3 chain(s): hazihinam, victory, yochananof) rejected by hair-serum (1 chain(s): shufersal)",
+     "gtin": "7290016299168",
+     "winner": "skin-face-serum",
+     "rejecting": [
+      "hair-serum"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "victory",
+      "yochananof"
+     ],
+     "typedChains": [
+      "shufersal"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290016299199",
    "name": "סרום חומצה היאלרונית וקרטין",
    "category": "טיפוח ויופי",
@@ -50393,40 +50448,6 @@
      "typedChains": [
       "hazihinam",
       "yochananof"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290016299168",
-   "name": "ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
-   "category": "טיפוח ויופי",
-   "conceptId": "skin-face-serum",
-   "chains": 4,
-   "names": [
-    "hazihinam: סרום קיק לחיזוק שורש השערה",
-    "shufersal: סרום קיק חיזוק שיער100מל",
-    "victory: ARGANIA סרום קיק לחיזוק שורש השערה 100 מ",
-    "yochananof: סרום קיק לחיזוק שורש"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner skin-face-serum (3 chain(s): hazihinam, victory, yochananof) rejected by hair-serum (1 chain(s): shufersal)",
-     "gtin": "7290016299168",
-     "winner": "skin-face-serum",
-     "rejecting": [
-      "hair-serum"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "victory",
-      "yochananof"
-     ],
-     "typedChains": [
-      "shufersal"
      ],
      "suggestion": null
     }
@@ -50788,38 +50809,6 @@
    ]
   },
   {
-   "id": "g7290107979184",
-   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "baking-paper",
-   "chains": 3,
-   "names": [
-    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
-    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
-    "victory: תבנית + נייר אפייה L"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
-     "gtin": "7290107979184",
-     "winner": "baking-paper",
-     "rejecting": [
-      "disposable-aluminum-trays"
-     ],
-     "winnerChains": [
-      "tivtaam",
-      "victory"
-     ],
-     "typedChains": [
-      "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290107979191",
    "name": "תבניות אלומיניום פלוס נייר אפיה 40/34 ס\"מ XL",
    "category": "ניקיון וטואלטיקה",
@@ -50836,6 +50825,38 @@
      "priority": "low",
      "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
      "gtin": "7290107979191",
+     "winner": "baking-paper",
+     "rejecting": [
+      "disposable-aluminum-trays"
+     ],
+     "winnerChains": [
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290107979184",
+   "name": "תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "baking-paper",
+   "chains": 3,
+   "names": [
+    "hazihinam: תבניות אלומיניום פלוס נייר אפייה 32/26 ס\"מ L",
+    "tivtaam: תב.אלומיניום עם נייר אפייה גדול קוקי 3 י",
+    "victory: תבנית + נייר אפייה L"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner baking-paper (2 chain(s): tivtaam, victory) rejected by disposable-aluminum-trays (1 chain(s): hazihinam)",
+     "gtin": "7290107979184",
      "winner": "baking-paper",
      "rejecting": [
       "disposable-aluminum-trays"

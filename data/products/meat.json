@@ -950,6 +950,11 @@
   "verified": false,
   "sources": [
    {
+    "chain": "hazihinam",
+    "name": "סטייק אנטריקוט טרי אנגוס מוכשר",
+    "price": 59.9
+   },
+   {
     "chain": "victory",
     "name": "מכסה אנטריקוט נתח קצבים",
     "price": 69.9
@@ -973,11 +978,6 @@
     "chain": "ramilevy",
     "name": "סטייק עין חלק",
     "price": 89.9
-   },
-   {
-    "chain": "hazihinam",
-    "name": "סטייק אנטריקוט דרום אמריקאי במגש",
-    "price": 99
    },
    {
     "chain": "shufersal",
@@ -1024,10 +1024,10 @@
    "g7290000009374",
    "g7290000009465",
    "g7290002157601",
-   "g7290003415977",
    "g7290004220495",
    "g7290005358098",
    "g7290008834117",
+   "g7290008834872",
    "g7290014907393",
    "g7296073528395"
   ]
@@ -16048,28 +16048,6 @@
   "verified": false
  },
  {
-  "id": "g7290113887831",
-  "name": "כבד אווז סוג א",
-  "category": "בשר ועוף",
-  "brand": null,
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290113887831",
-  "basePrice": 499,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290000631073",
   "name": "כבד במגש לצלייה בלבד",
   "category": "בשר ועוף",
@@ -19881,7 +19859,6 @@
   ],
   "formerIds": [
    "g7290002610267",
-   "g7290003249145",
    "g7290003415410",
    "g7290004194314",
    "g7290004859879"
@@ -24500,6 +24477,34 @@
    "count": 1
   },
   "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290003415977",
+  "name": "סטייק אנטריקוט דרום אמריקאי במגש",
+  "category": "בשר ועוף",
+  "brand": null,
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290003415977",
+  "basePrice": 99,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 1,
+  "conceptId": "beef-entrecote",
+  "conceptFamily": {
+   "id": "beef",
+   "name": "בקר"
+  },
+  "conceptGroup": {
+   "id": "meat-beef-lamb",
+   "name": "בקר וכבש"
+  },
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -32439,7 +32444,7 @@
   "sources": [
    {
     "chain": "hazihinam",
-    "name": "פילה סול בד\"ץ",
+    "name": "פילה סול",
     "price": 35.9
    },
    {
@@ -32468,7 +32473,6 @@
    "g7290001934104",
    "g7290001934753",
    "g7290003409457",
-   "g7290003672028",
    "g7290004645625"
   ]
  },
