@@ -59,7 +59,7 @@
  },
  {
   "id": "g7290019462187",
-  "name": "בורגר פטריות טבעוני 260",
+  "name": "בורגר פטריות טבעוני קפוא קמעונאי 260 גר",
   "category": "טבעוני",
   "brand": "מרינה",
   "unit": "יח'",
@@ -80,7 +80,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "מרינה פטריות",
   "manufacturerKnown": true,
@@ -123,7 +123,7 @@
   "basePrice": 17.1,
   "aliases": [],
   "icon": "🌱",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -381,10 +381,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109640310",
-  "basePrice": 17.1,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 2,
+  "chains": 1,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -398,8 +398,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וי גרדן",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -471,7 +471,7 @@
   "basePrice": 25.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 5,
+  "chains": 4,
   "conceptId": "deli-slices-vegan",
   "conceptFamily": {
    "id": "deli-slices-vegan",
@@ -485,7 +485,7 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וי גרדן",
+  "manufacturer": "MZA",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -526,7 +526,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5202390027871",
-  "basePrice": 25.9,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🌱",
   "chains": 3,
@@ -587,7 +587,7 @@
   "basePrice": 25.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -622,7 +622,7 @@
   "conceptGroup": null,
   "size": {
    "value": 500,
-   "unit": "g",
+   "unit": "ml",
    "count": 1
   },
   "sizeSource": "name",
@@ -690,21 +690,21 @@
   "verified": false
  },
  {
-  "id": "g7290112965943",
-  "name": "טבעול נאגטס ירקות ירוקים 500 גרם",
+  "id": "g7290111564666",
+  "name": "טבעול כדורי בשר מן הצומח 6*500גרם",
   "category": "טבעוני",
   "brand": "טבעול",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290112965943",
-  "basePrice": 35.9,
+  "gtin": "7290111564666",
+  "basePrice": 38.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 5,
-  "conceptId": "veggie-nuggets",
+  "chains": 13,
+  "conceptId": "veggie-meat-chunks",
   "conceptFamily": {
-   "id": "veggie-nuggets",
-   "name": "נגיסים צמחוניים"
+   "id": "veggie",
+   "name": "נתחי בשר מהצומח"
   },
   "conceptGroup": null,
   "size": {
@@ -719,17 +719,17 @@
   "verified": false
  },
  {
-  "id": "g7290112965967",
-  "name": "טבעול נאגטס ירקות כתומים 500 גרם",
+  "id": "g7290112965943",
+  "name": "טבעול נאגטס ירקות ירוקים 500 גרם",
   "category": "טבעוני",
   "brand": "טבעול",
   "unit": "יח'",
   "isWeighted": false,
-  "gtin": "7290112965967",
+  "gtin": "7290112965943",
   "basePrice": 35.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "veggie-nuggets",
   "conceptFamily": {
    "id": "veggie-nuggets",
@@ -777,6 +777,35 @@
   "verified": false
  },
  {
+  "id": "g7290122783117",
+  "name": "טבעול שניצל צמחוני דק פרו פייבר 6*500 גרם",
+  "category": "טבעוני",
+  "brand": "טבעול",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290122783117",
+  "basePrice": 35.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 6,
+  "conceptId": "schnitzel-veggie",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טבעול",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g8445291373921",
   "name": "טבעול שניצל תירס 750 גרם",
   "category": "טבעוני",
@@ -814,35 +843,6 @@
   "isWeighted": false,
   "gtin": "7290118426493",
   "basePrice": 34.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 9,
-  "conceptId": "schnitzel-corn",
-  "conceptFamily": {
-   "id": "schnitzel",
-   "name": "שניצל"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 490,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
-  "id": "g7290118426479",
-  "name": "טבעול שניצל תירס קריספי חריף 490 גרם",
-  "category": "טבעוני",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290118426479",
-  "basePrice": 32.9,
   "aliases": [],
   "icon": "🌱",
   "chains": 9,
@@ -922,35 +922,6 @@
   "verified": false
  },
  {
-  "id": "g7290013903310",
-  "name": "טופו אורגני 2 יח 500 גר",
-  "category": "טבעוני",
-  "brand": "ליב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013903310",
-  "basePrice": 22.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 1,
-  "conceptId": "tofu",
-  "conceptFamily": {
-   "id": "tofu",
-   "name": "טופו"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290011923273",
   "name": "טופו אורגני 300 גרם ליב",
   "category": "טבעוני",
@@ -961,7 +932,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1009,35 +980,6 @@
   "verified": false
  },
  {
-  "id": "g7290110322021",
-  "name": "טופו בזיליקום 300 גר",
-  "category": "טבעוני",
-  "brand": "אלטרנטיב",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290110322021",
-  "basePrice": 13.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 12,
-  "conceptId": "tofu",
-  "conceptFamily": {
-   "id": "tofu",
-   "name": "טופו"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "סוי מג'ק",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290116936925",
   "name": "טופו בטעם טבעי אלטרנטיב 1ק\"ג",
   "category": "טבעוני",
@@ -1068,7 +1010,7 @@
  },
  {
   "id": "g7290110322014",
-  "name": "טופו בטעם טבעי תנובה אלטרנטיב",
+  "name": "טופו בטעם טבעי אלטרנטיב 300 גרם עד\"ח",
   "category": "טבעוני",
   "brand": "אלטרנטיב",
   "unit": "יח'",
@@ -1190,10 +1132,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "796520972322",
-  "basePrice": 14.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1338,7 +1280,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1367,7 +1309,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 2,
+  "chains": 3,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1387,7 +1329,7 @@
  },
  {
   "id": "g7290011923303",
-  "name": "טופו טבעי ליב 300 גר",
+  "name": "טופו טבעי 300גרם ליב",
   "category": "טבעוני",
   "brand": "ליב",
   "unit": "יח'",
@@ -1396,7 +1338,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1454,7 +1396,7 @@
   "basePrice": 14.1,
   "aliases": [],
   "icon": "🌱",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1502,6 +1444,35 @@
   "verified": false
  },
  {
+  "id": "g7290110322021",
+  "name": "טופו עם בזיליקום אלטרנטיב 300 גרם עד\"ח",
+  "category": "טבעוני",
+  "brand": "אלטרנטיב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290110322021",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 12,
+  "conceptId": "tofu",
+  "conceptFamily": {
+   "id": "tofu",
+   "name": "טופו"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סוי מג'ק",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290110322038",
   "name": "טופו פיקנטי 300 גרם",
   "category": "טבעוני",
@@ -1541,7 +1512,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 12,
+  "chains": 11,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1570,7 +1541,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -1734,35 +1705,6 @@
   "verified": false
  },
  {
-  "id": "g7290111564666",
-  "name": "כדורי בשר מן הצומח טבעול 500 גרם",
-  "category": "טבעוני",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290111564666",
-  "basePrice": 38.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 13,
-  "conceptId": "veggie-meat-chunks",
-  "conceptFamily": {
-   "id": "veggie",
-   "name": "נתחי בשר מהצומח"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290018593035",
   "name": "כמוצרלה קשיו גלגל טבעונית בסגנון מוצרלה 200 גרם",
   "category": "טבעוני",
@@ -1850,6 +1792,35 @@
   "verified": false
  },
  {
+  "id": "g7290013903310",
+  "name": "ליב טופו אורגני 500 גרם",
+  "category": "טבעוני",
+  "brand": "ליב",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290013903310",
+  "basePrice": 23.3,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 2,
+  "conceptId": "tofu",
+  "conceptFamily": {
+   "id": "tofu",
+   "name": "טופו"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290109640198",
   "name": "מגורדת לפיצה ואפיה 20% שומן משומשו 200 ג",
   "category": "טבעוני",
@@ -1860,7 +1831,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -1908,6 +1879,35 @@
   "verified": false
  },
  {
+  "id": "g7290019462156",
+  "name": "מיניבורגר פטריות טבעוני קפוא קמעונאי 400 גר",
+  "category": "טבעוני",
+  "brand": "מרינה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019462156",
+  "basePrice": 34.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 3,
+  "conceptId": "burger-veggie",
+  "conceptFamily": {
+   "id": "burger-veggie",
+   "name": "המבורגר טבעוני"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מרינה",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290109640402",
   "name": "ממרח בטעם טבעי על בסיס רכיבי קוקוס 9%",
   "category": "טבעוני",
@@ -1918,7 +1918,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "coconut-based-spread",
   "conceptFamily": {
    "id": "coconut-based-spread",
@@ -1932,8 +1932,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וי גרדן",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -1976,7 +1976,7 @@
   "basePrice": 18.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "coconut-based-spread",
   "conceptFamily": {
    "id": "coconut-based-spread",
@@ -1990,8 +1990,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וי גרדן",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -2034,7 +2034,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "butter-flavor-spread-vegan",
   "conceptFamily": {
    "id": "butter-flavor-spread-vegan",
@@ -2060,10 +2060,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109640648",
-  "basePrice": 12.1,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "butter-flavor-spread-vegan",
   "conceptFamily": {
    "id": "butter-flavor-spread-vegan",
@@ -2077,8 +2077,8 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "וי גרדן",
-  "manufacturerKnown": true,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -2140,6 +2140,35 @@
   "verified": false
  },
  {
+  "id": "g7290112965967",
+  "name": "נאגטס ירקות כתומים 500 גרם טבעול",
+  "category": "טבעוני",
+  "brand": "טבעול",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290112965967",
+  "basePrice": 35.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 6,
+  "conceptId": "veggie-nuggets",
+  "conceptFamily": {
+   "id": "veggie-nuggets",
+   "name": "נגיסים צמחוניים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טבעול",
+  "manufacturerKnown": true,
+  "verified": false
+ },
+ {
   "id": "g7290008458788",
   "name": "נאגטס מן הצומח 180 גר INSTEAD",
   "category": "טבעוני",
@@ -2195,6 +2224,35 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290018938157",
+  "name": "נקניקיה בסגנון מרגז על בסיס רכיבים צמחיים",
+  "category": "טבעוני",
+  "brand": "רידיפיין מיט",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018938157",
+  "basePrice": 38.5,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 5,
+  "conceptId": "sausage-vegan",
+  "conceptFamily": {
+   "id": "sausage-vegan",
+   "name": "נקניקיות מן הצומח"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 338,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "רידיפיין מיט",
+  "manufacturerKnown": true,
   "verified": false
  },
  {
@@ -2263,10 +2321,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109580142",
-  "basePrice": 52.9,
+  "basePrice": 57.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "sausage-vegan",
   "conceptFamily": {
    "id": "sausage-vegan",
@@ -2286,7 +2344,7 @@
  },
  {
   "id": "g7290000536774",
-  "name": "נקניקיות מן הצומח זו",
+  "name": "נקניקיות מן הצומח זוגלובק 1 ק\"ג",
   "category": "טבעוני",
   "brand": "זוגלובק",
   "unit": "יח'",
@@ -2321,10 +2379,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119760237",
-  "basePrice": 37.9,
+  "basePrice": 38.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "sausage-vegan",
   "conceptFamily": {
    "id": "sausage-vegan",
@@ -2338,7 +2396,36 @@
   },
   "sizeSource": "name",
   "privateLabelOf": null,
-  "manufacturer": "רידיפיין מיט",
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g850067456858",
+  "name": "נתח מפורק מן הצומח ורוטב ברבקיו 312 גר",
+  "category": "טבעוני",
+  "brand": "צ'אנק",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "850067456858",
+  "basePrice": 42.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 2,
+  "conceptId": "veggie-meat-chunks",
+  "conceptFamily": {
+   "id": "veggie",
+   "name": "נתחי בשר מהצומח"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 312,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "צ'אנק",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -2466,10 +2553,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020215239",
-  "basePrice": 16.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -2495,10 +2582,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290020215222",
-  "basePrice": 16.9,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 11,
+  "chains": 10,
   "conceptId": "tofu",
   "conceptFamily": {
    "id": "tofu",
@@ -2527,7 +2614,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 9,
+  "chains": 8,
   "conceptId": "tofu-smoked",
   "conceptFamily": {
    "id": "tofu",
@@ -2800,7 +2887,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "ויולייף",
   "manufacturerKnown": true,
@@ -2814,10 +2901,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015599054",
-  "basePrice": 25,
+  "basePrice": 25.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 7,
+  "chains": 6,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -2846,7 +2933,7 @@
   "basePrice": 25.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -2872,7 +2959,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5202390014192",
-  "basePrice": 24.9,
+  "basePrice": 19.9,
   "aliases": [],
   "icon": "🌱",
   "chains": 3,
@@ -2887,7 +2974,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "אריביה אס.אי",
   "manufacturerKnown": true,
@@ -2923,31 +3010,6 @@
   "verified": false
  },
  {
-  "id": "g850067456858",
-  "name": "צאנק נתח מפורק מן הצומח ברוטב 5/226",
-  "category": "טבעוני",
-  "brand": "צ'אנק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "850067456858",
-  "basePrice": 42.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 2,
-  "conceptId": "veggie-meat-chunks",
-  "conceptFamily": {
-   "id": "veggie",
-   "name": "נתחי בשר מהצומח"
-  },
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": "צ'אנק",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g850067456810",
   "name": "צאנק- סטייק מן המצומח ארוז 5/226",
   "category": "טבעוני",
@@ -2966,8 +3028,8 @@
   },
   "conceptGroup": null,
   "size": {
-   "value": 1,
-   "unit": "unit",
+   "value": 113,
+   "unit": "g",
    "count": 2
   },
   "sizeSource": "name",
@@ -3016,7 +3078,7 @@
   "basePrice": 25,
   "aliases": [],
   "icon": "🌱",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -3045,7 +3107,7 @@
   "basePrice": 25,
   "aliases": [],
   "icon": "🌱",
-  "chains": 6,
+  "chains": 5,
   "conceptId": "vegan-cheese",
   "conceptFamily": {
    "id": "vegan-cheese",
@@ -3166,6 +3228,35 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g7290118426479",
+  "name": "קראנץ שניצל תירס דק חריף 490גר טבעול",
+  "category": "טבעוני",
+  "brand": "טבעול",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290118426479",
+  "basePrice": 32.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 9,
+  "conceptId": "schnitzel-corn",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 490,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טבעול",
+  "manufacturerKnown": true,
+  "verified": true
  },
  {
   "id": "g7290015673587",
@@ -3313,35 +3404,6 @@
   "verified": false
  },
  {
-  "id": "g7290018938157",
-  "name": "רידיפיין נקניקיות מר",
-  "category": "טבעוני",
-  "brand": "רידיפיין מיט",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018938157",
-  "basePrice": 38.5,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 6,
-  "conceptId": "sausage-vegan",
-  "conceptFamily": {
-   "id": "sausage-vegan",
-   "name": "נקניקיות מן הצומח"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 338,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "רידיפיין מיט",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290018757246",
   "name": "שווארמה טבעונית עתיד ירוק 400 גרם",
   "category": "טבעוני",
@@ -3439,7 +3501,7 @@
   "basePrice": 39.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 4,
+  "chains": 3,
   "conceptId": "shawarma-vegan",
   "conceptFamily": {
    "id": "shawarma-vegan",
@@ -3459,7 +3521,7 @@
  },
  {
   "id": "g7290019462170",
-  "name": "שווארמה פטריות טבעוני250",
+  "name": "שווארמה פטריות טבעוני קפוא קמעונאי 250 גרם",
   "category": "טבעוני",
   "brand": "מרינה",
   "unit": "יח'",
@@ -3480,7 +3542,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "מרינה",
   "manufacturerKnown": true,
@@ -3546,16 +3608,16 @@
  },
  {
   "id": "g7290122782080",
-  "name": "שניצל צמחוני בד\"צ 1ק",
+  "name": "שניצל צמחוני טבעול",
   "category": "טבעוני",
   "brand": "אסם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122782080",
-  "basePrice": 39.9,
+  "basePrice": 49.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 3,
+  "chains": 2,
   "conceptId": "schnitzel-veggie",
   "conceptFamily": {
    "id": "schnitzel",
@@ -3570,35 +3632,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "אסם",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
-  "id": "g7290122783117",
-  "name": "שניצל צמחוני דק פרו",
-  "category": "טבעוני",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290122783117",
-  "basePrice": 35.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 6,
-  "conceptId": "schnitzel-veggie",
-  "conceptFamily": {
-   "id": "schnitzel",
-   "name": "שניצל"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול",
   "manufacturerKnown": true,
   "verified": false
  },
@@ -3632,35 +3665,6 @@
   "verified": false
  },
  {
-  "id": "g7290000300900",
-  "name": "שניצל תירס 750 גרם טבעול",
-  "category": "טבעוני",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000300900",
-  "basePrice": 33.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 11,
-  "conceptId": "schnitzel-corn",
-  "conceptFamily": {
-   "id": "schnitzel",
-   "name": "שניצל"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 750,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול",
-  "manufacturerKnown": true,
-  "verified": true
- },
- {
   "id": "g7290111566752",
   "name": "שניצל תירס 99 קלוריות 693 גרם טבעול",
   "category": "טבעוני",
@@ -3669,9 +3673,7 @@
   "isWeighted": false,
   "gtin": "7290111566752",
   "basePrice": 35.9,
-  "aliases": [
-   "שניצל תירס 99 קלוריות טבעול 693 גר"
-  ],
+  "aliases": [],
   "icon": "🌱",
   "chains": 12,
   "conceptId": "schnitzel-corn",
@@ -3699,7 +3701,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109581774",
-  "basePrice": 29.9,
+  "basePrice": 30.5,
   "aliases": [],
   "icon": "🌱",
   "chains": 8,
@@ -3750,35 +3752,6 @@
   "verified": false
  },
  {
-  "id": "g7290012522581",
-  "name": "שניצל תירס טבעול ללא גלוטן 664 גר",
-  "category": "טבעוני",
-  "brand": "טבעול",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290012522581",
-  "basePrice": 28.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 11,
-  "conceptId": "schnitzel-corn",
-  "conceptFamily": {
-   "id": "schnitzel",
-   "name": "שניצל"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 664,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "טבעול ישראל",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290010903917",
   "name": "שניצל תירס טופ שף בד",
   "category": "טבעוני",
@@ -3809,7 +3782,7 @@
  },
  {
   "id": "g7290006739407",
-  "name": "שניצל תירס לייט זוגלובק 630 גרם",
+  "name": "שניצל תירס לייט זוגלובק 600 גרם",
   "category": "טבעוני",
   "brand": "זוגלובק",
   "unit": "יח'",
@@ -3835,6 +3808,35 @@
   "manufacturer": "זוגלובק",
   "manufacturerKnown": true,
   "verified": true
+ },
+ {
+  "id": "g7290012522581",
+  "name": "שניצל תירס ללא גלוטן טבעול 664 גרם",
+  "category": "טבעוני",
+  "brand": "טבעול",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290012522581",
+  "basePrice": 28.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 11,
+  "conceptId": "schnitzel-corn",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 664,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טבעול ישראל",
+  "manufacturerKnown": true,
+  "verified": false
  },
  {
   "id": "g7290020396426",
@@ -3866,6 +3868,35 @@
   "verified": false
  },
  {
+  "id": "g7290000300900",
+  "name": "שניצל תירס מרכיבים טבעיים טבעול 750 גרם",
+  "category": "טבעוני",
+  "brand": "טבעול",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000300900",
+  "basePrice": 33.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 11,
+  "conceptId": "schnitzel-corn",
+  "conceptFamily": {
+   "id": "schnitzel",
+   "name": "שניצל"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 750,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טבעול",
+  "manufacturerKnown": true,
+  "verified": true
+ },
+ {
   "id": "g7290112968708",
   "name": "שניצל תירס עדה חרדית טבעול 1.3 ק\"ג",
   "category": "טבעוני",
@@ -3876,7 +3907,7 @@
   "basePrice": 49.9,
   "aliases": [],
   "icon": "🌱",
-  "chains": 8,
+  "chains": 7,
   "conceptId": "schnitzel-corn",
   "conceptFamily": {
    "id": "schnitzel",
@@ -3902,7 +3933,7 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290122783056",
-  "basePrice": 34.9,
+  "basePrice": 35.9,
   "aliases": [],
   "icon": "🌱",
   "chains": 8,
@@ -3954,7 +3985,7 @@
  },
  {
   "id": "g7290006739445",
-  "name": "שניצל תירס קלאסי 750 גר בדצ",
+  "name": "שניצל תירס קלאסי 750 גרם זוגלובק טבע",
   "category": "טבעוני",
   "brand": "זוגלובק",
   "unit": "יח'",
@@ -3982,33 +4013,8 @@
   "verified": true
  },
  {
-  "id": "g7290016733693",
-  "name": "שניצל תירס רמי לוי 2",
-  "category": "טבעוני",
-  "brand": "רמי לוי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290016733693",
-  "basePrice": 49.9,
-  "aliases": [],
-  "icon": "🌱",
-  "chains": 1,
-  "conceptId": "schnitzel-corn",
-  "conceptFamily": {
-   "id": "schnitzel",
-   "name": "שניצל"
-  },
-  "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": "ramilevy",
-  "manufacturer": "רמי לוי",
-  "manufacturerKnown": true,
-  "verified": false
- },
- {
   "id": "g7290015681162",
-  "name": "שניצל תירס רמי לוי 7",
+  "name": "שניצל תירס רמי לוי 750 גרם",
   "category": "טבעוני",
   "brand": "רמי לוי",
   "unit": "יח'",
@@ -4029,7 +4035,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": "ramilevy",
   "manufacturer": "רמי לוי",
   "manufacturerKnown": true,
@@ -4171,6 +4177,32 @@
   "conceptGroup": null,
   "size": {
    "value": 150,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
+  "id": "g7290006920829",
+  "name": "תחליף גבינה בנוסח צ",
+  "category": "טבעוני",
+  "brand": "כפיר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290006920829",
+  "basePrice": 18.9,
+  "aliases": [],
+  "icon": "🌱",
+  "chains": 2,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 350,
    "unit": "g",
    "count": 1
   },
