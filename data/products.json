@@ -67601,7 +67601,7 @@
  },
  {
   "id": "g7290004257101",
-  "name": "אנטריקוט דקדק עטרה 2",
+  "name": "אנטריקוט דקדק 250 גרם קפוא עטרה",
   "category": "בשר ועוף",
   "brand": "עטרה",
   "unit": "יח'",
@@ -67610,8 +67610,8 @@
   "basePrice": 24.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 2,
-  "conceptId": "beef-entrecote",
+  "chains": 3,
+  "conceptId": "beef-entrecote-frozen",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -67625,12 +67625,13 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "עטרה",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
+   "state": "frozen",
    "brand": "עטרה"
   }
  },
@@ -90602,38 +90603,6 @@
   }
  },
  {
-  "id": "g7290004645267",
-  "name": "נילוס פרוס L לפי משקל",
-  "category": "בשר ועוף",
-  "brand": "רוזנרס",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004645267",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "nile-perch",
-  "conceptFamily": {
-   "id": "nile",
-   "name": "פילה נסיכת הנילוס"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "form": "sliced",
-   "brand": "רוזנרס"
-  }
- },
- {
   "id": "g7290001934715",
   "name": "נסיכת הנילוס פרוס לל",
   "category": "בשר ועוף",
@@ -99619,7 +99588,7 @@
    "פילה נסיכת הנילוס קפוא"
   ],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "nile-perch-frozen",
   "conceptFamily": {
    "id": "nile",
@@ -99650,6 +99619,11 @@
    {
     "chain": "hazihinam",
     "name": "נתחי פילה נסיכת הנילוס קפוא",
+    "price": 59.9
+   },
+   {
+    "chain": "shufersal",
+    "name": "נילוס פרוס L לפי משקל",
     "price": 59.9
    },
    {
@@ -99774,6 +99748,39 @@
   "attrs": {
    "form": "fillet",
    "brand": "מזון מן הטבע"
+  }
+ },
+ {
+  "id": "g7290004645267",
+  "name": "פילה נסיכת הנילוס פרוס קפוא רוזנרס",
+  "category": "בשר ועוף",
+  "brand": "רוזנרס",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004645267",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 2,
+  "conceptId": "nile-perch-frozen",
+  "conceptFamily": {
+   "id": "nile",
+   "name": "פילה נסיכת הנילוס"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "state": "frozen",
+   "form": "sliced",
+   "brand": "רוזנרס"
   }
  },
  {
@@ -117944,7 +117951,7 @@
    "שריר בקר טרי"
   ],
   "icon": "🍗",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "beef-shank",
   "conceptFamily": {
    "id": "beef",
@@ -118011,6 +118018,11 @@
     "chain": "keshet",
     "name": "קוביות שריר לקדרה טר",
     "price": 79.9
+   },
+   {
+    "chain": "shukcity",
+    "name": "שריר 8 חלק טרי",
+    "price": 89.9
    },
    {
     "chain": "carrefour",
@@ -126772,7 +126784,7 @@
   "basePrice": 28.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "chocolate-gift-box",
   "conceptFamily": {
    "id": "chocolate",
@@ -130060,16 +130072,16 @@
  },
  {
   "id": "g7290112967138",
-  "name": "בייגלה שמיניות ללא גלוטן 250 גרם אסם",
+  "name": "בייגלה שמיניות ללא גלוטן אסם 250 גרם",
   "category": "חטיפים וממתקים",
   "brand": "אסם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112967138",
-  "basePrice": 12.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "pretzels",
   "conceptFamily": {
    "id": "pretzels",
@@ -137190,16 +137202,16 @@
  },
  {
   "id": "g7290119385904",
-  "name": "בפלות טוב טעם 360 גר",
+  "name": "בפלות טוב טעם עלית 360 גרם",
   "category": "חטיפים וממתקים",
   "brand": "טוב טעם",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290119385904",
-  "basePrice": 21.2,
+  "basePrice": 21.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "marshmallow",
   "conceptFamily": {
    "id": "marshmallow",
@@ -159431,6 +159443,44 @@
   }
  },
  {
+  "id": "g4823077636172",
+  "name": "וופל בטעם לימון 216 גר ROSHEN",
+  "category": "חטיפים וממתקים",
+  "brand": "ROSHEN",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "4823077636172",
+  "basePrice": 9.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 9,
+  "conceptId": "wafers",
+  "conceptFamily": {
+   "id": "wafers",
+   "name": "וופלים"
+  },
+  "conceptGroup": {
+   "id": "cookies-biscuits",
+   "name": "עוגיות, ביסקוויטים ווופלים"
+  },
+  "size": {
+   "value": 216,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ROSHEN",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "flavour": [
+    "לימונ"
+   ],
+   "brand": "ROSHEN"
+  }
+ },
+ {
   "id": "g8000380192588",
   "name": "וופל בטעם קקאו במילוי קרם קקאו ושוקולד",
   "category": "חטיפים וממתקים",
@@ -162545,44 +162595,6 @@
     "שוקולד"
    ],
    "brand": "טעמ"
-  }
- },
- {
-  "id": "g4823077636172",
-  "name": "וופל רושן בטעם לימון 216 גר",
-  "category": "חטיפים וממתקים",
-  "brand": "ROSHEN",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "4823077636172",
-  "basePrice": 9.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 8,
-  "conceptId": "wafers",
-  "conceptFamily": {
-   "id": "wafers",
-   "name": "וופלים"
-  },
-  "conceptGroup": {
-   "id": "cookies-biscuits",
-   "name": "עוגיות, ביסקוויטים ווופלים"
-  },
-  "size": {
-   "value": 216,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "ROSHEN",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "flavour": [
-    "לימונ"
-   ],
-   "brand": "ROSHEN"
   }
  },
  {
@@ -190795,10 +190807,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290013146656",
-  "basePrice": 14.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "candy-hard",
   "conceptFamily": {
    "id": "candy",
@@ -202872,7 +202884,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "candy-mentos",
   "conceptFamily": {
    "id": "candy",
@@ -222134,6 +222146,47 @@
   }
  },
  {
+  "id": "g5202175010715",
+  "name": "נאצ'וס בטעם שמנת חמוצה ובצל 225 גרם ללא גלוטן",
+  "category": "חטיפים וממתקים",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "5202175010715",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 3,
+  "conceptId": "nachos-frozen",
+  "conceptFamily": {
+   "id": "nachos-frozen",
+   "name": "נאצ'וס"
+  },
+  "conceptGroup": {
+   "id": "frozen-snacks",
+   "name": "חטיפים קפואים"
+  },
+  "size": {
+   "value": 225,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "חמוצ",
+    "שמנת"
+   ],
+   "diet": [
+    "gluten-free"
+   ]
+  }
+ },
+ {
   "id": "g7290111350726",
   "name": "נאצ'וס בסגנון מקסיקני",
   "category": "חטיפים וממתקים",
@@ -222464,47 +222517,6 @@
   "attrs": {
    "flavour": [
     "פיקנטי"
-   ]
-  }
- },
- {
-  "id": "g5202175010715",
-  "name": "נאצוס בטעם שמנת חמוצ",
-  "category": "חטיפים וממתקים",
-  "brand": null,
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "5202175010715",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🍫",
-  "chains": 2,
-  "conceptId": "nachos-frozen",
-  "conceptFamily": {
-   "id": "nachos-frozen",
-   "name": "נאצ'וס"
-  },
-  "conceptGroup": {
-   "id": "frozen-snacks",
-   "name": "חטיפים קפואים"
-  },
-  "size": {
-   "value": 225,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "חמוצ",
-    "שמנת"
-   ],
-   "diet": [
-    "gluten-free"
    ]
   }
  },
@@ -279057,6 +279069,40 @@
   }
  },
  {
+  "id": "g195480030088",
+  "name": "צימקאו בטעם שוקולד מריר אופנהיימר 300 גרם",
+  "category": "חטיפים וממתקים",
+  "brand": "אופנהיימר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "195480030088",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🍫",
+  "chains": 6,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 300,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אופנהיימר",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "form": "block",
+   "flavour": [
+    "שוקולד מריר",
+    "שוקלד"
+   ],
+   "brand": "אופנהיימר"
+  }
+ },
+ {
   "id": "g7290000416076",
   "name": "צימקאו שוקולד לבישול ואפיה 400 גרם",
   "category": "חטיפים וממתקים",
@@ -286959,7 +287005,7 @@
  },
  {
   "id": "g7290002538325",
-  "name": "קרמבו 8יח ארטיק מוקה",
+  "name": "קרמבו ארטיק מוקה 8 יחידות",
   "category": "חטיפים וממתקים",
   "brand": null,
   "unit": "יח'",
@@ -286968,7 +287014,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "krembo",
   "conceptFamily": {
    "id": "krembo",
@@ -303863,7 +303909,7 @@
  },
  {
   "id": "g7290019939436",
-  "name": "שוקולד צ'יפס מריר 48% מוצקי קקאו",
+  "name": "שוקולד צ'יפס מריר 48% כרמית 200 גרם",
   "category": "חטיפים וממתקים",
   "brand": "כרמית",
   "unit": "יח'",
@@ -303872,7 +303918,7 @@
   "basePrice": 16.9,
   "aliases": [],
   "icon": "🍫",
-  "chains": 3,
+  "chains": 4,
   "conceptId": "chocolate-chips-baking",
   "conceptFamily": {
    "id": "chocolate",
@@ -303887,7 +303933,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "כרמית",
   "manufacturerKnown": true,
@@ -314404,7 +314450,7 @@
   "basePrice": 27.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "butter",
   "conceptFamily": {
    "id": "butter",
@@ -314425,6 +314471,9 @@
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
+   "flavour": [
+    "מלוח"
+   ],
    "brand": "אלוויר"
   }
  },
@@ -328571,10 +328620,10 @@
   "unit": "ק\"ג",
   "isWeighted": true,
   "gtin": "7290006040619",
-  "basePrice": 39,
+  "basePrice": 46,
   "aliases": [],
   "icon": "🥛",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "tvorog-cheese",
   "conceptFamily": {
    "id": "tvorog-cheese",
@@ -338500,7 +338549,7 @@
   "basePrice": 15.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "tvorog-cheese",
   "conceptFamily": {
    "id": "tvorog-cheese",
@@ -338560,41 +338609,6 @@
   }
  },
  {
-  "id": "g7290002107965",
-  "name": "גבינת טבורוג 5% שומן משק צוריאל",
-  "category": "חלב וביצים",
-  "brand": "משק צוריאל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002107965",
-  "basePrice": 31.8,
-  "aliases": [],
-  "icon": "🥛",
-  "chains": 13,
-  "conceptId": "tvorog-cheese",
-  "conceptFamily": {
-   "id": "tvorog-cheese",
-   "name": "טבורוג"
-  },
-  "conceptGroup": {
-   "id": "cheeses",
-   "name": "גבינות"
-  },
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מחלבת משק צוריאל",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "משק צוריאל"
-  }
- },
- {
   "id": "g7296073593294",
   "name": "גבינת טבורוג 9% המושבה",
   "category": "חלב וביצים",
@@ -338623,6 +338637,41 @@
   "verified": false,
   "attrs": {
    "brand": "מושבה"
+  }
+ },
+ {
+  "id": "g7290002107965",
+  "name": "גבינת טבורוג לאפייה 5% משק צוריאל 500 גרם",
+  "category": "חלב וביצים",
+  "brand": "משק צוריאל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002107965",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥛",
+  "chains": 14,
+  "conceptId": "tvorog-cheese",
+  "conceptFamily": {
+   "id": "tvorog-cheese",
+   "name": "טבורוג"
+  },
+  "conceptGroup": {
+   "id": "cheeses",
+   "name": "גבינות"
+  },
+  "size": {
+   "value": 500,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מחלבת משק צוריאל",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "brand": "משק צוריאל"
   }
  },
  {
@@ -341734,7 +341783,7 @@
  },
  {
   "id": "g7290011499051",
-  "name": "גבינת פטה כבשים 20% 250 גר גד",
+  "name": "גבינת פטה כבשים 20% גד 250 גרם",
   "category": "חלב וביצים",
   "brand": "מחלבות גד",
   "unit": "יח'",
@@ -341743,7 +341792,7 @@
   "basePrice": 33.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "feta-cheese",
   "conceptFamily": {
    "id": "feta",
@@ -351463,7 +351512,7 @@
   "basePrice": 6.92,
   "aliases": [],
   "icon": "🥛",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "milk-1",
   "conceptFamily": {
    "id": "milk",
@@ -353223,7 +353272,7 @@
   "basePrice": 11.02,
   "aliases": [],
   "icon": "🥛",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "milk-3",
   "conceptFamily": {
    "id": "milk",
@@ -356753,7 +356802,7 @@
  },
  {
   "id": "g7290112341679",
-  "name": "יוגורט אקטיביה 3% 200 גר",
+  "name": "יוגורט אקטיביה 3% 200 גרם.",
   "category": "חלב וביצים",
   "brand": "שטראוס בריאות בע\"מ",
   "unit": "יח'",
@@ -356762,7 +356811,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "yogurt-plain",
   "conceptFamily": {
    "id": "yogurt",
@@ -378968,7 +379017,7 @@
   "basePrice": 8.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "milk-drink-flavored",
   "conceptFamily": {
    "id": "milk",
@@ -388361,7 +388410,7 @@
   "basePrice": 21.3,
   "aliases": [],
   "icon": "🥛",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "feta-cheese",
   "conceptFamily": {
    "id": "feta",
@@ -402237,7 +402286,7 @@
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥛",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "pudding-chocolate",
   "conceptFamily": {
    "id": "pudding",
@@ -448944,10 +448993,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290011668143",
-  "basePrice": 30.2,
+  "basePrice": 31.9,
   "aliases": [],
   "icon": "💄",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "hair-mask",
   "conceptFamily": {
    "id": "hair",
@@ -545103,37 +545152,6 @@
   }
  },
  {
-  "id": "g7290018024010",
-  "name": "חסה עגולה",
-  "category": "ירקות ופירות",
-  "brand": "הקסם הירוק",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290018024010",
-  "basePrice": 5.9,
-  "aliases": [],
-  "icon": "🥬",
-  "chains": 2,
-  "conceptId": "lettuce",
-  "conceptFamily": {
-   "id": "lettuce",
-   "name": "חסה"
-  },
-  "conceptGroup": {
-   "id": "produce-greens-mushrooms",
-   "name": "ירוקים ופטריות"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "הקסם הירוק"
-  }
- },
- {
   "id": "g7290000014510",
   "name": "חסה עגולה",
   "category": "ירקות ופירות",
@@ -545252,6 +545270,41 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g7290018024010",
+  "name": "חסה עגולה / אייסברג הקסם הירוק",
+  "category": "ירקות ופירות",
+  "brand": "הקסם הירוק",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290018024010",
+  "basePrice": 5.9,
+  "aliases": [],
+  "icon": "🥬",
+  "chains": 3,
+  "conceptId": "lettuce",
+  "conceptFamily": {
+   "id": "lettuce",
+   "name": "חסה"
+  },
+  "conceptGroup": {
+   "id": "produce-greens-mushrooms",
+   "name": "ירוקים ופטריות"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "הקסם הירוק"
+  }
  },
  {
   "id": "g7290010690473",
@@ -550763,12 +550816,16 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🥬",
-  "chains": 1,
+  "chains": 2,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
-  "size": null,
-  "sizeSource": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -612998,39 +613055,6 @@
     "חמוצ"
    ],
    "brand": "יהודה"
-  }
- },
- {
-  "id": "g195480030088",
-  "name": "בלוק צימקאו שוולד מריר אופנהיימר 300 גר",
-  "category": "כללי",
-  "brand": "אופנהיימר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "195480030088",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🛒",
-  "chains": 5,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 300,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "אופנהיימר",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "form": "block",
-   "flavour": [
-    "שוקלד"
-   ],
-   "brand": "אופנהיימר"
   }
  },
  {
@@ -708732,6 +708756,32 @@
   "verified": false
  },
  {
+  "id": "g7290014090576",
+  "name": "פולי סויה 450 גרם עת-רן",
+  "category": "כללי",
+  "brand": null,
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290014090576",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🛒",
+  "chains": 1,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 450,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false
+ },
+ {
   "id": "g7290019981879",
   "name": "פולי סויה אדממה ערוג",
   "category": "כללי",
@@ -756069,16 +756119,16 @@
  },
  {
   "id": "g7290005437069",
-  "name": "שמן זית למאור 1 ליטר",
+  "name": "שמן זית למאור בד\"ץ טעמן 1 ליטר",
   "category": "כללי",
   "brand": "טעמן",
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290005437069",
-  "basePrice": 29.9,
+  "basePrice": 25.9,
   "aliases": [],
   "icon": "🛒",
-  "chains": 4,
+  "chains": 5,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -780179,7 +780229,7 @@
   "basePrice": 6.8,
   "aliases": [],
   "icon": "🍞",
-  "chains": 8,
+  "chains": 9,
   "conceptId": "challah",
   "conceptFamily": {
    "id": "challah",
@@ -792883,10 +792933,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109354101",
-  "basePrice": 11,
+  "basePrice": 12.5,
   "aliases": [],
   "icon": "🍞",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "flatbread-crispbread",
   "conceptFamily": {
    "id": "flatbread-crispbread",
@@ -799074,10 +799124,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290017947396",
-  "basePrice": 13.9,
+  "basePrice": 14.9,
   "aliases": [],
   "icon": "🍞",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "bread-rolls",
   "conceptFamily": {
    "id": "bread",
@@ -800818,6 +800868,44 @@
   "verified": false,
   "attrs": {
    "brand": "פרח"
+  }
+ },
+ {
+  "id": "g7296058330012",
+  "name": "מארז פריכיות אורז מלא סוגת 330 גרם",
+  "category": "מאפים ולחם",
+  "brand": "סוגת",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7296058330012",
+  "basePrice": 12.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 4,
+  "conceptId": "crackers-rice",
+  "conceptFamily": {
+   "id": "crackers",
+   "name": "פריכיות"
+  },
+  "conceptGroup": {
+   "id": "bakery-crackers-crispbread",
+   "name": "קרקרים ופריכיות"
+  },
+  "size": {
+   "value": 330,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "סוגת",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "diet": [
+    "whole-grain"
+   ],
+   "brand": "סוגת"
   }
  },
  {
@@ -805063,35 +805151,6 @@
   }
  },
  {
-  "id": "g7290116536217",
-  "name": "נשנושים חטיף שיבולת שועל וסלק 200 גרם",
-  "category": "מאפים ולחם",
-  "brand": "בייגל בייגל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290116536217",
-  "basePrice": 18.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 8,
-  "conceptId": null,
-  "conceptFamily": null,
-  "conceptGroup": null,
-  "size": {
-   "value": 200,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "דרך השוקולד 1, צפת 1",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "בייגל בייגל"
-  }
- },
- {
   "id": "g7290112495105",
   "name": "נשנושים טעם שמנת בצל בייגל בייגל 260 גרם",
   "category": "מאפים ולחם",
@@ -805154,6 +805213,35 @@
    "flavour": [
     "מלוח"
    ],
+   "brand": "בייגל בייגל"
+  }
+ },
+ {
+  "id": "g7290116536217",
+  "name": "נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+  "category": "מאפים ולחם",
+  "brand": "בייגל בייגל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290116536217",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🍞",
+  "chains": 9,
+  "conceptId": null,
+  "conceptFamily": null,
+  "conceptGroup": null,
+  "size": {
+   "value": 200,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "דרך השוקולד 1, צפת 1",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
    "brand": "בייגל בייגל"
   }
  },
@@ -816794,7 +816882,7 @@
    "עלי טורטייה חיטה וכוסמין - 6 יחידות בקוטר 20 ס\"מ"
   ],
   "icon": "🍞",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "tortilla-wrap",
   "conceptFamily": {
    "id": "tortilla-wrap",
@@ -823505,44 +823593,6 @@
   "verified": false,
   "attrs": {
    "brand": "רמי לוי"
-  }
- },
- {
-  "id": "g7296058330012",
-  "name": "פריכיות אורז מלא - אריזת חיסכון",
-  "category": "מאפים ולחם",
-  "brand": "סוגת",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7296058330012",
-  "basePrice": 11.9,
-  "aliases": [],
-  "icon": "🍞",
-  "chains": 3,
-  "conceptId": "crackers-rice",
-  "conceptFamily": {
-   "id": "crackers",
-   "name": "פריכיות"
-  },
-  "conceptGroup": {
-   "id": "bakery-crackers-crispbread",
-   "name": "קרקרים ופריכיות"
-  },
-  "size": {
-   "value": 330,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "סוגת",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "diet": [
-    "whole-grain"
-   ],
-   "brand": "סוגת"
   }
  },
  {
@@ -851771,6 +851821,42 @@
   }
  },
  {
+  "id": "g7290000364278",
+  "name": "דקניקים סלסולי סלמי איטלקי משובח טירת צבי 120 גרם",
+  "category": "מעדנייה",
+  "brand": "טירת צבי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290000364278",
+  "basePrice": 17.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 12,
+  "conceptId": "salami",
+  "conceptFamily": {
+   "id": "salami",
+   "name": "סלמי"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 120,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "טירת- צבי",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "form": "sliced",
+   "brand": "טירת צבי"
+  }
+ },
+ {
   "id": "g7290002371526",
   "name": "דקניקים, סלסולי פסטרמה שום וצי'לי פיקנטי 120 גרם",
   "category": "מעדנייה",
@@ -857922,6 +858008,44 @@
   }
  },
  {
+  "id": "g7290020488299",
+  "name": "חציל בטחינה בית השיטה 400 גרם",
+  "category": "מעדנייה",
+  "brand": "בית השיטה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290020488299",
+  "basePrice": 13.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 1,
+  "conceptId": "eggplant-salad",
+  "conceptFamily": {
+   "id": "eggplant-salad",
+   "name": "סלט חצילים"
+  },
+  "conceptGroup": {
+   "id": "deli-salads",
+   "name": "סלטים וממרחים"
+  },
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "טחינה"
+   ],
+   "brand": "בית השיטה"
+  }
+ },
+ {
   "id": "g7290015282628",
   "name": "חציל בטעם כבד גורמה שמיר 200 גרם",
   "category": "מעדנייה",
@@ -861047,10 +861171,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112966780",
-  "basePrice": 17.5,
+  "basePrice": 17.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "eggplant-salad",
   "conceptFamily": {
    "id": "eggplant-salad",
@@ -861556,12 +861680,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290015858229",
-  "basePrice": 15.9,
-  "aliases": [
-   "טפנד זיתי קלמטה עללח"
-  ],
+  "basePrice": 16.9,
+  "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "olive-spread-kalamata",
   "conceptFamily": {
    "id": "olive",
@@ -872794,10 +872916,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290109580531",
-  "basePrice": 15.9,
+  "basePrice": 16.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "noodles",
   "conceptFamily": {
    "id": "noodles",
@@ -872809,7 +872931,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "פרש אסיה",
   "manufacturerKnown": true,
@@ -890936,10 +891058,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290014435704",
-  "basePrice": 23.1,
+  "basePrice": 24.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "salmon-smoked",
   "conceptFamily": {
    "id": "salmon-smoked",
@@ -892605,6 +892727,41 @@
   }
  },
  {
+  "id": "g7290005996078",
+  "name": "סלמי סרוולט הונגרי יחיעם 150 גרם",
+  "category": "מעדנייה",
+  "brand": "מעדני יחיעם",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290005996078",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🧀",
+  "chains": 8,
+  "conceptId": "sausage-servelat",
+  "conceptFamily": {
+   "id": "sausage",
+   "name": "נקניקיות"
+  },
+  "conceptGroup": {
+   "id": "deli-cold-cuts",
+   "name": "נקניקים ופסטרמה"
+  },
+  "size": {
+   "value": 125,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": "מעדני יחיעם",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "מעדני יחיעם"
+  }
+ },
+ {
   "id": "g7290001121030",
   "name": "סלמי סרוולט יבש יחיעם (250 גר`)",
   "category": "מעדנייה",
@@ -893870,42 +894027,6 @@
   }
  },
  {
-  "id": "g7290000364278",
-  "name": "סלסולי סלמי איטלקי משובח 120גרטירת צבי",
-  "category": "מעדנייה",
-  "brand": "טירת צבי",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290000364278",
-  "basePrice": 17.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 11,
-  "conceptId": "salami",
-  "conceptFamily": {
-   "id": "salami",
-   "name": "סלמי"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 120,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "טירת- צבי",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "form": "sliced",
-   "brand": "טירת צבי"
-  }
- },
- {
   "id": "g7290000364292",
   "name": "סלסולי פסטרמה גחלים",
   "category": "מעדנייה",
@@ -894697,41 +894818,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290005996078",
-  "name": "סרוולט הסגנון הונגרי יחיעם",
-  "category": "מעדנייה",
-  "brand": "מעדני יחיעם",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290005996078",
-  "basePrice": 30.9,
-  "aliases": [],
-  "icon": "🧀",
-  "chains": 7,
-  "conceptId": "sausage-servelat",
-  "conceptFamily": {
-   "id": "sausage",
-   "name": "נקניקיות"
-  },
-  "conceptGroup": {
-   "id": "deli-cold-cuts",
-   "name": "נקניקים ופסטרמה"
-  },
-  "size": {
-   "value": 125,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מעדני יחיעם",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מעדני יחיעם"
-  }
  },
  {
   "id": "g7290000000231",
@@ -905109,10 +905195,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290019204305",
-  "basePrice": 27.2,
+  "basePrice": 27.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "pastrami-other",
   "conceptFamily": {
    "id": "pastrami",
@@ -912270,7 +912356,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🧀",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "kubbeh",
   "conceptFamily": {
    "id": "kubbeh",
@@ -938214,7 +938300,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "beer",
   "conceptFamily": {
    "id": "beer",
@@ -968307,10 +968393,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290016717754",
-  "basePrice": 20.2,
+  "basePrice": 20.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "wine-red",
   "conceptFamily": {
    "id": "wine",
@@ -1021570,7 +1021656,7 @@
   "basePrice": 3.8,
   "aliases": [],
   "icon": "🥤",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "water-soda",
   "conceptFamily": {
    "id": "water",
@@ -1028245,7 +1028331,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "juice-grape",
   "conceptFamily": {
    "id": "juice",
@@ -1028256,11 +1028342,11 @@
    "name": "מיצים ונקטרים"
   },
   "size": {
-   "value": 1000,
+   "value": 250,
    "unit": "ml",
-   "count": 1
+   "count": 4
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "יפאורה תבורי",
   "manufacturerKnown": true,
@@ -1034963,7 +1035049,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "soda-cola-diet",
   "conceptFamily": {
    "id": "soda",
@@ -1073973,7 +1074059,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🥤",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "coffee-instant",
   "conceptFamily": {
    "id": "coffee",
@@ -1091184,10 +1091270,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112005595",
-  "basePrice": 14.9,
+  "basePrice": 15.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 7,
+  "chains": 8,
   "conceptId": "air-freshener",
   "conceptFamily": {
    "id": "air-freshener",
@@ -1102227,41 +1102313,6 @@
    "flavour": [
     "לנור"
    ],
-   "brand": "אריאל"
-  }
- },
- {
-  "id": "g8700216134668",
-  "name": "אריאל קפסולות לכביסה כתמים קשים 41 יח",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "אריאל",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8700216134668",
-  "basePrice": 64.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 10,
-  "conceptId": "laundry-detergent-pods",
-  "conceptFamily": {
-   "id": "laundry",
-   "name": "כביסה"
-  },
-  "conceptGroup": {
-   "id": "cleaning-laundry",
-   "name": "כביסה"
-  },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 41
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פרוקטר אנד גמבל",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
    "brand": "אריאל"
   }
  },
@@ -1145228,7 +1145279,7 @@
   "basePrice": 24.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "air-freshener",
   "conceptFamily": {
    "id": "air-freshener",
@@ -1186350,37 +1186401,6 @@
   "verified": false
  },
  {
-  "id": "g6112017105853",
-  "name": "מגב מתכת",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "פירסט הום",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "6112017105853",
-  "basePrice": 26.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 1,
-  "conceptId": "squeegee",
-  "conceptFamily": {
-   "id": "squeegee",
-   "name": "מגב לרצפה/חלונות"
-  },
-  "conceptGroup": {
-   "id": "cleaning-tools",
-   "name": "אביזרי ניקיון"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "פירסט הום"
-  }
- },
- {
   "id": "g7296073658351",
   "name": "מגב מתכת 40 ס\"מ יחידה",
   "category": "ניקיון וטואלטיקה",
@@ -1186444,6 +1186464,41 @@
   "verified": false,
   "attrs": {
    "brand": "First Home"
+  }
+ },
+ {
+  "id": "g6112017105853",
+  "name": "מגב מתכת 60 ס\"מ",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "פירסט הום",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "6112017105853",
+  "basePrice": 26.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 2,
+  "conceptId": "squeegee",
+  "conceptFamily": {
+   "id": "squeegee",
+   "name": "מגב לרצפה/חלונות"
+  },
+  "conceptGroup": {
+   "id": "cleaning-tools",
+   "name": "אביזרי ניקיון"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 1
+  },
+  "sizeSource": "chain",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "פירסט הום"
   }
  },
  {
@@ -1214440,7 +1214495,7 @@
  },
  {
   "id": "g7290002814016",
-  "name": "מסיר שומנים סנט מוריץ 750 מל",
+  "name": "מסיר שומנים סנט מוריץ 750 מ\"ל",
   "category": "ניקיון וטואלטיקה",
   "brand": "סנט מוריץ",
   "unit": "יח'",
@@ -1214449,7 +1214504,7 @@
   "basePrice": 13.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "general-remover-spray",
   "conceptFamily": {
    "id": "general-remover-spray",
@@ -1231037,6 +1231092,41 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g7290008443647",
+  "name": "מרכך לשיער מתולתל סגול נקה 7 750 מ\"ל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "נקה 7",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290008443647",
+  "basePrice": 12.2,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 9,
+  "conceptId": "conditioner-hair",
+  "conceptFamily": {
+   "id": "conditioner-hair",
+   "name": "מרכך שיער"
+  },
+  "conceptGroup": {
+   "id": "cleaning-hair-care",
+   "name": "טיפוח שיער"
+  },
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אמיליה קוסמטיקס",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "brand": "נקה 7"
+  }
  },
  {
   "id": "g7290108356595",
@@ -1261082,41 +1261172,6 @@
   }
  },
  {
-  "id": "g7290008443647",
-  "name": "נקה 7 מרכך לשיער מתולתל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "נקה 7",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290008443647",
-  "basePrice": 12.2,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 8,
-  "conceptId": "conditioner-hair",
-  "conceptFamily": {
-   "id": "conditioner-hair",
-   "name": "מרכך שיער"
-  },
-  "conceptGroup": {
-   "id": "cleaning-hair-care",
-   "name": "טיפוח שיער"
-  },
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "אמיליה קוסמטיקס",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "נקה 7"
-  }
- },
- {
   "id": "g7290004146993",
   "name": "נקה 7 מרכך לשיער צבוע",
   "category": "ניקיון וטואלטיקה",
@@ -1261387,41 +1261442,6 @@
   "sizeSource": "chain",
   "privateLabelOf": null,
   "manufacturer": "קוסמופארם",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "נקה 7"
-  }
- },
- {
-  "id": "g7290008443630",
-  "name": "נקה 7 שמפו לשיער מתולתל",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "נקה 7",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290008443630",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 6,
-  "conceptId": "shampoo",
-  "conceptFamily": {
-   "id": "shampoo",
-   "name": "שמפו"
-  },
-  "conceptGroup": {
-   "id": "cleaning-hair-care",
-   "name": "טיפוח שיער"
-  },
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "אמיליה קוסמטיקס",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -1261761,6 +1261781,44 @@
   }
  },
  {
+  "id": "g7290104960253",
+  "name": "נקה 7 תחליב רחצה לבנדר 750 מ\"ל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "נקה 7",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290104960253",
+  "basePrice": 11,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 9,
+  "conceptId": "body-wash",
+  "conceptFamily": {
+   "id": "body-wash",
+   "name": "תחליב/ג'ל רחצה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-body-face",
+   "name": "טיפוח גוף ופנים"
+  },
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "נקה 7",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "flavour": [
+    "לבנדר"
+   ],
+   "brand": "נקה 7"
+  }
+ },
+ {
   "id": "g7290108355888",
   "name": "נקה 7 תחליב רחצה קלאסי",
   "category": "ניקיון וטואלטיקה",
@@ -1261797,7 +1261855,7 @@
  },
  {
   "id": "g7290104960239",
-  "name": "נקה 7 תחליב רחצה קמומיל",
+  "name": "נקה 7 תחליב רחצה קמומיל 750 מ\"ל",
   "category": "ניקיון וטואלטיקה",
   "brand": "נקה 7",
   "unit": "יח'",
@@ -1261806,7 +1261864,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "body-wash",
   "conceptFamily": {
    "id": "body-wash",
@@ -1261821,7 +1261879,7 @@
    "unit": "ml",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "נקה 7",
   "manufacturerKnown": true,
@@ -1289844,7 +1289902,7 @@
   "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 4,
+  "chains": 5,
   "conceptId": "baking-tray-paper",
   "conceptFamily": {
    "id": "baking",
@@ -1290867,7 +1290925,7 @@
   "basePrice": 15.1,
   "aliases": [],
   "icon": "🧴",
-  "chains": 1,
+  "chains": 2,
   "conceptId": "baking-paper",
   "conceptFamily": {
    "id": "baking",
@@ -1290877,12 +1290935,8 @@
    "id": "cleaning-kitchen-wrap",
    "name": "שקיות, עטיפה ואחסון"
   },
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 40
-  },
-  "sizeSource": "chain",
+  "size": null,
+  "sizeSource": null,
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
@@ -1310335,7 +1310389,7 @@
   "basePrice": 19.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "shampoo",
   "conceptFamily": {
    "id": "shampoo",
@@ -1329856,10 +1329910,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290000295558",
-  "basePrice": 11,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "aluminum-foil",
   "conceptFamily": {
    "id": "aluminum-foil",
@@ -1343135,6 +1343189,41 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false,
+  "attrs": {
+   "brand": "אריאל"
+  }
+ },
+ {
+  "id": "g8700216134668",
+  "name": "קפסולות לכביסה אריאלכתמים קשים 41 יחידות",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "אריאל",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8700216134668",
+  "basePrice": 64.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 11,
+  "conceptId": "laundry-detergent-pods",
+  "conceptFamily": {
+   "id": "laundry",
+   "name": "כביסה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-laundry",
+   "name": "כביסה"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 41
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "פרוקטר אנד גמבל",
+  "manufacturerKnown": true,
+  "verified": true,
   "attrs": {
    "brand": "אריאל"
   }
@@ -1365197,6 +1365286,41 @@
   "verified": false
  },
  {
+  "id": "g7290008443630",
+  "name": "שמפו לשיער מתולתל סגול נקה 7 750 מ\"ל",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "נקה 7",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290008443630",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 7,
+  "conceptId": "shampoo",
+  "conceptFamily": {
+   "id": "shampoo",
+   "name": "שמפו"
+  },
+  "conceptGroup": {
+   "id": "cleaning-hair-care",
+   "name": "טיפוח שיער"
+  },
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "אמיליה קוסמטיקס",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "נקה 7"
+  }
+ },
+ {
   "id": "g7290018343319",
   "name": "שמפו לשיער מתולתל פרפקט קולור 400 מ\"ל ד\"ר פישר",
   "category": "ניקיון וטואלטיקה",
@@ -1375620,7 +1375744,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 4,
+  "chains": 5,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -1381150,6 +1381274,42 @@
      "value": "R99"
     }
    ],
+   "brand": "שמאי"
+  }
+ },
+ {
+  "id": "g7290016898064",
+  "name": "תבניות גדולות מקרטון שמאי 4 יח",
+  "category": "ניקיון וטואלטיקה",
+  "brand": "שמאי",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290016898064",
+  "basePrice": 11.9,
+  "aliases": [],
+  "icon": "🧴",
+  "chains": 1,
+  "conceptId": "baking-tray-paper",
+  "conceptFamily": {
+   "id": "baking",
+   "name": "אפייה"
+  },
+  "conceptGroup": {
+   "id": "cleaning-kitchen-wrap",
+   "name": "שקיות, עטיפה ואחסון"
+  },
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 4
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "container": "carton",
    "brand": "שמאי"
   }
  },
@@ -1387459,7 +1387619,7 @@
  },
  {
   "id": "g7290000193083",
-  "name": "תחבושות נובה לי 28 לילי",
+  "name": "תחבושות נובה לי בודד 28 יחידות",
   "category": "ניקיון וטואלטיקה",
   "brand": "לילי",
   "unit": "יח'",
@@ -1387468,7 +1387628,7 @@
   "basePrice": 10.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "sanitary-pads",
   "conceptFamily": {
    "id": "sanitary-pads",
@@ -1390884,44 +1391044,6 @@
     "לבנדר"
    ],
    "brand": "סאסא קוסמטיקס"
-  }
- },
- {
-  "id": "g7290104960253",
-  "name": "תחליב רחצה לבנדר נקה",
-  "category": "ניקיון וטואלטיקה",
-  "brand": "נקה 7",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290104960253",
-  "basePrice": 11,
-  "aliases": [],
-  "icon": "🧴",
-  "chains": 8,
-  "conceptId": "body-wash",
-  "conceptFamily": {
-   "id": "body-wash",
-   "name": "תחליב/ג'ל רחצה"
-  },
-  "conceptGroup": {
-   "id": "cleaning-body-face",
-   "name": "טיפוח גוף ופנים"
-  },
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "נקה 7",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "flavour": [
-    "לבנדר"
-   ],
-   "brand": "נקה 7"
   }
  },
  {
@@ -1397386,7 +1397508,7 @@
   "basePrice": 49.9,
   "aliases": [],
   "icon": "🧴",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "insect-killer",
   "conceptFamily": {
    "id": "insect-killer",
@@ -1491194,10 +1491316,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "5900020047915",
-  "basePrice": 22.9,
+  "basePrice": 23.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "cereal-crunch",
   "conceptFamily": {
    "id": "cereal",
@@ -1502166,6 +1502288,42 @@
   }
  },
  {
+  "id": "g7290019233138",
+  "name": "זיתא רוטב שקשוקה חריפהושמן זית 400 גרם",
+  "category": "שימורים",
+  "brand": "זיתא",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019233138",
+  "basePrice": 16.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 8,
+  "conceptId": "shakshuka-sauce",
+  "conceptFamily": {
+   "id": "shakshuka-sauce",
+   "name": "רוטב שקשוקה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 400,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "פרלינה ס.פ.א",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "flavour": [
+    "חריפ",
+    "צילי"
+   ],
+   "brand": "זיתא"
+  }
+ },
+ {
   "id": "g7290020498397",
   "name": "זיתי הגליל מלפפון בחומץ 13-17 A2",
   "category": "שימורים",
@@ -1503600,7 +1503758,7 @@
   "basePrice": 11.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "olives",
   "conceptFamily": {
    "id": "olives",
@@ -1516215,7 +1516373,7 @@
   "basePrice": 17.5,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "cereal-bar",
   "conceptFamily": {
    "id": "cereal",
@@ -1516226,9 +1516384,9 @@
    "name": "דגני בוקר"
   },
   "size": {
-   "value": 150,
+   "value": 25,
    "unit": "g",
-   "count": 1
+   "count": 6
   },
   "sizeSource": "name",
   "privateLabelOf": null,
@@ -1519310,7 +1519468,7 @@
   "basePrice": 10.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "condensed-milk",
   "conceptFamily": {
    "id": "condensed-milk",
@@ -1523687,44 +1523845,6 @@
   }
  },
  {
-  "id": "g7290002881278",
-  "name": "חצאי אפרסק בסירופ קל",
-  "category": "שימורים",
-  "brand": "תומר",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290002881278",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 6,
-  "conceptId": "canned-peaches",
-  "conceptFamily": {
-   "id": "canned",
-   "name": "מנגו בסירופ"
-  },
-  "conceptGroup": {
-   "id": "pantry-canned",
-   "name": "שימורים, חמוצים וזיתים"
-  },
-  "size": {
-   "value": 820,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "Elbak s.a - greek ca",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "flavour": [
-    "אפרסק"
-   ],
-   "brand": "תומר"
-  }
- },
- {
   "id": "g7290006429506",
   "name": "חצאי אפרסק טעמן 820 גרם",
   "category": "שימורים",
@@ -1523869,6 +1523989,44 @@
    "flavour": [
     "אפרסק"
    ]
+  }
+ },
+ {
+  "id": "g7290002881278",
+  "name": "חצאי אפרסקים בסירופ קל תומר 820 גרם",
+  "category": "שימורים",
+  "brand": "תומר",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290002881278",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 7,
+  "conceptId": "canned-peaches",
+  "conceptFamily": {
+   "id": "canned",
+   "name": "מנגו בסירופ"
+  },
+  "conceptGroup": {
+   "id": "pantry-canned",
+   "name": "שימורים, חמוצים וזיתים"
+  },
+  "size": {
+   "value": 820,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "Elbak s.a - greek ca",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "flavour": [
+    "אפרסק"
+   ],
+   "brand": "תומר"
   }
  },
  {
@@ -1547264,6 +1547422,41 @@
   }
  },
  {
+  "id": "g7290114606592",
+  "name": "מאסטר שף סויה מסורתית 46% פולי סויה 620 גרם",
+  "category": "שימורים",
+  "brand": "מאסטר שף",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290114606592",
+  "basePrice": 19.2,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 6,
+  "conceptId": "soy-sauce",
+  "conceptFamily": {
+   "id": "soy-sauce",
+   "name": "רוטב סויה"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 620,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מסוונג רונרוג",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "מאסטר שף"
+  }
+ },
+ {
   "id": "g7290121162562",
   "name": "מאסטר שף עגבניות מרוסקות חתוך דק - מארז זוג",
   "category": "שימורים",
@@ -1547536,6 +1547729,38 @@
   "privateLabelOf": null,
   "manufacturer": null,
   "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "מאסטר שף"
+  }
+ },
+ {
+  "id": "g7290122634709",
+  "name": "מאסטר שף רוטב להקפצה 700 מ\"ל",
+  "category": "שימורים",
+  "brand": "מאסטר שף",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290122634709",
+  "basePrice": 14.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 9,
+  "conceptId": "stir-fry-sauce",
+  "conceptFamily": {
+   "id": "stir-fry-sauce",
+   "name": "רוטב להקפצה"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 700,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "רוברטו פוד אימפורט ב",
+  "manufacturerKnown": true,
   "verified": false,
   "attrs": {
    "brand": "מאסטר שף"
@@ -1562020,7 +1562245,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "salt",
   "conceptFamily": {
    "id": "salt",
@@ -1567926,7 +1568151,7 @@
  },
  {
   "id": "g7290113192485",
-  "name": "מלפפונים בחומץ 10-12 בית השטה 320 גרם",
+  "name": "מלפפונים בחומץ 10-12 בית השיטה 290 גרם",
   "category": "שימורים",
   "brand": "בית השיטה",
   "unit": "יח'",
@@ -1567935,7 +1568160,7 @@
   "basePrice": 9.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 12,
+  "chains": 13,
   "conceptId": "pickles",
   "conceptFamily": {
    "id": "pickled",
@@ -1581203,7 +1581428,7 @@
   "basePrice": 21.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "jam",
   "conceptFamily": {
    "id": "jam",
@@ -1590445,7 +1590670,7 @@
   "basePrice": 7.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "soup-instant",
   "conceptFamily": {
    "id": "soup",
@@ -1622803,7 +1623028,7 @@
  },
  {
   "id": "g7290013144249",
-  "name": "פודינג שוקולד 95 גרם",
+  "name": "פודינג שוקולד מימונס 95 גרם",
   "category": "שימורים",
   "brand": "מימונס",
   "unit": "יח'",
@@ -1622812,7 +1623037,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 5,
+  "chains": 6,
   "conceptId": null,
   "conceptFamily": null,
   "conceptGroup": null,
@@ -1623130,7 +1623355,7 @@
   "basePrice": 8,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "pasta-fusilli",
   "conceptFamily": {
    "id": "pasta",
@@ -1640605,7 +1640830,7 @@
  },
  {
   "id": "g7290000060781",
-  "name": "פסטה מסולסלים 500 גר פסטה אסם",
+  "name": "פסטה מסולסלים אסם 500 גרם",
   "category": "שימורים",
   "brand": "אסם",
   "unit": "יח'",
@@ -1640614,7 +1640839,7 @@
   "basePrice": 6.5,
   "aliases": [],
   "icon": "🥫",
-  "chains": 13,
+  "chains": 14,
   "conceptId": "pasta-fusilli",
   "conceptFamily": {
    "id": "pasta",
@@ -1658069,41 +1658294,6 @@
   }
  },
  {
-  "id": "g7290013144539",
-  "name": "צבע מאכל אדום 50 גרם",
-  "category": "שימורים",
-  "brand": "מימונס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290013144539",
-  "basePrice": 4.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 8,
-  "conceptId": "food-coloring",
-  "conceptFamily": {
-   "id": "food-coloring",
-   "name": "צבע מאכל"
-  },
-  "conceptGroup": {
-   "id": "pantry-baking",
-   "name": "מוצרי אפייה"
-  },
-  "size": {
-   "value": 50,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מימונס אפיה",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "מימונס"
-  }
- },
- {
   "id": "g7290002007821",
   "name": "צבע מאכל אדום 50 מ\"ל",
   "category": "שימורים",
@@ -1658136,6 +1658326,41 @@
   "verified": false,
   "attrs": {
    "brand": "הנמל"
+  }
+ },
+ {
+  "id": "g7290013144539",
+  "name": "צבע מאכל אדום מימונס 50 גרם",
+  "category": "שימורים",
+  "brand": "מימונס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290013144539",
+  "basePrice": 4.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 9,
+  "conceptId": "food-coloring",
+  "conceptFamily": {
+   "id": "food-coloring",
+   "name": "צבע מאכל"
+  },
+  "conceptGroup": {
+   "id": "pantry-baking",
+   "name": "מוצרי אפייה"
+  },
+  "size": {
+   "value": 50,
+   "unit": "g",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "מימונס אפיה",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "brand": "מימונס"
   }
  },
  {
@@ -1658382,7 +1658607,7 @@
  },
  {
   "id": "g7290013144515",
-  "name": "צבע מאכל צהוב 50 גרם",
+  "name": "צבע מאכל צהוב מימונס 50 גרם",
   "category": "שימורים",
   "brand": "מימונס",
   "unit": "יח'",
@@ -1658391,7 +1658616,7 @@
   "basePrice": 4.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "food-coloring",
   "conceptFamily": {
    "id": "food-coloring",
@@ -1665270,7 +1665495,7 @@
   "basePrice": 14.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "jam",
   "conceptFamily": {
    "id": "jam",
@@ -1698019,6 +1698244,41 @@
   "verified": false
  },
  {
+  "id": "g8858271002887",
+  "name": "רוטב טריאקי 250 מ\"ל",
+  "category": "שימורים",
+  "brand": "מקסצאפ",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8858271002887",
+  "basePrice": 10.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 11,
+  "conceptId": "teriyaki-sauce",
+  "conceptFamily": {
+   "id": "teriyaki-sauce",
+   "name": "רוטב טריאקי"
+  },
+  "conceptGroup": {
+   "id": "pantry-sauces-savory-spreads",
+   "name": "רטבים וממרחים מלוחים"
+  },
+  "size": {
+   "value": 250,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "Yan Wal Yun Corpora",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "brand": "מקסצאפ"
+  }
+ },
+ {
   "id": "g7290108509991",
   "name": "רוטב טריאקי 300 מ\"ל",
   "category": "שימורים",
@@ -1698647,41 +1698907,6 @@
   }
  },
  {
-  "id": "g8858271002887",
-  "name": "רוטב טריאקי מקסצ'אפ 250 מ\"ל",
-  "category": "שימורים",
-  "brand": "מקסצאפ",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8858271002887",
-  "basePrice": 10.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 10,
-  "conceptId": "teriyaki-sauce",
-  "conceptFamily": {
-   "id": "teriyaki-sauce",
-   "name": "רוטב טריאקי"
-  },
-  "conceptGroup": {
-   "id": "pantry-sauces-savory-spreads",
-   "name": "רטבים וממרחים מלוחים"
-  },
-  "size": {
-   "value": 250,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "Yan Wal Yun Corpora",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "brand": "מקסצאפ"
-  }
- },
- {
   "id": "g8858271004300",
   "name": "רוטב טריאקי מקסצ'אפ 700 מ\"ל",
   "category": "שימורים",
@@ -1699035,38 +1699260,6 @@
   "manufacturer": "רמיה סי.וי.",
   "manufacturerKnown": true,
   "verified": true,
-  "attrs": {
-   "brand": "מאסטר שף"
-  }
- },
- {
-  "id": "g7290122634709",
-  "name": "רוטב להקפצה מאסטר שף 700 מ\"ל",
-  "category": "שימורים",
-  "brand": "מאסטר שף",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290122634709",
-  "basePrice": 14.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 8,
-  "conceptId": "stir-fry-sauce",
-  "conceptFamily": {
-   "id": "stir-fry-sauce",
-   "name": "רוטב להקפצה"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 700,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "chain",
-  "privateLabelOf": null,
-  "manufacturer": "רוברטו פוד אימפורט ב",
-  "manufacturerKnown": true,
-  "verified": false,
   "attrs": {
    "brand": "מאסטר שף"
   }
@@ -1701712,41 +1701905,6 @@
    "diet": [
     "low-sodium"
    ],
-   "brand": "מאסטר שף"
-  }
- },
- {
-  "id": "g7290114606592",
-  "name": "רוטב סויה מסורתי מכיל 46% פולי סויה",
-  "category": "שימורים",
-  "brand": "מאסטר שף",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290114606592",
-  "basePrice": 19.2,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 5,
-  "conceptId": "soy-sauce",
-  "conceptFamily": {
-   "id": "soy-sauce",
-   "name": "רוטב סויה"
-  },
-  "conceptGroup": {
-   "id": "pantry-sauces-savory-spreads",
-   "name": "רטבים וממרחים מלוחים"
-  },
-  "size": {
-   "value": 620,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "מסוונג רונרוג",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
    "brand": "מאסטר שף"
   }
  },
@@ -1704489,7 +1704647,7 @@
  },
  {
   "id": "g7290016087222",
-  "name": "רוטב עגבניות מרוכז לשקשוקה פריניר 230 גר",
+  "name": "רוטב עגבניות מרוכז לשקשוקה פריניר 230 גרם",
   "category": "שימורים",
   "brand": "פריניר",
   "unit": "יח'",
@@ -1704498,7 +1704656,7 @@
   "basePrice": 5.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 11,
+  "chains": 12,
   "conceptId": "shakshuka-sauce",
   "conceptFamily": {
    "id": "shakshuka-sauce",
@@ -1707444,10 +1707602,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290112490896",
-  "basePrice": 12.9,
+  "basePrice": 13.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 9,
+  "chains": 10,
   "conceptId": "chili-sauce",
   "conceptFamily": {
    "id": "chili-sauce",
@@ -1710744,42 +1710902,6 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
- },
- {
-  "id": "g7290019233138",
-  "name": "רוטב שקשוקה זיתא 420 גר",
-  "category": "שימורים",
-  "brand": "זיתא",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019233138",
-  "basePrice": 16.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 7,
-  "conceptId": "shakshuka-sauce",
-  "conceptFamily": {
-   "id": "shakshuka-sauce",
-   "name": "רוטב שקשוקה"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 420,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פרלינה ס.פ.א",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "flavour": [
-    "חריפ",
-    "צילי"
-   ],
-   "brand": "זיתא"
-  }
  },
  {
   "id": "g4604248014766",
@@ -1729532,41 +1729654,6 @@
   "verified": false
  },
  {
-  "id": "g7290019603498",
-  "name": "שמן זית כתית מעולה 750 מל",
-  "category": "שימורים",
-  "brand": "מיה",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290019603498",
-  "basePrice": 29.9,
-  "aliases": [],
-  "icon": "🥫",
-  "chains": 5,
-  "conceptId": "oil-olive",
-  "conceptFamily": {
-   "id": "oil",
-   "name": "שמן"
-  },
-  "conceptGroup": {
-   "id": "pantry-oil-vinegar",
-   "name": "שמן, חומץ ומיץ לימון"
-  },
-  "size": {
-   "value": 750,
-   "unit": "ml",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false,
-  "attrs": {
-   "brand": "מיה"
-  }
- },
- {
   "id": "g7290008846219",
   "name": "שמן זית כתית מעולה 750 מל",
   "category": "שימורים",
@@ -1730170,6 +1730257,41 @@
   "manufacturer": null,
   "manufacturerKnown": false,
   "verified": false
+ },
+ {
+  "id": "g7290019603498",
+  "name": "שמן זית כתית מעולה מיה 750 מ\"ל",
+  "category": "שימורים",
+  "brand": "מיה",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290019603498",
+  "basePrice": 31.9,
+  "aliases": [],
+  "icon": "🥫",
+  "chains": 6,
+  "conceptId": "oil-olive",
+  "conceptFamily": {
+   "id": "oil",
+   "name": "שמן"
+  },
+  "conceptGroup": {
+   "id": "pantry-oil-vinegar",
+   "name": "שמן, חומץ ומיץ לימון"
+  },
+  "size": {
+   "value": 750,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
+  "verified": false,
+  "attrs": {
+   "brand": "מיה"
+  }
  },
  {
   "id": "g7290117263389",
@@ -1740463,10 +1740585,10 @@
   "unit": "יח'",
   "isWeighted": false,
   "gtin": "7290100701126",
-  "basePrice": 11.9,
+  "basePrice": 12.9,
   "aliases": [],
   "icon": "🥫",
-  "chains": 5,
+  "chains": 6,
   "conceptId": "beans-mung",
   "conceptFamily": {
    "id": "beans",
@@ -1776222,44 +1776344,6 @@
   }
  },
  {
-  "id": "g8006530259217",
-  "name": "חיתולי פמפרס פרימיום מידה +4",
-  "category": "תינוקות",
-  "brand": "פמפרס",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "8006530259217",
-  "basePrice": 36.9,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 7,
-  "conceptId": "diapers",
-  "conceptFamily": {
-   "id": "diapers",
-   "name": "חיתולים"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 1,
-   "unit": "unit",
-   "count": 26
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "פרוקטר & גמבל",
-  "manufacturerKnown": true,
-  "verified": false,
-  "attrs": {
-   "code": [
-    {
-     "kind": "size",
-     "value": "4"
-    }
-   ],
-   "brand": "פמפרס"
-  }
- },
- {
   "id": "g8700216891134",
   "name": "חיתולי פמפרס פרימיום מידה 2 39 יח",
   "category": "תינוקות",
@@ -1776361,6 +1776445,44 @@
   "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "פרוקטר אנד גמבל",
+  "manufacturerKnown": true,
+  "verified": false,
+  "attrs": {
+   "code": [
+    {
+     "kind": "size",
+     "value": "4"
+    }
+   ],
+   "brand": "פמפרס"
+  }
+ },
+ {
+  "id": "g8006530259217",
+  "name": "חיתולי פמפרס פרימיום מידה 4+ 26 יח",
+  "category": "תינוקות",
+  "brand": "פמפרס",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "8006530259217",
+  "basePrice": 37.9,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 8,
+  "conceptId": "diapers",
+  "conceptFamily": {
+   "id": "diapers",
+   "name": "חיתולים"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 1,
+   "unit": "unit",
+   "count": 26
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "פרוקטר & גמבל",
   "manufacturerKnown": true,
   "verified": false,
   "attrs": {
@@ -1791014,38 +1791136,6 @@
   }
  },
  {
-  "id": "g7290003026029",
-  "name": "קמיל בלו סנסטיב שמפו לתינוק",
-  "category": "תינוקות",
-  "brand": "קמיל בלו",
-  "unit": "יח'",
-  "isWeighted": false,
-  "gtin": "7290003026029",
-  "basePrice": 19.2,
-  "aliases": [],
-  "icon": "🍼",
-  "chains": 9,
-  "conceptId": "shampoo-kids",
-  "conceptFamily": {
-   "id": "shampoo",
-   "name": "שמפו"
-  },
-  "conceptGroup": null,
-  "size": {
-   "value": 500,
-   "unit": "g",
-   "count": 1
-  },
-  "sizeSource": "name",
-  "privateLabelOf": null,
-  "manufacturer": "ד\"ר פישר",
-  "manufacturerKnown": true,
-  "verified": true,
-  "attrs": {
-   "brand": "קמיל בלו"
-  }
- },
- {
   "id": "g7290003026197",
   "name": "קמיל בלו סנסיטיב שמן גוף טיפולי לתינוק",
   "category": "תינוקות",
@@ -1791107,6 +1791197,38 @@
   "verified": true,
   "attrs": {
    "brand": "ד ר פישר"
+  }
+ },
+ {
+  "id": "g7290003026029",
+  "name": "קמיל בלו סנסיטיב שמפו אלדמע ד\"ר פישר 500 מ\"ל",
+  "category": "תינוקות",
+  "brand": "קמיל בלו",
+  "unit": "יח'",
+  "isWeighted": false,
+  "gtin": "7290003026029",
+  "basePrice": 19.9,
+  "aliases": [],
+  "icon": "🍼",
+  "chains": 10,
+  "conceptId": "shampoo-kids",
+  "conceptFamily": {
+   "id": "shampoo",
+   "name": "שמפו"
+  },
+  "conceptGroup": null,
+  "size": {
+   "value": 500,
+   "unit": "ml",
+   "count": 1
+  },
+  "sizeSource": "name",
+  "privateLabelOf": null,
+  "manufacturer": "ד\"ר פישר",
+  "manufacturerKnown": true,
+  "verified": true,
+  "attrs": {
+   "brand": "קמיל בלו"
   }
  },
  {

@@ -1,19 +1,19 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T04:47:22.441Z",
- "count": 2092,
+ "generatedAt": "2027-01-02T05:15:58.968Z",
+ "count": 2096,
  "byRule": {
   "label-vs-rules": 427,
   "concept-category": 164,
-  "size-disagreement": 618,
-  "name-disagreement": 603,
+  "size-disagreement": 620,
+  "name-disagreement": 604,
   "truncated-name": 37,
   "type-word": 32,
   "department-contradiction": 17,
   "attrs-conflict": 36,
-  "typed-minority-lost": 243,
-  "typed-majority-lost": 29,
-  "barcode-collision": 10
+  "typed-minority-lost": 242,
+  "typed-majority-lost": 30,
+  "barcode-collision": 11
  },
  "items": [
   {
@@ -4691,6 +4691,25 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "mck קוראת לברקוד \"בולגריות מסורתית 16%\", השאר: \"גד בולגרית 16% 250ג\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290006040619",
+   "name": "גבינה טבורוג 5% במשקל",
+   "category": "חלב וביצים",
+   "conceptId": "tvorog-cheese",
+   "chains": 2,
+   "names": [
+    "shufersal: גבינה טבורוג 5% במשקל",
+    "shukcity: טובורג 5%"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "shufersal קוראת לברקוד \"גבינה טבורוג 5% במשקל\", השאר: \"טובורג 5%\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -15295,20 +15314,21 @@
    "name": "נודלס של מסעדות - אטריות נודלס מבושלות ומצוננות להקפצה",
    "category": "מעדנייה",
    "conceptId": "noodles",
-   "chains": 9,
+   "chains": 10,
    "names": [
     "carrefour: נודלס של מסעדות זוג",
     "hazihinam: נודלס של מסעדות - אטריות נודלס מבושלות ומצוננות להקפצה",
     "mck: נודלס של מסעדות מאדאם פרז",
     "yochananof_b: נודלס של מסעדות 400",
     "shufersal: נודלס של מסעדות 400 גרם",
+    "shukcity: נודלס של מסעדות זוגלובק 400 גרם",
     "tivtaam: נודלס 300 גרם מאדאם פרז"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 2unit (\"נודלס של מסעדות זוג\") / 400g (\"נודלס של מסעדות 400 גרם\") / 300g (\"נודלס 300 גרם מאדאם פרז\"); נבחר 400g",
+     "detail": "גדלים שונים מהשמות: 2unit (\"נודלס של מסעדות זוג\") / 400g (\"נודלס של מסעדות זוגלובק 400 גרם\") / 300g (\"נודלס 300 גרם מאדאם פרז\"); נבחר 400g",
      "suggestion": "לאשר את הגודל ברשומה"
     },
     {
@@ -24271,29 +24291,6 @@
    ]
   },
   {
-   "id": "g7290116536217",
-   "name": "נשנושים חטיף שיבולת שועל וסלק 200 גרם",
-   "category": "מאפים ולחם",
-   "conceptId": null,
-   "chains": 8,
-   "names": [
-    "quik: נשנושים פלוס חטיף עם",
-    "victory: נשנושים פלוס עם סלק",
-    "ramilevy: נשנושים פלוס שיבולת",
-    "shufersal: חטיף נשנושים+סלק 200ג",
-    "tivtaam: נשנושים חטיף שיבולת שועל וסלק 200 גרם",
-    "yochananof: נשנושים פלוס חטיף שי"
-   ],
-   "checks": [
-    {
-     "rule": "label-vs-rules",
-     "priority": "low",
-     "detail": "התווית מאפים ולחם, מילות המפתח אומרות חטיפים וממתקים",
-     "suggestion": "לאשר או לתקן את התווית"
-    }
-   ]
-  },
-  {
    "id": "g7290112495105",
    "name": "נשנושים טעם שמנת בצל בייגל בייגל 260 גרם",
    "category": "מאפים ולחם",
@@ -24334,6 +24331,30 @@
     "shukcity: נשנושי קרקר עיגולים מלח בייגל בייגל 300 גרם",
     "tivtaam: נישנושים עגול מלוח 300 גרם",
     "yochananof_b: נשנושי קרקר עגולים מ"
+   ],
+   "checks": [
+    {
+     "rule": "label-vs-rules",
+     "priority": "low",
+     "detail": "התווית מאפים ולחם, מילות המפתח אומרות חטיפים וממתקים",
+     "suggestion": "לאשר או לתקן את התווית"
+    }
+   ]
+  },
+  {
+   "id": "g7290116536217",
+   "name": "נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+   "category": "מאפים ולחם",
+   "conceptId": null,
+   "chains": 9,
+   "names": [
+    "quik: נשנושים פלוס חטיף עם",
+    "victory: נשנושים פלוס עם סלק",
+    "ramilevy: נשנושים פלוס שיבולת",
+    "shufersal: חטיף נשנושים+סלק 200ג",
+    "shukcity: נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+    "tivtaam: נשנושים חטיף שיבולת שועל וסלק 200 גרם",
+    "yochananof: נשנושים פלוס חטיף שי"
    ],
    "checks": [
     {
@@ -26686,6 +26707,29 @@
    ]
   },
   {
+   "id": "g7290005996078",
+   "name": "סלמי סרוולט הונגרי יחיעם 150 גרם",
+   "category": "מעדנייה",
+   "conceptId": "sausage-servelat",
+   "chains": 8,
+   "names": [
+    "quik: סלמי סרוולט הונגרי 1",
+    "hazihinam: סרוולט הסגנון הונגרי יחיעם",
+    "keshet: סרוולט הונגרי יחיעם",
+    "ramilevy: סרוולט הונגרי פרימיו",
+    "shukcity: סלמי סרוולט הונגרי יחיעם 150 גרם",
+    "yochananof_b: סרוולט הונגרי 125 גר"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 150g (\"סלמי סרוולט הונגרי יחיעם 150 גרם\") / 125g (\"סרוולט הונגרי 125 גר\"); נבחר 125g",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
    "id": "g7290016150117",
    "name": "סלק בוואקום 500 גרם",
    "category": "מעדנייה",
@@ -29022,18 +29066,19 @@
    "name": "ספרינג ענבים 250(4)",
    "category": "משקאות",
    "conceptId": "juice-grape",
-   "chains": 5,
+   "chains": 6,
    "names": [
     "victory: ספרינג ענבים 250(4)",
     "osherad: מארז ספרינג ענבים 4*",
     "ramilevy: ספרינג ענבים 4*250 מ",
+    "shukcity: ספרינג ענבים 4*250 מ\"ל",
     "yochananof: ספרינג ענבים 250 מ\"ל"
    ],
    "checks": [
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 1000ml (\"ספרינג ענבים 4*250 מ\") / 250ml (\"ספרינג ענבים 250 מ\"ל\"); נבחר 1000ml",
+     "detail": "גדלים שונים מהשמות: 1000ml (\"ספרינג ענבים 4*250 מ\"ל\") / 250ml (\"ספרינג ענבים 250 מ\"ל\"); נבחר 1000ml",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -30094,7 +30139,7 @@
    "name": "תערובת נסקפה קפוצ'ינו בטעם וניל- 8 מנות אישיות",
    "category": "משקאות",
    "conceptId": "coffee-instant",
-   "chains": 9,
+   "chains": 10,
    "names": [
     "quik: תערובת נסקפה קפוצ'ינ",
     "hazihinam: תערובת נסקפה קפוצ'ינו בטעם וניל- 8 מנות אישיות",
@@ -30102,6 +30147,7 @@
     "mck: תערובת נסקפה קפוצ'ינו בטעם וניל",
     "ramilevy: נסקפה קפוצ'ינו טעם ו",
     "shufersal: נסקפה קפוצינו וניל100ג",
+    "shukcity: נסקפה קפוצ'ינו וניל 8*17 גרם",
     "tivtaam: נסקפה קפוצינו וניל 8*17 גרם",
     "yochananof: נס קפה קפוצינו וניל"
    ],
@@ -34312,12 +34358,13 @@
    "name": "חלב כחוש מרוכז וממותק",
    "category": "שימורים",
    "conceptId": "condensed-milk",
-   "chains": 11,
+   "chains": 12,
    "names": [
     "ybitan: וילי פוד חלב מרוכז מ",
     "victory: חלב כחוש מרוכז וממותק",
     "osherad: חלב מרוכז ממותק וילי",
     "ramilevy: חלב מרוכז וממותק ויל",
+    "shukcity: חלב כחוש מרוכז וממותק בתוספת שמן צמחי ויליפוד 397 גרם",
     "tivtaam: חלב מרוכז ממותק וילי פוד 397 גר",
     "yochananof_b: חלב מרוכז"
    ],
@@ -35002,6 +35049,28 @@
    ]
   },
   {
+   "id": "g7290122634709",
+   "name": "מאסטר שף רוטב להקפצה 700 מ\"ל",
+   "category": "שימורים",
+   "conceptId": "stir-fry-sauce",
+   "chains": 9,
+   "names": [
+    "quik: מאסטר שף רוטב להקפצה",
+    "mck: רוטב להקפצה",
+    "shukcity: מאסטר שף רוטב להקפצה 700 מ\"ל",
+    "tivtaam: רוטב להקפצה מאסטר שף 700 מ\"ל",
+    "yochananof_b: רוטב סויה מנה 500מל"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 700ml (\"רוטב להקפצה מאסטר שף 700 מ\"ל\") / 500ml (\"רוטב סויה מנה 500מל\"); נבחר 700ml",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
    "id": "g7290000209371",
    "name": "מארז גרעיני תירס מתוק 200x3 גר יכין",
    "category": "שימורים",
@@ -35511,10 +35580,10 @@
   },
   {
    "id": "g7290113192485",
-   "name": "מלפפונים בחומץ 10-12 בית השטה 320 גרם",
+   "name": "מלפפונים בחומץ 10-12 בית השיטה 290 גרם",
    "category": "שימורים",
    "conceptId": "pickles",
-   "chains": 12,
+   "chains": 13,
    "names": [
     "quik: מלפפון בחומץ 12-10 ב",
     "hazihinam: מלפפונים בחומץ בינוניים 10-12",
@@ -35523,6 +35592,7 @@
     "osherad: מלפפון בחומץ 10-12 ב",
     "ramilevy: מלפפון בחומץ 10-12 2",
     "shufersal: מלפפונים חומץ10-12 560 ג",
+    "shukcity: מלפפונים בחומץ 10-12 בית השיטה 290 גרם",
     "tivtaam: מלפפונים בחומץ 10-12 בית השטה 320 גרם",
     "victory: מלפפון בחומץ 10-12 A2 בית השיטה",
     "yochananof_b: מלפפון בחומץ 12-10 5"
@@ -35531,7 +35601,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 560g (\"מלפפונים חומץ10-12 560 ג\") / 320g (\"מלפפונים בחומץ 10-12 בית השטה 320 גרם\"); נבחר 560g",
+     "detail": "גדלים שונים מהשמות: 560g (\"מלפפונים חומץ10-12 560 ג\") / 290g (\"מלפפונים בחומץ 10-12 בית השיטה 290 גרם\") / 320g (\"מלפפונים בחומץ 10-12 בית השטה 320 גרם\"); נבחר 560g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -36069,6 +36139,33 @@
      "priority": "low",
      "detail": "התווית שימורים, מילות המפתח אומרות בית וכלים",
      "suggestion": "לאשר או לתקן את התווית"
+    }
+   ]
+  },
+  {
+   "id": "g7290112490216",
+   "name": "נמס בכוס זוג מרק בטעם עוף עם קרוטונים קנור",
+   "category": "שימורים",
+   "conceptId": "soup-instant",
+   "chains": 14,
+   "names": [
+    "ybitan: נמס בכוס בטעם עוף קר",
+    "hazihinam: נמס בכוס זוג מרק בטעם עוף עם קרוטונים קנור",
+    "keshet: נמס בכוס בטעם עוף 48",
+    "victory: נמס בכוס ט.עוף-ר.טבעיים",
+    "osherad: מרק נמס עוף עם קרוטו",
+    "ramilevy: נמס בכוס טעם עוף וקר",
+    "shufersal: נמס בכוס מרק עוף2*24ג",
+    "shukcity: נמס בכוס ט.עוף קרוטנים ר.טבעיים קנור 56 גרם",
+    "tivtaam: מרק קנור נמס בכוס עוף וקרוטונים 48 גרם",
+    "yochananof_b: נמס בכוס ט.עוף קרוטו"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 2unit (\"נמס בכוס זוג מרק בטעם עוף עם קרוטונים קנור\") / 48g (\"מרק קנור נמס בכוס עוף וקרוטונים 48 גרם\") / 56g (\"נמס בכוס ט.עוף קרוטנים ר.טבעיים קנור 56 גרם\"); נבחר 48g",
+     "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
   },
@@ -36697,14 +36794,15 @@
   },
   {
    "id": "g7290013144249",
-   "name": "פודינג שוקולד 95 גרם",
+   "name": "פודינג שוקולד מימונס 95 גרם",
    "category": "שימורים",
    "conceptId": null,
-   "chains": 5,
+   "chains": 6,
    "names": [
     "yochananof_b: פודינג שוקולד 95 גרם",
     "mck: פודינג שוקולד",
-    "ramilevy: מיימונס פודינג שוקול"
+    "ramilevy: מיימונס פודינג שוקול",
+    "shukcity: פודינג שוקולד מימונס 95 גרם"
    ],
    "checks": [
     {
@@ -37770,27 +37868,6 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 370g (\"רוטב טריאקי קנור 370 גרם בד\"צ\") / 370ml (\"רוטב קנור טריאקי 370 מל\") / 4440g (\"רוטב טריאקי 12X370גר קנור\"); נבחר 370g",
-     "suggestion": "לאשר את הגודל ברשומה"
-    }
-   ]
-  },
-  {
-   "id": "g7290122634709",
-   "name": "רוטב להקפצה מאסטר שף 700 מ\"ל",
-   "category": "שימורים",
-   "conceptId": "stir-fry-sauce",
-   "chains": 8,
-   "names": [
-    "quik: מאסטר שף רוטב להקפצה",
-    "mck: רוטב להקפצה",
-    "tivtaam: רוטב להקפצה מאסטר שף 700 מ\"ל",
-    "yochananof_b: רוטב סויה מנה 500מל"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 700ml (\"רוטב להקפצה מאסטר שף 700 מ\"ל\") / 500ml (\"רוטב סויה מנה 500מל\"); נבחר 700ml",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -45267,6 +45344,50 @@
    ]
   },
   {
+   "id": "g7290116536217",
+   "name": "נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+   "category": "מאפים ולחם",
+   "conceptId": null,
+   "chains": 9,
+   "names": [
+    "carrefour: נשנושים פלוס חטיף עם",
+    "mck: נשנושים פלוס עם סלק",
+    "quik: נשנושים פלוס חטיף עם",
+    "ramilevy: נשנושים פלוס שיבולת",
+    "shufersal: חטיף נשנושים+סלק 200ג",
+    "shukcity: נשנושים פלוס חטיף עם שיבולת שועל וסלק 200 גרם",
+    "tivtaam: נשנושים חטיף שיבולת שועל וסלק 200 גרם",
+    "victory: נשנושים פלוס עם סלק",
+    "yochananof: נשנושים פלוס חטיף שי"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner corn-snack-other (5 chain(s): mck, ramilevy, shufersal, victory, yochananof) rejected by cereal-bar (4 chain(s): carrefour, quik, shukcity, tivtaam)",
+     "gtin": "7290116536217",
+     "winner": "corn-snack-other",
+     "rejecting": [
+      "cereal-bar"
+     ],
+     "winnerChains": [
+      "mck",
+      "ramilevy",
+      "shufersal",
+      "victory",
+      "yochananof"
+     ],
+     "typedChains": [
+      "carrefour",
+      "quik",
+      "shukcity",
+      "tivtaam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g5900951321221",
    "name": "סוכריות אם אנד אמס M&M מיני'ס שוקולד חלב",
    "category": "חטיפים וממתקים",
@@ -46267,48 +46388,6 @@
    ]
   },
   {
-   "id": "g7290116536217",
-   "name": "נשנושים חטיף שיבולת שועל וסלק 200 גרם",
-   "category": "מאפים ולחם",
-   "conceptId": null,
-   "chains": 8,
-   "names": [
-    "carrefour: נשנושים פלוס חטיף עם",
-    "mck: נשנושים פלוס עם סלק",
-    "quik: נשנושים פלוס חטיף עם",
-    "ramilevy: נשנושים פלוס שיבולת",
-    "shufersal: חטיף נשנושים+סלק 200ג",
-    "tivtaam: נשנושים חטיף שיבולת שועל וסלק 200 גרם",
-    "victory: נשנושים פלוס עם סלק",
-    "yochananof: נשנושים פלוס חטיף שי"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner corn-snack-other (7 chain(s): carrefour, mck, quik, ramilevy, shufersal, victory, yochananof) rejected by cereal-bar (1 chain(s): tivtaam)",
-     "gtin": "7290116536217",
-     "winner": "corn-snack-other",
-     "rejecting": [
-      "cereal-bar"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "mck",
-      "quik",
-      "ramilevy",
-      "shufersal",
-      "victory",
-      "yochananof"
-     ],
-     "typedChains": [
-      "tivtaam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290002026358",
    "name": "צ'יפס בטטה זיגזג טוגני בטטה עבים מוקפאים",
    "category": "מעדנייה",
@@ -46621,6 +46700,48 @@
      ],
      "typedChains": [
       "carrefour"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290005996078",
+   "name": "סלמי סרוולט הונגרי יחיעם 150 גרם",
+   "category": "מעדנייה",
+   "conceptId": "sausage-servelat",
+   "chains": 8,
+   "names": [
+    "carrefour: סלמי סרוולט הונגרי 1",
+    "hazihinam: סרוולט הסגנון הונגרי יחיעם",
+    "keshet: סרוולט הונגרי יחיעם",
+    "quik: סלמי סרוולט הונגרי 1",
+    "ramilevy: סרוולט הונגרי פרימיו",
+    "shukcity: סלמי סרוולט הונגרי יחיעם 150 גרם",
+    "yochananof: סרוולט הונגרי 125 גר",
+    "yochananof_b: סרוולט הונגרי 125 גר"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner sausage-servelat (5 chain(s): hazihinam, keshet, ramilevy, yochananof, yochananof_b) rejected by salami (3 chain(s): carrefour, quik, shukcity)",
+     "gtin": "7290005996078",
+     "winner": "sausage-servelat",
+     "rejecting": [
+      "salami"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "keshet",
+      "ramilevy",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "carrefour",
+      "quik",
+      "shukcity"
      ],
      "suggestion": null
     }
@@ -47613,46 +47734,6 @@
    ]
   },
   {
-   "id": "g7290005996078",
-   "name": "סרוולט הסגנון הונגרי יחיעם",
-   "category": "מעדנייה",
-   "conceptId": "sausage-servelat",
-   "chains": 7,
-   "names": [
-    "carrefour: סלמי סרוולט הונגרי 1",
-    "hazihinam: סרוולט הסגנון הונגרי יחיעם",
-    "keshet: סרוולט הונגרי יחיעם",
-    "quik: סלמי סרוולט הונגרי 1",
-    "ramilevy: סרוולט הונגרי פרימיו",
-    "yochananof: סרוולט הונגרי 125 גר",
-    "yochananof_b: סרוולט הונגרי 125 גר"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner sausage-servelat (5 chain(s): hazihinam, keshet, ramilevy, yochananof, yochananof_b) rejected by salami (2 chain(s): carrefour, quik)",
-     "gtin": "7290005996078",
-     "winner": "sausage-servelat",
-     "rejecting": [
-      "salami"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "keshet",
-      "ramilevy",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "carrefour",
-      "quik"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g3600541928275",
    "name": "מים מיסלריים דו-פאזיים מסיר איפור עמיד במים",
    "category": "טיפוח ויופי",
@@ -48336,6 +48417,44 @@
      ],
      "typedChains": [
       "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290019204305",
+   "name": "פסטרמה עוף טוב ברביקיו צרובה על הגריל 350 גרם",
+   "category": "מעדנייה",
+   "conceptId": "pastrami-other",
+   "chains": 6,
+   "names": [
+    "carrefour: פסטרמה ברביקיו עוף ט",
+    "hazihinam: פסטרמה עוף טוב ברביקיו 350 גרם",
+    "mck: פסטרמה עוף טוב ברביקיו צרובה על הגריל 350 גרם",
+    "ramilevy: פסטרמה בקביקיו 350 ג",
+    "shufersal: פסטרמה ברביקיו 350 גרם",
+    "shukcity: עוף טוב פסטרמה ברביקיו 350 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner pastrami-other (5 chain(s): hazihinam, mck, ramilevy, shufersal, shukcity) rejected by pastrami-chicken (1 chain(s): carrefour)",
+     "gtin": "7290019204305",
+     "winner": "pastrami-other",
+     "rejecting": [
+      "pastrami-chicken"
+     ],
+     "winnerChains": [
+      "hazihinam",
+      "mck",
+      "ramilevy",
+      "shufersal",
+      "shukcity"
+     ],
+     "typedChains": [
+      "carrefour"
      ],
      "suggestion": null
     }
@@ -49422,42 +49541,6 @@
    ]
   },
   {
-   "id": "g7290019204305",
-   "name": "פסטרמה עוף טוב ברביקיו צרובה על הגריל 350 גרם",
-   "category": "מעדנייה",
-   "conceptId": "pastrami-other",
-   "chains": 5,
-   "names": [
-    "carrefour: פסטרמה ברביקיו עוף ט",
-    "hazihinam: פסטרמה עוף טוב ברביקיו 350 גרם",
-    "mck: פסטרמה עוף טוב ברביקיו צרובה על הגריל 350 גרם",
-    "ramilevy: פסטרמה בקביקיו 350 ג",
-    "shufersal: פסטרמה ברביקיו 350 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner pastrami-other (4 chain(s): hazihinam, mck, ramilevy, shufersal) rejected by pastrami-chicken (1 chain(s): carrefour)",
-     "gtin": "7290019204305",
-     "winner": "pastrami-other",
-     "rejecting": [
-      "pastrami-chicken"
-     ],
-     "winnerChains": [
-      "hazihinam",
-      "mck",
-      "ramilevy",
-      "shufersal"
-     ],
-     "typedChains": [
-      "carrefour"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290000152943",
    "name": "סלמי+פסטרמה כפרית עוף טוב 700 גרם מארז זוגי",
    "category": "מעדנייה",
@@ -49766,6 +49849,40 @@
      ],
      "typedChains": [
       "ramilevy"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290002538325",
+   "name": "קרמבו ארטיק מוקה 8 יחידות",
+   "category": "חטיפים וממתקים",
+   "conceptId": "krembo",
+   "chains": 4,
+   "names": [
+    "ramilevy: קרמבו 8יח ארטיק מוקה",
+    "shukcity: קרמבו ארטיק מוקה 8 יחידות",
+    "yochananof: קרמבו בטעם מוקה \"ארט",
+    "yochananof_b: קרמבו בטעם מוקה \"ארט"
+   ],
+   "checks": [
+    {
+     "rule": "typed-majority-lost",
+     "priority": "high",
+     "detail": "vote winner krembo (2 chain(s): yochananof, yochananof_b) rejected by icecream-multipack (2 chain(s): ramilevy, shukcity)",
+     "gtin": "7290002538325",
+     "winner": "krembo",
+     "rejecting": [
+      "icecream-multipack"
+     ],
+     "winnerChains": [
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "ramilevy",
+      "shukcity"
      ],
      "suggestion": null
     }
@@ -50602,38 +50719,6 @@
      ],
      "typedChains": [
       "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290002538325",
-   "name": "קרמבו 8יח ארטיק מוקה",
-   "category": "חטיפים וממתקים",
-   "conceptId": "krembo",
-   "chains": 3,
-   "names": [
-    "ramilevy: קרמבו 8יח ארטיק מוקה",
-    "yochananof: קרמבו בטעם מוקה \"ארט",
-    "yochananof_b: קרמבו בטעם מוקה \"ארט"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner krembo (2 chain(s): yochananof, yochananof_b) rejected by icecream-multipack (1 chain(s): ramilevy)",
-     "gtin": "7290002538325",
-     "winner": "krembo",
-     "rejecting": [
-      "icecream-multipack"
-     ],
-     "winnerChains": [
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "ramilevy"
      ],
      "suggestion": null
     }
@@ -51852,6 +51937,46 @@
         "price": 79,
         "weighed": true,
         "conceptId": "blue-cheese"
+       }
+      ]
+     ],
+     "suggestion": "config/products/foreign-barcode-rows.json"
+    }
+   ]
+  },
+  {
+   "id": "g7290004645267",
+   "name": "פילה נסיכת הנילוס פרוס קפוא רוזנרס",
+   "category": "בשר ועוף",
+   "conceptId": "nile-perch-frozen",
+   "chains": 2,
+   "names": [
+    "shufersal: נילוס פרוס L לפי משקל",
+    "shukcity: פילה נסיכת הנילוס פרוס קפוא רוזנרס"
+   ],
+   "checks": [
+    {
+     "rule": "barcode-collision",
+     "priority": "low",
+     "detail": "concepts differ: shufersal \"נילוס פרוס L לפי משקל\" kg 59.9 nile-perch | shukcity \"פילה נסיכת הנילוס פרוס קפוא רוזנרס\" kg 79.9 nile-perch-frozen",
+     "gtin": "7290004645267",
+     "clusters": [
+      [
+       {
+        "chain": "shufersal",
+        "name": "נילוס פרוס L לפי משקל",
+        "price": 59.9,
+        "weighed": true,
+        "conceptId": "nile-perch"
+       }
+      ],
+      [
+       {
+        "chain": "shukcity",
+        "name": "פילה נסיכת הנילוס פרוס קפוא רוזנרס",
+        "price": 79.9,
+        "weighed": true,
+        "conceptId": "nile-perch-frozen"
        }
       ]
      ],

@@ -1359,7 +1359,7 @@
  },
  {
   "id": "g7290004257101",
-  "name": "אנטריקוט דקדק עטרה 2",
+  "name": "אנטריקוט דקדק 250 גרם קפוא עטרה",
   "category": "בשר ועוף",
   "brand": "עטרה",
   "unit": "יח'",
@@ -1368,8 +1368,8 @@
   "basePrice": 24.9,
   "aliases": [],
   "icon": "🍗",
-  "chains": 2,
-  "conceptId": "beef-entrecote",
+  "chains": 3,
+  "conceptId": "beef-entrecote-frozen",
   "conceptFamily": {
    "id": "beef",
    "name": "בקר"
@@ -1383,7 +1383,7 @@
    "unit": "g",
    "count": 1
   },
-  "sizeSource": "chain",
+  "sizeSource": "name",
   "privateLabelOf": null,
   "manufacturer": "עטרה",
   "manufacturerKnown": true,
@@ -22348,34 +22348,6 @@
   "verified": true
  },
  {
-  "id": "g7290004645267",
-  "name": "נילוס פרוס L לפי משקל",
-  "category": "בשר ועוף",
-  "brand": "רוזנרס",
-  "unit": "ק\"ג",
-  "isWeighted": true,
-  "gtin": "7290004645267",
-  "basePrice": 59.9,
-  "aliases": [],
-  "icon": "🍗",
-  "chains": 1,
-  "conceptId": "nile-perch",
-  "conceptFamily": {
-   "id": "nile",
-   "name": "פילה נסיכת הנילוס"
-  },
-  "conceptGroup": {
-   "id": "meat-fish",
-   "name": "דגים"
-  },
-  "size": null,
-  "sizeSource": null,
-  "privateLabelOf": null,
-  "manufacturer": null,
-  "manufacturerKnown": false,
-  "verified": false
- },
- {
   "id": "g7290001934715",
   "name": "נסיכת הנילוס פרוס לל",
   "category": "בשר ועוף",
@@ -30546,7 +30518,7 @@
    "פילה נסיכת הנילוס קפוא"
   ],
   "icon": "🍗",
-  "chains": 6,
+  "chains": 7,
   "conceptId": "nile-perch-frozen",
   "conceptFamily": {
    "id": "nile",
@@ -30577,6 +30549,11 @@
    {
     "chain": "hazihinam",
     "name": "נתחי פילה נסיכת הנילוס קפוא",
+    "price": 59.9
+   },
+   {
+    "chain": "shufersal",
+    "name": "נילוס פרוס L לפי משקל",
     "price": 59.9
    },
    {
@@ -30689,6 +30666,34 @@
   "privateLabelOf": null,
   "manufacturer": "מזון מן הטבע",
   "manufacturerKnown": true,
+  "verified": false
+ },
+ {
+  "id": "g7290004645267",
+  "name": "פילה נסיכת הנילוס פרוס קפוא רוזנרס",
+  "category": "בשר ועוף",
+  "brand": "רוזנרס",
+  "unit": "ק\"ג",
+  "isWeighted": true,
+  "gtin": "7290004645267",
+  "basePrice": 79.9,
+  "aliases": [],
+  "icon": "🍗",
+  "chains": 2,
+  "conceptId": "nile-perch-frozen",
+  "conceptFamily": {
+   "id": "nile",
+   "name": "פילה נסיכת הנילוס"
+  },
+  "conceptGroup": {
+   "id": "meat-fish",
+   "name": "דגים"
+  },
+  "size": null,
+  "sizeSource": null,
+  "privateLabelOf": null,
+  "manufacturer": null,
+  "manufacturerKnown": false,
   "verified": false
  },
  {
@@ -47155,7 +47160,7 @@
    "שריר בקר טרי"
   ],
   "icon": "🍗",
-  "chains": 10,
+  "chains": 11,
   "conceptId": "beef-shank",
   "conceptFamily": {
    "id": "beef",
@@ -47222,6 +47227,11 @@
     "chain": "keshet",
     "name": "קוביות שריר לקדרה טר",
     "price": 79.9
+   },
+   {
+    "chain": "shukcity",
+    "name": "שריר 8 חלק טרי",
+    "price": 89.9
    },
    {
     "chain": "carrefour",
