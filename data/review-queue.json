@@ -1,19 +1,19 @@
 {
  "version": 1,
- "generatedAt": "2027-01-02T05:15:58.968Z",
- "count": 2096,
+ "generatedAt": "2027-01-02T06:12:31.560Z",
+ "count": 2101,
  "byRule": {
   "label-vs-rules": 427,
   "concept-category": 164,
-  "size-disagreement": 620,
-  "name-disagreement": 604,
+  "size-disagreement": 621,
+  "name-disagreement": 605,
   "truncated-name": 37,
-  "type-word": 32,
+  "type-word": 33,
   "department-contradiction": 17,
-  "attrs-conflict": 36,
+  "attrs-conflict": 35,
   "typed-minority-lost": 242,
-  "typed-majority-lost": 30,
-  "barcode-collision": 11
+  "typed-majority-lost": 31,
+  "barcode-collision": 13
  },
  "items": [
   {
@@ -474,11 +474,12 @@
    "name": "מארז מיקס מיני טורטית ומיני טורטית לבנה",
    "category": "חטיפים וממתקים",
    "conceptId": null,
-   "chains": 4,
+   "chains": 5,
    "names": [
     "carrefour: שקית משפחתית מיקס טו",
     "hazihinam: מארז מיקס מיני טורטית ומיני טורטית לבנה",
     "mck: משפחתית מיקס טורטית",
+    "osherad: מיני טורטית ומיני טו",
     "yochananof: עלית"
    ],
    "checks": [
@@ -1085,10 +1086,11 @@
    "name": "מארז קפה לנדוור לבוקר 3 יח 100 גרם",
    "category": "משקאות",
    "conceptId": "coffee-roasted-other",
-   "chains": 5,
+   "chains": 6,
    "names": [
     "keshet: שלישית קפה טחון לנדו",
     "mck: המקורי מארז שלישיה כלפ 3*100",
+    "osherad: מארז קפה טורקי לנדוו",
     "ramilevy: קפה כחול לנדוור שליש",
     "shukcity: שלישיית קפה כחול לנדוור 100 גרם",
     "tivtaam: מארז קפה לנדוור לבוקר 3 יח 100 גרם"
@@ -1740,10 +1742,11 @@
    "name": "אצבעות שניצל שומשום 1 ק\"ג",
    "category": "בשר ועוף",
    "conceptId": "chicken-nuggets",
-   "chains": 2,
+   "chains": 3,
    "names": [
     "keshet: אצבעות שניצל עוף טוב",
-    "mck: אצבעות שניצל שומשום 1 ק\"ג"
+    "mck: אצבעות שניצל שומשום 1 ק\"ג",
+    "osherad: אצבעות שניצל שומשום"
    ],
    "checks": [
     {
@@ -1867,6 +1870,25 @@
      "priority": "high",
      "detail": "מושג טרי \"פילה לברק (קפוא)\" על שם שאומר מוצר מעובד: \"פילה דג לברק קפוא עם עור בציפוי קרח מכיל 80% דג\"",
      "suggestion": "conceptId: null או מושג מעובד"
+    }
+   ]
+  },
+  {
+   "id": "g7290008455893",
+   "name": "פרגיות טרי לנדא לפי משקל",
+   "category": "בשר ועוף",
+   "conceptId": "chicken-thigh-fillet",
+   "chains": 2,
+   "names": [
+    "osherad: פרגית עוף טרי אחדות",
+    "shufersal: פרגיות טרי לנדא לפי משקל"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "osherad קוראת לברקוד \"פרגית עוף טרי אחדות\", השאר: \"פרגיות טרי לנדא לפי משקל\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
   },
@@ -2053,6 +2075,24 @@
      "rule": "type-word",
      "priority": "high",
      "detail": "מושג טרי \"נגיסי עוף / שניצלונים\" על שם שאומר מוצר מעובד: \"שניצל מיני דינוזאור 600ג\"",
+     "suggestion": "conceptId: null או מושג מעובד"
+    }
+   ]
+  },
+  {
+   "id": "g7290003360970",
+   "name": "שניצלוני שומשום אחדו",
+   "category": "בשר ועוף",
+   "conceptId": "chicken-nuggets",
+   "chains": 1,
+   "names": [
+    "osherad: שניצלוני שומשום אחדו"
+   ],
+   "checks": [
+    {
+     "rule": "type-word",
+     "priority": "high",
+     "detail": "מושג טרי \"נגיסי עוף / שניצלונים\" על שם שאומר מוצר מעובד: \"שניצלוני שומשום אחדו\"",
      "suggestion": "conceptId: null או מושג מעובד"
     }
    ]
@@ -3505,13 +3545,12 @@
    "name": "מסטיק מאסט קראנצ' בטעם תות ללא סוכר",
    "category": "חטיפים וממתקים",
    "conceptId": "gum",
-   "chains": 9,
+   "chains": 8,
    "names": [
     "carrefour: מאסט קראנצ' בטעם אפר",
     "hazihinam: מסטיק מאסט קראנצ' בטעם תות ללא סוכר",
     "keshet: גומי לעיסה בטעם תות",
     "mck: MUST קראנצ' בטעם תות 58 גרם",
-    "osherad: מסטיק מאסט קראנצ' בט",
     "ramilevy: MUST קראנצ' בטעם תות",
     "shufersal: מסטיק קראנצ ט.תות מאסט58",
     "tivtaam: MUST מסטיק קראנצ בטעם תות 58 גר",
@@ -3688,26 +3727,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "yochananof קוראת לברקוד \"מקלות ליקריץ בטעם תו\", השאר: \"סוכריות ארוכות בטעם תות טוויזלרס Twizzlers\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g7290111355172",
-   "name": "סוכריות חמוצות ממולאות בטעם תות שדה",
-   "category": "חטיפים וממתקים",
-   "conceptId": "candy-sour",
-   "chains": 3,
-   "names": [
-    "hazihinam: סוכריות חמוצות ממולאות בטעם תות שדה",
-    "mck: סוכריות חמוצות ממולאות",
-    "osherad: ממתק חמוץ שטיח יוגטה"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "osherad קוראת לברקוד \"ממתק חמוץ שטיח יוגטה\", השאר: \"סוכריות חמוצות ממולאות בטעם תות שדה\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -6139,7 +6158,7 @@
    "name": "עלי סלק מהדרין",
    "category": "ירקות ופירות",
    "conceptId": "chard",
-   "chains": 3,
+   "chains": 2,
    "names": [
     "carrefour: מנגולד מהדרין",
     "yochananof_b: עלי סלק מהדרין"
@@ -7857,11 +7876,10 @@
    "name": "דומדמנית שחורה קפואה א.מ.שרון שיווק 500 גרם",
    "category": "מעדנייה",
    "conceptId": null,
-   "chains": 4,
+   "chains": 3,
    "names": [
     "hazihinam: דומדמנית שחורה 500 גרם",
     "keshet: דומדמניות שחורות 500",
-    "osherad: דומדמנית שחורה קפוא",
     "shukcity: דומדמנית שחורה קפואה א.מ.שרון שיווק 500 גרם"
    ],
    "checks": [
@@ -8332,6 +8350,25 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "keshet קוראת לברקוד \"רטטוי נזין סלט ירקות\", השאר: \"רטאטוי 450 גרם\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290119760268",
+   "name": "רידיפיין בורגר קצבים, רידיפיין קבב קצבים",
+   "category": "מעדנייה",
+   "conceptId": null,
+   "chains": 2,
+   "names": [
+    "hazihinam: רידיפיין בורגר קצבים, רידיפיין קבב קצבים",
+    "yochananof: רידפיין מיט- מהדורת"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "hazihinam קוראת לברקוד \"רידיפיין בורגר קצבים, רידיפיין קבב קצבים\", השאר: \"רידפיין מיט- מהדורת\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -11168,6 +11205,25 @@
    ]
   },
   {
+   "id": "g7290104859410",
+   "name": "צלחת גדולה 1ק\"ג לפיד",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "plate-disposable-large",
+   "chains": 2,
+   "names": [
+    "victory: צלחות גדולות 1 קג",
+    "yochananof: צלחת גדולה 1ק\"ג לפיד"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "victory קוראת לברקוד \"צלחות גדולות 1 קג\", השאר: \"צלחת גדולה 1ק\"ג לפיד\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
    "id": "g7290000288352",
    "name": "קוטל חרקים קיי 300 630 מל סנו",
    "category": "ניקיון וטואלטיקה",
@@ -11603,25 +11659,6 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "mck קוראת לברקוד \"תבניות+מכסים\", השאר: \"תבנית אלומיניום שווה\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
-   "id": "g7290000418131",
-   "name": "תחבושות סופר מקופלת",
-   "category": "ניקיון וטואלטיקה",
-   "conceptId": "sanitary-pads",
-   "chains": 4,
-   "names": [
-    "quik: תחבושות סופר מקופלת",
-    "yochananof_b: טופ פד סופר 18"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "quik קוראת לברקוד \"תחבושות סופר מקופלת\", השאר: \"טופ פד סופר 18\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -12680,25 +12717,6 @@
    ]
   },
   {
-   "id": "g7290118428695",
-   "name": "מרק בטעם עוף זך עדיף",
-   "category": "שימורים",
-   "conceptId": null,
-   "chains": 2,
-   "names": [
-    "osherad: מרק בטעם עוף זך עדיף",
-    "yochananof: אסם"
-   ],
-   "checks": [
-    {
-     "rule": "name-disagreement",
-     "priority": "high",
-     "detail": "osherad קוראת לברקוד \"מרק בטעם עוף זך עדיף\", השאר: \"אסם\"",
-     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
-    }
-   ]
-  },
-  {
    "id": "g7290011587758",
    "name": "נודלס דק 200 גר",
    "category": "שימורים",
@@ -13329,6 +13347,26 @@
      "rule": "name-disagreement",
      "priority": "high",
      "detail": "shufersal קוראת לברקוד \"תבלין פטרוזליה 20 גרם\", השאר: \"פטרוזיליה\"",
+     "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
+    }
+   ]
+  },
+  {
+   "id": "g7290000000848",
+   "name": "תירס החוף ארוז",
+   "category": "שימורים",
+   "conceptId": null,
+   "chains": 3,
+   "names": [
+    "osherad: שזיף מטאלי",
+    "tivtaam: תירס",
+    "victory: תירס החוף ארוז"
+   ],
+   "checks": [
+    {
+     "rule": "name-disagreement",
+     "priority": "high",
+     "detail": "osherad קוראת לברקוד \"שזיף מטאלי\", השאר: \"תירס\"",
      "suggestion": "ברקוד ממוחזר או טעות בקובץ של הרשת החריגה - לבדוק באתר שלה"
     }
    ]
@@ -14757,12 +14795,13 @@
    "name": "נמס בכוס מרק בטעם עוף עם אטריות ושקדי מרק-2 שקיות",
    "category": "שימורים",
    "conceptId": "soup-nuts",
-   "chains": 13,
+   "chains": 14,
    "names": [
     "ybitan: נמס בכוס ועוד טעם עו",
     "hazihinam: נמס בכוס מרק בטעם עוף עם אטריות ושקדי מרק-2 שקיות",
     "keshet: נמס בכוס ועוד בטעם ע",
     "mck: נמס ט.עוף שקדים ואטריות",
+    "osherad: מרק נמס עוף שקדי מרק",
     "ramilevy: נמס בכוס טעם עוף ושק",
     "shufersal: מרק עוף+שקדי מרק2*25ג",
     "shukcity: נמס בכוס עוף שקדי מרק קנור 25 גרם מארז זוגי",
@@ -15209,11 +15248,10 @@
    "name": "טחון בטעם בקר על בסיס רכיבים צמחיים",
    "category": "מעדנייה",
    "conceptId": "ground-vegan",
-   "chains": 7,
+   "chains": 6,
    "names": [
     "yochananof: רידיפיין טחון בסגנון",
     "hazihinam: טחון בטעם בקר על בסיס רכיבים צמחיים",
-    "osherad: טחון בטעם בקר פרימיו",
     "ramilevy: רידיפיין טחון מן הצו",
     "shufersal: טחון בקר350 רידיפיין מיט",
     "victory: טחון בקר 350 גר טבעוני רידפיין מיט"
@@ -15430,10 +15468,9 @@
    "name": "נתח מפורק בסגנון בקר על בסיס רכיבים צמחיים",
    "category": "מעדנייה",
    "conceptId": "veggie-meat-chunks",
-   "chains": 6,
+   "chains": 5,
    "names": [
     "hazihinam: נתח מפורק בסגנון בקר על בסיס רכיבים צמחיים",
-    "osherad: נתח מפורק בסגנון בקר",
     "shufersal: נתח מפורק סגנון בקר",
     "victory: בשר מפורק טעם בקר 300 גר טבעוני רידפיין",
     "yochananof: רידיפיין נתח מפורק ס"
@@ -15627,11 +15664,10 @@
    "name": "קבב ים תיכוני בטעם טלה על בסיס רכיבים צמחיים",
    "category": "מעדנייה",
    "conceptId": "kebab-vegan",
-   "chains": 8,
+   "chains": 7,
    "names": [
     "yochananof: רידיפיין קבב טעם טלה",
     "hazihinam: קבב ים תיכוני בטעם טלה על בסיס רכיבים צמחיים",
-    "osherad: קבב טלה פרימיום מן ה",
     "ramilevy: רידיפיין קבב מהצומח",
     "shufersal: רידיפיין קבב טעם טלה 330",
     "victory: קבב טלה עגול 330 גר טבעוני רידפיין מיט"
@@ -17099,6 +17135,28 @@
    ]
   },
   {
+   "id": "g7290122783902",
+   "name": "ביסלי גריל מארז 10 יח 20גר` אסם",
+   "category": "חטיפים וממתקים",
+   "conceptId": "bissli",
+   "chains": 6,
+   "names": [
+    "ramilevy: מארז ביסלי גריל 10*2",
+    "mck: חטיף ביסלי גריל מארז",
+    "tivtaam: ביסלי גריל מארז 10 *20 גרם",
+    "victory: ביסלי גריל מארז 10 יח 20גר` אסם",
+    "yochananof: ביסלי גריל מארז עשיר"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 200g (\"ביסלי גריל מארז 10 *20 גרם\") / 20g (\"ביסלי גריל מארז 10 יח 20גר` אסם\"); נבחר 200g",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
    "id": "g7290107874502",
    "name": "ביסלי גריל קדמ. מארז אחיד 10 4*55 גרם",
    "category": "חטיפים וממתקים",
@@ -18072,10 +18130,9 @@
    "name": "חטיפי תירס זוגלובק 1 ק\"ג",
    "category": "חטיפים וממתקים",
    "conceptId": "veggie-nuggets",
-   "chains": 7,
+   "chains": 6,
    "names": [
     "mck: חטיפי תירס",
-    "osherad: חטיפי תירס זוגלובק 1",
     "ramilevy: נאגטס תירס 1קג",
     "shukcity: חטיפי תירס זוגלובק 1 ק\"ג",
     "tivtaam: נאגטס תירס זוגלובק 1 ק\"ג",
@@ -18422,28 +18479,6 @@
      "priority": "low",
      "detail": "המושג \"עוגת מאפין\" שייך למאפים ולחם, המוצר בחטיפים וממתקים",
      "suggestion": "לבדוק אם המושג נכון; אם לא - conceptId: null ברשומה"
-    }
-   ]
-  },
-  {
-   "id": "g7290122783902",
-   "name": "מארז ביסלי גריל 10*2",
-   "category": "חטיפים וממתקים",
-   "conceptId": "bissli",
-   "chains": 7,
-   "names": [
-    "ramilevy: מארז ביסלי גריל 10*2",
-    "mck: חטיף ביסלי גריל מארז",
-    "tivtaam: ביסלי גריל מארז 10 *20 גרם",
-    "victory: ביסלי גריל מארז 10 יח 20גר` אסם",
-    "yochananof: ביסלי גריל מארז עשיר"
-   ],
-   "checks": [
-    {
-     "rule": "size-disagreement",
-     "priority": "low",
-     "detail": "גדלים שונים מהשמות: 200g (\"ביסלי גריל מארז 10 *20 גרם\") / 20g (\"ביסלי גריל מארז 10 יח 20גר` אסם\"); נבחר 200g",
-     "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
   },
@@ -19404,12 +19439,13 @@
    "name": "פופקורן להכנה במיקרוגל בטעם טבעי 6 שקיות",
    "category": "חטיפים וממתקים",
    "conceptId": "popcorn-microwave",
-   "chains": 12,
+   "chains": 13,
    "names": [
     "quik: הוט פופ פופקורן עם מ",
     "hazihinam: פופקורן להכנה במיקרוגל בטעם טבעי 6 שקיות",
     "keshet: הוטפופ מלוח 600 גר",
     "victory: פופקורן למיקרוגל בתוספת מלח",
+    "osherad: פופקורן מלוח הוטפופ",
     "ramilevy: הוטפופ מלוח 600 ג')",
     "shufersal: הוטפופ טעם טבעי6*100ג",
     "shukcity: פופקורן בתוספת מלח הוטפופ 100 גרם 6 יחידות",
@@ -19542,13 +19578,12 @@
    "name": "צ'וקטה גריסיני מלח 120 גרם",
    "category": "חטיפים וממתקים",
    "conceptId": null,
-   "chains": 11,
+   "chains": 10,
    "names": [
     "carrefour: צ'וקטה גריסיני מלח 1",
     "hazihinam: מקלות אפויים בתוספת מלח Salty",
     "ramilevy: צוקטה גריסיני מלח 12",
     "victory: צ'וקטה גריסיני מלח 120 ג",
-    "osherad: מקלות אפויים בתוספת",
     "shufersal: צ'וקטה גריסיני מלח120גרם",
     "shukcity: סולטי צ'וקטה גריסיני מלח 120 גרם",
     "tivtaam: צוקטה גריסיני מלח 120 ג",
@@ -19568,12 +19603,11 @@
    "name": "צ'וקטה גריסיני שומשום פשתן פרג",
    "category": "חטיפים וממתקים",
    "conceptId": null,
-   "chains": 8,
+   "chains": 7,
    "names": [
     "hazihinam: צ'וקטה מקלות אפויים עם שומשום פשתן ופרג",
     "keshet: גריסיני צוקטה שומשום",
     "victory: צ'וקטה גריסיני שומשום פשתן פרג",
-    "osherad: מקלות אפויים בתוספת",
     "shufersal: גריסיני פשתן פרג120צוקטה",
     "tivtaam: צוקטה גריסיני שומשום פשתן ופרג 120 ג",
     "yochananof: צוקטה גריסיני שומשו"
@@ -21878,9 +21912,10 @@
    "name": "פטה כבשים יעקבס 250 גר",
    "category": "חלב וביצים",
    "conceptId": "feta-cheese",
-   "chains": 4,
+   "chains": 5,
    "names": [
     "hazihinam: פטה כבשים 180 גרם",
+    "osherad: גבינת פטה כבשים יעקב",
     "ramilevy: יעקבס פטה כבשים 250ג",
     "shufersal: פטה כבשים 250 גרם",
     "tivtaam: פטה כבשים יעקבס 250 גר"
@@ -23020,15 +23055,15 @@
    "name": "קרם ידיים וציפורניים Intensive relief לעור יבש ומגורה",
    "category": "טיפוח ויופי",
    "conceptId": "skin-hand-cream",
-   "chains": 8,
+   "chains": 9,
    "names": [
     "carrefour: קרם ידיים אפקטיב קר",
     "hazihinam: קרם ידיים וציפורניים Intensive relief לעור יבש ומגורה",
     "mck: ד\"ר פישר אפקטיב קר קרם ידיים לעור יבש ומגורה ש\"ש 1",
+    "yochananof_b: קרם ידיים וציפורניים",
     "ramilevy: קרם ידיים מועשר בשיב",
     "shufersal: ק.ידיים שיבולת שועל 150מ",
-    "tivtaam: קרם ידיים שיבולת שועל אפקטיב קר 150 מל",
-    "yochananof_b: קרם ידיים וציפורניים"
+    "tivtaam: קרם ידיים שיבולת שועל אפקטיב קר 150 מל"
    ],
    "checks": [
     {
@@ -25228,11 +25263,10 @@
    "name": "בורגר פרימיום על בסיס רכיבים צמחיים - מארז זוג",
    "category": "מעדנייה",
    "conceptId": "burger-veggie",
-   "chains": 7,
+   "chains": 6,
    "names": [
     "yochananof: רידיפיין בורגר פרימי",
     "hazihinam: בורגר פרימיום על בסיס רכיבים צמחיים - מארז זוג",
-    "osherad: המבורגר פרימיום מן ה",
     "ramilevy: רידיפיין המבורגר מן",
     "shufersal: בורגר פרימיום280רידיפיין",
     "victory: המבורגר פרימיום 280 גר טבעוני רידפיין מי"
@@ -28611,12 +28645,13 @@
    "name": "מי עדן סודה - מארז שישייה 500 מ\"ל",
    "category": "משקאות",
    "conceptId": "water-soda",
-   "chains": 12,
+   "chains": 13,
    "names": [
     "ybitan: מי עדן סודה 0.5 ליטר",
     "hazihinam: מי עדן סודה - מארז שישייה 500 מ\"ל",
     "keshet: שישיית סודה מי עדן 5",
     "victory: מי עדן מוגז 0.5 (6)",
+    "osherad: סודה מי עדן 6*500 מ",
     "ramilevy: מי עדן סודה 500מל שי",
     "shufersal: סודה מי עדן 6*500 מ\"ל",
     "tivtaam: מי עדן סודה 500 מ\"ל שישייה",
@@ -28941,10 +28976,11 @@
    "name": "סודה לימון נורדיק פחית רביעייה 4*250 מ\"ל",
    "category": "משקאות",
    "conceptId": "water-soda",
-   "chains": 9,
+   "chains": 10,
    "names": [
     "hazihinam: סודה לימון נורדיק פחית רביעייה 4*250 מ\"ל",
     "victory: סודה בטעם לימון מארז רביעיה",
+    "osherad: מארז סודה נורדיק מיס",
     "ramilevy: מארז סודה לימון נורד",
     "shufersal: סודה בטעם לימון4*250מ\"ל",
     "shukcity: מארז רביעיית פחיות נורדיק סודה לימון 250 מ\"ל",
@@ -30772,11 +30808,12 @@
    "name": "כיף שמפו לשיער רגיל עם תמציות תפוח וזרעי צ'יה",
    "category": "ניקיון וטואלטיקה",
    "conceptId": "shampoo",
-   "chains": 5,
+   "chains": 6,
    "names": [
     "carrefour: כיף לשיער רגיל 1 4 ל",
     "hazihinam: כיף שמפו לשיער רגיל עם תמציות תפוח וזרעי צ'יה",
     "keshet: שמפו לשיער רגיל תמצי",
+    "osherad: שמפו כיף משאבה עם תמ",
     "ramilevy: כיף שמפו 1.4 ליטר",
     "yochananof: כיף שמפו 1.4 ליטר+ מ"
    ],
@@ -30824,6 +30861,27 @@
      "rule": "size-disagreement",
      "priority": "low",
      "detail": "גדלים שונים מהשמות: 5unit (\"ליפתן אמריקאיות 5 שק\") / 100unit (\"ליפתן חד פעמי 100 יחידות\"); נבחר 100unit",
+     "suggestion": "לאשר את הגודל ברשומה"
+    }
+   ]
+  },
+  {
+   "id": "g7290103702649",
+   "name": "מארז חמישייה מגבוני טישו דו שכבתי עדן",
+   "category": "ניקיון וטואלטיקה",
+   "conceptId": "facial-tissue",
+   "chains": 4,
+   "names": [
+    "hazihinam: מארז חמישייה מגבוני טישו דו שכבתי עדן",
+    "mck: ממחטות אף חמישייה עדן",
+    "osherad: טישו עדן 5*100 יח",
+    "victory: ממחטות חמישייה עדן"
+   ],
+   "checks": [
+    {
+     "rule": "size-disagreement",
+     "priority": "low",
+     "detail": "גדלים שונים מהשמות: 5unit (\"ממחטות חמישייה עדן\") / 500unit (\"טישו עדן 5*100 יח\"); נבחר 500unit",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -33768,12 +33826,13 @@
    "name": "זוג מרק נמס בטעם עוף עם שקדי מרק רגע חם",
    "category": "שימורים",
    "conceptId": "soup-instant",
-   "chains": 8,
+   "chains": 9,
    "names": [
     "ramilevy: זוג מרק נמס טעם עוף",
     "hazihinam: זוג מרק נמס בטעם עוף עם שקדי מרק רגע חם",
     "keshet: מרק נמס אסם בטעם עוף",
     "mck: מרק נמס זוג עוף בדצ",
+    "osherad: מרק נמס עוף אסם 2*26",
     "shukcity: מרק נמס טעם עוף אסם 52 גרם מארז זוגי",
     "tivtaam: אסם זוג מרק נמס טעם עוף 38 גרם"
    ],
@@ -33781,7 +33840,7 @@
     {
      "rule": "size-disagreement",
      "priority": "low",
-     "detail": "גדלים שונים מהשמות: 2unit (\"מרק נמס זוג עוף בדצ\") / 52g (\"מרק נמס טעם עוף אסם 52 גרם מארז זוגי\") / 76g (\"אסם זוג מרק נמס טעם עוף 38 גרם\"); נבחר 76g",
+     "detail": "גדלים שונים מהשמות: 2unit (\"מרק נמס זוג עוף בדצ\") / 52g (\"מרק נמס טעם עוף אסם 52 גרם מארז זוגי\") / 76g (\"אסם זוג מרק נמס טעם עוף 38 גרם\"); נבחר 52g",
      "suggestion": "לאשר את הגודל ברשומה"
     }
    ]
@@ -35840,10 +35899,11 @@
    "name": "מלפפונים במלח בתוספת עין הציפור בית השיטה 320 גרם",
    "category": "שימורים",
    "conceptId": "pickles",
-   "chains": 7,
+   "chains": 8,
    "names": [
     "hazihinam: מלפפונים במלח בתוספת פלפל עין הציפור",
     "keshet: מלפפונים במלח עם פלפ",
+    "osherad: מלפפון במלח בתוספת פ",
     "ramilevy: מלפפונים במלח בתוס פ",
     "shufersal: מלפפונים במלח פלפל560 גר",
     "shukcity: מלפפונים במלח בתוספת עין הציפור בית השיטה 320 גרם",
@@ -40288,45 +40348,16 @@
    ]
   },
   {
-   "id": "g7290000208336",
-   "name": "רוטב עגבניות 22% יכין 240 גרם",
-   "category": "שימורים",
-   "conceptId": "pasta-sauce-tomato",
-   "chains": 14,
-   "names": [
-    "ybitan: רוטב עגבניות יכין 24",
-    "hazihinam: יכין רוטב עגבניות מרוכז",
-    "keshet: רסק עגבניות 240 גר 2",
-    "mck: רוטב עגבניות מרוכז",
-    "osherad: רסק עגבניות יכין 240",
-    "ramilevy: רוטב עגבניות 22BX 24",
-    "shufersal: רוטב עגב22%מרוכז יכין240",
-    "shukcity: רוטב עגבניות 22% יכין 240 גרם",
-    "tivtaam: רוטב עגבניות 260 גרם יכין",
-    "victory: רוטב עגבניות 22% 240 גר יכין",
-    "yochananof_b: רוטב עגבניות 22% יכי"
-   ],
-   "checks": [
-    {
-     "rule": "attrs-conflict",
-     "priority": "low",
-     "detail": "form: \"concentrate\" (hazihinam) מול \"puree\" (keshet)",
-     "suggestion": "attrs.form = \"concentrate\""
-    }
-   ]
-  },
-  {
    "id": "g7290002019787",
    "name": "רוטב עגבניות מרוכז מאוד 260 גרם פריניר",
    "category": "שימורים",
    "conceptId": "pasta-sauce-tomato",
-   "chains": 13,
+   "chains": 12,
    "names": [
     "quik: רוטב עגבניות 22% פרי",
     "hazihinam: רוטב עגבניות 22 פריניר 260 גרם",
     "keshet: רסק עגבניות פריניר 2",
     "mck: רוטב עגבניות מרוכז",
-    "osherad: רוטב עגבניות פריניר",
     "ramilevy: פריניר רוטב עגבניות",
     "shufersal: רוטב עגבניות פריניר260גר",
     "shukcity: רסק עגבניות 22% פריניר 260 גרם",
@@ -40371,13 +40402,12 @@
    "name": "רוטב עגבניות פריכוז יכין 240 גרם",
    "category": "שימורים",
    "conceptId": "pasta-sauce-tomato",
-   "chains": 14,
+   "chains": 13,
    "names": [
     "ybitan: רוטב עגבניות פריכוז",
     "hazihinam: פריכוז רוטב עגבניות מרוכז מאוד",
     "keshet: רסק פריכוז 240 גר",
     "mck: רוטב עגבניות",
-    "osherad: רוטב עגבניות 28% פר",
     "ramilevy: רוטב עגב' פריכוז 240",
     "shufersal: רוטב עגבניות פריכוז240גר",
     "shukcity: רוטב עגבניות פריכוז יכין 240 גרם",
@@ -40440,7 +40470,7 @@
    "name": "POLPA עגבניות חתוכות דק 400 גרם MUTTI",
    "category": "שימורים",
    "conceptId": "tomato-diced",
-   "chains": 8,
+   "chains": 7,
    "names": [
     "ybitan: עגבניות MUTTI מרוסקו",
     "hazihinam: עגבניות מרוסקות POLPA MUTTI",
@@ -43252,6 +43282,53 @@
    ]
   },
   {
+   "id": "g7290000419107",
+   "name": "קפה שחור המקורי 100 גרם",
+   "category": "משקאות",
+   "conceptId": "coffee-roasted-other",
+   "chains": 11,
+   "names": [
+    "carrefour: לנדוור מקורי קפה טחו",
+    "hazihinam: לנדוור קפה שחור המקורי",
+    "keshet: לנדוור מקורי קפה טחו",
+    "mck: קפה שחור המקורי 100 גרם",
+    "osherad: קפה טורקי מקורי לנדו",
+    "quik: לנדוור מקורי קפה טחו",
+    "shufersal: קפה שחור לנדוור 100 גרם",
+    "shukcity: קפה שחור לנדוור 100 גרם",
+    "tivtaam: קפה לנדור כחול 100 גרם",
+    "victory: קפה שחור המקורי 100 גרם",
+    "yochananof: לנדוור כחול המקורי ט"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner coffee-roasted-other (9 chain(s): carrefour, hazihinam, keshet, mck, quik, shufersal, shukcity, tivtaam, victory) rejected by coffee-turkish (1 chain(s): osherad)",
+     "gtin": "7290000419107",
+     "winner": "coffee-roasted-other",
+     "rejecting": [
+      "coffee-turkish"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "keshet",
+      "mck",
+      "quik",
+      "shufersal",
+      "shukcity",
+      "tivtaam",
+      "victory"
+     ],
+     "typedChains": [
+      "osherad"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290110553036",
    "name": "פריכיות חלבון בטטה סגולה ובצל 60 גרם",
    "category": "מאפים ולחם",
@@ -45645,50 +45722,6 @@
    ]
   },
   {
-   "id": "g7290001567814",
-   "name": "סלמי מעושן בסגנון איטלקי",
-   "category": "מעדנייה",
-   "conceptId": "salami",
-   "chains": 9,
-   "names": [
-    "carrefour: סלמי מעושן בסגנון אי",
-    "hazihinam: סלמי מעושן בסגנון איטלקי",
-    "keshet: סלמי תה מעושן בסגנון",
-    "osherad: סלמי מעושן בסגנון אי",
-    "quik: סלמי מעושן בסגנון אי",
-    "ramilevy: סלמי מעושן בסגנון אי",
-    "shufersal: סלמי מעושן איטלקי 300גרם",
-    "yochananof: סלמי מעושן סגנון איט",
-    "yochananof_b: סלמי מעושן סגנון איט"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner salami (8 chain(s): carrefour, hazihinam, osherad, quik, ramilevy, shufersal, yochananof, yochananof_b) rejected by sausage-tea (1 chain(s): keshet)",
-     "gtin": "7290001567814",
-     "winner": "salami",
-     "rejecting": [
-      "sausage-tea"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "hazihinam",
-      "osherad",
-      "quik",
-      "ramilevy",
-      "shufersal",
-      "yochananof",
-      "yochananof_b"
-     ],
-     "typedChains": [
-      "keshet"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290014046016",
    "name": "פסטרמה של פעם יחיעם 250 גרם ר.טבעיים",
    "category": "מעדנייה",
@@ -45977,6 +46010,44 @@
      ],
      "typedChains": [
       "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290101114765",
+   "name": "גלידה בליסימו וניל שוקו פרווה",
+   "category": "חטיפים וממתקים",
+   "conceptId": "icecream-tub",
+   "chains": 8,
+   "names": [
+    "carrefour: בליסימו 850 וניל שוק",
+    "hazihinam: גלידה בליסימו וניל שוקו פרווה",
+    "osherad: גלידה בליסימו בטעם ש",
+    "quik: בליסימו 850 וניל שוק",
+    "ramilevy: גלידה בליסימו 850מל",
+    "shufersal: גלידה וניל שוקו פרווה425",
+    "victory: בליסימו 850 פרווה",
+    "yochananof: בליסימו וניל שוקו 85"
+   ],
+   "checks": [
+    {
+     "rule": "typed-majority-lost",
+     "priority": "high",
+     "detail": "vote winner icecream-tub (2 chain(s): osherad, ramilevy) rejected by icecream-nondairy (2 chain(s): hazihinam, shufersal)",
+     "gtin": "7290101114765",
+     "winner": "icecream-tub",
+     "rejecting": [
+      "icecream-nondairy"
+     ],
+     "winnerChains": [
+      "osherad",
+      "ramilevy"
+     ],
+     "typedChains": [
+      "hazihinam",
+      "shufersal"
      ],
      "suggestion": null
     }
@@ -46620,6 +46691,48 @@
      ],
      "typedChains": [
       "hazihinam"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
+   "id": "g7290001567814",
+   "name": "סלמי מעושן בסגנון איטלקי",
+   "category": "מעדנייה",
+   "conceptId": "salami",
+   "chains": 8,
+   "names": [
+    "carrefour: סלמי מעושן בסגנון אי",
+    "hazihinam: סלמי מעושן בסגנון איטלקי",
+    "keshet: סלמי תה מעושן בסגנון",
+    "quik: סלמי מעושן בסגנון אי",
+    "ramilevy: סלמי מעושן בסגנון אי",
+    "shufersal: סלמי מעושן איטלקי 300גרם",
+    "yochananof: סלמי מעושן סגנון איט",
+    "yochananof_b: סלמי מעושן סגנון איט"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner salami (7 chain(s): carrefour, hazihinam, quik, ramilevy, shufersal, yochananof, yochananof_b) rejected by sausage-tea (1 chain(s): keshet)",
+     "gtin": "7290001567814",
+     "winner": "salami",
+     "rejecting": [
+      "sausage-tea"
+     ],
+     "winnerChains": [
+      "carrefour",
+      "hazihinam",
+      "quik",
+      "ramilevy",
+      "shufersal",
+      "yochananof",
+      "yochananof_b"
+     ],
+     "typedChains": [
+      "keshet"
      ],
      "suggestion": null
     }
@@ -48499,6 +48612,44 @@
    ]
   },
   {
+   "id": "g7290000419220",
+   "name": "מארז קפה לנדוור לבוקר 3 יח 100 גרם",
+   "category": "משקאות",
+   "conceptId": "coffee-roasted-other",
+   "chains": 6,
+   "names": [
+    "keshet: שלישית קפה טחון לנדו",
+    "mck: המקורי מארז שלישיה כלפ 3*100",
+    "osherad: מארז קפה טורקי לנדוו",
+    "ramilevy: קפה כחול לנדוור שליש",
+    "shukcity: שלישיית קפה כחול לנדוור 100 גרם",
+    "tivtaam: מארז קפה לנדוור לבוקר 3 יח 100 גרם"
+   ],
+   "checks": [
+    {
+     "rule": "typed-minority-lost",
+     "priority": "low",
+     "detail": "vote winner coffee-roasted-other (3 chain(s): ramilevy, shukcity, tivtaam) rejected by coffee-ground / coffee-turkish (2 chain(s): keshet, osherad)",
+     "gtin": "7290000419220",
+     "winner": "coffee-roasted-other",
+     "rejecting": [
+      "coffee-ground",
+      "coffee-turkish"
+     ],
+     "winnerChains": [
+      "ramilevy",
+      "shukcity",
+      "tivtaam"
+     ],
+     "typedChains": [
+      "keshet",
+      "osherad"
+     ],
+     "suggestion": null
+    }
+   ]
+  },
+  {
    "id": "g7290006739544",
    "name": "כתף בקר מעושנת 300 גרם",
    "category": "מעדנייה",
@@ -49570,41 +49721,6 @@
      ],
      "typedChains": [
       "hazihinam"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
-   "id": "g7290000419220",
-   "name": "מארז קפה לנדוור לבוקר 3 יח 100 גרם",
-   "category": "משקאות",
-   "conceptId": "coffee-roasted-other",
-   "chains": 5,
-   "names": [
-    "keshet: שלישית קפה טחון לנדו",
-    "mck: המקורי מארז שלישיה כלפ 3*100",
-    "ramilevy: קפה כחול לנדוור שליש",
-    "shukcity: שלישיית קפה כחול לנדוור 100 גרם",
-    "tivtaam: מארז קפה לנדוור לבוקר 3 יח 100 גרם"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner coffee-roasted-other (3 chain(s): ramilevy, shukcity, tivtaam) rejected by coffee-ground (1 chain(s): keshet)",
-     "gtin": "7290000419220",
-     "winner": "coffee-roasted-other",
-     "rejecting": [
-      "coffee-ground"
-     ],
-     "winnerChains": [
-      "ramilevy",
-      "shukcity",
-      "tivtaam"
-     ],
-     "typedChains": [
-      "keshet"
      ],
      "suggestion": null
     }
@@ -50725,38 +50841,6 @@
    ]
   },
   {
-   "id": "g7290017275970",
-   "name": "עוגיות כתר במילוי בטעם תות",
-   "category": "חטיפים וממתקים",
-   "conceptId": "cookies-jam",
-   "chains": 3,
-   "names": [
-    "carrefour: אחווה עוגיות כתר בטע",
-    "mck: עוגיות כתר במילוי בטעם תות",
-    "osherad: עוגיות כתר בטעם תות"
-   ],
-   "checks": [
-    {
-     "rule": "typed-minority-lost",
-     "priority": "low",
-     "detail": "vote winner cookies-jam (2 chain(s): carrefour, osherad) rejected by cookies-sandwich-filled (1 chain(s): mck)",
-     "gtin": "7290017275970",
-     "winner": "cookies-jam",
-     "rejecting": [
-      "cookies-sandwich-filled"
-     ],
-     "winnerChains": [
-      "carrefour",
-      "osherad"
-     ],
-     "typedChains": [
-      "mck"
-     ],
-     "suggestion": null
-    }
-   ]
-  },
-  {
    "id": "g7290018652770",
    "name": "גלידת אקסטרים מטבע שוקלד חלב בייגלה מלוח 115 גרם",
    "category": "חטיפים וממתקים",
@@ -51838,14 +51922,14 @@
     {
      "rule": "barcode-collision",
      "priority": "low",
-     "detail": "concepts differ, weighed against unit: osherad \"עגבניות מגי\" unit 17.9 tomato-magi | yochananof \"עגבניה\" kg 15.9 tomato",
+     "detail": "concepts differ, weighed against unit: osherad \"עגבניות מגי\" unit 9.9 tomato-magi | yochananof \"עגבניה\" kg 15.9 tomato",
      "gtin": "7290019107606",
      "clusters": [
       [
        {
         "chain": "osherad",
         "name": "עגבניות מגי",
-        "price": 17.9,
+        "price": 9.9,
         "weighed": false,
         "conceptId": "tomato-magi"
        }
@@ -51857,6 +51941,94 @@
         "price": 15.9,
         "weighed": true,
         "conceptId": "tomato"
+       }
+      ]
+     ],
+     "suggestion": "config/products/foreign-barcode-rows.json"
+    }
+   ]
+  },
+  {
+   "id": "g7290009069990",
+   "name": "תבלינים בקבוצה 2 במש",
+   "category": "כללי",
+   "conceptId": null,
+   "chains": 4,
+   "names": [
+    "osherad: תבלינים בקבוצה 2 במש",
+    "shufersal: תערובת הבית במשקל",
+    "yochananof: תערובות לאורז - תערו"
+   ],
+   "checks": [
+    {
+     "rule": "barcode-collision",
+     "priority": "high",
+     "detail": "prices 2x apart: osherad \"תבלינים בקבוצה 2 במש\" kg 50 - | shufersal \"תערובת הבית במשקל\" kg 119 - + yochananof \"תערובות לאורז - תערו\" kg 100 -",
+     "gtin": "7290009069990",
+     "clusters": [
+      [
+       {
+        "chain": "osherad",
+        "name": "תבלינים בקבוצה 2 במש",
+        "price": 50,
+        "weighed": true,
+        "conceptId": null
+       }
+      ],
+      [
+       {
+        "chain": "shufersal",
+        "name": "תערובת הבית במשקל",
+        "price": 119,
+        "weighed": true,
+        "conceptId": null
+       },
+       {
+        "chain": "yochananof",
+        "name": "תערובות לאורז - תערו",
+        "price": 100,
+        "weighed": true,
+        "conceptId": null
+       }
+      ]
+     ],
+     "suggestion": "config/products/foreign-barcode-rows.json"
+    }
+   ]
+  },
+  {
+   "id": "g7290001209547",
+   "name": "פילה עוף קפוא עטרה ה",
+   "category": "בשר ועוף",
+   "conceptId": null,
+   "chains": 2,
+   "names": [
+    "osherad: פילה עוף קפוא עטרה ה",
+    "victory: כרעיים-עטרה"
+   ],
+   "checks": [
+    {
+     "rule": "barcode-collision",
+     "priority": "low",
+     "detail": "concepts differ: osherad \"פילה עוף קפוא עטרה ה\" kg 41.9 chicken-fillet-frozen | victory \"כרעיים-עטרה\" kg 34.9 chicken-leg",
+     "gtin": "7290001209547",
+     "clusters": [
+      [
+       {
+        "chain": "osherad",
+        "name": "פילה עוף קפוא עטרה ה",
+        "price": 41.9,
+        "weighed": true,
+        "conceptId": "chicken-fillet-frozen"
+       }
+      ],
+      [
+       {
+        "chain": "victory",
+        "name": "כרעיים-עטרה",
+        "price": 34.9,
+        "weighed": true,
+        "conceptId": "chicken-leg"
        }
       ]
      ],
